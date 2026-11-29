@@ -41,11 +41,15 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 | 2026-11-29 | — | 0 | — | szkielet |
 | 2026-11-29 | `e6ec3fe` | 68 wymagań, 66 plików korpusu, 539 poleceń i 11 środowisk, wszystkie z testem | — (czeka na wzory LaTeX z `godocxgo`) | etapy 1–3; pokrycie instrukcji pakietu `formula` 97,0% (`go test -cover`); Go 1.26.6, darwin/arm64 |
 
+| 2026-11-29 | `eaf2287` | 68 wymagań, 66 plików korpusu, 545 poleceń i 11 środowisk, wszystkie z testem | 1004 z 1014 wzorów (99,0%); różnych: 365 z 372 (98,1%); wzory z 79 publicznych DOCX zamienione przez pandoc 3.14 (`docs/coverage.md`, `docs/results/coverage.*`) | etapy 4–5; pierwszy pomiar przed dodaniem sześciu relacji: 1003 z 1014 (98,9%); M7: `docs/comparison.md`, `docs/results/compare.*`; Go 1.22.12 sprawdzone lokalnie (`go vet`, `go test`) |
+
 ## Fuzzing
 
 | Data | Commit | Host i sprzęt | Przebieg | Wynik |
 |---|---|---|---|---|
 | 2026-11-29 | przed `e6ec3fe` (ten sam kod) | Mac, Apple M4, darwin/arm64 | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 90s -parallel 2` (krótki przebieg kontrolny) | 6 566 746 wykonań, 446 nowych wejść, bez awarii |
+
+| 2026-11-29 | `e6ec3fe` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 20m -parallel 2` (za zgodą właściciela) | 76 980 841 wykonań, 182 nowe wejścia (razem 727), bez awarii |
 
 Kampania 24 h na Synology (kryterium M3) należy do etapu 6.
 

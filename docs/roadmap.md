@@ -2,12 +2,12 @@
 
 | Etap | Zakres | Stan |
 |---|---|---|
-| 0 | szkielet: moduł, licencja, ADR 0001, rodowód, plan; potem repozytorium git i GitHub (prywatne) | katalog gotowy (2026-11-29), repozytorium nie założone |
+| 0 | szkielet: moduł, licencja, ADR 0001, rodowód, plan; potem repozytorium git i GitHub (prywatne) | zrobiony (2026-11-29): repozytorium `github.com/polestorm/gomathgo`, prywatne; GitHub Actions nie startuje (pytanie otwarte 14) |
 | 1 | skaner i parser podzbioru LaTeX → drzewo wewnętrzne; błędy z kodem i pozycją; limity; testy M3–M5 | zrobiony (2026-11-29) |
 | 2 | wyjście MathML Core dla trzonu: indeksy, ułamki, pierwiastki, symbole, litery greckie, funkcje, kroje, `\text`, odstępy; testy M1, M2 | zrobiony (2026-11-29) |
 | 3 | reszta zakresu z ADR 0001: operatory n-arne z granicami, ograniczniki rozciągane, macierze i układy, akcenty, nakrycia, `\boxed`, `\phantom` | zrobiony (2026-11-29); postać wyniku w ADR 0002 |
-| 4 | polecenie `cmd/gomathgo` (LaTeX → MathML), przykład adaptera do `gomdgo` w README, pomiar pokrycia M6 (`tools/coverage`) | częściowo: polecenie `cmd/gomathgo` jest (2026-11-29); przykład adaptera czeka na `Config.Math` w `gomdgo`, pomiar M6 na wzory LaTeX z `godocxgo` |
-| 5 | `tools/compare` i `docs/comparison.md`: porównanie z KaTeX, Temml, pandoc (M7); korpus publiczny z manifestem | nie rozpoczęty |
+| 4 | polecenie `cmd/gomathgo` (LaTeX → MathML), przykład adaptera do `gomdgo` w README, pomiar pokrycia M6 (`tools/coverage`) | częściowo (2026-11-29): polecenie jest; M6 zmierzone na wzorach z publicznych DOCX zamienionych przez pandoc: 1004 z 1014 (99,0%), `docs/coverage.md`, ADR 0003; przykład adaptera czeka na `Config.Math` w `gomdgo`, drugi pomiar na wzory LaTeX z `godocxgo` |
+| 5 | `tools/compare` i `docs/comparison.md`: porównanie z KaTeX, Temml, pandoc (M7); korpus publiczny z manifestem | zrobiony (2026-11-29): porównanie z treeblood, KaTeX, Temml i pandoc, wynik w `docs/results/compare.*`; brakuje korpusu wzorów pisanych ręcznie (pytanie otwarte 12) |
 | 6 | fuzzing 24 h na Synology, pierwsze wydanie (MathML), publikacja | nie rozpoczęty |
 | 7 | etap B: czytnik czcionki (metryki, tabela MATH), pudełka i klej, reguły składu, wyjście SVG | nie rozpoczęty |
 | 8 | etap B: ograniczniki i pierwiastki rozciągane, macierze, porównanie z MathJax (M8), wydanie z SVG | nie rozpoczęty |

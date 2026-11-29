@@ -3,8 +3,8 @@
 Mathematical formulas in pure Go: a subset of LaTeX in, MathML Core out (SVG later).
 
 Status: **early, not released**. The parser and the MathML output are implemented and tested
-(stages 1–3 of `docs/roadmap.md`); the public corpus measurement, the comparison with other tools
-and the SVG output are not done yet. The API may still change.
+(stages 1–5 of `docs/roadmap.md`, with a first coverage measurement and a comparison with other
+converters); the SVG output is not done yet. The API may still change.
 
 ## Goals
 
@@ -58,6 +58,18 @@ code and checked by a test. Every command on the list appears in the test corpus
 
 Not supported, and reported as an error: macros, `\tag` and equation numbering, `\not`,
 `\substack`, `\hline`, colours, the top-level `align` and `equation` environments.
+
+## How much it covers, and how it compares
+
+On a public corpus of 1014 formulas taken from Word documents and converted to LaTeX by pandoc,
+`gomathgo` converts 1004 (99.0%) without an error. This is an easy corpus with a small vocabulary;
+hand-written LaTeX has not been measured yet and will score lower. Corpus, method and commands:
+[`docs/coverage.md`](docs/coverage.md).
+
+On the same corpus `gomathgo` was compared with treeblood, KaTeX, Temml and pandoc. It converts
+slightly fewer formulas than each of them (99.0% against 99.7–100%), and one pass over the corpus
+takes it 1.9 ms against 5.7 ms (treeblood), 9.7 ms (KaTeX) and 10.2 ms (Temml). The full tables,
+the method, the caveats and the raw result are in [`docs/comparison.md`](docs/comparison.md).
 
 ## Output
 

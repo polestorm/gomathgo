@@ -6,11 +6,17 @@ bezpieczny z konstrukcji, powtarzalny co do bajta, czas liniowy także dla danyc
 jawny błąd zamiast cichego pominięcia części wzoru. Projekt jest agnostyczny wobec odbiorców:
 **nie importuje `gomdgo`, `godocxgo` ani `gopdfgo`**.
 
-Stan (2026-11-29): **etapy 1–3 zrobione** (parser, błędy, limity, wyjście MathML Core, korpus, wymagania),
-z etapu 4 jest polecenie `cmd/gomathgo`. Katalog nie jest repozytorium git (założenie tylko na prośbę
-właściciela). Zacznij od `README.md`, potem `docs/adr/0001-scope-and-acceptance.md`,
-`docs/adr/0002-mathml-mapping.md`, `docs/roadmap.md`, `docs/testing.md`, `docs/provenance.md`,
-`docs/notes-from-gomdgo.md` i `docs/adr/open-questions.md`.
+Stan (2026-11-29): **etapy 1–3 i 5 zrobione** (parser, błędy, limity, wyjście MathML Core, korpus, wymagania,
+porównanie z odniesieniami), z etapu 4 jest polecenie `cmd/gomathgo` i pomiar M6 na wzorach z publicznych
+DOCX (99,0%). Repozytorium: `github.com/polestorm/gomathgo`, prywatne; commit i push na prośbę właściciela.
+Zacznij od `README.md`, potem `docs/adr/0001-scope-and-acceptance.md`, `docs/adr/0002-mathml-mapping.md`,
+`docs/adr/0003-public-corpus-and-comparison.md`, `docs/roadmap.md`, `docs/testing.md`, `docs/coverage.md`,
+`docs/comparison.md`, `docs/provenance.md`, `docs/notes-from-gomdgo.md` i `docs/adr/open-questions.md`.
+
+Pomiary: `go run ./tools/coverage fetch|extract|measure` (M6; wymaga pandoc) i `go run . -root ../..`
+w `tools/compare` (M7; osobny moduł, wymaga Node.js, `npm ci --ignore-scripts` i pandoc). Wyniki lądują
+w `docs/results/`; liczby w dokumentach bierzemy stamtąd, nie poprawiamy ręcznie. Pomiar czasu tylko na
+wolnym komputerze (bez fuzzingu w tle).
 
 Kod: `formula/lexer.go` (skaner), `parser.go` (drzewo, limity, błędy), `symbols.go` i `variant.go` (zamknięte
 tabele), `mathml.go` (zapis). Nowe polecenie to wpis w tabeli, plik korpusu z `% REQ:`, wymaganie

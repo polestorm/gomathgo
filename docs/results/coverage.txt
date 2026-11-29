@@ -1,0 +1,20 @@
+formulas converted without error: 1004 of 1014 (99.0%)
+distinct formulas:                365 of 372 (98.1%)
+converter of the corpus:          pandoc 3.14
+document the converter rejected:  libreoffice/ooxmlimport/math-malformed_xml.docx
+
+by set:
+  open-xml-sdk           11 of 13 (84.6%)
+  open-xml-powertools    32 of 32 (100.0%)
+  apache-tika            5 of 5 (100.0%)
+  libreoffice            144 of 147 (98.0%)
+  sejm                   160 of 160 (100.0%)
+  ecma-376-1             652 of 657 (99.2%)
+
+errors (formulas, all occurrences):
+      4  unsupported-character ½
+      2  unsupported-character 〖
+      1  unsupported-character ²
+      1  unsupported-character ˙
+      1  unsupported-character ⟦
+      1  unsupported-character ︸
