@@ -55,6 +55,7 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 
 | 2026-11-29 | `e6ec3fe` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 20m -parallel 2` (za zgodą właściciela) | 76 980 841 wykonań, 182 nowe wejścia (razem 727), bez awarii |
 | 2026-11-29 | `08ea633` (kod parsera po rozszerzeniu) | Mac, Apple M4, darwin/arm64 | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 100s -parallel 2` (krótki przebieg kontrolny) | 6 588 026 wykonań, 48 nowych wejść (razem 790), bez awarii |
+| 2026-11-29 | `104f8c9` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 15m -parallel 2` (za zgodą właściciela, po rozszerzeniu parsera) | 72 519 039 wykonań, 68 nowych wejść (razem 858), bez awarii |
 
 Kampania 24 h na Synology (kryterium M3) należy do etapu 6.
 
@@ -80,5 +81,13 @@ z wyniku `cmd/gomathgo -display`:
 | `\left( \frac{a}{b} \right)` | nawiasy rozciągnięte na wysokość ułamka |
 | `x = -y + \sin x` | minus bez odstępów, `=` i `+` z odstępami, odstęp po nazwie funkcji |
 | `\sum` i `\int` w trybie wystawionym | granice sumy nad i pod znakiem, granice całki z boku |
+
+Konstrukcje z ADR 0004 obejrzane w WebKit tego samego dnia (zrzut strony, siedem wzorów): strzałki
+`\xrightarrow` i `\xleftarrow` rozciągają się do szerokości napisów nad i pod nimi; `\over`, `\choose`,
+`\atop` i `\cfrac` składają się jak `\frac`; znaki `\not` z własną postacią i z ukośnikiem łączącym są
+czytelne; `smallmatrix` jest mniejsza od `pmatrix`; `\mathrel`, `\mathbin` i `\mathop` mają odstępy;
+przełączniki kroju i `\operatorname` z dowolnym argumentem działają. Do poprawienia: w `align` z dwiema
+parami kolumn odstęp między parami wynosi ok. 0,8 em (suma domyślnych odstępów komórek), w amsmath jest
+wyraźnie szerszy.
 
 Firefoksa na tym komputerze nie ma; ta część pytania otwartego 9 zostaje.
