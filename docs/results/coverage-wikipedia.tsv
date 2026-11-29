@@ -3566,46 +3566,42 @@ wikipedia	Combination	44	inline	121538d1ee0937df	ok
 wikipedia	Combination	45	inline	ceefbf452e906204	ok	
 wikipedia	Combination	46	inline	7394bea37943491a	ok	
 wikipedia	Combination	47	display	c420136193f38ca0	ok	
-wikipedia	Combination	48	inline	e3512698dbee274e	ok	
-wikipedia	Combination	49	inline	e5de0a4196430441	ok	
-wikipedia	Combination	50	display	4f271dfe4b8e2d7a	ok	
-wikipedia	Combination	51	inline	c8452d4b6558d252	ok	
-wikipedia	Combination	52	inline	ff8e99ce29ee3e18	ok	
-wikipedia	Combination	53	inline	4a8acbbd47aaca3d	ok	
-wikipedia	Combination	54	inline	17397fe0cf9784af	ok	
-wikipedia	Combination	55	inline	2cbc8c21f9380dae	ok	
-wikipedia	Combination	56	inline	8fcb1387fc9feaf3	ok	
-wikipedia	Combination	57	inline	a6a03b5f5c4dc965	ok	
-wikipedia	Combination	58	inline	4989320ba4710c24	ok	
-wikipedia	Combination	59	inline	73b25b52528b5001	ok	
-wikipedia	Combination	60	inline	b361194a4076693c	ok	
-wikipedia	Combination	61	inline	1bb390bb851a9c4b	ok	
-wikipedia	Combination	62	inline	b2f6e7d436eeed16	ok	
-wikipedia	Combination	63	inline	78cd2edd70f32cc8	ok	
-wikipedia	Combination	64	inline	115d7b9b8da9aec3	ok	
-wikipedia	Combination	65	inline	fa1f2f91860a7600	ok	
-wikipedia	Combination	66	inline	41f95e6b65dd82ba	ok	
-wikipedia	Combination	67	inline	85e5947fd6410852	ok	
-wikipedia	Combination	68	inline	049af790d12d88e6	ok	
-wikipedia	Combination	69	inline	e4ce7ef7cf9756f0	ok	
-wikipedia	Combination	70	inline	716ac75b5d4e2641	ok	
-wikipedia	Combination	71	inline	e0ae499882e48c33	ok	
-wikipedia	Combination	72	inline	09b92dcee439c6b0	ok	
-wikipedia	Combination	73	display	c035990097ceb44d	ok	
-wikipedia	Combination	74	display	f44c66e1c96fd409	ok	
-wikipedia	Combination	75	inline	2551f563c94492a4	ok	
-wikipedia	Combination	76	display	525a51142191581b	ok	
-wikipedia	Combination	77	inline	5444b6e1fd619590	ok	
-wikipedia	Combination	78	inline	7d0d8e2b39135b42	ok	
-wikipedia	Combination	79	display	25739513f1cc607d	ok	
-wikipedia	Combination	80	inline	b783228933c35b11	ok	
-wikipedia	Combination	81	inline	aaf6c7f3e8523d07	ok	
-wikipedia	Combination	82	inline	e2717b31409bb44b	ok	
-wikipedia	Combination	83	inline	036bfda379e87852	ok	
-wikipedia	Combination	84	inline	918019c202bfc4d6	ok	
-wikipedia	Combination	85	inline	93aaad905f92f97d	ok	
-wikipedia	Combination	86	inline	ae681cd635f9babc	ok	
-wikipedia	Combination	87	display	a365b27aa84f1da3	ok	
+wikipedia	Combination	48	display	4f271dfe4b8e2d7a	ok	
+wikipedia	Combination	49	inline	c8452d4b6558d252	ok	
+wikipedia	Combination	50	inline	ff8e99ce29ee3e18	ok	
+wikipedia	Combination	51	inline	4a8acbbd47aaca3d	ok	
+wikipedia	Combination	52	inline	17397fe0cf9784af	ok	
+wikipedia	Combination	53	inline	2cbc8c21f9380dae	ok	
+wikipedia	Combination	54	inline	8fcb1387fc9feaf3	ok	
+wikipedia	Combination	55	inline	a6a03b5f5c4dc965	ok	
+wikipedia	Combination	56	inline	4989320ba4710c24	ok	
+wikipedia	Combination	57	inline	73b25b52528b5001	ok	
+wikipedia	Combination	58	inline	b361194a4076693c	ok	
+wikipedia	Combination	59	inline	1bb390bb851a9c4b	ok	
+wikipedia	Combination	60	inline	b2f6e7d436eeed16	ok	
+wikipedia	Combination	61	inline	78cd2edd70f32cc8	ok	
+wikipedia	Combination	62	inline	115d7b9b8da9aec3	ok	
+wikipedia	Combination	63	inline	fa1f2f91860a7600	ok	
+wikipedia	Combination	64	inline	41f95e6b65dd82ba	ok	
+wikipedia	Combination	65	inline	85e5947fd6410852	ok	
+wikipedia	Combination	66	inline	049af790d12d88e6	ok	
+wikipedia	Combination	67	inline	e4ce7ef7cf9756f0	ok	
+wikipedia	Combination	68	inline	716ac75b5d4e2641	ok	
+wikipedia	Combination	69	inline	e0ae499882e48c33	ok	
+wikipedia	Combination	70	inline	09b92dcee439c6b0	ok	
+wikipedia	Combination	71	inline	2551f563c94492a4	ok	
+wikipedia	Combination	72	display	525a51142191581b	ok	
+wikipedia	Combination	73	inline	5444b6e1fd619590	ok	
+wikipedia	Combination	74	inline	7d0d8e2b39135b42	ok	
+wikipedia	Combination	75	display	25739513f1cc607d	ok	
+wikipedia	Combination	76	inline	b783228933c35b11	ok	
+wikipedia	Combination	77	inline	aaf6c7f3e8523d07	ok	
+wikipedia	Combination	78	inline	e2717b31409bb44b	ok	
+wikipedia	Combination	79	inline	036bfda379e87852	ok	
+wikipedia	Combination	80	inline	918019c202bfc4d6	ok	
+wikipedia	Combination	81	inline	93aaad905f92f97d	ok	
+wikipedia	Combination	82	inline	ae681cd635f9babc	ok	
+wikipedia	Combination	83	display	a365b27aa84f1da3	ok	
 wikipedia	Commutative algebra	1	inline	cf73561e9d21fe09	ok	
 wikipedia	Commutative algebra	2	inline	8c2574892063f995	ok	
 wikipedia	Commutative algebra	3	inline	8c2574892063f995	ok	
@@ -3985,86 +3981,79 @@ wikipedia	Complex number	76	display	df9ac9cefd7fed0b	ok
 wikipedia	Complex number	77	display	d2dc97a7fd1df8ed	ok	
 wikipedia	Complex number	78	display	42e0a775851adeea	ok	
 wikipedia	Complex number	79	inline	0f06e0df8be86393	ok	
-wikipedia	Complex number	80	inline	8f72a32d18a8a485	ok	
-wikipedia	Complex number	81	display	4f95d8693544bae9	ok	
-wikipedia	Complex number	82	inline	55e29d70a211c707	ok	
-wikipedia	Complex number	83	inline	dc22ea3c8f908f2a	ok	
-wikipedia	Complex number	84	display	05d28e33e76efaa0	ok	
-wikipedia	Complex number	85	display	b5ab58b274130526	ok	
-wikipedia	Complex number	86	inline	9e542a7611cc263a	ok	
-wikipedia	Complex number	87	inline	2e47f997aea1c44c	ok	
-wikipedia	Complex number	88	inline	284681a0009d141e	ok	
-wikipedia	Complex number	89	inline	42bfcac1e4fdff47	ok	
-wikipedia	Complex number	90	inline	c6242a8430825cac	ok	
-wikipedia	Complex number	91	display	4954b372d6b8400f	ok	
-wikipedia	Complex number	92	display	3d7c6d091f33ecc7	ok	
-wikipedia	Complex number	93	display	030ba1e9f2af21e4	ok	
-wikipedia	Complex number	94	inline	6aea86eea4e17194	ok	
-wikipedia	Complex number	95	inline	1824d3ea53c4b943	ok	
-wikipedia	Complex number	96	display	854d36cdffc2298b	ok	
-wikipedia	Complex number	97	display	827afc20835028cb	ok	
-wikipedia	Complex number	98	inline	4bbf5db8b2870892	ok	
-wikipedia	Complex number	99	inline	3d99d0319a699738	ok	
-wikipedia	Complex number	100	inline	14db3ca0d8df2636	unknown-command	\R
-wikipedia	Complex number	101	display	0759932c18882768	ok	
-wikipedia	Complex number	102	display	142de9c196e19c1e	ok	
-wikipedia	Complex number	103	inline	cfd2ce3700376244	ok	
-wikipedia	Complex number	104	display	619c21100b288bad	ok	
-wikipedia	Complex number	105	inline	4e2b11a7001e1904	ok	
-wikipedia	Complex number	106	inline	f84c6275a7da92e9	ok	
-wikipedia	Complex number	107	inline	51226d2e7e5db528	unknown-command	\R
-wikipedia	Complex number	108	inline	f1e5183bd7411038	ok	
-wikipedia	Complex number	109	display	cdb71c93bf4dd290	unknown-command	\C
-wikipedia	Complex number	110	inline	7b7071d70aef52d3	unknown-command	\C
-wikipedia	Complex number	111	inline	8734d7e9bd99da19	unknown-command	\R
-wikipedia	Complex number	112	display	7fa62397732d76c0	ok	
-wikipedia	Complex number	113	inline	07b71bff45915df8	ok	
-wikipedia	Complex number	114	display	1ba8e4aab501bf10	ok	
-wikipedia	Complex number	115	display	b9da018fddc0c91c	ok	
-wikipedia	Complex number	116	display	2cedb44a9907bcc4	ok	
-wikipedia	Complex number	117	display	aabf17d2888be79d	ok	
-wikipedia	Complex number	118	display	2c67a63304e5e761	ok	
-wikipedia	Complex number	119	display	d5dac330f15a3b16	ok	
-wikipedia	Complex number	120	display	0728e22c3b5837d9	ok	
-wikipedia	Complex number	121	display	9a8060f81405c6c1	ok	
-wikipedia	Complex number	122	display	15014f257c19d828	ok	
-wikipedia	Complex number	123	inline	a9efbf16c988630e	unknown-command	\C
-wikipedia	Complex number	124	inline	1f0b48345ddedcf2	ok	
-wikipedia	Complex number	125	display	3569ab5ecf4bfc13	ok	
-wikipedia	Complex number	126	inline	6fd9a0f1acdba9e4	ok	
-wikipedia	Complex number	127	inline	1f0b48345ddedcf2	ok	
-wikipedia	Complex number	128	display	e6fc3ddccbc2a768	ok	
-wikipedia	Complex number	129	inline	d8a46c582ead10e0	unknown-command	\R
-wikipedia	Complex number	130	display	1bb1ea8268a31230	ok	
-wikipedia	Complex number	131	inline	aa1fb2bcea0c38eb	ok	
-wikipedia	Complex number	132	inline	faddb66d18d4abe3	ok	
-wikipedia	Complex number	133	display	10871aa33abba54d	ok	
-wikipedia	Complex number	134	inline	8de0b3c47f112c59	ok	
-wikipedia	Complex number	135	inline	faddb66d18d4abe3	ok	
-wikipedia	Complex number	136	inline	2e7d2c03a9507ae2	ok	
-wikipedia	Complex number	137	inline	3345fbf0c0b78435	ok	
-wikipedia	Complex number	138	inline	2e7d2c03a9507ae2	ok	
-wikipedia	Complex number	139	inline	5667219fad792ef8	ok	
-wikipedia	Complex number	140	inline	1918b7c23a15b567	unknown-command	\Q
-wikipedia	Complex number	141	display	37e60f057a8af33d	ok	
-wikipedia	Complex number	142	display	41e8012b2d715db8	ok	
-wikipedia	Complex number	143	display	0cf940d555a3c5f0	ok	
-wikipedia	Complex number	144	display	473ffaf5fec0430f	ok	
-wikipedia	Complex number	145	inline	b771d4baa12956af	ok	
-wikipedia	Complex number	146	inline	7013b2edec14a3ac	ok	
-wikipedia	Complex number	147	inline	56b0fa37161d44da	ok	
-wikipedia	Complex number	148	inline	b8b776c113121952	ok	
-wikipedia	Complex number	149	display	db28f3ac73862c0f	unknown-command	\C
-wikipedia	Complex number	150	display	c9029b5003128653	ok	
-wikipedia	Complex number	151	display	9a0e74533b70cc31	ok	
-wikipedia	Complex number	152	display	1e992c590634a28b	unknown-command	\R
-wikipedia	Complex number	153	inline	cd6a51568c71e4ad	unknown-command	\R
-wikipedia	Complex number	154	inline	853f724100916c8d	unknown-command	\R
-wikipedia	Complex number	155	inline	3be5ce9e97621fb0	unknown-command	\R
-wikipedia	Complex number	156	inline	24d48347822ba9e1	unknown-command	\Q
-wikipedia	Complex number	157	inline	24d48347822ba9e1	unknown-command	\Q
-wikipedia	Complex number	158	inline	44d80cb321c30986	ok	
-wikipedia	Complex number	159	inline	ccc1cadecec5201c	ok	
+wikipedia	Complex number	80	inline	2e47f997aea1c44c	ok	
+wikipedia	Complex number	81	inline	284681a0009d141e	ok	
+wikipedia	Complex number	82	inline	42bfcac1e4fdff47	ok	
+wikipedia	Complex number	83	inline	c6242a8430825cac	ok	
+wikipedia	Complex number	84	display	4954b372d6b8400f	ok	
+wikipedia	Complex number	85	display	3d7c6d091f33ecc7	ok	
+wikipedia	Complex number	86	display	030ba1e9f2af21e4	ok	
+wikipedia	Complex number	87	inline	6aea86eea4e17194	ok	
+wikipedia	Complex number	88	inline	1824d3ea53c4b943	ok	
+wikipedia	Complex number	89	display	854d36cdffc2298b	ok	
+wikipedia	Complex number	90	display	827afc20835028cb	ok	
+wikipedia	Complex number	91	inline	4bbf5db8b2870892	ok	
+wikipedia	Complex number	92	inline	3d99d0319a699738	ok	
+wikipedia	Complex number	93	inline	14db3ca0d8df2636	unknown-command	\R
+wikipedia	Complex number	94	display	0759932c18882768	ok	
+wikipedia	Complex number	95	display	142de9c196e19c1e	ok	
+wikipedia	Complex number	96	inline	cfd2ce3700376244	ok	
+wikipedia	Complex number	97	display	619c21100b288bad	ok	
+wikipedia	Complex number	98	inline	4e2b11a7001e1904	ok	
+wikipedia	Complex number	99	inline	f84c6275a7da92e9	ok	
+wikipedia	Complex number	100	inline	51226d2e7e5db528	unknown-command	\R
+wikipedia	Complex number	101	inline	f1e5183bd7411038	ok	
+wikipedia	Complex number	102	display	cdb71c93bf4dd290	unknown-command	\C
+wikipedia	Complex number	103	inline	7b7071d70aef52d3	unknown-command	\C
+wikipedia	Complex number	104	inline	8734d7e9bd99da19	unknown-command	\R
+wikipedia	Complex number	105	display	7fa62397732d76c0	ok	
+wikipedia	Complex number	106	inline	07b71bff45915df8	ok	
+wikipedia	Complex number	107	display	1ba8e4aab501bf10	ok	
+wikipedia	Complex number	108	display	b9da018fddc0c91c	ok	
+wikipedia	Complex number	109	display	2cedb44a9907bcc4	ok	
+wikipedia	Complex number	110	display	aabf17d2888be79d	ok	
+wikipedia	Complex number	111	display	2c67a63304e5e761	ok	
+wikipedia	Complex number	112	display	d5dac330f15a3b16	ok	
+wikipedia	Complex number	113	display	0728e22c3b5837d9	ok	
+wikipedia	Complex number	114	display	9a8060f81405c6c1	ok	
+wikipedia	Complex number	115	display	15014f257c19d828	ok	
+wikipedia	Complex number	116	inline	a9efbf16c988630e	unknown-command	\C
+wikipedia	Complex number	117	inline	1f0b48345ddedcf2	ok	
+wikipedia	Complex number	118	display	3569ab5ecf4bfc13	ok	
+wikipedia	Complex number	119	inline	6fd9a0f1acdba9e4	ok	
+wikipedia	Complex number	120	inline	1f0b48345ddedcf2	ok	
+wikipedia	Complex number	121	display	e6fc3ddccbc2a768	ok	
+wikipedia	Complex number	122	inline	d8a46c582ead10e0	unknown-command	\R
+wikipedia	Complex number	123	display	1bb1ea8268a31230	ok	
+wikipedia	Complex number	124	inline	aa1fb2bcea0c38eb	ok	
+wikipedia	Complex number	125	inline	faddb66d18d4abe3	ok	
+wikipedia	Complex number	126	display	10871aa33abba54d	ok	
+wikipedia	Complex number	127	inline	8de0b3c47f112c59	ok	
+wikipedia	Complex number	128	inline	faddb66d18d4abe3	ok	
+wikipedia	Complex number	129	inline	2e7d2c03a9507ae2	ok	
+wikipedia	Complex number	130	inline	3345fbf0c0b78435	ok	
+wikipedia	Complex number	131	inline	2e7d2c03a9507ae2	ok	
+wikipedia	Complex number	132	inline	5667219fad792ef8	ok	
+wikipedia	Complex number	133	inline	1918b7c23a15b567	unknown-command	\Q
+wikipedia	Complex number	134	display	37e60f057a8af33d	ok	
+wikipedia	Complex number	135	display	41e8012b2d715db8	ok	
+wikipedia	Complex number	136	display	0cf940d555a3c5f0	ok	
+wikipedia	Complex number	137	display	473ffaf5fec0430f	ok	
+wikipedia	Complex number	138	inline	b771d4baa12956af	ok	
+wikipedia	Complex number	139	inline	7013b2edec14a3ac	ok	
+wikipedia	Complex number	140	inline	56b0fa37161d44da	ok	
+wikipedia	Complex number	141	inline	b8b776c113121952	ok	
+wikipedia	Complex number	142	display	db28f3ac73862c0f	unknown-command	\C
+wikipedia	Complex number	143	display	c9029b5003128653	ok	
+wikipedia	Complex number	144	display	9a0e74533b70cc31	ok	
+wikipedia	Complex number	145	display	1e992c590634a28b	unknown-command	\R
+wikipedia	Complex number	146	inline	cd6a51568c71e4ad	unknown-command	\R
+wikipedia	Complex number	147	inline	853f724100916c8d	unknown-command	\R
+wikipedia	Complex number	148	inline	3be5ce9e97621fb0	unknown-command	\R
+wikipedia	Complex number	149	inline	24d48347822ba9e1	unknown-command	\Q
+wikipedia	Complex number	150	inline	24d48347822ba9e1	unknown-command	\Q
+wikipedia	Complex number	151	inline	44d80cb321c30986	ok	
+wikipedia	Complex number	152	inline	ccc1cadecec5201c	ok	
 wikipedia	Computability theory	1	inline	b4e5a3b7aea946d6	ok	
 wikipedia	Computable function	1	inline	a0767cbcb3512eae	ok	
 wikipedia	Computable function	2	inline	2e6d3d996f44d01d	ok	
@@ -4313,40 +4302,29 @@ wikipedia	Conic section	75	inline	6aa1575d9568b8a1	ok
 wikipedia	Conic section	76	inline	fdd1a8b2a7efddf6	ok	
 wikipedia	Conic section	77	inline	e72cf83b494253f1	ok	
 wikipedia	Conic section	78	inline	929af0393dd6f0f1	ok	
-wikipedia	Conic section	79	inline	179c003764b2bc12	ok	
-wikipedia	Conic section	80	inline	4455b35c838e0cbd	ok	
-wikipedia	Conic section	81	inline	9272e0cac98f2ac7	ok	
-wikipedia	Conic section	82	inline	433084d6b4282bd9	ok	
-wikipedia	Conic section	83	display	05cd4b1d922a9293	ok	
-wikipedia	Conic section	84	display	acb35da1790da6df	ok	
-wikipedia	Conic section	85	inline	a2f17be203b5e19a	ok	
-wikipedia	Conic section	86	inline	da6ef798aead4f93	ok	
-wikipedia	Conic section	87	inline	aebc6e680c86e4bd	ok	
-wikipedia	Conic section	88	inline	f830eeeded9b35b6	ok	
-wikipedia	Conic section	89	inline	c9143439b4e22597	ok	
-wikipedia	Conic section	90	inline	c205c00dfeb99d0b	ok	
-wikipedia	Conic section	91	inline	0712b486b3e6cec7	ok	
-wikipedia	Conic section	92	inline	4144c2a559fbbc2d	ok	
-wikipedia	Conic section	93	inline	2902d02ed727a17b	ok	
-wikipedia	Conic section	94	inline	dc53bdd3618b06dc	ok	
-wikipedia	Conic section	95	inline	583cf6290785d72c	ok	
-wikipedia	Conic section	96	inline	492247e1bab15272	ok	
-wikipedia	Conic section	97	inline	a20db09b4ab0b0ba	ok	
-wikipedia	Conic section	98	inline	1b16b1df538ba12d	ok	
-wikipedia	Conic section	99	inline	11ed985b1a171901	ok	
-wikipedia	Conic section	100	inline	408be8450cc43f16	ok	
-wikipedia	Conic section	101	inline	b11437d0ea970e45	ok	
-wikipedia	Conic section	102	inline	240003342436eade	ok	
-wikipedia	Conic section	103	inline	d19738f7678a05a4	ok	
-wikipedia	Conic section	104	inline	706f42f65e10694b	ok	
-wikipedia	Conic section	105	inline	5b029881cc5d477a	ok	
-wikipedia	Conic section	106	inline	dee44003ba4fabaf	ok	
-wikipedia	Conic section	107	inline	9244b995b7823430	ok	
-wikipedia	Conic section	108	inline	5b029881cc5d477a	ok	
-wikipedia	Conic section	109	inline	dee44003ba4fabaf	ok	
-wikipedia	Conic section	110	inline	2aac03e3a6bce08e	ok	
-wikipedia	Conic section	111	inline	a61fe31892619292	ok	
-wikipedia	Conic section	112	inline	70776081d54be087	ok	
+wikipedia	Conic section	79	inline	c205c00dfeb99d0b	ok	
+wikipedia	Conic section	80	inline	0712b486b3e6cec7	ok	
+wikipedia	Conic section	81	inline	4144c2a559fbbc2d	ok	
+wikipedia	Conic section	82	inline	2902d02ed727a17b	ok	
+wikipedia	Conic section	83	inline	dc53bdd3618b06dc	ok	
+wikipedia	Conic section	84	inline	583cf6290785d72c	ok	
+wikipedia	Conic section	85	inline	492247e1bab15272	ok	
+wikipedia	Conic section	86	inline	a20db09b4ab0b0ba	ok	
+wikipedia	Conic section	87	inline	1b16b1df538ba12d	ok	
+wikipedia	Conic section	88	inline	11ed985b1a171901	ok	
+wikipedia	Conic section	89	inline	408be8450cc43f16	ok	
+wikipedia	Conic section	90	inline	b11437d0ea970e45	ok	
+wikipedia	Conic section	91	inline	240003342436eade	ok	
+wikipedia	Conic section	92	inline	d19738f7678a05a4	ok	
+wikipedia	Conic section	93	inline	706f42f65e10694b	ok	
+wikipedia	Conic section	94	inline	5b029881cc5d477a	ok	
+wikipedia	Conic section	95	inline	dee44003ba4fabaf	ok	
+wikipedia	Conic section	96	inline	9244b995b7823430	ok	
+wikipedia	Conic section	97	inline	5b029881cc5d477a	ok	
+wikipedia	Conic section	98	inline	dee44003ba4fabaf	ok	
+wikipedia	Conic section	99	inline	2aac03e3a6bce08e	ok	
+wikipedia	Conic section	100	inline	a61fe31892619292	ok	
+wikipedia	Conic section	101	inline	70776081d54be087	ok	
 wikipedia	Conjecture	1	inline	ca978112ca1bbdca	ok	
 wikipedia	Conjecture	2	inline	3e23e8160039594a	ok	
 wikipedia	Conjecture	3	inline	2e7d2c03a9507ae2	ok	
@@ -5860,72 +5838,49 @@ wikipedia	Derivative	164	inline	2233f94c22358c97	ok
 wikipedia	Derivative	165	inline	b4e08ce1963ee839	ok	
 wikipedia	Derivative	166	inline	d1b79400c8c69d12	ok	
 wikipedia	Derivative	167	display	a9df558464bd5f28	ok	
-wikipedia	Derivative	168	display	2a1eb9172b6ed42e	ok	
+wikipedia	Derivative	168	inline	2233f94c22358c97	ok	
 wikipedia	Derivative	169	inline	2233f94c22358c97	ok	
-wikipedia	Derivative	170	inline	2233f94c22358c97	ok	
-wikipedia	Derivative	171	inline	b4e08ce1963ee839	ok	
-wikipedia	Derivative	172	display	03a7c30baca34a55	ok	
-wikipedia	Derivative	173	inline	2233f94c22358c97	ok	
-wikipedia	Derivative	174	inline	d2c71a9bea116f0c	unknown-command	\R
+wikipedia	Derivative	170	inline	b4e08ce1963ee839	ok	
+wikipedia	Derivative	171	display	03a7c30baca34a55	ok	
+wikipedia	Derivative	172	inline	2233f94c22358c97	ok	
+wikipedia	Derivative	173	inline	d2c71a9bea116f0c	unknown-command	\R
+wikipedia	Derivative	174	inline	2233f94c22358c97	ok	
 wikipedia	Derivative	175	inline	2233f94c22358c97	ok	
-wikipedia	Derivative	176	inline	2233f94c22358c97	ok	
-wikipedia	Derivative	177	inline	b4e08ce1963ee839	ok	
-wikipedia	Derivative	178	display	c8ff3b3de9535e19	ok	
-wikipedia	Derivative	179	inline	fbb9a54edec9666c	ok	
-wikipedia	Derivative	180	inline	2233f94c22358c97	ok	
-wikipedia	Derivative	181	inline	2af834cb37c23498	ok	
-wikipedia	Derivative	182	inline	15b03544436b2754	unknown-command	\R
-wikipedia	Derivative	183	display	b5833828138dff02	ok	
-wikipedia	Derivative	184	inline	71cf3aa74033be6e	ok	
-wikipedia	Derivative	185	inline	832d85ff214e74d2	ok	
-wikipedia	Derivative	186	inline	d524a2c6a9c32557	ok	
-wikipedia	Derivative	187	inline	fe8d34a74866e158	ok	
-wikipedia	Derivative	188	inline	b4e08ce1963ee839	ok	
-wikipedia	Derivative	189	inline	2233f94c22358c97	ok	
-wikipedia	Derivative	190	inline	762397277b369774	ok	
+wikipedia	Derivative	176	inline	b4e08ce1963ee839	ok	
+wikipedia	Derivative	177	display	c8ff3b3de9535e19	ok	
+wikipedia	Derivative	178	inline	fbb9a54edec9666c	ok	
+wikipedia	Derivative	179	inline	2233f94c22358c97	ok	
+wikipedia	Derivative	180	inline	2af834cb37c23498	ok	
+wikipedia	Derivative	181	inline	15b03544436b2754	unknown-command	\R
+wikipedia	Derivative	182	display	b5833828138dff02	ok	
+wikipedia	Derivative	183	inline	71cf3aa74033be6e	ok	
+wikipedia	Derivative	184	inline	832d85ff214e74d2	ok	
+wikipedia	Derivative	185	inline	d524a2c6a9c32557	ok	
+wikipedia	Derivative	186	inline	fe8d34a74866e158	ok	
+wikipedia	Derivative	187	inline	b4e08ce1963ee839	ok	
+wikipedia	Derivative	188	inline	2233f94c22358c97	ok	
+wikipedia	Derivative	189	inline	762397277b369774	ok	
+wikipedia	Derivative	190	inline	2233f94c22358c97	ok	
 wikipedia	Derivative	191	inline	2233f94c22358c97	ok	
 wikipedia	Derivative	192	inline	2233f94c22358c97	ok	
-wikipedia	Derivative	193	inline	2233f94c22358c97	ok	
-wikipedia	Derivative	194	inline	2af834cb37c23498	ok	
-wikipedia	Derivative	195	display	ed20b4d9089daf82	ok	
-wikipedia	Derivative	196	inline	095b7dcbdb22342f	ok	
-wikipedia	Derivative	197	inline	2233f94c22358c97	ok	
-wikipedia	Derivative	198	display	7f303964c696ce89	ok	
-wikipedia	Derivative	199	inline	2b91b6ed8c90cda9	ok	
-wikipedia	Derivative	200	inline	2233f94c22358c97	ok	
-wikipedia	Derivative	201	inline	8df520a69427f53e	ok	
-wikipedia	Derivative	202	inline	8df520a69427f53e	ok	
-wikipedia	Derivative	203	display	48cca2f0f7a52f86	ok	
-wikipedia	Derivative	204	inline	d1b79400c8c69d12	ok	
-wikipedia	Derivative	205	inline	d2c71a9bea116f0c	unknown-command	\R
-wikipedia	Derivative	206	inline	8df520a69427f53e	ok	
-wikipedia	Derivative	207	inline	d2c71a9bea116f0c	unknown-command	\R
-wikipedia	Derivative	208	inline	bb65288e085a4b52	unknown-command	\R
-wikipedia	Derivative	209	inline	8df520a69427f53e	ok	
-wikipedia	Derivative	210	inline	2233f94c22358c97	ok	
-wikipedia	Derivative	211	display	1e35ea1e4c3bfbbf	ok	
-wikipedia	Derivative	212	inline	095b7dcbdb22342f	ok	
-wikipedia	Derivative	213	inline	8582b1f104d5f8c4	ok	
-wikipedia	Derivative	214	inline	6448463d6fc561ee	ok	
-wikipedia	Derivative	215	inline	0c9ad4ad18365950	ok	
-wikipedia	Derivative	216	inline	8de5d93baf926a8d	ok	
-wikipedia	Derivative	217	inline	4a0c17257075d054	ok	
-wikipedia	Derivative	218	inline	2f40d444413ea162	unknown-command	\C
-wikipedia	Derivative	219	inline	2f40d444413ea162	unknown-command	\C
-wikipedia	Derivative	220	inline	cd6a51568c71e4ad	unknown-command	\R
-wikipedia	Derivative	221	inline	594e519ae499312b	ok	
-wikipedia	Derivative	222	inline	2f40d444413ea162	unknown-command	\C
-wikipedia	Derivative	223	inline	2f40d444413ea162	unknown-command	\C
-wikipedia	Derivative	224	inline	cd6a51568c71e4ad	unknown-command	\R
-wikipedia	Derivative	225	inline	cd6a51568c71e4ad	unknown-command	\R
-wikipedia	Derivative	226	inline	08f271887ce94707	ok	
-wikipedia	Derivative	227	inline	2d711642b726b044	ok	
-wikipedia	Derivative	228	inline	ee07937f0b5dfd98	ok	
-wikipedia	Derivative	229	inline	2d711642b726b044	ok	
-wikipedia	Derivative	230	inline	08f271887ce94707	ok	
-wikipedia	Derivative	231	inline	2d711642b726b044	ok	
-wikipedia	Derivative	232	inline	8ce86a6ae65d3692	ok	
-wikipedia	Derivative	233	inline	08f271887ce94707	ok	
+wikipedia	Derivative	193	inline	2af834cb37c23498	ok	
+wikipedia	Derivative	194	display	ed20b4d9089daf82	ok	
+wikipedia	Derivative	195	inline	2f40d444413ea162	unknown-command	\C
+wikipedia	Derivative	196	inline	2f40d444413ea162	unknown-command	\C
+wikipedia	Derivative	197	inline	cd6a51568c71e4ad	unknown-command	\R
+wikipedia	Derivative	198	inline	594e519ae499312b	ok	
+wikipedia	Derivative	199	inline	2f40d444413ea162	unknown-command	\C
+wikipedia	Derivative	200	inline	2f40d444413ea162	unknown-command	\C
+wikipedia	Derivative	201	inline	cd6a51568c71e4ad	unknown-command	\R
+wikipedia	Derivative	202	inline	cd6a51568c71e4ad	unknown-command	\R
+wikipedia	Derivative	203	inline	08f271887ce94707	ok	
+wikipedia	Derivative	204	inline	2d711642b726b044	ok	
+wikipedia	Derivative	205	inline	ee07937f0b5dfd98	ok	
+wikipedia	Derivative	206	inline	2d711642b726b044	ok	
+wikipedia	Derivative	207	inline	08f271887ce94707	ok	
+wikipedia	Derivative	208	inline	2d711642b726b044	ok	
+wikipedia	Derivative	209	inline	8ce86a6ae65d3692	ok	
+wikipedia	Derivative	210	inline	08f271887ce94707	ok	
 wikipedia	Design of experiments	1	inline	38d2cdf40ebf56e5	ok	
 wikipedia	Design of experiments	2	display	486c74091bbdccf5	ok	
 wikipedia	Design of experiments	3	display	c591e14e66421846	unknown-command	\hline
@@ -5939,200 +5894,199 @@ wikipedia	Design of experiments	10	inline	c2fd6fd7a83870ad	ok
 wikipedia	Design of experiments	11	inline	5b7244f1e074e5a4	ok	
 wikipedia	Design of experiments	12	inline	c5133ae9857291c5	ok	
 wikipedia	Determinant	1	display	1336ba6811ceecff	ok	
-wikipedia	Determinant	2	display	2177d67600e86641	ok	
-wikipedia	Determinant	3	display	bd9d87cf29c95cb3	ok	
-wikipedia	Determinant	4	display	d1cbfb24f8e56cce	ok	
-wikipedia	Determinant	5	inline	aa22656528bb7025	ok	
-wikipedia	Determinant	6	display	744e4a64bf9c6b1e	ok	
-wikipedia	Determinant	7	inline	ec66976a76f23bbe	ok	
-wikipedia	Determinant	8	inline	324308c23bdc9254	ok	
-wikipedia	Determinant	9	inline	86c0533c300a7dbe	ok	
-wikipedia	Determinant	10	display	37f7ea04a2672c6d	ok	
-wikipedia	Determinant	11	display	0b37b60db084d28f	ok	
-wikipedia	Determinant	12	display	2f4550c1212d1d9d	ok	
-wikipedia	Determinant	13	display	5e055345f07d4e48	ok	
-wikipedia	Determinant	14	display	db4ebbf1706c71f2	ok	
-wikipedia	Determinant	15	display	93d36780a2065e55	ok	
-wikipedia	Determinant	16	display	b79f7aa9d453d37f	ok	
-wikipedia	Determinant	17	display	6287489d51329810	ok	
-wikipedia	Determinant	18	display	e7728744450bd2e1	ok	
-wikipedia	Determinant	19	display	e862b41e6a54b56a	ok	
-wikipedia	Determinant	20	inline	e10881a8ff218252	ok	
-wikipedia	Determinant	21	inline	7c8fa3d3da4d4ece	ok	
-wikipedia	Determinant	22	inline	44b0bd4cbd5c56d1	ok	
-wikipedia	Determinant	23	display	a2b2489a9b3d0667	ok	
-wikipedia	Determinant	24	inline	ae5c28210c690aef	ok	
-wikipedia	Determinant	25	inline	914b998e86b35790	ok	
-wikipedia	Determinant	26	inline	1b16b1df538ba12d	ok	
-wikipedia	Determinant	27	display	aa5c02ca321be845	ok	
-wikipedia	Determinant	28	inline	6d7097da4387177a	ok	
-wikipedia	Determinant	29	inline	f814acac0f3b2886	ok	
-wikipedia	Determinant	30	inline	283eff5248876c86	ok	
-wikipedia	Determinant	31	display	6139b219aa6c9e24	ok	
-wikipedia	Determinant	32	display	887de62de33529eb	ok	
-wikipedia	Determinant	33	display	95a50fab9b2d2078	ok	
-wikipedia	Determinant	34	display	b505c40f9aaf473f	ok	
-wikipedia	Determinant	35	display	6153dd1dd129ec4d	ok	
-wikipedia	Determinant	36	inline	32c70788bb74da47	ok	
-wikipedia	Determinant	37	display	43bade2d391aa9d9	ok	
-wikipedia	Determinant	38	display	9ca6e291326b176d	ok	
-wikipedia	Determinant	39	display	bebb43ec4cae86ee	ok	
-wikipedia	Determinant	40	inline	8c2574892063f995	ok	
-wikipedia	Determinant	41	display	9d6704d5a9de33fa	ok	
-wikipedia	Determinant	42	display	60be2b43da79d03f	ok	
-wikipedia	Determinant	43	display	c1c1b91edcb59bcd	ok	
-wikipedia	Determinant	44	inline	0ed4637c05923f64	ok	
-wikipedia	Determinant	45	display	0322b462e3c8415d	ok	
-wikipedia	Determinant	46	inline	1ff6912ed41c3bf1	ok	
-wikipedia	Determinant	47	display	d6c74ccf7dfcf127	ok	
-wikipedia	Determinant	48	display	2b985c0d5048bf36	ok	
-wikipedia	Determinant	49	display	48bef94c946fae28	ok	
-wikipedia	Determinant	50	display	df8a3af15b5af849	ok	
-wikipedia	Determinant	51	inline	32c70788bb74da47	ok	
-wikipedia	Determinant	52	inline	559aead08264d579	ok	
-wikipedia	Determinant	53	display	95bdb6238e95a50d	ok	
-wikipedia	Determinant	54	display	bce798cf16bd876f	ok	
-wikipedia	Determinant	55	display	e8b4fa4ecdbbc4c8	ok	
-wikipedia	Determinant	56	display	5548e014b85d8a09	ok	
-wikipedia	Determinant	57	inline	c3cca80e19726077	ok	
-wikipedia	Determinant	58	inline	d78b29927bc65e18	ok	
-wikipedia	Determinant	59	inline	8a7749e0f5f73641	ok	
-wikipedia	Determinant	60	inline	036bfda379e87852	ok	
-wikipedia	Determinant	61	inline	bb7208bc9b5d7c04	ok	
-wikipedia	Determinant	62	inline	914b998e86b35790	ok	
-wikipedia	Determinant	63	inline	036bfda379e87852	ok	
-wikipedia	Determinant	64	inline	94069dc4683a5f25	ok	
-wikipedia	Determinant	65	inline	a1857018f6952641	ok	
-wikipedia	Determinant	66	inline	16bafcb77c5696bf	ok	
-wikipedia	Determinant	67	inline	559aead08264d579	ok	
-wikipedia	Determinant	68	display	ec39e3fb75f33e28	ok	
-wikipedia	Determinant	69	inline	5c62e091b8c0565f	ok	
-wikipedia	Determinant	70	inline	6b86b273ff34fce1	ok	
-wikipedia	Determinant	71	inline	72dfcfb0c470ac25	ok	
-wikipedia	Determinant	72	inline	a25513c7e0f6eaa8	ok	
-wikipedia	Determinant	73	inline	72dfcfb0c470ac25	ok	
-wikipedia	Determinant	74	inline	a25513c7e0f6eaa8	ok	
-wikipedia	Determinant	75	inline	5c62e091b8c0565f	ok	
-wikipedia	Determinant	76	inline	daec86669d42946c	ok	
-wikipedia	Determinant	77	inline	c59dc4e44ff99288	ok	
-wikipedia	Determinant	78	inline	aac05e4857881f57	ok	
-wikipedia	Determinant	79	inline	559aead08264d579	ok	
-wikipedia	Determinant	80	display	9a61efdc6cefe7eb	ok	
-wikipedia	Determinant	81	inline	a1857018f6952641	ok	
-wikipedia	Determinant	82	inline	1b16b1df538ba12d	ok	
-wikipedia	Determinant	83	inline	cd3e001cb3019c63	ok	
-wikipedia	Determinant	84	inline	b7d3ef27b1b4db8c	ok	
-wikipedia	Determinant	85	inline	b041f74f5077bb17	ok	
-wikipedia	Determinant	86	inline	f6ae7d4e3107f0a0	ok	
-wikipedia	Determinant	87	inline	e08be7f9dea221b8	ok	
-wikipedia	Determinant	88	inline	db88e5a27f0ec234	ok	
-wikipedia	Determinant	89	inline	a1857018f6952641	ok	
-wikipedia	Determinant	90	inline	1b16b1df538ba12d	ok	
-wikipedia	Determinant	91	display	1ec0d81e8196a838	ok	
-wikipedia	Determinant	92	display	990fd6434d6bda48	ok	
-wikipedia	Determinant	93	display	b50295691181474d	ok	
-wikipedia	Determinant	94	display	08f78b82331eda85	ok	
-wikipedia	Determinant	95	display	3794f58b4976035a	ok	
-wikipedia	Determinant	96	display	2a7e10c6698148e6	ok	
-wikipedia	Determinant	97	display	04e576a34d866678	ok	
-wikipedia	Determinant	98	display	dc20a00f697c741e	ok	
-wikipedia	Determinant	99	display	0ed67d0a9cddb068	ok	
-wikipedia	Determinant	100	display	7101ff768e9b9ce1	ok	
-wikipedia	Determinant	101	display	222125c030482102	ok	
-wikipedia	Determinant	102	display	4b0150a6247ad6bf	ok	
-wikipedia	Determinant	103	inline	b3eaba1733beb90f	ok	
-wikipedia	Determinant	104	inline	51aeea8ffa05d262	ok	
-wikipedia	Determinant	105	display	e3e1d66843ebf9a5	ok	
-wikipedia	Determinant	106	inline	743cc29d6b98f9c2	ok	
-wikipedia	Determinant	107	inline	559aead08264d579	ok	
-wikipedia	Determinant	108	inline	2218b66f32cc28a5	ok	
-wikipedia	Determinant	109	inline	8c18b0540bc83f79	ok	
-wikipedia	Determinant	110	inline	c53c4aafb67cbb69	ok	
-wikipedia	Determinant	111	inline	8de0b3c47f112c59	ok	
-wikipedia	Determinant	112	inline	d2860e42eaa0824d	ok	
-wikipedia	Determinant	113	inline	230eaea4198ac30c	ok	
-wikipedia	Determinant	114	inline	559aead08264d579	ok	
-wikipedia	Determinant	115	inline	1b16b1df538ba12d	ok	
-wikipedia	Determinant	116	inline	8c18b0540bc83f79	ok	
-wikipedia	Determinant	117	inline	8de0b3c47f112c59	ok	
-wikipedia	Determinant	118	display	5cb356468753de69	ok	
-wikipedia	Determinant	119	inline	c130ae82020bfd16	ok	
-wikipedia	Determinant	120	inline	68424a970635e05f	ok	
-wikipedia	Determinant	121	inline	371038065ee1bd22	ok	
-wikipedia	Determinant	122	inline	5edbfa44b6d76bfc	ok	
-wikipedia	Determinant	123	display	e9b09cf2b3625d56	ok	
-wikipedia	Determinant	124	display	b90000dabcb1be67	ok	
-wikipedia	Determinant	125	display	5c8ac8d65075c7ea	ok	
-wikipedia	Determinant	126	inline	64dc5c148f967da9	unknown-command	\sgn
-wikipedia	Determinant	127	inline	8c0785670c74cfb3	ok	
-wikipedia	Determinant	128	inline	64dc5c148f967da9	unknown-command	\sgn
-wikipedia	Determinant	129	inline	9c02ada11a56e5a1	ok	
-wikipedia	Determinant	130	inline	1b16b1df538ba12d	ok	
-wikipedia	Determinant	131	inline	de5a6f78116eca62	ok	
-wikipedia	Determinant	132	inline	1b16b1df538ba12d	ok	
-wikipedia	Determinant	133	inline	8c2574892063f995	ok	
-wikipedia	Determinant	134	inline	1b16b1df538ba12d	ok	
-wikipedia	Determinant	135	inline	2d547e83d44ae021	ok	
-wikipedia	Determinant	136	inline	de5a6f78116eca62	ok	
-wikipedia	Determinant	137	inline	e632b7095b0bf32c	ok	
-wikipedia	Determinant	138	display	1122a2f98e94e4ae	ok	
-wikipedia	Determinant	139	inline	2d547e83d44ae021	ok	
-wikipedia	Determinant	140	inline	543fdd73b53c1773	ok	
+wikipedia	Determinant	2	display	bd9d87cf29c95cb3	ok	
+wikipedia	Determinant	3	display	d1cbfb24f8e56cce	ok	
+wikipedia	Determinant	4	inline	aa22656528bb7025	ok	
+wikipedia	Determinant	5	display	744e4a64bf9c6b1e	ok	
+wikipedia	Determinant	6	inline	ec66976a76f23bbe	ok	
+wikipedia	Determinant	7	inline	324308c23bdc9254	ok	
+wikipedia	Determinant	8	inline	86c0533c300a7dbe	ok	
+wikipedia	Determinant	9	display	37f7ea04a2672c6d	ok	
+wikipedia	Determinant	10	display	0b37b60db084d28f	ok	
+wikipedia	Determinant	11	display	2f4550c1212d1d9d	ok	
+wikipedia	Determinant	12	display	5e055345f07d4e48	ok	
+wikipedia	Determinant	13	display	db4ebbf1706c71f2	ok	
+wikipedia	Determinant	14	display	93d36780a2065e55	ok	
+wikipedia	Determinant	15	display	b79f7aa9d453d37f	ok	
+wikipedia	Determinant	16	display	6287489d51329810	ok	
+wikipedia	Determinant	17	display	e7728744450bd2e1	ok	
+wikipedia	Determinant	18	display	e862b41e6a54b56a	ok	
+wikipedia	Determinant	19	inline	e10881a8ff218252	ok	
+wikipedia	Determinant	20	inline	7c8fa3d3da4d4ece	ok	
+wikipedia	Determinant	21	inline	44b0bd4cbd5c56d1	ok	
+wikipedia	Determinant	22	display	a2b2489a9b3d0667	ok	
+wikipedia	Determinant	23	inline	ae5c28210c690aef	ok	
+wikipedia	Determinant	24	inline	914b998e86b35790	ok	
+wikipedia	Determinant	25	inline	1b16b1df538ba12d	ok	
+wikipedia	Determinant	26	display	aa5c02ca321be845	ok	
+wikipedia	Determinant	27	inline	6d7097da4387177a	ok	
+wikipedia	Determinant	28	inline	f814acac0f3b2886	ok	
+wikipedia	Determinant	29	inline	283eff5248876c86	ok	
+wikipedia	Determinant	30	display	6139b219aa6c9e24	ok	
+wikipedia	Determinant	31	display	887de62de33529eb	ok	
+wikipedia	Determinant	32	display	95a50fab9b2d2078	ok	
+wikipedia	Determinant	33	display	b505c40f9aaf473f	ok	
+wikipedia	Determinant	34	display	6153dd1dd129ec4d	ok	
+wikipedia	Determinant	35	inline	32c70788bb74da47	ok	
+wikipedia	Determinant	36	display	43bade2d391aa9d9	ok	
+wikipedia	Determinant	37	display	9ca6e291326b176d	ok	
+wikipedia	Determinant	38	display	bebb43ec4cae86ee	ok	
+wikipedia	Determinant	39	inline	8c2574892063f995	ok	
+wikipedia	Determinant	40	display	9d6704d5a9de33fa	ok	
+wikipedia	Determinant	41	display	60be2b43da79d03f	ok	
+wikipedia	Determinant	42	display	c1c1b91edcb59bcd	ok	
+wikipedia	Determinant	43	inline	0ed4637c05923f64	ok	
+wikipedia	Determinant	44	display	0322b462e3c8415d	ok	
+wikipedia	Determinant	45	inline	1ff6912ed41c3bf1	ok	
+wikipedia	Determinant	46	display	d6c74ccf7dfcf127	ok	
+wikipedia	Determinant	47	display	2b985c0d5048bf36	ok	
+wikipedia	Determinant	48	display	48bef94c946fae28	ok	
+wikipedia	Determinant	49	display	df8a3af15b5af849	ok	
+wikipedia	Determinant	50	inline	32c70788bb74da47	ok	
+wikipedia	Determinant	51	inline	559aead08264d579	ok	
+wikipedia	Determinant	52	display	95bdb6238e95a50d	ok	
+wikipedia	Determinant	53	display	bce798cf16bd876f	ok	
+wikipedia	Determinant	54	display	e8b4fa4ecdbbc4c8	ok	
+wikipedia	Determinant	55	display	5548e014b85d8a09	ok	
+wikipedia	Determinant	56	inline	c3cca80e19726077	ok	
+wikipedia	Determinant	57	inline	d78b29927bc65e18	ok	
+wikipedia	Determinant	58	inline	8a7749e0f5f73641	ok	
+wikipedia	Determinant	59	inline	036bfda379e87852	ok	
+wikipedia	Determinant	60	inline	bb7208bc9b5d7c04	ok	
+wikipedia	Determinant	61	inline	914b998e86b35790	ok	
+wikipedia	Determinant	62	inline	036bfda379e87852	ok	
+wikipedia	Determinant	63	inline	94069dc4683a5f25	ok	
+wikipedia	Determinant	64	inline	a1857018f6952641	ok	
+wikipedia	Determinant	65	inline	16bafcb77c5696bf	ok	
+wikipedia	Determinant	66	inline	559aead08264d579	ok	
+wikipedia	Determinant	67	display	ec39e3fb75f33e28	ok	
+wikipedia	Determinant	68	inline	5c62e091b8c0565f	ok	
+wikipedia	Determinant	69	inline	6b86b273ff34fce1	ok	
+wikipedia	Determinant	70	inline	72dfcfb0c470ac25	ok	
+wikipedia	Determinant	71	inline	a25513c7e0f6eaa8	ok	
+wikipedia	Determinant	72	inline	72dfcfb0c470ac25	ok	
+wikipedia	Determinant	73	inline	a25513c7e0f6eaa8	ok	
+wikipedia	Determinant	74	inline	5c62e091b8c0565f	ok	
+wikipedia	Determinant	75	inline	daec86669d42946c	ok	
+wikipedia	Determinant	76	inline	c59dc4e44ff99288	ok	
+wikipedia	Determinant	77	inline	aac05e4857881f57	ok	
+wikipedia	Determinant	78	inline	559aead08264d579	ok	
+wikipedia	Determinant	79	display	9a61efdc6cefe7eb	ok	
+wikipedia	Determinant	80	inline	a1857018f6952641	ok	
+wikipedia	Determinant	81	inline	1b16b1df538ba12d	ok	
+wikipedia	Determinant	82	inline	cd3e001cb3019c63	ok	
+wikipedia	Determinant	83	inline	b7d3ef27b1b4db8c	ok	
+wikipedia	Determinant	84	inline	b041f74f5077bb17	ok	
+wikipedia	Determinant	85	inline	f6ae7d4e3107f0a0	ok	
+wikipedia	Determinant	86	inline	e08be7f9dea221b8	ok	
+wikipedia	Determinant	87	inline	db88e5a27f0ec234	ok	
+wikipedia	Determinant	88	inline	a1857018f6952641	ok	
+wikipedia	Determinant	89	inline	1b16b1df538ba12d	ok	
+wikipedia	Determinant	90	display	1ec0d81e8196a838	ok	
+wikipedia	Determinant	91	display	990fd6434d6bda48	ok	
+wikipedia	Determinant	92	display	b50295691181474d	ok	
+wikipedia	Determinant	93	display	08f78b82331eda85	ok	
+wikipedia	Determinant	94	display	3794f58b4976035a	ok	
+wikipedia	Determinant	95	display	2a7e10c6698148e6	ok	
+wikipedia	Determinant	96	display	04e576a34d866678	ok	
+wikipedia	Determinant	97	display	dc20a00f697c741e	ok	
+wikipedia	Determinant	98	display	0ed67d0a9cddb068	ok	
+wikipedia	Determinant	99	display	7101ff768e9b9ce1	ok	
+wikipedia	Determinant	100	display	222125c030482102	ok	
+wikipedia	Determinant	101	display	4b0150a6247ad6bf	ok	
+wikipedia	Determinant	102	inline	b3eaba1733beb90f	ok	
+wikipedia	Determinant	103	inline	51aeea8ffa05d262	ok	
+wikipedia	Determinant	104	display	e3e1d66843ebf9a5	ok	
+wikipedia	Determinant	105	inline	743cc29d6b98f9c2	ok	
+wikipedia	Determinant	106	inline	559aead08264d579	ok	
+wikipedia	Determinant	107	inline	2218b66f32cc28a5	ok	
+wikipedia	Determinant	108	inline	8c18b0540bc83f79	ok	
+wikipedia	Determinant	109	inline	c53c4aafb67cbb69	ok	
+wikipedia	Determinant	110	inline	8de0b3c47f112c59	ok	
+wikipedia	Determinant	111	inline	d2860e42eaa0824d	ok	
+wikipedia	Determinant	112	inline	230eaea4198ac30c	ok	
+wikipedia	Determinant	113	inline	559aead08264d579	ok	
+wikipedia	Determinant	114	inline	1b16b1df538ba12d	ok	
+wikipedia	Determinant	115	inline	8c18b0540bc83f79	ok	
+wikipedia	Determinant	116	inline	8de0b3c47f112c59	ok	
+wikipedia	Determinant	117	display	5cb356468753de69	ok	
+wikipedia	Determinant	118	inline	c130ae82020bfd16	ok	
+wikipedia	Determinant	119	inline	68424a970635e05f	ok	
+wikipedia	Determinant	120	inline	371038065ee1bd22	ok	
+wikipedia	Determinant	121	inline	5edbfa44b6d76bfc	ok	
+wikipedia	Determinant	122	display	e9b09cf2b3625d56	ok	
+wikipedia	Determinant	123	display	b90000dabcb1be67	ok	
+wikipedia	Determinant	124	display	5c8ac8d65075c7ea	ok	
+wikipedia	Determinant	125	inline	64dc5c148f967da9	unknown-command	\sgn
+wikipedia	Determinant	126	inline	8c0785670c74cfb3	ok	
+wikipedia	Determinant	127	inline	64dc5c148f967da9	unknown-command	\sgn
+wikipedia	Determinant	128	inline	9c02ada11a56e5a1	ok	
+wikipedia	Determinant	129	inline	1b16b1df538ba12d	ok	
+wikipedia	Determinant	130	inline	de5a6f78116eca62	ok	
+wikipedia	Determinant	131	inline	1b16b1df538ba12d	ok	
+wikipedia	Determinant	132	inline	8c2574892063f995	ok	
+wikipedia	Determinant	133	inline	1b16b1df538ba12d	ok	
+wikipedia	Determinant	134	inline	2d547e83d44ae021	ok	
+wikipedia	Determinant	135	inline	de5a6f78116eca62	ok	
+wikipedia	Determinant	136	inline	e632b7095b0bf32c	ok	
+wikipedia	Determinant	137	display	1122a2f98e94e4ae	ok	
+wikipedia	Determinant	138	inline	2d547e83d44ae021	ok	
+wikipedia	Determinant	139	inline	543fdd73b53c1773	ok	
+wikipedia	Determinant	140	inline	8c2574892063f995	ok	
 wikipedia	Determinant	141	inline	8c2574892063f995	ok	
-wikipedia	Determinant	142	inline	8c2574892063f995	ok	
-wikipedia	Determinant	143	inline	cb1240301feb8bbe	ok	
-wikipedia	Determinant	144	display	ca6583dd54aa63e4	ok	
-wikipedia	Determinant	145	inline	1b16b1df538ba12d	ok	
-wikipedia	Determinant	146	inline	4415f2a3fc7b65ea	ok	
-wikipedia	Determinant	147	inline	2d547e83d44ae021	ok	
-wikipedia	Determinant	148	inline	de5a6f78116eca62	ok	
-wikipedia	Determinant	149	inline	0af7403e8634fd8d	ok	
-wikipedia	Determinant	150	inline	28e8ca6f819f726b	ok	
-wikipedia	Determinant	151	inline	559aead08264d579	ok	
-wikipedia	Determinant	152	inline	f67ab10ad4e4c531	ok	
-wikipedia	Determinant	153	display	cf9bb09bf3684330	ok	
-wikipedia	Determinant	154	inline	cd045f150bee9307	ok	
-wikipedia	Determinant	155	display	a2d2e62495b76735	ok	
-wikipedia	Determinant	156	inline	31c149b6e69d01b6	ok	
-wikipedia	Determinant	157	display	c9eb4650f71bf55d	ok	
-wikipedia	Determinant	158	display	fad6cb9af58b679d	ok	
-wikipedia	Determinant	159	inline	370c87df70534fa4	ok	
-wikipedia	Determinant	160	inline	6f9812f4fc9586c2	ok	
-wikipedia	Determinant	161	inline	4aa3edac2d0393ab	ok	
-wikipedia	Determinant	162	inline	27dfc4873866aded	ok	
-wikipedia	Determinant	163	inline	230eaea4198ac30c	ok	
-wikipedia	Determinant	164	inline	519732a8f6319bc9	ok	
-wikipedia	Determinant	165	inline	914b998e86b35790	ok	
-wikipedia	Determinant	166	display	b82b3d7a1251b2a3	ok	
-wikipedia	Determinant	167	inline	559aead08264d579	ok	
-wikipedia	Determinant	168	display	bc9a50129f0d562e	ok	
-wikipedia	Determinant	169	inline	d1781233f1de4d97	ok	
-wikipedia	Determinant	170	inline	3f39d5c348e5b79d	ok	
-wikipedia	Determinant	171	inline	4f0d112541647acd	ok	
-wikipedia	Determinant	172	inline	3f39d5c348e5b79d	ok	
-wikipedia	Determinant	173	display	947fbff958247079	ok	
-wikipedia	Determinant	174	inline	6b23c0d5f35d1b11	ok	
-wikipedia	Determinant	175	inline	3f39d5c348e5b79d	ok	
-wikipedia	Determinant	176	inline	bb3105d61d503ca6	ok	
-wikipedia	Determinant	177	display	1d0b58c6d9f54300	ok	
-wikipedia	Determinant	178	inline	6f9812f4fc9586c2	ok	
-wikipedia	Determinant	179	inline	61e75f54b0c00fd2	ok	
-wikipedia	Determinant	180	inline	4fffdfd841659344	ok	
-wikipedia	Determinant	181	inline	559aead08264d579	ok	
-wikipedia	Determinant	182	inline	df7e70e5021544f4	ok	
-wikipedia	Determinant	183	display	6b010fda8ea78df7	ok	
-wikipedia	Determinant	184	inline	eded1b1549c3680b	ok	
-wikipedia	Determinant	185	inline	418ce708f5d518c5	ok	
-wikipedia	Determinant	186	inline	50326770c34ca13b	ok	
-wikipedia	Determinant	187	inline	ca5b7e1c5b0ddba5	ok	
-wikipedia	Determinant	188	inline	559aead08264d579	ok	
-wikipedia	Determinant	189	inline	df7e70e5021544f4	ok	
-wikipedia	Determinant	190	inline	6b23c0d5f35d1b11	ok	
-wikipedia	Determinant	191	display	3b0282606a314977	ok	
-wikipedia	Determinant	192	display	da2851d921c05b03	ok	
+wikipedia	Determinant	142	inline	cb1240301feb8bbe	ok	
+wikipedia	Determinant	143	display	ca6583dd54aa63e4	ok	
+wikipedia	Determinant	144	inline	1b16b1df538ba12d	ok	
+wikipedia	Determinant	145	inline	4415f2a3fc7b65ea	ok	
+wikipedia	Determinant	146	inline	2d547e83d44ae021	ok	
+wikipedia	Determinant	147	inline	de5a6f78116eca62	ok	
+wikipedia	Determinant	148	inline	0af7403e8634fd8d	ok	
+wikipedia	Determinant	149	inline	28e8ca6f819f726b	ok	
+wikipedia	Determinant	150	inline	559aead08264d579	ok	
+wikipedia	Determinant	151	inline	f67ab10ad4e4c531	ok	
+wikipedia	Determinant	152	display	cf9bb09bf3684330	ok	
+wikipedia	Determinant	153	inline	cd045f150bee9307	ok	
+wikipedia	Determinant	154	display	a2d2e62495b76735	ok	
+wikipedia	Determinant	155	inline	31c149b6e69d01b6	ok	
+wikipedia	Determinant	156	display	c9eb4650f71bf55d	ok	
+wikipedia	Determinant	157	display	fad6cb9af58b679d	ok	
+wikipedia	Determinant	158	inline	370c87df70534fa4	ok	
+wikipedia	Determinant	159	inline	6f9812f4fc9586c2	ok	
+wikipedia	Determinant	160	inline	4aa3edac2d0393ab	ok	
+wikipedia	Determinant	161	inline	27dfc4873866aded	ok	
+wikipedia	Determinant	162	inline	230eaea4198ac30c	ok	
+wikipedia	Determinant	163	inline	519732a8f6319bc9	ok	
+wikipedia	Determinant	164	inline	914b998e86b35790	ok	
+wikipedia	Determinant	165	display	b82b3d7a1251b2a3	ok	
+wikipedia	Determinant	166	inline	559aead08264d579	ok	
+wikipedia	Determinant	167	display	bc9a50129f0d562e	ok	
+wikipedia	Determinant	168	inline	d1781233f1de4d97	ok	
+wikipedia	Determinant	169	inline	3f39d5c348e5b79d	ok	
+wikipedia	Determinant	170	inline	4f0d112541647acd	ok	
+wikipedia	Determinant	171	inline	3f39d5c348e5b79d	ok	
+wikipedia	Determinant	172	display	947fbff958247079	ok	
+wikipedia	Determinant	173	inline	6b23c0d5f35d1b11	ok	
+wikipedia	Determinant	174	inline	3f39d5c348e5b79d	ok	
+wikipedia	Determinant	175	inline	bb3105d61d503ca6	ok	
+wikipedia	Determinant	176	display	1d0b58c6d9f54300	ok	
+wikipedia	Determinant	177	inline	6f9812f4fc9586c2	ok	
+wikipedia	Determinant	178	inline	61e75f54b0c00fd2	ok	
+wikipedia	Determinant	179	inline	4fffdfd841659344	ok	
+wikipedia	Determinant	180	inline	559aead08264d579	ok	
+wikipedia	Determinant	181	inline	df7e70e5021544f4	ok	
+wikipedia	Determinant	182	display	6b010fda8ea78df7	ok	
+wikipedia	Determinant	183	inline	eded1b1549c3680b	ok	
+wikipedia	Determinant	184	inline	418ce708f5d518c5	ok	
+wikipedia	Determinant	185	inline	50326770c34ca13b	ok	
+wikipedia	Determinant	186	inline	ca5b7e1c5b0ddba5	ok	
+wikipedia	Determinant	187	inline	559aead08264d579	ok	
+wikipedia	Determinant	188	inline	df7e70e5021544f4	ok	
+wikipedia	Determinant	189	inline	6b23c0d5f35d1b11	ok	
+wikipedia	Determinant	190	display	3b0282606a314977	ok	
+wikipedia	Determinant	191	display	da2851d921c05b03	ok	
+wikipedia	Determinant	192	inline	bd659b9efe81c0f7	ok	
 wikipedia	Determinant	193	inline	bd659b9efe81c0f7	ok	
-wikipedia	Determinant	194	inline	bd659b9efe81c0f7	ok	
-wikipedia	Determinant	195	display	674412c52a70c1e4	ok	
+wikipedia	Determinant	194	display	674412c52a70c1e4	ok	
 wikipedia	Differential calculus	1	display	ca91371c3c8a1f84	ok	
 wikipedia	Differential calculus	2	display	cbfbf0abee36786c	ok	
 wikipedia	Differential calculus	3	display	6415c886489f9699	ok	
@@ -6936,9 +6890,9 @@ wikipedia	Eigenvalues and eigenvectors	42	inline	559aead08264d579	ok
 wikipedia	Eigenvalues and eigenvectors	43	inline	8f9c9d46e3adbc8c	ok	
 wikipedia	Eigenvalues and eigenvectors	44	display	850cb964ad31ac1b	ok	
 wikipedia	Eigenvalues and eigenvectors	45	display	be2da036ee8d3088	ok	
-wikipedia	Eigenvalues and eigenvectors	46	display	7f3c0c43c62dda31	unknown-command	\varLambda
-wikipedia	Eigenvalues and eigenvectors	47	display	e804b66a021c18fa	unknown-command	\varLambda
-wikipedia	Eigenvalues and eigenvectors	48	display	d312f76500f98fe4	unknown-command	\varLambda
+wikipedia	Eigenvalues and eigenvectors	46	display	7f3c0c43c62dda31	ok	
+wikipedia	Eigenvalues and eigenvectors	47	display	e804b66a021c18fa	ok	
+wikipedia	Eigenvalues and eigenvectors	48	display	d312f76500f98fe4	ok	
 wikipedia	Eigenvalues and eigenvectors	49	display	a8b27cedc70d4c54	ok	
 wikipedia	Eigenvalues and eigenvectors	50	display	bfc563026e9c26c3	ok	
 wikipedia	Eigenvalues and eigenvectors	51	display	0b143fe6ae1b57c7	ok	
@@ -8232,7 +8186,7 @@ wikipedia	Euclid's theorem	58	inline	809f750ae85e3794	ok
 wikipedia	Euclid's theorem	59	display	3a163939aef6d8c0	ok	
 wikipedia	Euclid's theorem	60	inline	160c443b17d128cc	ok	
 wikipedia	Euclid's theorem	61	inline	2fb875b3b26162c5	ok	
-wikipedia	Euclidean algorithm	1	inline	dff98ebfe93180d2	unsupported-character	"
+wikipedia	Euclidean algorithm	1	inline	c3c33bf3f73da7c8	ok	
 wikipedia	Euclidean algorithm	2	inline	4f3a10d5fba676ca	ok	
 wikipedia	Euclidean algorithm	3	inline	0eba06dbd4f3c6a6	ok	
 wikipedia	Euclidean algorithm	4	inline	c3645ef285700b99	ok	
@@ -8342,10 +8296,10 @@ wikipedia	Euclidean algorithm	107	inline	567a6d8c7fe79d01	ok
 wikipedia	Euclidean algorithm	108	inline	19d45dda08571fab	ok	
 wikipedia	Euclidean algorithm	109	inline	959f488598ceedf4	ok	
 wikipedia	Euclidean algorithm	110	display	ea1ae9bfc2bb8350	ok	
-wikipedia	Euclidean algorithm	111	inline	b84bfbc08945a1ae	ok	
-wikipedia	Euclidean algorithm	112	inline	f005f75a4e9da70b	ok	
+wikipedia	Euclidean algorithm	111	display	8dcc83b3102e0256	ok	
+wikipedia	Euclidean algorithm	112	display	71bc2fcf289475f2	ok	
 wikipedia	Euclidean algorithm	113	display	9d4a4415eaf4e7c9	ok	
-wikipedia	Euclidean algorithm	114	inline	e98a37ec99e47a2a	ok	
+wikipedia	Euclidean algorithm	114	display	9c69492e7416d21d	ok	
 wikipedia	Euclidean algorithm	115	display	67c87aebf8edd015	ok	
 wikipedia	Euclidean algorithm	116	display	ae028225b8dc65de	ok	
 wikipedia	Euclidean algorithm	117	display	e71f19aee3e65c97	ok	
@@ -8356,15 +8310,15 @@ wikipedia	Euclidean algorithm	121	display	b8d0712d6275589f	ok
 wikipedia	Euclidean algorithm	122	display	ee3bdc785da4e2d9	ok	
 wikipedia	Euclidean algorithm	123	display	69913f89f7efc8f7	ok	
 wikipedia	Euclidean algorithm	124	display	092af7f7ebba1623	ok	
-wikipedia	Euclidean algorithm	125	display	5fa09f8e39606122	ok	
-wikipedia	Euclidean algorithm	126	display	cacefa170b581d2e	ok	
+wikipedia	Euclidean algorithm	125	display	a8df2d18caeaecae	ok	
+wikipedia	Euclidean algorithm	126	display	8fe5c04b5ce8825a	ok	
 wikipedia	Euclidean algorithm	127	display	bc57d449a6b99763	ok	
 wikipedia	Euclidean algorithm	128	display	8707ce1160ffc0f2	ok	
-wikipedia	Euclidean algorithm	129	inline	31a48b809a3a4301	ok	
+wikipedia	Euclidean algorithm	129	display	2c2251d765a27d1f	ok	
 wikipedia	Euclidean algorithm	130	display	95d5e74e71f25270	ok	
-wikipedia	Euclidean algorithm	131	inline	c96fb07f92391bac	ok	
+wikipedia	Euclidean algorithm	131	display	82748e67d7e28bc6	ok	
 wikipedia	Euclidean algorithm	132	display	743029c0d606f679	ok	
-wikipedia	Euclidean algorithm	133	inline	10011e713ecfe5ab	ok	
+wikipedia	Euclidean algorithm	133	display	af4c908fc190b553	ok	
 wikipedia	Euclidean algorithm	134	display	8873acc3ca13358e	ok	
 wikipedia	Euclidean algorithm	135	display	32369c67777ec5dd	ok	
 wikipedia	Euclidean algorithm	136	display	4fe17d59bfbfd2b9	ok	
@@ -8482,8 +8436,7 @@ wikipedia	Euclidean vector	75	display	1100f3f52b709907	ok
 wikipedia	Euclidean vector	76	display	21faa1f490514c5e	ok	
 wikipedia	Euclidean vector	77	display	9d6abc741e74b958	ok	
 wikipedia	Euclidean vector	78	display	7144e696ae19d176	ok	
-wikipedia	Euclidean vector	79	display	9d6abc741e74b958	ok	
-wikipedia	Euclidean vector	80	inline	04ce969777cef895	ok	
+wikipedia	Euclidean vector	79	inline	04ce969777cef895	ok	
 wikipedia	Euler characteristic	1	inline	dde1c4b399cc7f33	ok	
 wikipedia	Euler characteristic	2	display	bac908d721f43193	ok	
 wikipedia	Euler characteristic	3	inline	037ef5ac7cbfe887	ok	
@@ -11148,198 +11101,195 @@ wikipedia	Fourier transform	370	inline	3710dcc26bbeda23	ok
 wikipedia	Fourier transform	371	inline	98d40211806e44e2	ok	
 wikipedia	Fourier transform	372	inline	6d877dc9340068fd	ok	
 wikipedia	Fourier transform	373	inline	6d877dc9340068fd	ok	
-wikipedia	Fourier transform	374	inline	a6d1993e167c4b2c	ok	
-wikipedia	Fourier transform	375	inline	a6d1993e167c4b2c	ok	
-wikipedia	Fourier transform	376	inline	351e0a49a7c973e0	ok	
-wikipedia	Fourier transform	377	inline	1c662b936e9975d1	ok	
-wikipedia	Fourier transform	378	inline	1c662b936e9975d1	ok	
-wikipedia	Fourier transform	379	inline	a661ed429f39429a	ok	
-wikipedia	Fourier transform	380	inline	01cf1d786ae8d4ee	ok	
-wikipedia	Fourier transform	381	inline	6343aaa0f8bc57c9	ok	
-wikipedia	Fourier transform	382	inline	6343aaa0f8bc57c9	ok	
-wikipedia	Fourier transform	383	inline	c0fc4542f2fcb248	ok	
-wikipedia	Fourier transform	384	inline	4bd97c0156828fa0	ok	
-wikipedia	Fourier transform	385	inline	c5074eaa4c1bef31	ok	
-wikipedia	Fourier transform	386	inline	c5074eaa4c1bef31	ok	
-wikipedia	Fourier transform	387	inline	d30f7771de2d3043	ok	
-wikipedia	Fourier transform	388	inline	5e146237693ada2c	ok	
-wikipedia	Fourier transform	389	inline	0606c8fff6c94e20	ok	
-wikipedia	Fourier transform	390	inline	0606c8fff6c94e20	ok	
-wikipedia	Fourier transform	391	inline	5277923c34f070bc	ok	
-wikipedia	Fourier transform	392	inline	adb925324a058a5d	ok	
-wikipedia	Fourier transform	393	inline	106f4107ae988725	ok	
-wikipedia	Fourier transform	394	inline	c3822f2c3171d61f	ok	
-wikipedia	Fourier transform	395	inline	0e15ec63c45fb866	ok	
-wikipedia	Fourier transform	396	inline	d91bff3a5c767083	ok	
-wikipedia	Fourier transform	397	inline	9ce48ba8afa54948	ok	
-wikipedia	Fourier transform	398	inline	5aeb2c8f660efd7b	ok	
-wikipedia	Fourier transform	399	inline	1cb504ccbe576766	ok	
-wikipedia	Fourier transform	400	inline	e0ef76d282583a34	ok	
-wikipedia	Fourier transform	401	inline	6fbb04b482ddcc0d	ok	
-wikipedia	Fourier transform	402	inline	194bf50f67b27d53	ok	
-wikipedia	Fourier transform	403	inline	d1efcdbb9610375a	ok	
-wikipedia	Fourier transform	404	inline	bc80963b9a19615d	ok	
-wikipedia	Fourier transform	405	inline	0a2a3147dd38eb60	ok	
-wikipedia	Fourier transform	406	inline	0ad25eba806c84c6	ok	
-wikipedia	Fourier transform	407	inline	0171169f6b860ba1	ok	
-wikipedia	Fourier transform	408	inline	c4f8d39ddc670f38	ok	
-wikipedia	Fourier transform	409	inline	d53c1d681b755861	ok	
-wikipedia	Fourier transform	410	inline	647550d0a9fea4b0	ok	
-wikipedia	Fourier transform	411	inline	a58de3606603ac88	ok	
-wikipedia	Fourier transform	412	inline	6d38e437326a4941	ok	
-wikipedia	Fourier transform	413	inline	cf406ffd29c9f4a4	ok	
-wikipedia	Fourier transform	414	inline	02eb9aaf149ffa15	ok	
-wikipedia	Fourier transform	415	inline	27d68caf201eb702	ok	
-wikipedia	Fourier transform	416	inline	615ab68b16030897	ok	
-wikipedia	Fourier transform	417	inline	5ed6170ed87faf14	ok	
-wikipedia	Fourier transform	418	inline	3fc6abd9bb03d963	ok	
-wikipedia	Fourier transform	419	inline	d808b07b7a9f9b85	ok	
-wikipedia	Fourier transform	420	inline	eea6b755ac8bacfd	ok	
-wikipedia	Fourier transform	421	inline	960a2045e89059bc	ok	
-wikipedia	Fourier transform	422	inline	623b685d72a8faf4	ok	
-wikipedia	Fourier transform	423	inline	75a0023a31af0616	ok	
-wikipedia	Fourier transform	424	inline	187959de9afb51e1	ok	
-wikipedia	Fourier transform	425	inline	294ca61e5014031b	ok	
-wikipedia	Fourier transform	426	inline	807956a2214b732d	ok	
-wikipedia	Fourier transform	427	inline	031e8caba06ff16d	ok	
-wikipedia	Fourier transform	428	inline	137c4bb24fc1960b	ok	
-wikipedia	Fourier transform	429	inline	052953d0d908e476	ok	
-wikipedia	Fourier transform	430	inline	74c67d8eb5dc4d45	ok	
-wikipedia	Fourier transform	431	inline	5277923c34f070bc	ok	
-wikipedia	Fourier transform	432	inline	adb925324a058a5d	ok	
-wikipedia	Fourier transform	433	inline	106f4107ae988725	ok	
-wikipedia	Fourier transform	434	inline	c3822f2c3171d61f	ok	
-wikipedia	Fourier transform	435	inline	e12a7e051731cf1d	ok	
-wikipedia	Fourier transform	436	inline	9a87bca13a3018e2	ok	
-wikipedia	Fourier transform	437	inline	c54d387ac2ad1047	ok	
-wikipedia	Fourier transform	438	inline	eaae114940e88600	ok	
-wikipedia	Fourier transform	439	inline	2b7c0e3f2376172e	ok	
+wikipedia	Fourier transform	374	inline	351e0a49a7c973e0	ok	
+wikipedia	Fourier transform	375	inline	1c662b936e9975d1	ok	
+wikipedia	Fourier transform	376	inline	1c662b936e9975d1	ok	
+wikipedia	Fourier transform	377	inline	a661ed429f39429a	ok	
+wikipedia	Fourier transform	378	inline	01cf1d786ae8d4ee	ok	
+wikipedia	Fourier transform	379	inline	6343aaa0f8bc57c9	ok	
+wikipedia	Fourier transform	380	inline	6343aaa0f8bc57c9	ok	
+wikipedia	Fourier transform	381	inline	c0fc4542f2fcb248	ok	
+wikipedia	Fourier transform	382	inline	4bd97c0156828fa0	ok	
+wikipedia	Fourier transform	383	inline	c5074eaa4c1bef31	ok	
+wikipedia	Fourier transform	384	inline	c5074eaa4c1bef31	ok	
+wikipedia	Fourier transform	385	inline	d30f7771de2d3043	ok	
+wikipedia	Fourier transform	386	inline	5e146237693ada2c	ok	
+wikipedia	Fourier transform	387	inline	0606c8fff6c94e20	ok	
+wikipedia	Fourier transform	388	inline	0606c8fff6c94e20	ok	
+wikipedia	Fourier transform	389	inline	5277923c34f070bc	ok	
+wikipedia	Fourier transform	390	inline	adb925324a058a5d	ok	
+wikipedia	Fourier transform	391	inline	106f4107ae988725	ok	
+wikipedia	Fourier transform	392	inline	c3822f2c3171d61f	ok	
+wikipedia	Fourier transform	393	inline	0e15ec63c45fb866	ok	
+wikipedia	Fourier transform	394	inline	d91bff3a5c767083	ok	
+wikipedia	Fourier transform	395	inline	9ce48ba8afa54948	ok	
+wikipedia	Fourier transform	396	inline	5aeb2c8f660efd7b	ok	
+wikipedia	Fourier transform	397	inline	1cb504ccbe576766	ok	
+wikipedia	Fourier transform	398	inline	e0ef76d282583a34	ok	
+wikipedia	Fourier transform	399	inline	6fbb04b482ddcc0d	ok	
+wikipedia	Fourier transform	400	inline	194bf50f67b27d53	ok	
+wikipedia	Fourier transform	401	inline	d1efcdbb9610375a	ok	
+wikipedia	Fourier transform	402	inline	bc80963b9a19615d	ok	
+wikipedia	Fourier transform	403	inline	0a2a3147dd38eb60	ok	
+wikipedia	Fourier transform	404	inline	0ad25eba806c84c6	ok	
+wikipedia	Fourier transform	405	inline	0171169f6b860ba1	ok	
+wikipedia	Fourier transform	406	inline	c4f8d39ddc670f38	ok	
+wikipedia	Fourier transform	407	inline	d53c1d681b755861	ok	
+wikipedia	Fourier transform	408	inline	647550d0a9fea4b0	ok	
+wikipedia	Fourier transform	409	inline	a58de3606603ac88	ok	
+wikipedia	Fourier transform	410	inline	6d38e437326a4941	ok	
+wikipedia	Fourier transform	411	inline	cf406ffd29c9f4a4	ok	
+wikipedia	Fourier transform	412	inline	02eb9aaf149ffa15	ok	
+wikipedia	Fourier transform	413	inline	27d68caf201eb702	ok	
+wikipedia	Fourier transform	414	inline	615ab68b16030897	ok	
+wikipedia	Fourier transform	415	inline	5ed6170ed87faf14	ok	
+wikipedia	Fourier transform	416	inline	3fc6abd9bb03d963	ok	
+wikipedia	Fourier transform	417	inline	d808b07b7a9f9b85	ok	
+wikipedia	Fourier transform	418	inline	eea6b755ac8bacfd	ok	
+wikipedia	Fourier transform	419	inline	960a2045e89059bc	ok	
+wikipedia	Fourier transform	420	inline	623b685d72a8faf4	ok	
+wikipedia	Fourier transform	421	inline	75a0023a31af0616	ok	
+wikipedia	Fourier transform	422	inline	187959de9afb51e1	ok	
+wikipedia	Fourier transform	423	inline	294ca61e5014031b	ok	
+wikipedia	Fourier transform	424	inline	807956a2214b732d	ok	
+wikipedia	Fourier transform	425	inline	031e8caba06ff16d	ok	
+wikipedia	Fourier transform	426	inline	137c4bb24fc1960b	ok	
+wikipedia	Fourier transform	427	inline	052953d0d908e476	ok	
+wikipedia	Fourier transform	428	inline	74c67d8eb5dc4d45	ok	
+wikipedia	Fourier transform	429	inline	5277923c34f070bc	ok	
+wikipedia	Fourier transform	430	inline	adb925324a058a5d	ok	
+wikipedia	Fourier transform	431	inline	106f4107ae988725	ok	
+wikipedia	Fourier transform	432	inline	c3822f2c3171d61f	ok	
+wikipedia	Fourier transform	433	inline	e12a7e051731cf1d	ok	
+wikipedia	Fourier transform	434	inline	9a87bca13a3018e2	ok	
+wikipedia	Fourier transform	435	inline	c54d387ac2ad1047	ok	
+wikipedia	Fourier transform	436	inline	eaae114940e88600	ok	
+wikipedia	Fourier transform	437	inline	2b7c0e3f2376172e	ok	
+wikipedia	Fourier transform	438	inline	e12a7e051731cf1d	ok	
+wikipedia	Fourier transform	439	inline	eecc8ae1f3324a7a	ok	
 wikipedia	Fourier transform	440	inline	e12a7e051731cf1d	ok	
-wikipedia	Fourier transform	441	inline	eecc8ae1f3324a7a	ok	
-wikipedia	Fourier transform	442	inline	e12a7e051731cf1d	ok	
-wikipedia	Fourier transform	443	inline	96ec31e734169c6c	ok	
-wikipedia	Fourier transform	444	inline	78a44063090b8486	ok	
-wikipedia	Fourier transform	445	inline	61eea139887174fc	ok	
-wikipedia	Fourier transform	446	inline	dc2764da62f01792	ok	
-wikipedia	Fourier transform	447	inline	fb0ff969783e98ba	ok	
-wikipedia	Fourier transform	448	inline	13f95b8b61e4087a	ok	
-wikipedia	Fourier transform	449	inline	0e2b8d5c7154366d	ok	
-wikipedia	Fourier transform	450	inline	cb830d0b36dc4730	ok	
-wikipedia	Fourier transform	451	inline	4705a41f12364017	ok	
-wikipedia	Fourier transform	452	inline	f4d8c456aa6f59b9	ok	
-wikipedia	Fourier transform	453	inline	12b512d7f11880d4	ok	
-wikipedia	Fourier transform	454	inline	5bbb79e4099fe036	ok	
-wikipedia	Fourier transform	455	inline	ee52466e551fc733	ok	
-wikipedia	Fourier transform	456	inline	c5064b66c2f690c7	ok	
-wikipedia	Fourier transform	457	inline	5770842f124bc2be	ok	
-wikipedia	Fourier transform	458	inline	9d230a65aa618612	ok	
-wikipedia	Fourier transform	459	inline	dc73a1facc76f3f5	ok	
-wikipedia	Fourier transform	460	inline	33b8a68f54b8d072	ok	
-wikipedia	Fourier transform	461	inline	f32eeb1082a4ceb4	ok	
-wikipedia	Fourier transform	462	inline	0758fbb4823138b1	ok	
-wikipedia	Fourier transform	463	inline	ca2a26df5c344f89	ok	
-wikipedia	Fourier transform	464	inline	8d5707c6758bb4b1	ok	
-wikipedia	Fourier transform	465	inline	aec02cfb43439e18	ok	
-wikipedia	Fourier transform	466	inline	b77c696cd42516c4	ok	
-wikipedia	Fourier transform	467	inline	4893e9df8b5496eb	ok	
-wikipedia	Fourier transform	468	inline	cca6d8aefb3d2bcd	ok	
-wikipedia	Fourier transform	469	inline	d09892ec33d5eefe	ok	
-wikipedia	Fourier transform	470	inline	16973aff7271ddb6	ok	
-wikipedia	Fourier transform	471	inline	163c1e216050c155	ok	
-wikipedia	Fourier transform	472	inline	cd87b5933691b8cf	ok	
-wikipedia	Fourier transform	473	inline	a9a9f9b3200a64ba	ok	
-wikipedia	Fourier transform	474	inline	7bbf473e75daac9d	ok	
-wikipedia	Fourier transform	475	inline	62b70f05867a5dac	ok	
-wikipedia	Fourier transform	476	inline	843cca47dcdbf761	ok	
-wikipedia	Fourier transform	477	inline	f2ab64bd2d9a805e	unknown-command	\sgn
-wikipedia	Fourier transform	478	inline	4c9ca183a29d06b5	unknown-command	\sgn
-wikipedia	Fourier transform	479	inline	b23ab3b79e55938b	unknown-command	\sgn
-wikipedia	Fourier transform	480	inline	a75af53f7a540323	ok	
-wikipedia	Fourier transform	481	inline	576fc3560c8ca53f	unknown-command	\sgn
-wikipedia	Fourier transform	482	inline	06733cc59f0aceb6	unknown-command	\sgn
-wikipedia	Fourier transform	483	inline	7b62a05556493f2b	unknown-command	\sgn
-wikipedia	Fourier transform	484	inline	a66d4ab481647d93	ok	
-wikipedia	Fourier transform	485	inline	ddfab99e9a3b48b4	ok	
-wikipedia	Fourier transform	486	inline	c84d48ab5ff589ed	ok	
-wikipedia	Fourier transform	487	inline	dab621d25c276f9d	ok	
-wikipedia	Fourier transform	488	inline	2e3c6208f6dcaa41	ok	
-wikipedia	Fourier transform	489	inline	791e8ce26976fdd1	ok	
-wikipedia	Fourier transform	490	inline	9c291dd72eaaadda	ok	
-wikipedia	Fourier transform	491	inline	65b2dd2f7e6a888c	ok	
-wikipedia	Fourier transform	492	inline	bc4c28fb45a1cdf0	ok	
-wikipedia	Fourier transform	493	inline	f046ff90bf22b938	unknown-command	\sgn
-wikipedia	Fourier transform	494	inline	38d1aa2b02a03e8d	ok	
-wikipedia	Fourier transform	495	inline	67c70ad21069f3e7	ok	
-wikipedia	Fourier transform	496	inline	352f502fd2efe7e0	ok	
-wikipedia	Fourier transform	497	inline	d341e8724c2ec42b	ok	
-wikipedia	Fourier transform	498	inline	5e9f7aff94b93a28	ok	
-wikipedia	Fourier transform	499	inline	9d10a0ab3a038efb	ok	
-wikipedia	Fourier transform	500	inline	4a56b7a232bcadb7	ok	
-wikipedia	Fourier transform	501	inline	edd0f4fef1b19c7e	ok	
-wikipedia	Fourier transform	502	inline	caf2be884874af6c	ok	
-wikipedia	Fourier transform	503	inline	f21d444cbee215d8	ok	
-wikipedia	Fourier transform	504	inline	b85c6a5e5bd5b9e2	ok	
-wikipedia	Fourier transform	505	inline	889d156119bf8478	ok	
-wikipedia	Fourier transform	506	inline	439260e230bba3b1	ok	
-wikipedia	Fourier transform	507	inline	ecec82afe6636dbe	ok	
-wikipedia	Fourier transform	508	inline	678172419ae43d23	ok	
-wikipedia	Fourier transform	509	inline	e18ff1dcdbbb3515	ok	
-wikipedia	Fourier transform	510	inline	6d854ac6f9562a4f	ok	
-wikipedia	Fourier transform	511	inline	5be15a8d534b8b4a	ok	
-wikipedia	Fourier transform	512	inline	5b80ca925f8c59c6	ok	
-wikipedia	Fourier transform	513	inline	bce4205694490616	ok	
-wikipedia	Fourier transform	514	inline	d50b1a82a8f188b3	ok	
-wikipedia	Fourier transform	515	inline	cae0f83a97590d51	ok	
-wikipedia	Fourier transform	516	inline	2c0622ca1922fbc5	ok	
-wikipedia	Fourier transform	517	inline	cc7d48c9785f5735	ok	
-wikipedia	Fourier transform	518	inline	42a508441c39cc18	ok	
-wikipedia	Fourier transform	519	inline	ae6eb94773af5edb	ok	
-wikipedia	Fourier transform	520	inline	6423f58bf772ebaa	ok	
-wikipedia	Fourier transform	521	inline	d203e84a00b52a69	ok	
-wikipedia	Fourier transform	522	inline	149389e9a3de7743	ok	
-wikipedia	Fourier transform	523	inline	e71f2e00c9fb7db4	ok	
-wikipedia	Fourier transform	524	inline	c3bcf70f9fe1c69d	ok	
-wikipedia	Fourier transform	525	inline	1ac3d9f6ed7e25cd	ok	
-wikipedia	Fourier transform	526	inline	708b3e7fec3135c4	ok	
-wikipedia	Fourier transform	527	inline	2a6fa3d9d0263eb0	ok	
-wikipedia	Fourier transform	528	inline	a277150e9e5c02b8	ok	
-wikipedia	Fourier transform	529	inline	d410ec5e7a73f531	ok	
-wikipedia	Fourier transform	530	inline	ade12731f6b8fc33	ok	
-wikipedia	Fourier transform	531	inline	2ece23a90a410b67	ok	
-wikipedia	Fourier transform	532	inline	5329513a6d880f0b	ok	
-wikipedia	Fourier transform	533	inline	e037e6f493e8b435	ok	
-wikipedia	Fourier transform	534	inline	e79c03e155e7281e	ok	
-wikipedia	Fourier transform	535	inline	f71ed17ffc67bdfd	ok	
-wikipedia	Fourier transform	536	inline	f7aa358cc0969ea4	ok	
-wikipedia	Fourier transform	537	inline	162edf894b478f5c	ok	
-wikipedia	Fourier transform	538	inline	473e8e5a28f3b18b	ok	
-wikipedia	Fourier transform	539	inline	d542710ac3a51ee6	ok	
-wikipedia	Fourier transform	540	inline	dff07d745ba9c34c	ok	
-wikipedia	Fourier transform	541	inline	ecd3c47fa2d75e67	ok	
-wikipedia	Fourier transform	542	inline	e348f01bbdc63a5a	ok	
-wikipedia	Fourier transform	543	inline	c5efbadf2312f3dd	ok	
-wikipedia	Fourier transform	544	inline	109f2d6ddd7c0a4a	ok	
-wikipedia	Fourier transform	545	inline	fea43169fed20541	ok	
-wikipedia	Fourier transform	546	inline	49a57ff5e569c123	ok	
-wikipedia	Fourier transform	547	inline	99fecab5ed6ec587	ok	
-wikipedia	Fourier transform	548	inline	d0cccc407a716179	ok	
-wikipedia	Fourier transform	549	inline	fb875f1147caa424	ok	
-wikipedia	Fourier transform	550	inline	c36009f5229db128	ok	
-wikipedia	Fourier transform	551	inline	8ccc07624f2bfb1a	ok	
-wikipedia	Fourier transform	552	inline	417088a941fa127b	ok	
-wikipedia	Fourier transform	553	inline	89db6267b9fe744f	ok	
-wikipedia	Fourier transform	554	inline	9158a120d5e6ea48	ok	
-wikipedia	Fourier transform	555	inline	9ae5ed1a89ac7ed2	ok	
-wikipedia	Fourier transform	556	inline	3238c490146c993d	ok	
-wikipedia	Fourier transform	557	inline	200838b976724b04	ok	
-wikipedia	Fourier transform	558	inline	f161d38e1534aed5	ok	
-wikipedia	Fourier transform	559	inline	5c8f7661d2e06b1f	ok	
-wikipedia	Fourier transform	560	inline	d4b9f0e1dfd7d92f	ok	
-wikipedia	Fourier transform	561	inline	656bcc106f417ea3	ok	
-wikipedia	Fourier transform	562	inline	af3801dafde93177	ok	
-wikipedia	Fourier transform	563	inline	e7f2fb1db1d8200f	ok	
-wikipedia	Fourier transform	564	inline	b9cda4edeced6e79	ok	
-wikipedia	Fourier transform	565	inline	4d572321a4b71eda	ok	
+wikipedia	Fourier transform	441	inline	96ec31e734169c6c	ok	
+wikipedia	Fourier transform	442	inline	78a44063090b8486	ok	
+wikipedia	Fourier transform	443	inline	61eea139887174fc	ok	
+wikipedia	Fourier transform	444	inline	dc2764da62f01792	ok	
+wikipedia	Fourier transform	445	inline	fb0ff969783e98ba	ok	
+wikipedia	Fourier transform	446	inline	13f95b8b61e4087a	ok	
+wikipedia	Fourier transform	447	inline	0e2b8d5c7154366d	ok	
+wikipedia	Fourier transform	448	inline	cb830d0b36dc4730	ok	
+wikipedia	Fourier transform	449	inline	4705a41f12364017	ok	
+wikipedia	Fourier transform	450	inline	f4d8c456aa6f59b9	ok	
+wikipedia	Fourier transform	451	inline	12b512d7f11880d4	ok	
+wikipedia	Fourier transform	452	inline	5bbb79e4099fe036	ok	
+wikipedia	Fourier transform	453	inline	ee52466e551fc733	ok	
+wikipedia	Fourier transform	454	inline	c5064b66c2f690c7	ok	
+wikipedia	Fourier transform	455	inline	5770842f124bc2be	ok	
+wikipedia	Fourier transform	456	inline	9d230a65aa618612	ok	
+wikipedia	Fourier transform	457	inline	dc73a1facc76f3f5	ok	
+wikipedia	Fourier transform	458	inline	33b8a68f54b8d072	ok	
+wikipedia	Fourier transform	459	inline	f32eeb1082a4ceb4	ok	
+wikipedia	Fourier transform	460	inline	0758fbb4823138b1	ok	
+wikipedia	Fourier transform	461	inline	ca2a26df5c344f89	ok	
+wikipedia	Fourier transform	462	inline	8d5707c6758bb4b1	ok	
+wikipedia	Fourier transform	463	inline	aec02cfb43439e18	ok	
+wikipedia	Fourier transform	464	inline	b77c696cd42516c4	ok	
+wikipedia	Fourier transform	465	inline	4893e9df8b5496eb	ok	
+wikipedia	Fourier transform	466	inline	cca6d8aefb3d2bcd	ok	
+wikipedia	Fourier transform	467	inline	d09892ec33d5eefe	ok	
+wikipedia	Fourier transform	468	inline	16973aff7271ddb6	ok	
+wikipedia	Fourier transform	469	inline	163c1e216050c155	ok	
+wikipedia	Fourier transform	470	inline	cd87b5933691b8cf	ok	
+wikipedia	Fourier transform	471	inline	a9a9f9b3200a64ba	ok	
+wikipedia	Fourier transform	472	inline	7bbf473e75daac9d	ok	
+wikipedia	Fourier transform	473	inline	62b70f05867a5dac	ok	
+wikipedia	Fourier transform	474	inline	843cca47dcdbf761	ok	
+wikipedia	Fourier transform	475	inline	f2ab64bd2d9a805e	unknown-command	\sgn
+wikipedia	Fourier transform	476	inline	4c9ca183a29d06b5	unknown-command	\sgn
+wikipedia	Fourier transform	477	inline	b23ab3b79e55938b	unknown-command	\sgn
+wikipedia	Fourier transform	478	inline	a75af53f7a540323	ok	
+wikipedia	Fourier transform	479	inline	576fc3560c8ca53f	unknown-command	\sgn
+wikipedia	Fourier transform	480	inline	06733cc59f0aceb6	unknown-command	\sgn
+wikipedia	Fourier transform	481	inline	7b62a05556493f2b	unknown-command	\sgn
+wikipedia	Fourier transform	482	inline	a66d4ab481647d93	ok	
+wikipedia	Fourier transform	483	inline	ddfab99e9a3b48b4	ok	
+wikipedia	Fourier transform	484	inline	c84d48ab5ff589ed	ok	
+wikipedia	Fourier transform	485	inline	dab621d25c276f9d	ok	
+wikipedia	Fourier transform	486	inline	2e3c6208f6dcaa41	ok	
+wikipedia	Fourier transform	487	inline	791e8ce26976fdd1	ok	
+wikipedia	Fourier transform	488	inline	9c291dd72eaaadda	ok	
+wikipedia	Fourier transform	489	inline	65b2dd2f7e6a888c	ok	
+wikipedia	Fourier transform	490	inline	bc4c28fb45a1cdf0	ok	
+wikipedia	Fourier transform	491	inline	f046ff90bf22b938	unknown-command	\sgn
+wikipedia	Fourier transform	492	inline	38d1aa2b02a03e8d	ok	
+wikipedia	Fourier transform	493	inline	67c70ad21069f3e7	ok	
+wikipedia	Fourier transform	494	inline	352f502fd2efe7e0	ok	
+wikipedia	Fourier transform	495	inline	d341e8724c2ec42b	ok	
+wikipedia	Fourier transform	496	inline	5e9f7aff94b93a28	ok	
+wikipedia	Fourier transform	497	inline	9d10a0ab3a038efb	ok	
+wikipedia	Fourier transform	498	inline	4a56b7a232bcadb7	ok	
+wikipedia	Fourier transform	499	inline	edd0f4fef1b19c7e	ok	
+wikipedia	Fourier transform	500	inline	caf2be884874af6c	ok	
+wikipedia	Fourier transform	501	inline	f21d444cbee215d8	ok	
+wikipedia	Fourier transform	502	inline	b85c6a5e5bd5b9e2	ok	
+wikipedia	Fourier transform	503	inline	889d156119bf8478	ok	
+wikipedia	Fourier transform	504	inline	439260e230bba3b1	ok	
+wikipedia	Fourier transform	505	inline	ecec82afe6636dbe	ok	
+wikipedia	Fourier transform	506	inline	678172419ae43d23	ok	
+wikipedia	Fourier transform	507	inline	e18ff1dcdbbb3515	ok	
+wikipedia	Fourier transform	508	inline	6d854ac6f9562a4f	ok	
+wikipedia	Fourier transform	509	inline	5be15a8d534b8b4a	ok	
+wikipedia	Fourier transform	510	inline	5b80ca925f8c59c6	ok	
+wikipedia	Fourier transform	511	inline	bce4205694490616	ok	
+wikipedia	Fourier transform	512	inline	d50b1a82a8f188b3	ok	
+wikipedia	Fourier transform	513	inline	cae0f83a97590d51	ok	
+wikipedia	Fourier transform	514	inline	2c0622ca1922fbc5	ok	
+wikipedia	Fourier transform	515	inline	cc7d48c9785f5735	ok	
+wikipedia	Fourier transform	516	inline	42a508441c39cc18	ok	
+wikipedia	Fourier transform	517	inline	ae6eb94773af5edb	ok	
+wikipedia	Fourier transform	518	inline	6423f58bf772ebaa	ok	
+wikipedia	Fourier transform	519	inline	d203e84a00b52a69	ok	
+wikipedia	Fourier transform	520	inline	149389e9a3de7743	ok	
+wikipedia	Fourier transform	521	inline	e71f2e00c9fb7db4	ok	
+wikipedia	Fourier transform	522	inline	c3bcf70f9fe1c69d	ok	
+wikipedia	Fourier transform	523	inline	1ac3d9f6ed7e25cd	ok	
+wikipedia	Fourier transform	524	inline	708b3e7fec3135c4	ok	
+wikipedia	Fourier transform	525	inline	2a6fa3d9d0263eb0	ok	
+wikipedia	Fourier transform	526	inline	a277150e9e5c02b8	ok	
+wikipedia	Fourier transform	527	inline	d410ec5e7a73f531	ok	
+wikipedia	Fourier transform	528	inline	ade12731f6b8fc33	ok	
+wikipedia	Fourier transform	529	inline	2ece23a90a410b67	ok	
+wikipedia	Fourier transform	530	inline	5329513a6d880f0b	ok	
+wikipedia	Fourier transform	531	inline	e037e6f493e8b435	ok	
+wikipedia	Fourier transform	532	inline	e79c03e155e7281e	ok	
+wikipedia	Fourier transform	533	inline	f71ed17ffc67bdfd	ok	
+wikipedia	Fourier transform	534	inline	f7aa358cc0969ea4	ok	
+wikipedia	Fourier transform	535	inline	162edf894b478f5c	ok	
+wikipedia	Fourier transform	536	inline	473e8e5a28f3b18b	ok	
+wikipedia	Fourier transform	537	inline	d542710ac3a51ee6	ok	
+wikipedia	Fourier transform	538	inline	dff07d745ba9c34c	ok	
+wikipedia	Fourier transform	539	inline	ecd3c47fa2d75e67	ok	
+wikipedia	Fourier transform	540	inline	e348f01bbdc63a5a	ok	
+wikipedia	Fourier transform	541	inline	109f2d6ddd7c0a4a	ok	
+wikipedia	Fourier transform	542	inline	fea43169fed20541	ok	
+wikipedia	Fourier transform	543	inline	49a57ff5e569c123	ok	
+wikipedia	Fourier transform	544	inline	99fecab5ed6ec587	ok	
+wikipedia	Fourier transform	545	inline	d0cccc407a716179	ok	
+wikipedia	Fourier transform	546	inline	fb875f1147caa424	ok	
+wikipedia	Fourier transform	547	inline	c36009f5229db128	ok	
+wikipedia	Fourier transform	548	inline	8ccc07624f2bfb1a	ok	
+wikipedia	Fourier transform	549	inline	417088a941fa127b	ok	
+wikipedia	Fourier transform	550	inline	89db6267b9fe744f	ok	
+wikipedia	Fourier transform	551	inline	9158a120d5e6ea48	ok	
+wikipedia	Fourier transform	552	inline	9ae5ed1a89ac7ed2	ok	
+wikipedia	Fourier transform	553	inline	3238c490146c993d	ok	
+wikipedia	Fourier transform	554	inline	200838b976724b04	ok	
+wikipedia	Fourier transform	555	inline	f161d38e1534aed5	ok	
+wikipedia	Fourier transform	556	inline	5c8f7661d2e06b1f	ok	
+wikipedia	Fourier transform	557	inline	d4b9f0e1dfd7d92f	ok	
+wikipedia	Fourier transform	558	inline	656bcc106f417ea3	ok	
+wikipedia	Fourier transform	559	inline	af3801dafde93177	ok	
+wikipedia	Fourier transform	560	inline	e7f2fb1db1d8200f	ok	
+wikipedia	Fourier transform	561	inline	b9cda4edeced6e79	ok	
+wikipedia	Fourier transform	562	inline	4d572321a4b71eda	ok	
 wikipedia	Fraction	1	inline	f6348c8de0ee9bdf	ok	
 wikipedia	Fraction	2	inline	1cb896079b07e9b4	ok	
 wikipedia	Fraction	3	inline	2f9e906734ad8a10	ok	
@@ -13149,7 +13099,7 @@ wikipedia	Group (mathematics)	17	inline	333e0a1e27815d0c	ok
 wikipedia	Group (mathematics)	18	inline	ca978112ca1bbdca	ok	
 wikipedia	Group (mathematics)	19	inline	3e23e8160039594a	ok	
 wikipedia	Group (mathematics)	20	inline	333e0a1e27815d0c	ok	
-wikipedia	Group (mathematics)	21	inline	2b420b3770d1d8ed	unsupported-character	"
+wikipedia	Group (mathematics)	21	inline	3f79bb7b435b0532	ok	
 wikipedia	Group (mathematics)	22	inline	333e0a1e27815d0c	ok	
 wikipedia	Group (mathematics)	23	inline	ca978112ca1bbdca	ok	
 wikipedia	Group (mathematics)	24	inline	3f79bb7b435b0532	ok	
@@ -13307,7 +13257,7 @@ wikipedia	Group (mathematics)	175	inline	2d711642b726b044	ok
 wikipedia	Group (mathematics)	176	inline	333e0a1e27815d0c	ok	
 wikipedia	Group (mathematics)	177	inline	3140e4cf2a5dfc9e	ok	
 wikipedia	Group (mathematics)	178	inline	fd059e98fc55d7a5	ok	
-wikipedia	Group (mathematics)	179	inline	dbeaedd2891f2090	unsupported-character	−
+wikipedia	Group (mathematics)	179	inline	ca978112ca1bbdca	ok	
 wikipedia	Group (mathematics)	180	inline	333e0a1e27815d0c	ok	
 wikipedia	Group (mathematics)	181	inline	351ea91497b9bcb3	ok	
 wikipedia	Group (mathematics)	182	inline	2d711642b726b044	ok	
@@ -13456,7 +13406,7 @@ wikipedia	Group (mathematics)	324	inline	3e23e8160039594a	ok
 wikipedia	Group (mathematics)	325	inline	2d711642b726b044	ok	
 wikipedia	Group (mathematics)	326	inline	d30b7ff9356ce91f	unknown-command	\Q
 wikipedia	Group (mathematics)	327	inline	2c2942ba8873a174	unknown-command	\Q
-wikipedia	Group (mathematics)	328	inline	c3c4fbacaad4d6bb	unbalanced-braces	}
+wikipedia	Group (mathematics)	328	inline	c14cddc033f64b9d	ok	
 wikipedia	Group (mathematics)	329	inline	3f115f6cb4125cf9	unknown-command	\Q
 wikipedia	Group (mathematics)	330	inline	1b16b1df538ba12d	ok	
 wikipedia	Group (mathematics)	331	inline	ca978112ca1bbdca	ok	
@@ -13493,7 +13443,7 @@ wikipedia	Group (mathematics)	361	inline	594e519ae499312b	ok
 wikipedia	Group (mathematics)	362	display	a7305fb1967e3ce3	ok	
 wikipedia	Group (mathematics)	363	inline	f8ccb1fd0b1219e4	ok	
 wikipedia	Group (mathematics)	364	inline	4f409aebfdb56b59	ok	
-wikipedia	Group (mathematics)	365	inline	7f9b232b4b675e06	unbalanced-braces	}
+wikipedia	Group (mathematics)	365	inline	ca978112ca1bbdca	ok	
 wikipedia	Group (mathematics)	366	display	5eb0274d8a30de21	ok	
 wikipedia	Group (mathematics)	367	inline	2a9f61fa8ac3adf9	unknown-command	\Z
 wikipedia	Group (mathematics)	368	inline	6b86b273ff34fce1	ok	
@@ -14005,36 +13955,35 @@ wikipedia	Homological algebra	5	inline	a145e6c134e9245c	ok
 wikipedia	Homological algebra	6	inline	d83728dc133b3b30	ok	
 wikipedia	Homological algebra	7	display	9915531ab3db23d7	ok	
 wikipedia	Homological algebra	8	display	e414c58e390687f0	ok	
-wikipedia	Homological algebra	9	inline	403619eac557edb2	ok	
-wikipedia	Homological algebra	10	display	36fd8a0bf30b0498	ok	
-wikipedia	Homological algebra	11	display	8c586476cb0e1085	ok	
-wikipedia	Homological algebra	12	display	5599f2684b3ac528	ok	
-wikipedia	Homological algebra	13	display	c1a1d89410cc5a3e	ok	
-wikipedia	Homological algebra	14	display	31107b148ce8c4f3	ok	
-wikipedia	Homological algebra	15	display	9a1598d47205a61c	ok	
-wikipedia	Homological algebra	16	display	2de52046292797f5	ok	
-wikipedia	Homological algebra	17	display	d06620fe24d11053	ok	
-wikipedia	Homological algebra	18	display	7f2b080e62556fc6	ok	
-wikipedia	Homological algebra	19	display	dcdc4b438cfbf898	ok	
-wikipedia	Homological algebra	20	display	2a7479ac4c744879	ok	
-wikipedia	Homological algebra	21	display	54ee67231a730c21	ok	
-wikipedia	Homological algebra	22	display	cda3d0df147e43a9	ok	
-wikipedia	Homological algebra	23	inline	41aa266050645cc9	ok	
-wikipedia	Homological algebra	24	inline	cd12be040a71796f	ok	
-wikipedia	Homological algebra	25	inline	34fb048836fc29b6	ok	
-wikipedia	Homological algebra	26	inline	9a3fafa01c26603f	ok	
-wikipedia	Homological algebra	27	inline	58c13b87cf383e77	ok	
-wikipedia	Homological algebra	28	inline	6123f736464550bb	ok	
-wikipedia	Homological algebra	29	inline	3940895824f8cc7e	ok	
-wikipedia	Homological algebra	30	inline	104c5a61e224577f	ok	
-wikipedia	Homological algebra	31	inline	5155b4bc15b5dfb2	ok	
-wikipedia	Homological algebra	32	inline	7101fcc407df8a30	ok	
-wikipedia	Homological algebra	33	inline	d83728dc133b3b30	ok	
-wikipedia	Homological algebra	34	inline	f4c1ea94e6c4ea05	ok	
-wikipedia	Homological algebra	35	inline	b587761b59bd5e54	ok	
-wikipedia	Homological algebra	36	display	6a6927a4b8b9bf9a	ok	
-wikipedia	Homological algebra	37	display	68500d3879719bb4	ok	
-wikipedia	Homological algebra	38	display	46101f618a379473	ok	
+wikipedia	Homological algebra	9	display	36fd8a0bf30b0498	ok	
+wikipedia	Homological algebra	10	display	8c586476cb0e1085	ok	
+wikipedia	Homological algebra	11	display	5599f2684b3ac528	ok	
+wikipedia	Homological algebra	12	display	c1a1d89410cc5a3e	ok	
+wikipedia	Homological algebra	13	display	31107b148ce8c4f3	ok	
+wikipedia	Homological algebra	14	display	9a1598d47205a61c	ok	
+wikipedia	Homological algebra	15	display	2de52046292797f5	ok	
+wikipedia	Homological algebra	16	display	d06620fe24d11053	ok	
+wikipedia	Homological algebra	17	display	7f2b080e62556fc6	ok	
+wikipedia	Homological algebra	18	display	dcdc4b438cfbf898	ok	
+wikipedia	Homological algebra	19	display	2a7479ac4c744879	ok	
+wikipedia	Homological algebra	20	display	54ee67231a730c21	ok	
+wikipedia	Homological algebra	21	display	cda3d0df147e43a9	ok	
+wikipedia	Homological algebra	22	inline	41aa266050645cc9	ok	
+wikipedia	Homological algebra	23	inline	cd12be040a71796f	ok	
+wikipedia	Homological algebra	24	inline	34fb048836fc29b6	ok	
+wikipedia	Homological algebra	25	inline	9a3fafa01c26603f	ok	
+wikipedia	Homological algebra	26	inline	58c13b87cf383e77	ok	
+wikipedia	Homological algebra	27	inline	6123f736464550bb	ok	
+wikipedia	Homological algebra	28	inline	3940895824f8cc7e	ok	
+wikipedia	Homological algebra	29	inline	104c5a61e224577f	ok	
+wikipedia	Homological algebra	30	inline	5155b4bc15b5dfb2	ok	
+wikipedia	Homological algebra	31	inline	7101fcc407df8a30	ok	
+wikipedia	Homological algebra	32	inline	d83728dc133b3b30	ok	
+wikipedia	Homological algebra	33	inline	f4c1ea94e6c4ea05	ok	
+wikipedia	Homological algebra	34	inline	b587761b59bd5e54	ok	
+wikipedia	Homological algebra	35	display	6a6927a4b8b9bf9a	ok	
+wikipedia	Homological algebra	36	display	68500d3879719bb4	ok	
+wikipedia	Homological algebra	37	display	46101f618a379473	ok	
 wikipedia	Homology (mathematics)	1	inline	5ce04d9dff968c22	ok	
 wikipedia	Homology (mathematics)	2	inline	86deaf39ab888afd	ok	
 wikipedia	Homology (mathematics)	3	inline	a457d6261b7d4571	ok	
@@ -15367,60 +15316,59 @@ wikipedia	Inverse function	23	inline	621b67b3432c9c98	ok
 wikipedia	Inverse function	24	inline	92da53a66eacde9b	unknown-command	\R
 wikipedia	Inverse function	25	inline	baa2ab66157b9b5f	ok	
 wikipedia	Inverse function	26	inline	b90f3fb18341ce00	ok	
-wikipedia	Inverse function	27	display	721e73bd6a44037a	ok	
-wikipedia	Inverse function	28	inline	1ae9d4624b56c1c4	ok	
-wikipedia	Inverse function	29	inline	c80693d71bc299f5	ok	
-wikipedia	Inverse function	30	inline	72feade63638cb7f	unknown-command	\R
-wikipedia	Inverse function	31	display	967a778285ba3407	unknown-command	\R
-wikipedia	Inverse function	32	display	727a375f9bd6224e	ok	
-wikipedia	Inverse function	33	inline	4dacf6be013a020b	ok	
-wikipedia	Inverse function	34	display	b1346c935a3b1021	ok	
-wikipedia	Inverse function	35	display	736fe45ce456b9ed	ok	
-wikipedia	Inverse function	36	display	0d799922516657f4	ok	
-wikipedia	Inverse function	37	display	8f72dceb3178328b	ok	
-wikipedia	Inverse function	38	display	d2c842fa18764775	ok	
-wikipedia	Inverse function	39	inline	3b15a6eaa5195067	ok	
-wikipedia	Inverse function	40	display	801918259f9f3484	ok	
-wikipedia	Inverse function	41	display	bf0bb26b6dd87a94	ok	
-wikipedia	Inverse function	42	display	1cd524e655c07a81	ok	
-wikipedia	Inverse function	43	display	c4b82dc4258fe34f	ok	
-wikipedia	Inverse function	44	display	ac58a2d7a6ca2bb8	ok	
-wikipedia	Inverse function	45	display	d652c46f1ecc4989	ok	
-wikipedia	Inverse function	46	display	f6d5173fe77436ac	ok	
-wikipedia	Inverse function	47	inline	da7d8f938df0fac1	ok	
-wikipedia	Inverse function	48	inline	33d4afc4bb11931f	ok	
-wikipedia	Inverse function	49	display	bfdfe3c79a50013b	ok	
-wikipedia	Inverse function	50	display	deacc5fbe113d338	ok	
-wikipedia	Inverse function	51	display	a8934db5f3a04b91	ok	
-wikipedia	Inverse function	52	display	d3d87de720a78f97	ok	
-wikipedia	Inverse function	53	display	72d6185b36007081	ok	
-wikipedia	Inverse function	54	display	c652aa3fb67a0f8c	ok	
-wikipedia	Inverse function	55	display	d393ecaf4b1b5f25	ok	
-wikipedia	Inverse function	56	display	96c9a2a31d129dbe	ok	
-wikipedia	Inverse function	57	display	03d35fddc21524ad	ok	
-wikipedia	Inverse function	58	display	cac48cdca3288980	ok	
-wikipedia	Inverse function	59	display	5d8acd7d88bc7595	ok	
-wikipedia	Inverse function	60	display	87ea828d42305e38	ok	
-wikipedia	Inverse function	61	display	216fd12bf288fcf5	ok	
-wikipedia	Inverse function	62	inline	c3f757f53a6c7712	ok	
-wikipedia	Inverse function	63	inline	31d8096bd097a262	ok	
-wikipedia	Inverse function	64	inline	a71d730dd5e252ae	ok	
-wikipedia	Inverse function	65	inline	90d6be3199e43681	ok	
-wikipedia	Inverse function	66	inline	5acf40f29607a14a	ok	
-wikipedia	Inverse function	67	inline	a71d730dd5e252ae	ok	
-wikipedia	Inverse function	68	inline	7a9a8f9dd6debc33	ok	
-wikipedia	Inverse function	69	inline	276c94409042e6a2	ok	
-wikipedia	Inverse function	70	inline	cd0aa9856147b6c5	ok	
-wikipedia	Inverse function	71	inline	aaa9402664f1a41f	ok	
-wikipedia	Inverse function	72	inline	252f10c83610ebca	ok	
-wikipedia	Inverse function	73	inline	a71d730dd5e252ae	ok	
-wikipedia	Inverse function	74	inline	4161831304a01f81	ok	
-wikipedia	Inverse function	75	inline	282b1e61a7b17199	ok	
-wikipedia	Inverse function	76	display	5d046a4ad02bc920	ok	
-wikipedia	Inverse function	77	inline	893e81cd84361586	ok	
-wikipedia	Inverse function	78	display	986a6ebd47655e81	ok	
-wikipedia	Inverse function	79	display	869d398957f07f57	ok	
-wikipedia	Inverse function	80	inline	76bb9f95c4f12ccf	ok	
+wikipedia	Inverse function	27	inline	1ae9d4624b56c1c4	ok	
+wikipedia	Inverse function	28	inline	c80693d71bc299f5	ok	
+wikipedia	Inverse function	29	inline	72feade63638cb7f	unknown-command	\R
+wikipedia	Inverse function	30	display	967a778285ba3407	unknown-command	\R
+wikipedia	Inverse function	31	display	727a375f9bd6224e	ok	
+wikipedia	Inverse function	32	inline	4dacf6be013a020b	ok	
+wikipedia	Inverse function	33	display	b1346c935a3b1021	ok	
+wikipedia	Inverse function	34	display	736fe45ce456b9ed	ok	
+wikipedia	Inverse function	35	display	0d799922516657f4	ok	
+wikipedia	Inverse function	36	display	8f72dceb3178328b	ok	
+wikipedia	Inverse function	37	display	d2c842fa18764775	ok	
+wikipedia	Inverse function	38	inline	3b15a6eaa5195067	ok	
+wikipedia	Inverse function	39	display	801918259f9f3484	ok	
+wikipedia	Inverse function	40	display	bf0bb26b6dd87a94	ok	
+wikipedia	Inverse function	41	display	1cd524e655c07a81	ok	
+wikipedia	Inverse function	42	display	c4b82dc4258fe34f	ok	
+wikipedia	Inverse function	43	display	ac58a2d7a6ca2bb8	ok	
+wikipedia	Inverse function	44	display	d652c46f1ecc4989	ok	
+wikipedia	Inverse function	45	display	f6d5173fe77436ac	ok	
+wikipedia	Inverse function	46	inline	da7d8f938df0fac1	ok	
+wikipedia	Inverse function	47	inline	33d4afc4bb11931f	ok	
+wikipedia	Inverse function	48	display	bfdfe3c79a50013b	ok	
+wikipedia	Inverse function	49	display	deacc5fbe113d338	ok	
+wikipedia	Inverse function	50	display	a8934db5f3a04b91	ok	
+wikipedia	Inverse function	51	display	d3d87de720a78f97	ok	
+wikipedia	Inverse function	52	display	72d6185b36007081	ok	
+wikipedia	Inverse function	53	display	c652aa3fb67a0f8c	ok	
+wikipedia	Inverse function	54	display	d393ecaf4b1b5f25	ok	
+wikipedia	Inverse function	55	display	96c9a2a31d129dbe	ok	
+wikipedia	Inverse function	56	display	03d35fddc21524ad	ok	
+wikipedia	Inverse function	57	display	cac48cdca3288980	ok	
+wikipedia	Inverse function	58	display	5d8acd7d88bc7595	ok	
+wikipedia	Inverse function	59	display	87ea828d42305e38	ok	
+wikipedia	Inverse function	60	display	216fd12bf288fcf5	ok	
+wikipedia	Inverse function	61	inline	c3f757f53a6c7712	ok	
+wikipedia	Inverse function	62	inline	31d8096bd097a262	ok	
+wikipedia	Inverse function	63	inline	a71d730dd5e252ae	ok	
+wikipedia	Inverse function	64	inline	90d6be3199e43681	ok	
+wikipedia	Inverse function	65	inline	5acf40f29607a14a	ok	
+wikipedia	Inverse function	66	inline	a71d730dd5e252ae	ok	
+wikipedia	Inverse function	67	inline	7a9a8f9dd6debc33	ok	
+wikipedia	Inverse function	68	inline	276c94409042e6a2	ok	
+wikipedia	Inverse function	69	inline	cd0aa9856147b6c5	ok	
+wikipedia	Inverse function	70	inline	aaa9402664f1a41f	ok	
+wikipedia	Inverse function	71	inline	252f10c83610ebca	ok	
+wikipedia	Inverse function	72	inline	a71d730dd5e252ae	ok	
+wikipedia	Inverse function	73	inline	4161831304a01f81	ok	
+wikipedia	Inverse function	74	inline	282b1e61a7b17199	ok	
+wikipedia	Inverse function	75	display	5d046a4ad02bc920	ok	
+wikipedia	Inverse function	76	inline	893e81cd84361586	ok	
+wikipedia	Inverse function	77	display	986a6ebd47655e81	ok	
+wikipedia	Inverse function	78	display	869d398957f07f57	ok	
+wikipedia	Inverse function	79	inline	76bb9f95c4f12ccf	ok	
 wikipedia	Irrational number	1	inline	a546f4efcaafb7d8	ok	
 wikipedia	Irrational number	2	inline	80cc8eba2429339e	ok	
 wikipedia	Irrational number	3	inline	9f5445d33f51ad3c	ok	
@@ -18203,232 +18151,188 @@ wikipedia	Metric space	32	inline	cd6a51568c71e4ad	unknown-command	\R
 wikipedia	Metric space	33	inline	b53f9683364fb5fd	unknown-command	\R
 wikipedia	Metric space	34	inline	b53f9683364fb5fd	unknown-command	\R
 wikipedia	Metric space	35	inline	b53f9683364fb5fd	unknown-command	\R
-wikipedia	Metric space	36	inline	4b68ab3847feda7d	ok	
-wikipedia	Metric space	37	inline	08f271887ce94707	ok	
-wikipedia	Metric space	38	inline	4b68ab3847feda7d	ok	
-wikipedia	Metric space	39	inline	08f271887ce94707	ok	
-wikipedia	Metric space	40	inline	cd6a51568c71e4ad	unknown-command	\R
-wikipedia	Metric space	41	inline	94355b575155eaf0	ok	
-wikipedia	Metric space	42	inline	6b32745f2a79de17	ok	
-wikipedia	Metric space	43	inline	0ebde02b27f3a941	ok	
-wikipedia	Metric space	44	inline	0edb6b3381ac2809	ok	
-wikipedia	Metric space	45	display	d0117a438e8f35e0	ok	
-wikipedia	Metric space	46	inline	897cb2f381794b25	unknown-command	\R
-wikipedia	Metric space	47	display	9ca5d32ed11486f3	ok	
-wikipedia	Metric space	48	inline	422319f0746b72b9	ok	
-wikipedia	Metric space	49	inline	9decd20123fd487c	ok	
+wikipedia	Metric space	36	inline	cd6a51568c71e4ad	unknown-command	\R
+wikipedia	Metric space	37	inline	6b32745f2a79de17	ok	
+wikipedia	Metric space	38	inline	0ebde02b27f3a941	ok	
+wikipedia	Metric space	39	inline	0edb6b3381ac2809	ok	
+wikipedia	Metric space	40	display	d0117a438e8f35e0	ok	
+wikipedia	Metric space	41	inline	897cb2f381794b25	unknown-command	\R
+wikipedia	Metric space	42	display	9ca5d32ed11486f3	ok	
+wikipedia	Metric space	43	inline	422319f0746b72b9	ok	
+wikipedia	Metric space	44	inline	9decd20123fd487c	ok	
+wikipedia	Metric space	45	inline	422319f0746b72b9	ok	
+wikipedia	Metric space	46	inline	b83d734186b7a2d2	ok	
+wikipedia	Metric space	47	inline	422319f0746b72b9	ok	
+wikipedia	Metric space	48	display	00975e9353c476f8	ok	
+wikipedia	Metric space	49	inline	b53f9683364fb5fd	unknown-command	\R
 wikipedia	Metric space	50	inline	422319f0746b72b9	ok	
-wikipedia	Metric space	51	inline	b83d734186b7a2d2	ok	
-wikipedia	Metric space	52	inline	422319f0746b72b9	ok	
-wikipedia	Metric space	53	display	00975e9353c476f8	ok	
-wikipedia	Metric space	54	inline	b53f9683364fb5fd	unknown-command	\R
-wikipedia	Metric space	55	inline	422319f0746b72b9	ok	
-wikipedia	Metric space	56	inline	5ff22c14d7dedc7f	ok	
-wikipedia	Metric space	57	display	51e483028fd160e7	ok	
-wikipedia	Metric space	58	inline	422319f0746b72b9	ok	
-wikipedia	Metric space	59	display	f155f2b13d04fc3c	ok	
-wikipedia	Metric space	60	inline	d354a21395b26586	ok	
-wikipedia	Metric space	61	inline	d354a21395b26586	ok	
-wikipedia	Metric space	62	display	95a1d4730001b188	ok	
-wikipedia	Metric space	63	inline	cd6a51568c71e4ad	unknown-command	\R
-wikipedia	Metric space	64	inline	ddecadd3df3a219e	unknown-command	\Z
-wikipedia	Metric space	65	inline	422319f0746b72b9	ok	
-wikipedia	Metric space	66	display	a10363d90b35a78e	ok	
-wikipedia	Metric space	67	inline	e945b5ddcecdc573	ok	
-wikipedia	Metric space	68	inline	ef1d433f1d6e3a4e	ok	
-wikipedia	Metric space	69	inline	d3f5d0936f265e5a	ok	
-wikipedia	Metric space	70	inline	3ba3d286ca081e12	ok	
-wikipedia	Metric space	71	inline	e295b3873ebf6b90	ok	
-wikipedia	Metric space	72	inline	866007381d5c48a8	ok	
-wikipedia	Metric space	73	inline	729ca5dae856a3ff	ok	
-wikipedia	Metric space	74	inline	774a3062612df498	ok	
-wikipedia	Metric space	75	display	36cc4f0ccde41260	ok	
-wikipedia	Metric space	76	inline	f9db0457cf82e837	ok	
-wikipedia	Metric space	77	inline	2d978ff5f49b7756	ok	
-wikipedia	Metric space	78	inline	81e5955aa6be62fd	ok	
-wikipedia	Metric space	79	inline	742cf75b2f373a2f	ok	
-wikipedia	Metric space	80	inline	cd6a51568c71e4ad	unknown-command	\R
-wikipedia	Metric space	81	inline	60e110d1462be7d4	ok	
-wikipedia	Metric space	82	display	78c1732668d4e8f6	ok	
-wikipedia	Metric space	83	inline	a78039de019675fa	unknown-command	\R
-wikipedia	Metric space	84	inline	a7c5f7c2433d9248	unknown-command	\R
-wikipedia	Metric space	85	inline	a7c5f7c2433d9248	unknown-command	\R
-wikipedia	Metric space	86	inline	a78039de019675fa	unknown-command	\R
-wikipedia	Metric space	87	inline	cd6a51568c71e4ad	unknown-command	\R
-wikipedia	Metric space	88	inline	dd39697ec0230014	ok	
-wikipedia	Metric space	89	display	63a0c1641a7dee6c	ok	
-wikipedia	Metric space	90	inline	12e365b1aab42166	unknown-command	\R
-wikipedia	Metric space	91	inline	7d3ed143a7df041b	ok	
-wikipedia	Metric space	92	inline	1b16b1df538ba12d	ok	
-wikipedia	Metric space	93	inline	2dfe4a1c96e47f8c	ok	
-wikipedia	Metric space	94	inline	7d3ed143a7df041b	ok	
-wikipedia	Metric space	95	inline	5473f019bacb2852	ok	
-wikipedia	Metric space	96	inline	08f271887ce94707	ok	
-wikipedia	Metric space	97	display	9e186eef53f7e903	ok	
-wikipedia	Metric space	98	inline	12e365b1aab42166	unknown-command	\R
-wikipedia	Metric space	99	inline	080e9956111cab9b	ok	
-wikipedia	Metric space	100	display	799a53585233d361	ok	
-wikipedia	Metric space	101	inline	963edaf73f8745fd	ok	
-wikipedia	Metric space	102	display	641585614d9ea69c	ok	
-wikipedia	Metric space	103	inline	9a47d50d9088999e	unknown-command	\R
-wikipedia	Metric space	104	inline	96a7b72ca63ff0eb	ok	
-wikipedia	Metric space	105	display	11cc29b826c39dbe	ok	
-wikipedia	Metric space	106	inline	77c74f41235b09af	ok	
-wikipedia	Metric space	107	inline	16a2b98e96601d36	ok	
-wikipedia	Metric space	108	inline	8dd7498334333367	ok	
-wikipedia	Metric space	109	inline	cc980826506b4cac	ok	
-wikipedia	Metric space	110	inline	d2e9d47f04d81800	ok	
-wikipedia	Metric space	111	inline	d2e9d47f04d81800	ok	
-wikipedia	Metric space	112	inline	a1c7c1527a55c0d7	ok	
-wikipedia	Metric space	113	inline	2d711642b726b044	ok	
-wikipedia	Metric space	114	inline	a1fce4363854ff88	ok	
-wikipedia	Metric space	115	inline	a8c486b3e9045e36	ok	
-wikipedia	Metric space	116	inline	333c8bcd9901be93	ok	
-wikipedia	Metric space	117	inline	252f10c83610ebca	ok	
-wikipedia	Metric space	118	inline	8de0b3c47f112c59	ok	
-wikipedia	Metric space	119	inline	5feceb66ffc86f38	ok	
-wikipedia	Metric space	120	inline	8de0b3c47f112c59	ok	
-wikipedia	Metric space	121	inline	f60bb7c7f35362e7	ok	
-wikipedia	Metric space	122	inline	2d711642b726b044	ok	
-wikipedia	Metric space	123	inline	a1fce4363854ff88	ok	
-wikipedia	Metric space	124	inline	a8c486b3e9045e36	ok	
-wikipedia	Metric space	125	inline	8b25a6aedf53e90b	ok	
-wikipedia	Metric space	126	inline	ee87839145c587f4	ok	
-wikipedia	Metric space	127	inline	f19c7f711966e8ca	ok	
-wikipedia	Metric space	128	display	0f8dc4ff910a2274	ok	
-wikipedia	Metric space	129	display	9a7b8c3872fc455f	ok	
-wikipedia	Metric space	130	inline	7e70fb8c24a83021	ok	
-wikipedia	Metric space	131	inline	616522c60d7b122c	ok	
-wikipedia	Metric space	132	inline	0e9a2d08851c0ab6	ok	
-wikipedia	Metric space	133	inline	225893dd7e0e2c46	ok	
-wikipedia	Metric space	134	inline	cfc1003dd0849cc6	ok	
-wikipedia	Metric space	135	display	02ccfd9afd0f8f7c	ok	
-wikipedia	Metric space	136	inline	254bcaf5deb168ad	ok	
-wikipedia	Metric space	137	inline	6b36f0ed96d67ac2	ok	
-wikipedia	Metric space	138	inline	f272a69633ed0a65	ok	
-wikipedia	Metric space	139	inline	190845cc7d13d45f	ok	
-wikipedia	Metric space	140	inline	d7cc519a449cadd9	ok	
-wikipedia	Metric space	141	inline	8ba04e1a23a2ee40	ok	
-wikipedia	Metric space	142	inline	10d5b83337f3cc7c	ok	
-wikipedia	Metric space	143	inline	45759d4012da1a5d	ok	
-wikipedia	Metric space	144	inline	45759d4012da1a5d	ok	
-wikipedia	Metric space	145	inline	1f7ffce900c11373	ok	
-wikipedia	Metric space	146	inline	1f6236ac72141042	ok	
-wikipedia	Metric space	147	inline	8da144cb67f80cf7	ok	
-wikipedia	Metric space	148	inline	78ee9e72a149c3a3	ok	
-wikipedia	Metric space	149	inline	7aa581ac31c8464c	ok	
-wikipedia	Metric space	150	inline	399939f8583165a0	unknown-command	\N
-wikipedia	Metric space	151	inline	7fc4a8b2b20fcea1	ok	
-wikipedia	Metric space	152	inline	dddca921a336cfcb	unknown-command	\N
-wikipedia	Metric space	153	inline	fa9df10fe11f13e6	ok	
-wikipedia	Metric space	154	inline	2cfc2d2e32a2582a	ok	
-wikipedia	Metric space	155	inline	2649479afaaf5f7a	ok	
-wikipedia	Metric space	156	inline	4b68ab3847feda7d	ok	
-wikipedia	Metric space	157	inline	869dc81a5332ad5a	unknown-command	\R
-wikipedia	Metric space	158	inline	5473741a1cf995e2	ok	
-wikipedia	Metric space	159	inline	2d711642b726b044	ok	
-wikipedia	Metric space	160	inline	4dc4234306fd89ba	ok	
-wikipedia	Metric space	161	inline	5473741a1cf995e2	ok	
-wikipedia	Metric space	162	inline	89f1601fb3782b68	ok	
-wikipedia	Metric space	163	inline	904d007b3d7dea40	ok	
-wikipedia	Metric space	164	inline	4dc4234306fd89ba	ok	
-wikipedia	Metric space	165	inline	bd2b95b2aab80731	ok	
-wikipedia	Metric space	166	inline	9a1fd360c2ce3601	ok	
-wikipedia	Metric space	167	display	4e90951bae788c71	ok	
-wikipedia	Metric space	168	inline	fb921a1138d81f06	ok	
-wikipedia	Metric space	169	inline	a698ad85fbcd5b59	ok	
-wikipedia	Metric space	170	inline	a18b3a6d96922da9	ok	
-wikipedia	Metric space	171	inline	12f1af0c2366c302	ok	
-wikipedia	Metric space	172	inline	89f1601fb3782b68	ok	
-wikipedia	Metric space	173	inline	9eb42a2e90d85b37	ok	
-wikipedia	Metric space	174	inline	5473741a1cf995e2	ok	
-wikipedia	Metric space	175	inline	2d711642b726b044	ok	
-wikipedia	Metric space	176	inline	c6a0d43332337cd4	ok	
-wikipedia	Metric space	177	inline	2d711642b726b044	ok	
-wikipedia	Metric space	178	inline	4b68ab3847feda7d	ok	
-wikipedia	Metric space	179	inline	869dc81a5332ad5a	unknown-command	\R
+wikipedia	Metric space	51	inline	5ff22c14d7dedc7f	ok	
+wikipedia	Metric space	52	display	51e483028fd160e7	ok	
+wikipedia	Metric space	53	inline	422319f0746b72b9	ok	
+wikipedia	Metric space	54	display	f155f2b13d04fc3c	ok	
+wikipedia	Metric space	55	inline	d354a21395b26586	ok	
+wikipedia	Metric space	56	inline	d354a21395b26586	ok	
+wikipedia	Metric space	57	display	95a1d4730001b188	ok	
+wikipedia	Metric space	58	inline	cd6a51568c71e4ad	unknown-command	\R
+wikipedia	Metric space	59	inline	ddecadd3df3a219e	unknown-command	\Z
+wikipedia	Metric space	60	inline	422319f0746b72b9	ok	
+wikipedia	Metric space	61	display	a10363d90b35a78e	ok	
+wikipedia	Metric space	62	inline	e945b5ddcecdc573	ok	
+wikipedia	Metric space	63	inline	ef1d433f1d6e3a4e	ok	
+wikipedia	Metric space	64	inline	d3f5d0936f265e5a	ok	
+wikipedia	Metric space	65	inline	3ba3d286ca081e12	ok	
+wikipedia	Metric space	66	inline	e295b3873ebf6b90	ok	
+wikipedia	Metric space	67	inline	866007381d5c48a8	ok	
+wikipedia	Metric space	68	inline	729ca5dae856a3ff	ok	
+wikipedia	Metric space	69	inline	774a3062612df498	ok	
+wikipedia	Metric space	70	display	36cc4f0ccde41260	ok	
+wikipedia	Metric space	71	inline	f9db0457cf82e837	ok	
+wikipedia	Metric space	72	inline	2d978ff5f49b7756	ok	
+wikipedia	Metric space	73	inline	81e5955aa6be62fd	ok	
+wikipedia	Metric space	74	inline	742cf75b2f373a2f	ok	
+wikipedia	Metric space	75	inline	cd6a51568c71e4ad	unknown-command	\R
+wikipedia	Metric space	76	inline	60e110d1462be7d4	ok	
+wikipedia	Metric space	77	display	78c1732668d4e8f6	ok	
+wikipedia	Metric space	78	inline	a78039de019675fa	unknown-command	\R
+wikipedia	Metric space	79	inline	a7c5f7c2433d9248	unknown-command	\R
+wikipedia	Metric space	80	inline	a7c5f7c2433d9248	unknown-command	\R
+wikipedia	Metric space	81	inline	a78039de019675fa	unknown-command	\R
+wikipedia	Metric space	82	inline	cd6a51568c71e4ad	unknown-command	\R
+wikipedia	Metric space	83	inline	dd39697ec0230014	ok	
+wikipedia	Metric space	84	display	63a0c1641a7dee6c	ok	
+wikipedia	Metric space	85	inline	12e365b1aab42166	unknown-command	\R
+wikipedia	Metric space	86	inline	7d3ed143a7df041b	ok	
+wikipedia	Metric space	87	inline	1b16b1df538ba12d	ok	
+wikipedia	Metric space	88	inline	2dfe4a1c96e47f8c	ok	
+wikipedia	Metric space	89	inline	7d3ed143a7df041b	ok	
+wikipedia	Metric space	90	inline	5473f019bacb2852	ok	
+wikipedia	Metric space	91	inline	08f271887ce94707	ok	
+wikipedia	Metric space	92	display	9e186eef53f7e903	ok	
+wikipedia	Metric space	93	inline	12e365b1aab42166	unknown-command	\R
+wikipedia	Metric space	94	inline	080e9956111cab9b	ok	
+wikipedia	Metric space	95	display	799a53585233d361	ok	
+wikipedia	Metric space	96	inline	963edaf73f8745fd	ok	
+wikipedia	Metric space	97	display	641585614d9ea69c	ok	
+wikipedia	Metric space	98	inline	9a47d50d9088999e	unknown-command	\R
+wikipedia	Metric space	99	inline	96a7b72ca63ff0eb	ok	
+wikipedia	Metric space	100	display	11cc29b826c39dbe	ok	
+wikipedia	Metric space	101	inline	77c74f41235b09af	ok	
+wikipedia	Metric space	102	inline	16a2b98e96601d36	ok	
+wikipedia	Metric space	103	inline	8dd7498334333367	ok	
+wikipedia	Metric space	104	inline	cc980826506b4cac	ok	
+wikipedia	Metric space	105	inline	d2e9d47f04d81800	ok	
+wikipedia	Metric space	106	inline	d2e9d47f04d81800	ok	
+wikipedia	Metric space	107	inline	a1c7c1527a55c0d7	ok	
+wikipedia	Metric space	108	inline	2d711642b726b044	ok	
+wikipedia	Metric space	109	inline	a1fce4363854ff88	ok	
+wikipedia	Metric space	110	inline	a8c486b3e9045e36	ok	
+wikipedia	Metric space	111	inline	333c8bcd9901be93	ok	
+wikipedia	Metric space	112	inline	252f10c83610ebca	ok	
+wikipedia	Metric space	113	inline	8de0b3c47f112c59	ok	
+wikipedia	Metric space	114	inline	5feceb66ffc86f38	ok	
+wikipedia	Metric space	115	inline	8de0b3c47f112c59	ok	
+wikipedia	Metric space	116	inline	f60bb7c7f35362e7	ok	
+wikipedia	Metric space	117	inline	2d711642b726b044	ok	
+wikipedia	Metric space	118	inline	a1fce4363854ff88	ok	
+wikipedia	Metric space	119	inline	a8c486b3e9045e36	ok	
+wikipedia	Metric space	120	inline	8b25a6aedf53e90b	ok	
+wikipedia	Metric space	121	inline	ee87839145c587f4	ok	
+wikipedia	Metric space	122	inline	f19c7f711966e8ca	ok	
+wikipedia	Metric space	123	display	0f8dc4ff910a2274	ok	
+wikipedia	Metric space	124	display	9a7b8c3872fc455f	ok	
+wikipedia	Metric space	125	inline	7e70fb8c24a83021	ok	
+wikipedia	Metric space	126	inline	616522c60d7b122c	ok	
+wikipedia	Metric space	127	inline	0e9a2d08851c0ab6	ok	
+wikipedia	Metric space	128	inline	225893dd7e0e2c46	ok	
+wikipedia	Metric space	129	inline	cfc1003dd0849cc6	ok	
+wikipedia	Metric space	130	display	02ccfd9afd0f8f7c	ok	
+wikipedia	Metric space	131	inline	254bcaf5deb168ad	ok	
+wikipedia	Metric space	132	inline	6b36f0ed96d67ac2	ok	
+wikipedia	Metric space	133	inline	f272a69633ed0a65	ok	
+wikipedia	Metric space	134	inline	190845cc7d13d45f	ok	
+wikipedia	Metric space	135	inline	d7cc519a449cadd9	ok	
+wikipedia	Metric space	136	inline	8ba04e1a23a2ee40	ok	
+wikipedia	Metric space	137	inline	10d5b83337f3cc7c	ok	
+wikipedia	Metric space	138	inline	45759d4012da1a5d	ok	
+wikipedia	Metric space	139	inline	45759d4012da1a5d	ok	
+wikipedia	Metric space	140	inline	1f7ffce900c11373	ok	
+wikipedia	Metric space	141	inline	1f6236ac72141042	ok	
+wikipedia	Metric space	142	inline	8da144cb67f80cf7	ok	
+wikipedia	Metric space	143	inline	78ee9e72a149c3a3	ok	
+wikipedia	Metric space	144	inline	7aa581ac31c8464c	ok	
+wikipedia	Metric space	145	inline	399939f8583165a0	unknown-command	\N
+wikipedia	Metric space	146	inline	7fc4a8b2b20fcea1	ok	
+wikipedia	Metric space	147	inline	dddca921a336cfcb	unknown-command	\N
+wikipedia	Metric space	148	inline	fa9df10fe11f13e6	ok	
+wikipedia	Metric space	149	inline	2cfc2d2e32a2582a	ok	
+wikipedia	Metric space	150	inline	2649479afaaf5f7a	ok	
+wikipedia	Metric space	151	inline	4b68ab3847feda7d	ok	
+wikipedia	Metric space	152	inline	869dc81a5332ad5a	unknown-command	\R
+wikipedia	Metric space	153	inline	5473741a1cf995e2	ok	
+wikipedia	Metric space	154	inline	2d711642b726b044	ok	
+wikipedia	Metric space	155	inline	4dc4234306fd89ba	ok	
+wikipedia	Metric space	156	inline	5473741a1cf995e2	ok	
+wikipedia	Metric space	157	inline	89f1601fb3782b68	ok	
+wikipedia	Metric space	158	inline	904d007b3d7dea40	ok	
+wikipedia	Metric space	159	inline	4dc4234306fd89ba	ok	
+wikipedia	Metric space	160	inline	bd2b95b2aab80731	ok	
+wikipedia	Metric space	161	inline	9a1fd360c2ce3601	ok	
+wikipedia	Metric space	162	display	4e90951bae788c71	ok	
+wikipedia	Metric space	163	inline	fb921a1138d81f06	ok	
+wikipedia	Metric space	164	inline	a698ad85fbcd5b59	ok	
+wikipedia	Metric space	165	inline	a18b3a6d96922da9	ok	
+wikipedia	Metric space	166	inline	12f1af0c2366c302	ok	
+wikipedia	Metric space	167	inline	89f1601fb3782b68	ok	
+wikipedia	Metric space	168	inline	9eb42a2e90d85b37	ok	
+wikipedia	Metric space	169	inline	5473741a1cf995e2	ok	
+wikipedia	Metric space	170	inline	2d711642b726b044	ok	
+wikipedia	Metric space	171	inline	c6a0d43332337cd4	ok	
+wikipedia	Metric space	172	inline	2d711642b726b044	ok	
+wikipedia	Metric space	173	inline	4b68ab3847feda7d	ok	
+wikipedia	Metric space	174	inline	869dc81a5332ad5a	unknown-command	\R
+wikipedia	Metric space	175	inline	a18b3a6d96922da9	ok	
+wikipedia	Metric space	176	inline	644cde629eb7face	ok	
+wikipedia	Metric space	177	inline	89f1601fb3782b68	ok	
+wikipedia	Metric space	178	inline	1834a21c5913807e	ok	
+wikipedia	Metric space	179	inline	6aa0cbba8086dce9	ok	
 wikipedia	Metric space	180	inline	a18b3a6d96922da9	ok	
-wikipedia	Metric space	181	inline	644cde629eb7face	ok	
-wikipedia	Metric space	182	inline	89f1601fb3782b68	ok	
-wikipedia	Metric space	183	inline	1834a21c5913807e	ok	
-wikipedia	Metric space	184	inline	6aa0cbba8086dce9	ok	
-wikipedia	Metric space	185	inline	a18b3a6d96922da9	ok	
-wikipedia	Metric space	186	inline	5473741a1cf995e2	ok	
+wikipedia	Metric space	181	inline	5473741a1cf995e2	ok	
+wikipedia	Metric space	182	inline	454349e422f05297	ok	
+wikipedia	Metric space	183	inline	454349e422f05297	ok	
+wikipedia	Metric space	184	inline	148de9c5a7a44d19	ok	
+wikipedia	Metric space	185	display	dd62272d1521dcaf	ok	
+wikipedia	Metric space	186	inline	148de9c5a7a44d19	ok	
 wikipedia	Metric space	187	inline	454349e422f05297	ok	
-wikipedia	Metric space	188	inline	454349e422f05297	ok	
-wikipedia	Metric space	189	inline	148de9c5a7a44d19	ok	
-wikipedia	Metric space	190	display	dd62272d1521dcaf	ok	
-wikipedia	Metric space	191	inline	148de9c5a7a44d19	ok	
-wikipedia	Metric space	192	inline	454349e422f05297	ok	
-wikipedia	Metric space	193	inline	148de9c5a7a44d19	ok	
-wikipedia	Metric space	194	inline	454349e422f05297	ok	
-wikipedia	Metric space	195	inline	559aead08264d579	ok	
-wikipedia	Metric space	196	inline	df7e70e5021544f4	ok	
-wikipedia	Metric space	197	display	7549f2687b9acfe7	ok	
-wikipedia	Metric space	198	inline	d192375885ec7d50	ok	
-wikipedia	Metric space	199	display	47b0fecb2d56b10c	ok	
-wikipedia	Metric space	200	inline	454349e422f05297	ok	
-wikipedia	Metric space	201	inline	f17536a812b81460	ok	
-wikipedia	Metric space	202	inline	3b876110998cff24	ok	
-wikipedia	Metric space	203	inline	54610b7c6b655871	ok	
-wikipedia	Metric space	204	inline	e11b4200e019c852	ok	
-wikipedia	Metric space	205	inline	919f52120091984e	ok	
-wikipedia	Metric space	206	inline	5e56825312444df0	ok	
-wikipedia	Metric space	207	inline	055d5ee422435b80	ok	
-wikipedia	Metric space	208	inline	2bdc163a481aa829	ok	
-wikipedia	Metric space	209	inline	fc33b4e3162aeb75	ok	
+wikipedia	Metric space	188	inline	148de9c5a7a44d19	ok	
+wikipedia	Metric space	189	inline	454349e422f05297	ok	
+wikipedia	Metric space	190	inline	559aead08264d579	ok	
+wikipedia	Metric space	191	inline	df7e70e5021544f4	ok	
+wikipedia	Metric space	192	display	7549f2687b9acfe7	ok	
+wikipedia	Metric space	193	inline	d192375885ec7d50	ok	
+wikipedia	Metric space	194	display	47b0fecb2d56b10c	ok	
+wikipedia	Metric space	195	inline	454349e422f05297	ok	
+wikipedia	Metric space	196	inline	f17536a812b81460	ok	
+wikipedia	Metric space	197	inline	3b876110998cff24	ok	
+wikipedia	Metric space	198	inline	54610b7c6b655871	ok	
+wikipedia	Metric space	199	inline	e11b4200e019c852	ok	
+wikipedia	Metric space	200	inline	919f52120091984e	ok	
+wikipedia	Metric space	201	inline	5e56825312444df0	ok	
+wikipedia	Metric space	202	inline	055d5ee422435b80	ok	
+wikipedia	Metric space	203	inline	2bdc163a481aa829	ok	
+wikipedia	Metric space	204	inline	fc33b4e3162aeb75	ok	
+wikipedia	Metric space	205	inline	055d5ee422435b80	ok	
+wikipedia	Metric space	206	inline	8069fbccdd015d64	ok	
+wikipedia	Metric space	207	inline	c83bc97623e72962	ok	
+wikipedia	Metric space	208	inline	055d5ee422435b80	ok	
+wikipedia	Metric space	209	inline	5473741a1cf995e2	ok	
 wikipedia	Metric space	210	inline	055d5ee422435b80	ok	
-wikipedia	Metric space	211	inline	8069fbccdd015d64	ok	
-wikipedia	Metric space	212	inline	c83bc97623e72962	ok	
-wikipedia	Metric space	213	inline	055d5ee422435b80	ok	
-wikipedia	Metric space	214	inline	5473741a1cf995e2	ok	
-wikipedia	Metric space	215	inline	055d5ee422435b80	ok	
-wikipedia	Metric space	216	inline	79ba82793136756b	ok	
-wikipedia	Metric space	217	inline	5cff2712fae66094	ok	
-wikipedia	Metric space	218	inline	7494943e9470f2b6	ok	
-wikipedia	Metric space	219	inline	06a752969e37619f	ok	
-wikipedia	Metric space	220	inline	111d12543d24edf7	ok	
-wikipedia	Metric space	221	inline	4b68ab3847feda7d	ok	
-wikipedia	Metric space	222	inline	d1d457a0f2e21344	ok	
-wikipedia	Metric space	223	inline	dc67177214d8d191	ok	
-wikipedia	Metric space	224	display	09bdac7191543ca9	ok	
-wikipedia	Metric space	225	inline	18ac3e7343f01689	ok	
-wikipedia	Metric space	226	inline	333e0a1e27815d0c	ok	
-wikipedia	Metric space	227	inline	f6adf1e0fe3d425a	ok	
-wikipedia	Metric space	228	display	6291715dc9feb66b	ok	
-wikipedia	Metric space	229	inline	865fc3a402bf1234	ok	
-wikipedia	Metric space	230	inline	18ac3e7343f01689	ok	
-wikipedia	Metric space	231	inline	4b68ab3847feda7d	ok	
-wikipedia	Metric space	232	inline	dc67177214d8d191	ok	
-wikipedia	Metric space	233	display	7df2e580a9d6e7b5	ok	
-wikipedia	Metric space	234	inline	cbf702aab87daf8e	ok	
-wikipedia	Metric space	235	inline	c7f1f3dffe04f085	unknown-command	\R
-wikipedia	Metric space	236	inline	b53f9683364fb5fd	unknown-command	\R
-wikipedia	Metric space	237	inline	0cf0a02ff68fc32c	unknown-command	\R
-wikipedia	Metric space	238	inline	cf10aefedad7a1c9	unknown-command	\R
-wikipedia	Metric space	239	inline	b53f9683364fb5fd	unknown-command	\R
-wikipedia	Metric space	240	inline	e210b2e6fba48067	ok	
-wikipedia	Metric space	241	inline	be1898b8ba3001f6	unknown-command	\R
-wikipedia	Metric space	242	inline	172f445b61a0aa5f	ok	
-wikipedia	Metric space	243	inline	18ac3e7343f01689	ok	
-wikipedia	Metric space	244	inline	b53f9683364fb5fd	unknown-command	\R
-wikipedia	Metric space	245	inline	18ac3e7343f01689	ok	
-wikipedia	Metric space	246	inline	7e121bdaf9200216	unknown-command	\bull
-wikipedia	Metric space	247	inline	87f43f3944696efa	ok	
-wikipedia	Metric space	248	inline	18ac3e7343f01689	ok	
-wikipedia	Metric space	249	inline	b53f9683364fb5fd	unknown-command	\R
-wikipedia	Metric space	250	inline	18ac3e7343f01689	ok	
-wikipedia	Metric space	251	inline	c7f1f3dffe04f085	unknown-command	\R
-wikipedia	Metric space	252	inline	c4568f4af7a2c484	ok	
-wikipedia	Metric space	253	inline	9882ce97849bcd6f	ok	
-wikipedia	Metric space	254	inline	c7f1f3dffe04f085	unknown-command	\R
-wikipedia	Metric space	255	inline	866007381d5c48a8	ok	
-wikipedia	Metric space	256	inline	729ca5dae856a3ff	ok	
-wikipedia	Metric space	257	display	60500a3b2064d517	ok	
-wikipedia	Metric space	258	inline	18ac3e7343f01689	ok	
-wikipedia	Metric space	259	inline	28c72e2988647a82	ok	
-wikipedia	Metric space	260	inline	21c013994ce4f617	ok	
-wikipedia	Metric space	261	inline	87486c27137a6d8f	ok	
+wikipedia	Metric space	211	inline	79ba82793136756b	ok	
+wikipedia	Metric space	212	inline	5cff2712fae66094	ok	
+wikipedia	Metric space	213	inline	7494943e9470f2b6	ok	
+wikipedia	Metric space	214	inline	06a752969e37619f	ok	
+wikipedia	Metric space	215	inline	111d12543d24edf7	ok	
+wikipedia	Metric space	216	inline	4b68ab3847feda7d	ok	
+wikipedia	Metric space	217	inline	d1d457a0f2e21344	ok	
 wikipedia	Mode (statistics)	1	display	ace1f92900c64387	ok	
 wikipedia	Mode (statistics)	2	display	7421951b77fcbec4	ok	
 wikipedia	Mode (statistics)	3	display	ab0eb26388773aec	ok	
@@ -22184,7 +22088,7 @@ wikipedia	Prime number theorem	7	inline	fdd71f5d484c42ac	ok
 wikipedia	Prime number theorem	8	display	6b02e58b0d138154	ok	
 wikipedia	Prime number theorem	9	inline	fb7786a479a074eb	ok	
 wikipedia	Prime number theorem	10	display	c8d154c16e2440fa	ok	
-wikipedia	Prime number theorem	11	inline	5878b3e93049fcf5	ok	
+wikipedia	Prime number theorem	11	display	1580f8e9ce60a91c	ok	
 wikipedia	Prime number theorem	12	display	19440e1b84aeaecd	ok	
 wikipedia	Prime number theorem	13	display	7e64ff3037abd0e1	ok	
 wikipedia	Prime number theorem	14	display	305e9dfd8a80179e	ok	
@@ -22784,7 +22688,7 @@ wikipedia	Propositional logic	74	inline	9b0e560480343a34	ok
 wikipedia	Propositional logic	75	display	da7aa6b287f0f408	ok	
 wikipedia	Propositional logic	76	inline	10ce0200b450ea95	ok	
 wikipedia	Propositional logic	77	inline	10ce0200b450ea95	ok	
-wikipedia	Propositional logic	78	inline	a1882039c4622aea	unknown-command	\Diamond
+wikipedia	Propositional logic	78	inline	a1882039c4622aea	ok	
 wikipedia	Propositional logic	79	inline	985b4ee40a8bb177	ok	
 wikipedia	Propositional logic	80	inline	ff66021ec1d8e804	ok	
 wikipedia	Propositional logic	81	inline	9b0e560480343a34	ok	
@@ -23585,47 +23489,44 @@ wikipedia	Rational number	3	inline	6a67a0cfe573a481	ok
 wikipedia	Rational number	4	display	ee74176c631df9e4	ok	
 wikipedia	Rational number	5	inline	d99e76cb3ff6c737	ok	
 wikipedia	Rational number	6	inline	e6e34eb705b0bf07	ok	
-wikipedia	Rational number	7	display	b42dc5a1927acf30	ok	
-wikipedia	Rational number	8	display	a68ed6452c790a01	ok	
-wikipedia	Rational number	9	display	fef26005d9a6b17e	ok	
-wikipedia	Rational number	10	display	99c740561d202e98	ok	
-wikipedia	Rational number	11	inline	fa1cbede40a19d45	ok	
-wikipedia	Rational number	12	display	3f4833f71dd46053	ok	
-wikipedia	Rational number	13	display	b80ff571fd5d901f	ok	
-wikipedia	Rational number	14	display	aefc5eeb72c05802	ok	
-wikipedia	Rational number	15	display	233b764d17780f32	ok	
-wikipedia	Rational number	16	display	e871bdb78f8f9b83	ok	
-wikipedia	Rational number	17	display	7cd8ce45416ade19	ok	
-wikipedia	Rational number	18	display	000e77767390b64f	ok	
-wikipedia	Rational number	19	display	4ee9f95819823212	ok	
-wikipedia	Rational number	20	display	8a426cc71d707a35	ok	
-wikipedia	Rational number	21	display	568709898b3b92a4	ok	
-wikipedia	Rational number	22	display	2d53ba00137a1a46	ok	
-wikipedia	Rational number	23	inline	7a6f391c95cb9736	ok	
-wikipedia	Rational number	24	inline	50e79905382205ae	ok	
-wikipedia	Rational number	25	inline	6f047cccbaf596e3	ok	
-wikipedia	Rational number	26	inline	d6e6897c52b557ba	ok	
-wikipedia	Rational number	27	inline	c2213ff3560d1bbf	ok	
-wikipedia	Rational number	28	inline	1660964cd005e593	ok	
-wikipedia	Rational number	29	inline	43dfb46fbdfa02ef	ok	
-wikipedia	Rational number	30	display	91301ec9e119f372	ok	
-wikipedia	Rational number	31	display	f68351cae392ad2f	ok	
-wikipedia	Rational number	32	display	059cc7b7fe698ac2	ok	
-wikipedia	Rational number	33	display	449a8853729a5c51	ok	
-wikipedia	Rational number	34	display	2608d258f4c9f4c9	ok	
-wikipedia	Rational number	35	display	449a8853729a5c51	ok	
-wikipedia	Rational number	36	display	f0063bc0432d74d6	ok	
-wikipedia	Rational number	37	display	264a1fc02ce201f9	ok	
-wikipedia	Rational number	38	display	fd81eedac8c3c8cd	ok	
-wikipedia	Rational number	39	display	99c740561d202e98	ok	
-wikipedia	Rational number	40	inline	82eb852e86de9ba7	ok	
-wikipedia	Rational number	41	display	5c20d1c83d0dd527	ok	
-wikipedia	Rational number	42	inline	d716f52a6522bdd4	ok	
-wikipedia	Rational number	43	inline	2d27cd62be32a893	ok	
-wikipedia	Rational number	44	inline	085d176a206c6694	ok	
-wikipedia	Rational number	45	inline	f66fcb911c3c5ddc	ok	
-wikipedia	Rational number	46	display	c804743374774294	ok	
-wikipedia	Rational number	47	display	9e5815d412709104	ok	
+wikipedia	Rational number	7	display	99c740561d202e98	ok	
+wikipedia	Rational number	8	inline	fa1cbede40a19d45	ok	
+wikipedia	Rational number	9	display	3f4833f71dd46053	ok	
+wikipedia	Rational number	10	display	b80ff571fd5d901f	ok	
+wikipedia	Rational number	11	display	aefc5eeb72c05802	ok	
+wikipedia	Rational number	12	display	233b764d17780f32	ok	
+wikipedia	Rational number	13	display	e871bdb78f8f9b83	ok	
+wikipedia	Rational number	14	display	7cd8ce45416ade19	ok	
+wikipedia	Rational number	15	display	000e77767390b64f	ok	
+wikipedia	Rational number	16	display	4ee9f95819823212	ok	
+wikipedia	Rational number	17	display	8a426cc71d707a35	ok	
+wikipedia	Rational number	18	display	568709898b3b92a4	ok	
+wikipedia	Rational number	19	display	2d53ba00137a1a46	ok	
+wikipedia	Rational number	20	inline	7a6f391c95cb9736	ok	
+wikipedia	Rational number	21	inline	50e79905382205ae	ok	
+wikipedia	Rational number	22	inline	6f047cccbaf596e3	ok	
+wikipedia	Rational number	23	inline	d6e6897c52b557ba	ok	
+wikipedia	Rational number	24	inline	c2213ff3560d1bbf	ok	
+wikipedia	Rational number	25	inline	1660964cd005e593	ok	
+wikipedia	Rational number	26	inline	43dfb46fbdfa02ef	ok	
+wikipedia	Rational number	27	display	91301ec9e119f372	ok	
+wikipedia	Rational number	28	display	f68351cae392ad2f	ok	
+wikipedia	Rational number	29	display	059cc7b7fe698ac2	ok	
+wikipedia	Rational number	30	display	449a8853729a5c51	ok	
+wikipedia	Rational number	31	display	2608d258f4c9f4c9	ok	
+wikipedia	Rational number	32	display	449a8853729a5c51	ok	
+wikipedia	Rational number	33	display	f0063bc0432d74d6	ok	
+wikipedia	Rational number	34	display	264a1fc02ce201f9	ok	
+wikipedia	Rational number	35	display	fd81eedac8c3c8cd	ok	
+wikipedia	Rational number	36	display	99c740561d202e98	ok	
+wikipedia	Rational number	37	inline	82eb852e86de9ba7	ok	
+wikipedia	Rational number	38	display	5c20d1c83d0dd527	ok	
+wikipedia	Rational number	39	inline	d716f52a6522bdd4	ok	
+wikipedia	Rational number	40	inline	2d27cd62be32a893	ok	
+wikipedia	Rational number	41	inline	085d176a206c6694	ok	
+wikipedia	Rational number	42	inline	f66fcb911c3c5ddc	ok	
+wikipedia	Rational number	43	display	c804743374774294	ok	
+wikipedia	Rational number	44	display	9e5815d412709104	ok	
 wikipedia	Real analysis	1	inline	910283aa2d60846a	ok	
 wikipedia	Real analysis	2	inline	9d0fbf856fe55b03	ok	
 wikipedia	Real analysis	3	inline	e632b7095b0bf32c	ok	
@@ -23795,66 +23696,65 @@ wikipedia	Real number	156	inline	7e70fb8c24a83021	ok
 wikipedia	Real number	157	inline	7e70fb8c24a83021	ok	
 wikipedia	Real number	158	inline	7e70fb8c24a83021	ok	
 wikipedia	Real number	159	inline	7e70fb8c24a83021	ok	
-wikipedia	Real number	160	inline	7e70fb8c24a83021	ok	
-wikipedia	Real number	161	inline	e8f19fc28423d827	ok	
-wikipedia	Real number	162	inline	7e70fb8c24a83021	ok	
-wikipedia	Real number	163	inline	e8f19fc28423d827	ok	
+wikipedia	Real number	160	inline	e8f19fc28423d827	ok	
+wikipedia	Real number	161	inline	7e70fb8c24a83021	ok	
+wikipedia	Real number	162	inline	e8f19fc28423d827	ok	
+wikipedia	Real number	163	inline	7e70fb8c24a83021	ok	
 wikipedia	Real number	164	inline	7e70fb8c24a83021	ok	
-wikipedia	Real number	165	inline	7e70fb8c24a83021	ok	
-wikipedia	Real number	166	inline	7a03384e6e8b8519	ok	
-wikipedia	Real number	167	inline	a43c9fec5d966e18	ok	
-wikipedia	Real number	168	inline	eec3f245458e54aa	ok	
-wikipedia	Real number	169	inline	c82966997ae32823	ok	
-wikipedia	Real number	170	inline	34a15a096a452947	ok	
-wikipedia	Real number	171	inline	b4226b63ff52fe8c	ok	
+wikipedia	Real number	165	inline	7a03384e6e8b8519	ok	
+wikipedia	Real number	166	inline	a43c9fec5d966e18	ok	
+wikipedia	Real number	167	inline	eec3f245458e54aa	ok	
+wikipedia	Real number	168	inline	c82966997ae32823	ok	
+wikipedia	Real number	169	inline	34a15a096a452947	ok	
+wikipedia	Real number	170	inline	b4226b63ff52fe8c	ok	
+wikipedia	Real number	171	inline	7e70fb8c24a83021	ok	
 wikipedia	Real number	172	inline	7e70fb8c24a83021	ok	
 wikipedia	Real number	173	inline	7e70fb8c24a83021	ok	
-wikipedia	Real number	174	inline	7e70fb8c24a83021	ok	
-wikipedia	Real number	175	inline	d38f53421f824a97	ok	
-wikipedia	Real number	176	inline	2d711642b726b044	ok	
-wikipedia	Real number	177	inline	a1fce4363854ff88	ok	
-wikipedia	Real number	178	inline	594e519ae499312b	ok	
-wikipedia	Real number	179	inline	22a8f59b46b3dd3d	ok	
-wikipedia	Real number	180	inline	ee6e36a231615677	ok	
-wikipedia	Real number	181	inline	1c70270bf4e8a87a	ok	
-wikipedia	Real number	182	inline	c2aaf3abf1389e9d	ok	
-wikipedia	Real number	183	inline	779b7a406970b862	ok	
-wikipedia	Real number	184	inline	8de0b3c47f112c59	ok	
+wikipedia	Real number	174	inline	d38f53421f824a97	ok	
+wikipedia	Real number	175	inline	2d711642b726b044	ok	
+wikipedia	Real number	176	inline	a1fce4363854ff88	ok	
+wikipedia	Real number	177	inline	594e519ae499312b	ok	
+wikipedia	Real number	178	inline	22a8f59b46b3dd3d	ok	
+wikipedia	Real number	179	inline	ee6e36a231615677	ok	
+wikipedia	Real number	180	inline	1c70270bf4e8a87a	ok	
+wikipedia	Real number	181	inline	c2aaf3abf1389e9d	ok	
+wikipedia	Real number	182	inline	779b7a406970b862	ok	
+wikipedia	Real number	183	inline	8de0b3c47f112c59	ok	
+wikipedia	Real number	184	inline	7e70fb8c24a83021	ok	
 wikipedia	Real number	185	inline	7e70fb8c24a83021	ok	
 wikipedia	Real number	186	inline	7e70fb8c24a83021	ok	
-wikipedia	Real number	187	inline	7e70fb8c24a83021	ok	
-wikipedia	Real number	188	inline	1326af63e137ff18	ok	
-wikipedia	Real number	189	inline	a546f4efcaafb7d8	ok	
-wikipedia	Real number	190	inline	8ce86a6ae65d3692	ok	
-wikipedia	Real number	191	inline	a5b94796d549d06b	ok	
-wikipedia	Real number	192	inline	1b16b1df538ba12d	ok	
-wikipedia	Real number	193	inline	bfebe987cefd1c4b	ok	
-wikipedia	Real number	194	inline	15d773818548a6dd	ok	
-wikipedia	Real number	195	inline	8ce86a6ae65d3692	ok	
-wikipedia	Real number	196	inline	29da09812c3bf2a9	ok	
-wikipedia	Real number	197	inline	1257dc7f91623eca	ok	
-wikipedia	Real number	198	inline	29da09812c3bf2a9	ok	
-wikipedia	Real number	199	inline	facc11602dc4e060	ok	
-wikipedia	Real number	200	inline	7e70fb8c24a83021	ok	
-wikipedia	Real number	201	inline	da407436acdca71d	ok	
-wikipedia	Real number	202	inline	8cafa9e3d0a185fe	ok	
-wikipedia	Real number	203	inline	2daa13563b1bf200	ok	
-wikipedia	Real number	204	inline	f97da928c0ee3e6b	ok	
-wikipedia	Real number	205	inline	4f7ffbc9adb01d47	ok	
-wikipedia	Real number	206	inline	7e70fb8c24a83021	ok	
-wikipedia	Real number	207	inline	fe6cf969c2d1bab9	ok	
-wikipedia	Real number	208	inline	565de3da6de71262	ok	
-wikipedia	Real number	209	inline	52ed8339dc775a62	ok	
-wikipedia	Real number	210	inline	5492603ab24fe834	ok	
-wikipedia	Real number	211	inline	133db9657c905cc5	ok	
-wikipedia	Real number	212	inline	1a9a81dfbe9cb88f	ok	
-wikipedia	Real number	213	inline	9e52ce55939d138c	ok	
-wikipedia	Real number	214	inline	b53f9683364fb5fd	unknown-command	\R
-wikipedia	Real number	215	inline	3aea6c89c7e4024f	ok	
-wikipedia	Real number	216	inline	ae23403b34dbe1b4	ok	
-wikipedia	Real number	217	inline	d054bb4ecccadb58	ok	
+wikipedia	Real number	187	inline	1326af63e137ff18	ok	
+wikipedia	Real number	188	inline	a546f4efcaafb7d8	ok	
+wikipedia	Real number	189	inline	8ce86a6ae65d3692	ok	
+wikipedia	Real number	190	inline	a5b94796d549d06b	ok	
+wikipedia	Real number	191	inline	1b16b1df538ba12d	ok	
+wikipedia	Real number	192	inline	bfebe987cefd1c4b	ok	
+wikipedia	Real number	193	inline	15d773818548a6dd	ok	
+wikipedia	Real number	194	inline	8ce86a6ae65d3692	ok	
+wikipedia	Real number	195	inline	29da09812c3bf2a9	ok	
+wikipedia	Real number	196	inline	1257dc7f91623eca	ok	
+wikipedia	Real number	197	inline	29da09812c3bf2a9	ok	
+wikipedia	Real number	198	inline	facc11602dc4e060	ok	
+wikipedia	Real number	199	inline	7e70fb8c24a83021	ok	
+wikipedia	Real number	200	inline	da407436acdca71d	ok	
+wikipedia	Real number	201	inline	8cafa9e3d0a185fe	ok	
+wikipedia	Real number	202	inline	2daa13563b1bf200	ok	
+wikipedia	Real number	203	inline	f97da928c0ee3e6b	ok	
+wikipedia	Real number	204	inline	4f7ffbc9adb01d47	ok	
+wikipedia	Real number	205	inline	7e70fb8c24a83021	ok	
+wikipedia	Real number	206	inline	fe6cf969c2d1bab9	ok	
+wikipedia	Real number	207	inline	565de3da6de71262	ok	
+wikipedia	Real number	208	inline	52ed8339dc775a62	ok	
+wikipedia	Real number	209	inline	5492603ab24fe834	ok	
+wikipedia	Real number	210	inline	133db9657c905cc5	ok	
+wikipedia	Real number	211	inline	1a9a81dfbe9cb88f	ok	
+wikipedia	Real number	212	inline	9e52ce55939d138c	ok	
+wikipedia	Real number	213	inline	b53f9683364fb5fd	unknown-command	\R
+wikipedia	Real number	214	inline	3aea6c89c7e4024f	ok	
+wikipedia	Real number	215	inline	ae23403b34dbe1b4	ok	
+wikipedia	Real number	216	inline	d054bb4ecccadb58	ok	
+wikipedia	Real number	217	inline	da407436acdca71d	ok	
 wikipedia	Real number	218	inline	da407436acdca71d	ok	
-wikipedia	Real number	219	inline	da407436acdca71d	ok	
 wikipedia	Regression analysis	1	inline	f3f3804480e8551a	ok	
 wikipedia	Regression analysis	2	inline	5027fc9a4ade4dc0	ok	
 wikipedia	Regression analysis	3	inline	de7d1b721a1e0632	ok	
@@ -25110,146 +25010,137 @@ wikipedia	Ring (mathematics)	18	inline	1a95026701ea5e64	ok
 wikipedia	Ring (mathematics)	19	inline	378a246730f82565	ok	
 wikipedia	Ring (mathematics)	20	display	ebe26e1912f1af09	ok	
 wikipedia	Ring (mathematics)	21	inline	9c66d477f9c7fa97	ok	
-wikipedia	Ring (mathematics)	22	inline	924170b879f92789	unknown-command	\Z
-wikipedia	Ring (mathematics)	23	inline	b23ef8a1f7967d07	unknown-command	\Z
-wikipedia	Ring (mathematics)	24	inline	f3dda99bfe168100	unknown-command	\Z
-wikipedia	Ring (mathematics)	25	inline	de469a3856fb3f1d	unknown-command	\Z
-wikipedia	Ring (mathematics)	26	display	527354425adc5d36	ok	
-wikipedia	Ring (mathematics)	27	inline	3f79bb7b435b0532	ok	
-wikipedia	Ring (mathematics)	28	display	9f03d5d0b9f6e10f	ok	
-wikipedia	Ring (mathematics)	29	inline	4e44957b9509705b	ok	
-wikipedia	Ring (mathematics)	30	inline	1cd7c15378041d49	ok	
-wikipedia	Ring (mathematics)	31	inline	28dc21612abf0b39	ok	
-wikipedia	Ring (mathematics)	32	inline	dd0cb13b1bc25e1c	ok	
-wikipedia	Ring (mathematics)	33	display	7e591ad2be0aa5b3	ok	
-wikipedia	Ring (mathematics)	34	inline	b9ecee8a55d8b92c	ok	
-wikipedia	Ring (mathematics)	35	display	ade41135c2701863	ok	
-wikipedia	Ring (mathematics)	36	inline	9fef0f66c2fefe60	ok	
-wikipedia	Ring (mathematics)	37	inline	4952d497e556b0de	ok	
-wikipedia	Ring (mathematics)	38	inline	21627239b9b85c47	ok	
-wikipedia	Ring (mathematics)	39	display	bbf9efa3dbdbf3fd	ok	
-wikipedia	Ring (mathematics)	40	display	35d7b876a205df66	ok	
-wikipedia	Ring (mathematics)	41	inline	c7ec0d3a51c262d4	ok	
-wikipedia	Ring (mathematics)	42	inline	09035ea06d7b485a	ok	
-wikipedia	Ring (mathematics)	43	inline	aa9ad37724af00e2	ok	
-wikipedia	Ring (mathematics)	44	display	3380c1ee200661ca	ok	
-wikipedia	Ring (mathematics)	45	inline	5741c7a374e191f4	ok	
-wikipedia	Ring (mathematics)	46	inline	574b0a0737db4424	ok	
-wikipedia	Ring (mathematics)	47	inline	3619dc611aff5c90	ok	
-wikipedia	Ring (mathematics)	48	inline	3619dc611aff5c90	ok	
-wikipedia	Ring (mathematics)	49	inline	3619dc611aff5c90	ok	
-wikipedia	Ring (mathematics)	50	display	12250b81c9a92e07	ok	
-wikipedia	Ring (mathematics)	51	display	de666bca1f7d87e7	ok	
-wikipedia	Ring (mathematics)	52	inline	a77a0cd6963acaa2	ok	
-wikipedia	Ring (mathematics)	53	inline	8307c99084b766ed	ok	
-wikipedia	Ring (mathematics)	54	display	16ae773f830b204b	ok	
-wikipedia	Ring (mathematics)	55	inline	c3be7cbaf5d54229	ok	
-wikipedia	Ring (mathematics)	56	inline	9ba97583cbdd5b75	ok	
-wikipedia	Ring (mathematics)	57	inline	4dbd576ceeae0120	ok	
-wikipedia	Ring (mathematics)	58	inline	e110f55295ba7771	ok	
-wikipedia	Ring (mathematics)	59	display	e72c89396e81c716	ok	
-wikipedia	Ring (mathematics)	60	inline	6e95bde1d4f839a1	ok	
-wikipedia	Ring (mathematics)	61	display	bc5e6abdd8511251	ok	
-wikipedia	Ring (mathematics)	62	inline	c067b54ff0b83c55	ok	
-wikipedia	Ring (mathematics)	63	inline	6ef51c60699c2384	ok	
-wikipedia	Ring (mathematics)	64	inline	2f34f9c4a7f37fd9	ok	
-wikipedia	Ring (mathematics)	65	inline	25dfac10387a3c96	ok	
-wikipedia	Ring (mathematics)	66	display	13c9de62aa235e0f	ok	
-wikipedia	Ring (mathematics)	67	inline	769e0f9435e4528f	ok	
-wikipedia	Ring (mathematics)	68	inline	aa481692499bd396	ok	
-wikipedia	Ring (mathematics)	69	inline	0847f6ca1886eea7	ok	
-wikipedia	Ring (mathematics)	70	display	c30fa54fd7e5fbed	ok	
-wikipedia	Ring (mathematics)	71	inline	8fd5bbd76795ecd5	ok	
-wikipedia	Ring (mathematics)	72	inline	35b810c1d51ae8b5	ok	
-wikipedia	Ring (mathematics)	73	display	679adec8350d4ae0	ok	
-wikipedia	Ring (mathematics)	74	inline	49098749d423759c	ok	
-wikipedia	Ring (mathematics)	75	inline	377580e3eb92dbc4	ok	
-wikipedia	Ring (mathematics)	76	display	aa7590c2cdeea94e	ok	
-wikipedia	Ring (mathematics)	77	inline	eb149e2a4d0c7f32	unknown-command	\varinjlim
-wikipedia	Ring (mathematics)	78	inline	24282b78292a400a	unknown-command	\varinjlim
-wikipedia	Ring (mathematics)	79	inline	4ae0263572370592	unknown-command	\varinjlim
-wikipedia	Ring (mathematics)	80	inline	f21bf30f2d66790a	unknown-command	\varinjlim
-wikipedia	Ring (mathematics)	81	inline	5c0b6960b84343b1	unknown-command	\varprojlim
-wikipedia	Ring (mathematics)	82	inline	066a765a1df357b1	ok	
-wikipedia	Ring (mathematics)	83	inline	6cbccd69379e1ee9	ok	
-wikipedia	Ring (mathematics)	84	inline	c2828135ca8d5dac	ok	
-wikipedia	Ring (mathematics)	85	inline	761f1625b18d60c6	ok	
-wikipedia	Ring (mathematics)	86	inline	951c20905aa40d61	ok	
-wikipedia	Ring (mathematics)	87	inline	4fa211f059fbb8d4	ok	
-wikipedia	Ring (mathematics)	88	inline	29997dec181ed4f5	ok	
-wikipedia	Ring (mathematics)	89	inline	e4d9f48061c2636a	ok	
-wikipedia	Ring (mathematics)	90	inline	9cd963bc973d8898	ok	
-wikipedia	Ring (mathematics)	91	inline	d2acc34c5fb632f9	ok	
-wikipedia	Ring (mathematics)	92	inline	19a2bf4cb1dfada2	ok	
-wikipedia	Ring (mathematics)	93	inline	951c20905aa40d61	ok	
+wikipedia	Ring (mathematics)	22	display	527354425adc5d36	ok	
+wikipedia	Ring (mathematics)	23	inline	3f79bb7b435b0532	ok	
+wikipedia	Ring (mathematics)	24	display	9f03d5d0b9f6e10f	ok	
+wikipedia	Ring (mathematics)	25	inline	4e44957b9509705b	ok	
+wikipedia	Ring (mathematics)	26	inline	1cd7c15378041d49	ok	
+wikipedia	Ring (mathematics)	27	inline	28dc21612abf0b39	ok	
+wikipedia	Ring (mathematics)	28	inline	dd0cb13b1bc25e1c	ok	
+wikipedia	Ring (mathematics)	29	display	7e591ad2be0aa5b3	ok	
+wikipedia	Ring (mathematics)	30	inline	b9ecee8a55d8b92c	ok	
+wikipedia	Ring (mathematics)	31	display	ade41135c2701863	ok	
+wikipedia	Ring (mathematics)	32	inline	9fef0f66c2fefe60	ok	
+wikipedia	Ring (mathematics)	33	inline	4952d497e556b0de	ok	
+wikipedia	Ring (mathematics)	34	inline	21627239b9b85c47	ok	
+wikipedia	Ring (mathematics)	35	display	bbf9efa3dbdbf3fd	ok	
+wikipedia	Ring (mathematics)	36	display	35d7b876a205df66	ok	
+wikipedia	Ring (mathematics)	37	inline	c7ec0d3a51c262d4	ok	
+wikipedia	Ring (mathematics)	38	inline	09035ea06d7b485a	ok	
+wikipedia	Ring (mathematics)	39	inline	aa9ad37724af00e2	ok	
+wikipedia	Ring (mathematics)	40	display	3380c1ee200661ca	ok	
+wikipedia	Ring (mathematics)	41	inline	5741c7a374e191f4	ok	
+wikipedia	Ring (mathematics)	42	inline	574b0a0737db4424	ok	
+wikipedia	Ring (mathematics)	43	inline	3619dc611aff5c90	ok	
+wikipedia	Ring (mathematics)	44	inline	3619dc611aff5c90	ok	
+wikipedia	Ring (mathematics)	45	inline	3619dc611aff5c90	ok	
+wikipedia	Ring (mathematics)	46	display	12250b81c9a92e07	ok	
+wikipedia	Ring (mathematics)	47	display	de666bca1f7d87e7	ok	
+wikipedia	Ring (mathematics)	48	inline	a77a0cd6963acaa2	ok	
+wikipedia	Ring (mathematics)	49	inline	8307c99084b766ed	ok	
+wikipedia	Ring (mathematics)	50	display	16ae773f830b204b	ok	
+wikipedia	Ring (mathematics)	51	inline	c3be7cbaf5d54229	ok	
+wikipedia	Ring (mathematics)	52	inline	9ba97583cbdd5b75	ok	
+wikipedia	Ring (mathematics)	53	inline	4dbd576ceeae0120	ok	
+wikipedia	Ring (mathematics)	54	inline	e110f55295ba7771	ok	
+wikipedia	Ring (mathematics)	55	display	e72c89396e81c716	ok	
+wikipedia	Ring (mathematics)	56	inline	6e95bde1d4f839a1	ok	
+wikipedia	Ring (mathematics)	57	display	bc5e6abdd8511251	ok	
+wikipedia	Ring (mathematics)	58	inline	c067b54ff0b83c55	ok	
+wikipedia	Ring (mathematics)	59	inline	6ef51c60699c2384	ok	
+wikipedia	Ring (mathematics)	60	inline	2f34f9c4a7f37fd9	ok	
+wikipedia	Ring (mathematics)	61	inline	25dfac10387a3c96	ok	
+wikipedia	Ring (mathematics)	62	display	13c9de62aa235e0f	ok	
+wikipedia	Ring (mathematics)	63	inline	769e0f9435e4528f	ok	
+wikipedia	Ring (mathematics)	64	inline	aa481692499bd396	ok	
+wikipedia	Ring (mathematics)	65	inline	0847f6ca1886eea7	ok	
+wikipedia	Ring (mathematics)	66	display	c30fa54fd7e5fbed	ok	
+wikipedia	Ring (mathematics)	67	inline	8fd5bbd76795ecd5	ok	
+wikipedia	Ring (mathematics)	68	inline	35b810c1d51ae8b5	ok	
+wikipedia	Ring (mathematics)	69	display	679adec8350d4ae0	ok	
+wikipedia	Ring (mathematics)	70	inline	49098749d423759c	ok	
+wikipedia	Ring (mathematics)	71	inline	377580e3eb92dbc4	ok	
+wikipedia	Ring (mathematics)	72	display	aa7590c2cdeea94e	ok	
+wikipedia	Ring (mathematics)	73	inline	eb149e2a4d0c7f32	unknown-command	\varinjlim
+wikipedia	Ring (mathematics)	74	inline	24282b78292a400a	unknown-command	\varinjlim
+wikipedia	Ring (mathematics)	75	inline	4ae0263572370592	unknown-command	\varinjlim
+wikipedia	Ring (mathematics)	76	inline	f21bf30f2d66790a	unknown-command	\varinjlim
+wikipedia	Ring (mathematics)	77	inline	5c0b6960b84343b1	unknown-command	\varprojlim
+wikipedia	Ring (mathematics)	78	inline	066a765a1df357b1	ok	
+wikipedia	Ring (mathematics)	79	inline	6cbccd69379e1ee9	ok	
+wikipedia	Ring (mathematics)	80	inline	c2828135ca8d5dac	ok	
+wikipedia	Ring (mathematics)	81	inline	761f1625b18d60c6	ok	
+wikipedia	Ring (mathematics)	82	inline	951c20905aa40d61	ok	
+wikipedia	Ring (mathematics)	83	inline	4fa211f059fbb8d4	ok	
+wikipedia	Ring (mathematics)	84	inline	29997dec181ed4f5	ok	
+wikipedia	Ring (mathematics)	85	inline	e4d9f48061c2636a	ok	
+wikipedia	Ring (mathematics)	86	inline	9cd963bc973d8898	ok	
+wikipedia	Ring (mathematics)	87	inline	d2acc34c5fb632f9	ok	
+wikipedia	Ring (mathematics)	88	inline	19a2bf4cb1dfada2	ok	
+wikipedia	Ring (mathematics)	89	inline	951c20905aa40d61	ok	
+wikipedia	Ring (mathematics)	90	inline	19a2bf4cb1dfada2	ok	
+wikipedia	Ring (mathematics)	91	inline	678054f918927187	ok	
+wikipedia	Ring (mathematics)	92	inline	99ae25a5cfb3d251	ok	
+wikipedia	Ring (mathematics)	93	inline	a456985dd8cac8dc	ok	
 wikipedia	Ring (mathematics)	94	inline	19a2bf4cb1dfada2	ok	
-wikipedia	Ring (mathematics)	95	inline	678054f918927187	ok	
-wikipedia	Ring (mathematics)	96	inline	99ae25a5cfb3d251	ok	
-wikipedia	Ring (mathematics)	97	inline	a456985dd8cac8dc	ok	
-wikipedia	Ring (mathematics)	98	inline	19a2bf4cb1dfada2	ok	
-wikipedia	Ring (mathematics)	99	inline	1507186f1fb72c56	ok	
-wikipedia	Ring (mathematics)	100	inline	49ea3e32362f40ae	ok	
-wikipedia	Ring (mathematics)	101	inline	45d1ecdf7a23d3ea	ok	
-wikipedia	Ring (mathematics)	102	inline	a787af9d3fd564a1	ok	
-wikipedia	Ring (mathematics)	103	inline	951c20905aa40d61	ok	
-wikipedia	Ring (mathematics)	104	inline	ca81af87ff9b82e4	unknown-command	\varinjlim
-wikipedia	Ring (mathematics)	105	display	314cc8442743b540	ok	
+wikipedia	Ring (mathematics)	95	inline	1507186f1fb72c56	ok	
+wikipedia	Ring (mathematics)	96	inline	49ea3e32362f40ae	ok	
+wikipedia	Ring (mathematics)	97	inline	a787af9d3fd564a1	ok	
+wikipedia	Ring (mathematics)	98	inline	951c20905aa40d61	ok	
+wikipedia	Ring (mathematics)	99	inline	ca81af87ff9b82e4	unknown-command	\varinjlim
+wikipedia	Ring (mathematics)	100	display	314cc8442743b540	ok	
+wikipedia	Ring (mathematics)	101	inline	4fa211f059fbb8d4	ok	
+wikipedia	Ring (mathematics)	102	inline	1494589fad3fe848	ok	
+wikipedia	Ring (mathematics)	103	inline	774a63952915956c	ok	
+wikipedia	Ring (mathematics)	104	inline	f4ba30175a6550a6	ok	
+wikipedia	Ring (mathematics)	105	inline	1494589fad3fe848	ok	
 wikipedia	Ring (mathematics)	106	inline	4fa211f059fbb8d4	ok	
-wikipedia	Ring (mathematics)	107	inline	1494589fad3fe848	ok	
-wikipedia	Ring (mathematics)	108	inline	774a63952915956c	ok	
-wikipedia	Ring (mathematics)	109	inline	f4ba30175a6550a6	ok	
-wikipedia	Ring (mathematics)	110	inline	1494589fad3fe848	ok	
-wikipedia	Ring (mathematics)	111	inline	4fa211f059fbb8d4	ok	
-wikipedia	Ring (mathematics)	112	inline	4fa211f059fbb8d4	ok	
-wikipedia	Ring (mathematics)	113	inline	85909d243df132ce	unknown-command	\varprojlim
-wikipedia	Ring (mathematics)	114	inline	1f23b589fc8e81e6	ok	
-wikipedia	Ring (mathematics)	115	inline	1a94394e6bd0deb9	ok	
-wikipedia	Ring (mathematics)	116	inline	92217f33a64cfbd0	ok	
-wikipedia	Ring (mathematics)	117	inline	7206fb040ee0a436	ok	
-wikipedia	Ring (mathematics)	118	inline	a9b2ab9f64cfd8ba	ok	
-wikipedia	Ring (mathematics)	119	inline	d99085c886f4d17f	ok	
-wikipedia	Ring (mathematics)	120	inline	b5bc07770ab9ce4a	ok	
-wikipedia	Ring (mathematics)	121	inline	820082496f26fafe	ok	
-wikipedia	Ring (mathematics)	122	inline	30f7425c948abf57	ok	
-wikipedia	Ring (mathematics)	123	inline	475bb085e2c213b0	ok	
-wikipedia	Ring (mathematics)	124	inline	90aaa3c42b96bbfc	ok	
-wikipedia	Ring (mathematics)	125	display	19094e4f1c2fb321	ok	
-wikipedia	Ring (mathematics)	126	inline	89d75f90c3fab78b	ok	
-wikipedia	Ring (mathematics)	127	inline	6c8b53ea67697eb1	ok	
-wikipedia	Ring (mathematics)	128	inline	bdc0f6d7b08e8e7b	ok	
-wikipedia	Ring (mathematics)	129	inline	cf56accb16b0fa25	unknown-command	\Q
-wikipedia	Ring (mathematics)	130	display	d2d3f3b78121781e	ok	
-wikipedia	Ring (mathematics)	131	inline	4a37c6e148ffc898	ok	
-wikipedia	Ring (mathematics)	132	inline	1b50bd99ab3c5702	ok	
-wikipedia	Ring (mathematics)	133	inline	d0fa69fcbf557058	ok	
-wikipedia	Ring (mathematics)	134	inline	1c05bd054aa95539	ok	
-wikipedia	Ring (mathematics)	135	inline	f171064bad7b68b6	ok	
-wikipedia	Ring (mathematics)	136	inline	2f0bbc8acc47fa3f	ok	
-wikipedia	Ring (mathematics)	137	inline	336ebdd42830b96d	ok	
-wikipedia	Ring (mathematics)	138	inline	2b7077c830d6c00b	unknown-command	\R
-wikipedia	Ring (mathematics)	139	inline	00785b5b5e6f3278	unknown-command	\Q
-wikipedia	Ring (mathematics)	140	inline	12af556abcbce884	ok	
-wikipedia	Ring (mathematics)	141	inline	1c05bd054aa95539	ok	
-wikipedia	Ring (mathematics)	142	inline	6f82ea319a994d7d	ok	
-wikipedia	Ring (mathematics)	143	inline	4895923648293458	ok	
-wikipedia	Ring (mathematics)	144	inline	dc2cad8831decbd9	ok	
-wikipedia	Ring (mathematics)	145	inline	9c5e0e59b55db990	ok	
-wikipedia	Ring (mathematics)	146	display	d66fee8566c65eef	ok	
-wikipedia	Ring (mathematics)	147	inline	4e9be232f65ee3b3	ok	
-wikipedia	Ring (mathematics)	148	inline	4098a418c93ddf96	ok	
-wikipedia	Ring (mathematics)	149	inline	2253529d10cebe90	ok	
-wikipedia	Ring (mathematics)	150	display	6acdb8b649fa6aaf	unknown-command	\Z
-wikipedia	Ring (mathematics)	151	inline	9e26a7593cb37468	unknown-command	\Z
-wikipedia	Ring (mathematics)	152	display	f4108b42ee8bcadd	ok	
-wikipedia	Ring (mathematics)	153	inline	5309413c4f5de6f9	ok	
-wikipedia	Ring (mathematics)	154	inline	98be4c10a713b2c1	ok	
-wikipedia	Ring (mathematics)	155	inline	8f5226442a85d034	ok	
-wikipedia	Ring (mathematics)	156	inline	76ad9c494f466f55	ok	
-wikipedia	Ring (mathematics)	157	inline	b22382c6029048bd	ok	
-wikipedia	Ring (mathematics)	158	inline	93f55fd9ea49aa38	ok	
-wikipedia	Ring (mathematics)	159	inline	04029517ba362c7f	ok	
-wikipedia	Ring (mathematics)	160	inline	0ae6f0de5656d074	ok	
-wikipedia	Ring (mathematics)	161	inline	8b7a590a9f8fd0fb	ok	
+wikipedia	Ring (mathematics)	107	inline	4fa211f059fbb8d4	ok	
+wikipedia	Ring (mathematics)	108	inline	85909d243df132ce	unknown-command	\varprojlim
+wikipedia	Ring (mathematics)	109	inline	1f23b589fc8e81e6	ok	
+wikipedia	Ring (mathematics)	110	inline	1a94394e6bd0deb9	ok	
+wikipedia	Ring (mathematics)	111	inline	92217f33a64cfbd0	ok	
+wikipedia	Ring (mathematics)	112	inline	7206fb040ee0a436	ok	
+wikipedia	Ring (mathematics)	113	inline	a9b2ab9f64cfd8ba	ok	
+wikipedia	Ring (mathematics)	114	inline	d99085c886f4d17f	ok	
+wikipedia	Ring (mathematics)	115	inline	b5bc07770ab9ce4a	ok	
+wikipedia	Ring (mathematics)	116	inline	820082496f26fafe	ok	
+wikipedia	Ring (mathematics)	117	inline	30f7425c948abf57	ok	
+wikipedia	Ring (mathematics)	118	inline	475bb085e2c213b0	ok	
+wikipedia	Ring (mathematics)	119	inline	90aaa3c42b96bbfc	ok	
+wikipedia	Ring (mathematics)	120	display	19094e4f1c2fb321	ok	
+wikipedia	Ring (mathematics)	121	inline	89d75f90c3fab78b	ok	
+wikipedia	Ring (mathematics)	122	inline	6c8b53ea67697eb1	ok	
+wikipedia	Ring (mathematics)	123	inline	bdc0f6d7b08e8e7b	ok	
+wikipedia	Ring (mathematics)	124	inline	d0fa69fcbf557058	ok	
+wikipedia	Ring (mathematics)	125	inline	1c05bd054aa95539	ok	
+wikipedia	Ring (mathematics)	126	inline	f171064bad7b68b6	ok	
+wikipedia	Ring (mathematics)	127	inline	2f0bbc8acc47fa3f	ok	
+wikipedia	Ring (mathematics)	128	inline	336ebdd42830b96d	ok	
+wikipedia	Ring (mathematics)	129	inline	2b7077c830d6c00b	unknown-command	\R
+wikipedia	Ring (mathematics)	130	inline	00785b5b5e6f3278	unknown-command	\Q
+wikipedia	Ring (mathematics)	131	inline	12af556abcbce884	ok	
+wikipedia	Ring (mathematics)	132	inline	1c05bd054aa95539	ok	
+wikipedia	Ring (mathematics)	133	inline	6f82ea319a994d7d	ok	
+wikipedia	Ring (mathematics)	134	inline	4895923648293458	ok	
+wikipedia	Ring (mathematics)	135	inline	dc2cad8831decbd9	ok	
+wikipedia	Ring (mathematics)	136	inline	9c5e0e59b55db990	ok	
+wikipedia	Ring (mathematics)	137	display	d66fee8566c65eef	ok	
+wikipedia	Ring (mathematics)	138	inline	4e9be232f65ee3b3	ok	
+wikipedia	Ring (mathematics)	139	inline	4098a418c93ddf96	ok	
+wikipedia	Ring (mathematics)	140	inline	2253529d10cebe90	ok	
+wikipedia	Ring (mathematics)	141	display	6acdb8b649fa6aaf	unknown-command	\Z
+wikipedia	Ring (mathematics)	142	inline	9e26a7593cb37468	unknown-command	\Z
+wikipedia	Ring (mathematics)	143	display	f4108b42ee8bcadd	ok	
+wikipedia	Ring (mathematics)	144	inline	5309413c4f5de6f9	ok	
+wikipedia	Ring (mathematics)	145	inline	98be4c10a713b2c1	ok	
+wikipedia	Ring (mathematics)	146	inline	8f5226442a85d034	ok	
+wikipedia	Ring (mathematics)	147	inline	76ad9c494f466f55	ok	
+wikipedia	Ring (mathematics)	148	inline	b22382c6029048bd	ok	
+wikipedia	Ring (mathematics)	149	inline	93f55fd9ea49aa38	ok	
+wikipedia	Ring (mathematics)	150	inline	04029517ba362c7f	ok	
+wikipedia	Ring (mathematics)	151	inline	0ae6f0de5656d074	ok	
+wikipedia	Ring (mathematics)	152	inline	8b7a590a9f8fd0fb	ok	
 wikipedia	Ring theory	1	inline	5c20c22f2b594570	ok	
 wikipedia	Ring theory	2	inline	7e3aac12fd314e1b	ok	
 wikipedia	Ring theory	3	inline	d2f7ec767a498efe	ok	
@@ -26680,7 +26571,7 @@ wikipedia	Square root	45	display	79435c86973e5096	ok
 wikipedia	Square root	46	display	2c29d3d29e7b02e2	ok	
 wikipedia	Square root	47	inline	b6e4439fd5729813	ok	
 wikipedia	Square root	48	display	1c755718d0133126	ok	
-wikipedia	Square root	49	inline	3d772cd35135c4b4	unsupported-character	#
+wikipedia	Square root	49	inline	b6e4439fd5729813	ok	
 wikipedia	Square root	50	inline	b6e4439fd5729813	ok	
 wikipedia	Square root	51	inline	d7784d11418bd8c2	ok	
 wikipedia	Square root	52	display	c3cd31b07c441e1c	ok	
@@ -26855,7 +26746,7 @@ wikipedia	Standard deviation	97	display	02204979faa5c77c	ok
 wikipedia	Standard deviation	98	display	2efadd9735272854	ok	
 wikipedia	Standard deviation	99	display	e5ad74c93aa5a975	ok	
 wikipedia	Standard deviation	100	display	ed08ab7f18018dff	ok	
-wikipedia	Standard deviation	101	inline	ba5a58006905d48c	ok	
+wikipedia	Standard deviation	101	inline	1581d72466c85316	ok	
 wikipedia	Standard deviation	102	inline	ebdf9f205f201a52	ok	
 wikipedia	Standard deviation	103	display	caa99a9189745c42	ok	
 wikipedia	Standard deviation	104	display	a3715ba6a3ff088d	ok	
@@ -26913,8 +26804,6 @@ wikipedia	Standard error	45	inline	c82e7431ca9a7530	ok
 wikipedia	Standard error	46	display	ca13563681d09b7e	ok	
 wikipedia	Standard error	47	display	576ec550c7b71228	ok	
 wikipedia	Standard error	48	display	ca8b7a829d2f8c72	ok	
-wikipedia	Standard error	49	inline	39c8d9ec4a9342e9	ok	
-wikipedia	Standard error	50	inline	16bca44d9c290e60	ok	
 wikipedia	Statistical hypothesis test	1	inline	4893e9df8b5496eb	ok	
 wikipedia	Statistical hypothesis test	2	inline	4893e9df8b5496eb	ok	
 wikipedia	Statistical hypothesis test	3	inline	9faab1603de83505	ok	
@@ -26932,7 +26821,6 @@ wikipedia	Statistical hypothesis test	14	inline	dad9d5bef0348114	ok
 wikipedia	Statistical hypothesis test	15	inline	25726637372d73f1	ok	
 wikipedia	Statistical hypothesis test	16	inline	1dd25838889223de	ok	
 wikipedia	Statistical hypothesis test	17	inline	b02404c7ecd6c3e1	ok	
-wikipedia	Statistical hypothesis test	18	display	1745d9cac5a08ac6	ok	
 wikipedia	Statistics	1	inline	6b14856776298b0e	ok	
 wikipedia	Stochastic process	1	inline	1b16b1df538ba12d	ok	
 wikipedia	Stochastic process	2	inline	1b16b1df538ba12d	ok	

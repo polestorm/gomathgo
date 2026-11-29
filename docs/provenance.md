@@ -46,3 +46,10 @@ funkcji publicznych), komunikaty błędów tych narzędzi i wyniki wyszukiwania 
 ani testów żadnego z nich nie otwierano; wyniku MathML odniesień nie oglądano poza jednym wzorem `x^2`
 z KaTeX i Temml przy uruchamianiu narzędzia pomiaru (liczymy tylko bajty). Sześć relacji dodanych po pomiarze
 (`\lnsim` … `\succneqq`) wpisano z dokumentacji `amssymb` i tabel Unicode.
+
+Rozszerzenie zakresu (ADR 0004, ta sama sesja): wzory z Wikipedii czytano jako wsad pomiaru (lista błędów
+i krótkie przykłady wzorów, które je dały). Nowe konstrukcje opisano według The TeXbook (`\over`, `\atop`,
+`\choose`, `\not`, klasy atomów, przełączniki kroju) i dokumentacji amsmath (`align`, `alignat`,
+`smallmatrix`, `\cfrac`, `\xrightarrow`, `\mod`, `\varGamma`); tabelę znaków zaprzeczonych ułożono z tabel
+Unicode. Z komunikatów błędów KaTeX i Temml w wyniku porównania widać, których poleceń te narzędzia nie
+przyjmują; ich kodu i tabel nadal nie otwierano.

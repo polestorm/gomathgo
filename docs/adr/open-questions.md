@@ -31,20 +31,28 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
    `columnalign`), odstęp ujemny przez `margin-left`, ramka `\boxed`, `minsize`/`maxsize` w `\big…`.
    Rekomendacja: zrobić to przed etapem 6 i zapisać wynik w `docs/testing.md`; ewentualne różnice rozstrzygać
    dopisaniem wartości do stałej listy `style`, nie warunkami na przeglądarkę.
-10. **Rozszerzenie zakresu.** Kandydaci spoza ADR 0001, dziś z błędem: `\not`, `\substack`, `\hline` i `|`
-    w `array`, `\\[…]`, `\hspace`, `\xrightarrow`, `\cfrac`, `\smash`, środowiska `align*`, `gather*`,
-    `smallmatrix`. Rekomendacja: dodawać według pomiaru M6 na wzorach z `godocxgo` i na publicznym korpusie
-    wzorów pisanych ręcznie, w kolejności częstości.
+10. **Rozszerzenie zakresu.** Rozstrzygnięte roboczo w ADR 0004 (do potwierdzenia): dodane to, co wskazał
+    pomiar na Wikipedii i co jest LaTeX-em albo amsmath. Zostają do decyzji: `\color` (56 wzorów na 28 736;
+    wymaga stałej listy nazw kolorów w wyniku), `|` i `\hline` w `array` (16; nowe stałe wartości `style`),
+    `\substack`, `\varinjlim`, `\varprojlim`, `\cancel`, środowiska `equation`, `gather`, `multline`
+    (w Wikipedii nie wystąpiły). Rekomendacja: `|` w `array` dodać (macierze rozszerzone są częste poza
+    Wikipedią), resztę zostawić do następnego pomiaru.
 11. **Atrybut `style` w wyniku.** ADR 0002 przyjmuje stałą listę wartości `style` (wyrównanie, ramka, odstęp
     ujemny). Jeśli właściciel woli wynik bez `style`, tracimy wyrównanie w Chrome albo trzeba dostarczać
     arkusz CSS obok wyniku. Rekomendacja: zostawić `style`.
-12. **Korpus wzorów pisanych ręcznie.** Pomiar M6 (99,0%, ADR 0003) jest na wzorach z zamiany programowej
-    DOCX → LaTeX, o małym słowniku. Wzory pisane ręcznie (np. z publicznych dokumentów Markdown albo LaTeX)
-    dadzą niższy wynik i dopiero one pokażą, czego brakuje z listy w pytaniu 10. Do rozstrzygnięcia: czy taki
-    pomiar robimy przed pierwszym wydaniem i z jakiego źródła (licencja, manifest, sposób wycięcia wzorów).
-    Rekomendacja: tak, przed etapem 6, jako drugi wsad `tools/coverage`; README podaje wtedy obie liczby.
+12. **Korpus wzorów pisanych ręcznie.** Zrobiony na Wikipedii (ADR 0004, `docs/coverage.md`): 97,5%.
+    Otwarte zostaje, czy mierzyć też inne źródło (artykuły fizyczne, notatniki, dokumenty Markdown), bo
+    Wikipedia to jedna witryna i jeden styl. Rekomendacja: nie przed pierwszym wydaniem.
 13. **Treść wzorów korpusu publicznego w repozytorium.** ADR 0003 trzyma tylko manifest i skróty. Gdyby wzory
     z zestawów na licencjach MIT, Apache 2.0 i z materiałów urzędowych wolno było zapisać (bez normy Ecma),
     pokrycie mogłoby biec w `go test` bez pandoc. Rekomendacja: zostawić, jak jest, do decyzji właściciela.
 14. **GitHub Actions nie startuje.** Po pierwszym wypchnięciu (2026-11-29) zadania nie ruszyły: konto zgłasza
     nieudaną płatność albo wyczerpany limit wydatków. Go 1.22 sprawdzone lokalnie (`GOTOOLCHAIN=go1.22.12`).
+15. **Skróty Wikipedii (`\R`, `\N`, `\Z`, `\C`, `\Q` i pokrewne).** Nie są LaTeX-em, ale to około 600 z 711
+    wzorów Wikipedii, które dają u nas błąd; KaTeX i Temml przyjmują `\R`, `\N`, `\Z`. Warianty: (a) zostawić
+    błąd (stan obecny; „podzbiór LaTeX” znaczy LaTeX), (b) dodać pięć liter `\R \N \Z \C \Q` jako pismo
+    podwójne, bo tak definiuje je większość autorów, (c) dodać całą listę Wikipedii. Rekomendacja: (a) dla
+    biblioteki; odbiorca, który chce (b), może te pięć poleceń zamienić przed wywołaniem. Skutek (a): w
+    porównaniu na Wikipedii zostajemy 1,6 punktu za KaTeX.
+16. **`\\[długość]` przyjmowane i pomijane** (ADR 0004, punkt 3). Jedyny wyjątek od zasady, że nic z wejścia
+    nie znika. Rekomendacja: zostawić.

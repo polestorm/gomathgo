@@ -7,13 +7,14 @@ jawny błąd zamiast cichego pominięcia części wzoru. Projekt jest agnostyczn
 **nie importuje `gomdgo`, `godocxgo` ani `gopdfgo`**.
 
 Stan (2026-11-29): **etapy 1–3 i 5 zrobione** (parser, błędy, limity, wyjście MathML Core, korpus, wymagania,
-porównanie z odniesieniami), z etapu 4 jest polecenie `cmd/gomathgo` i pomiar M6 na wzorach z publicznych
-DOCX (99,0%). Repozytorium: `github.com/polestorm/gomathgo`, prywatne; commit i push na prośbę właściciela.
+porównanie z odniesieniami), z etapu 4 jest polecenie `cmd/gomathgo` i pomiar M6 na dwóch wsadach: wzory
+z publicznych DOCX (99,0%) i wzory pisane ręcznie z Wikipedii (97,5%); zakres rozszerzony według pomiaru
+(ADR 0004). Repozytorium: `github.com/polestorm/gomathgo`, prywatne; commit i push na prośbę właściciela.
 Zacznij od `README.md`, potem `docs/adr/0001-scope-and-acceptance.md`, `docs/adr/0002-mathml-mapping.md`,
-`docs/adr/0003-public-corpus-and-comparison.md`, `docs/roadmap.md`, `docs/testing.md`, `docs/coverage.md`,
+`docs/adr/0003-public-corpus-and-comparison.md`, `docs/adr/0004-scope-from-measurement.md`, `docs/roadmap.md`, `docs/testing.md`, `docs/coverage.md`,
 `docs/comparison.md`, `docs/provenance.md`, `docs/notes-from-gomdgo.md` i `docs/adr/open-questions.md`.
 
-Pomiary: `go run ./tools/coverage fetch|extract|measure` (M6; wymaga pandoc) i `go run . -root ../..`
+Pomiary: `go run ./tools/coverage [-corpus wikipedia] fetch|extract|measure` (M6; wsad domyślny wymaga pandoc) i `go run . -root ../..`
 w `tools/compare` (M7; osobny moduł, wymaga Node.js, `npm ci --ignore-scripts` i pandoc). Wyniki lądują
 w `docs/results/`; liczby w dokumentach bierzemy stamtąd, nie poprawiamy ręcznie. Pomiar czasu tylko na
 wolnym komputerze (bez fuzzingu w tle).

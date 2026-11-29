@@ -1,5 +1,7 @@
 # ADR 0002: postać wyniku MathML i zakres pierwszej wersji
 
+Uwaga (2026-11-29): listę konstrukcji poza zakresem z punktu 7 zmienia ADR 0004.
+
 Data: 2026-11-29. Stan: **robocze**, przyjęte przy realizacji etapów 1–3; do potwierdzenia przez właściciela
 razem z ADR 0001.
 

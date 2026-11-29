@@ -30,7 +30,10 @@ przebiegi (≤ 2 min, `-parallel 2`). Wyniki zapisujemy tutaj z hostem i sprzęt
 - publiczny do pomiaru pokrycia (M6) i porównań (M7): wzory Office Math z 79 publicznych dokumentów DOCX
   (manifest `testdata/public/sources.json` z adresami i sumami SHA-256), zamienione na LaTeX przez pandoc;
   narzędzie `tools/coverage` (`fetch`, `extract`, `measure`), metoda w `docs/coverage.md`, decyzje w ADR 0003.
-  Treści wzorów nie ma w repozytorium; wynik wskazuje wzór przez plik, numer i skrót.
+  Treści wzorów nie ma w repozytorium; wynik wskazuje wzór przez plik, numer i skrót;
+- publiczny, pisany ręcznie: 28 736 wzorów ze znaczników `<math>` w 276 artykułach angielskiej Wikipedii
+  (manifest `testdata/public/wikipedia.json` z numerami wersji i sumami), `tools/coverage -corpus wikipedia`,
+  decyzje w ADR 0004.
 
 Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 
@@ -42,6 +45,7 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 | 2026-11-29 | `e6ec3fe` | 68 wymagań, 66 plików korpusu, 539 poleceń i 11 środowisk, wszystkie z testem | — (czeka na wzory LaTeX z `godocxgo`) | etapy 1–3; pokrycie instrukcji pakietu `formula` 97,0% (`go test -cover`); Go 1.26.6, darwin/arm64 |
 
 | 2026-11-29 | `eaf2287` | 68 wymagań, 66 plików korpusu, 545 poleceń i 11 środowisk, wszystkie z testem | 1004 z 1014 wzorów (99,0%); różnych: 365 z 372 (98,1%); wzory z 79 publicznych DOCX zamienione przez pandoc 3.14 (`docs/coverage.md`, `docs/results/coverage.*`) | etapy 4–5; pierwszy pomiar przed dodaniem sześciu relacji: 1003 z 1014 (98,9%); M7: `docs/comparison.md`, `docs/results/compare.*`; Go 1.22.12 sprawdzone lokalnie (`go vet`, `go test`) |
+| 2026-11-29 | `08ea633` | 73 wymagania, 81 plików korpusu, 580 poleceń i 16 środowisk, wszystkie z testem | Word: 1004 z 1014 (99,0%); Wikipedia (pisane ręcznie): 28 025 z 28 736 (97,5%), różnych 17 588 z 18 110 (97,1%) (`docs/coverage.md`, `docs/results/coverage*.{txt,tsv}`) | rozszerzenie zakresu według pomiaru (ADR 0004); pierwszy pomiar Wikipedii przed rozszerzeniem: 94,1%; M7 na trzech wsadach: `docs/comparison.md`; pokrycie instrukcji pakietu `formula` 97,3% |
 
 ## Fuzzing
 
@@ -50,6 +54,7 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 | 2026-11-29 | przed `e6ec3fe` (ten sam kod) | Mac, Apple M4, darwin/arm64 | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 90s -parallel 2` (krótki przebieg kontrolny) | 6 566 746 wykonań, 446 nowych wejść, bez awarii |
 
 | 2026-11-29 | `e6ec3fe` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 20m -parallel 2` (za zgodą właściciela) | 76 980 841 wykonań, 182 nowe wejścia (razem 727), bez awarii |
+| 2026-11-29 | `08ea633` (kod parsera po rozszerzeniu) | Mac, Apple M4, darwin/arm64 | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 100s -parallel 2` (krótki przebieg kontrolny) | 6 588 026 wykonań, 48 nowych wejść (razem 790), bez awarii |
 
 Kampania 24 h na Synology (kryterium M3) należy do etapu 6.
 

@@ -1,11 +1,17 @@
 # Coverage of a public formula corpus
 
-How many real formulas does `gomathgo` convert without an error? This page describes the corpus,
-the tool and the commands, so that anyone can repeat the measurement. The current numbers are in
-[`results/coverage.txt`](results/coverage.txt) (summary) and
-[`results/coverage.tsv`](results/coverage.tsv) (one row per formula).
+How many real formulas does `gomathgo` convert without an error? This page describes two corpora,
+the tool and the commands, so that anyone can repeat the measurement.
 
-## Corpus
+| Corpus | Formulas | Converted | Result files |
+|---|---|---|---|
+| Word documents, converted to LaTeX by pandoc | 1014 | 1004 (99.0%) | [`coverage.txt`](results/coverage.txt), [`coverage.tsv`](results/coverage.tsv) |
+| Wikipedia, written by hand | 28 736 | 28 025 (97.5%) | [`coverage-wikipedia.txt`](results/coverage-wikipedia.txt), [`coverage-wikipedia.tsv`](results/coverage-wikipedia.tsv) |
+
+Measured on 2026-11-29 at commit `08ea633`. The `.txt` file is the summary with the list of
+errors, the `.tsv` file has one row per formula.
+
+## Corpus 1: formulas from Word documents
 
 The formulas come from public DOCX documents that contain Office Math. The documents are listed in
 [`testdata/public/sources.json`](../testdata/public/sources.json): 79 files from six public
@@ -38,8 +44,8 @@ and a document pandoc cannot read contributes no formulas; both are reported.
 - It is the input `gomathgo` was built for first: formulas that started in Word and were converted
   to LaTeX by a program.
 - It is **not** a sample of hand-written LaTeX. A converter uses a small, regular vocabulary (the
-  corpus uses fewer than a hundred distinct commands), so a hand-written corpus will give a lower
-  number. That measurement is not done yet.
+  corpus uses fewer than a hundred distinct commands). Hand-written formulas are the second corpus
+  below.
 - Most formulas (about two thirds) come from one document, part 4 of ECMA-376; the result is given
   per set for that reason.
 - The corpus was converted by pandoc, so pandoc reads all of it by construction. This matters for
@@ -61,7 +67,47 @@ A formula counts as converted when `formula.MathML` returns no error. Nothing el
 whether the MathML is laid out well is checked on the test corpus (`docs/testing.md`), not on
 this one.
 
-## Result of 2026-11-29
+## Corpus 2: hand-written formulas from Wikipedia
+
+The formulas are the content of the `<math>` tags in articles of the English Wikipedia. The
+articles are chosen mechanically: the first link of every item on the list
+[Wikipedia:Vital articles/Level 4/Mathematics](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_4/Mathematics)
+(300 articles), kept when the article source contains a `<math>` tag (276 articles).
+[`testdata/public/wikipedia.json`](../testdata/public/wikipedia.json) pins the revision of the list
+and, for every article, the revision number (`oldid`) and the SHA-256 of its source text. The text
+is CC BY-SA 4.0 and is not stored in this repository.
+
+Extraction rules: HTML comments are removed first; `<math chem>` is skipped (a different
+notation); a formula is treated as a display formula when its tag has `display="block"` or when
+it stands alone at the start of a line indented with `:`; everything else is inline. The text
+between the tags is passed to `gomathgo` unchanged.
+
+```sh
+go run ./tools/coverage -corpus wikipedia fetch      # download the pinned revisions, verify checksums
+go run ./tools/coverage -corpus wikipedia extract    # -> out/formulas-wikipedia.jsonl
+go run ./tools/coverage -corpus wikipedia measure    # -> docs/results/coverage-wikipedia.*
+go run ./tools/coverage -corpus wikipedia pin        # rebuild the manifest from the current revisions (changes the corpus)
+```
+
+What this corpus is and is not:
+
+- It is written by many people over many years, in the style of mathematical prose: 18 110
+  distinct formulas, from single letters to multi-line derivations.
+- It is written for Wikipedia's own converter, which defines shortcuts that are **not LaTeX**:
+  `\R`, `\N`, `\Z`, `\C`, `\Q`, `\Reals`, `\bold`, `\sgn`, `\and`, `\isin` and others. `gomathgo`
+  rejects them. They account for about 600 of the 711 failures.
+- It is one site and one subject area. Formulas in physics papers or in notebooks use other
+  habits (more macros, more `\label` and `\tag`); that has not been measured.
+
+### Result of 2026-11-29
+
+28 025 of 28 736 formulas (97.5%) convert without an error; 17 588 of 18 110 distinct formulas
+(97.1%). The first measurement, before the commands it pointed at were added, gave 94.1%; the
+additions and the reasons are recorded in `docs/adr/0004-scope-from-measurement.md` (in Polish).
+What still fails, most frequent first: the Wikipedia shortcuts above, `\color` (56), `|` in the
+column specification of `array` (14), `\varinjlim` and `\varprojlim` (9).
+
+## Result of 2026-11-29 (corpus 1)
 
 1004 of 1014 formulas (99.0%) convert without an error; 365 of 372 distinct formulas (98.1%).
 Per set and per error: [`results/coverage.txt`](results/coverage.txt).

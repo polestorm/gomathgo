@@ -63,15 +63,18 @@ Wikipedia-only shortcuts such as `\R` or `\N`.
 
 ## How much it covers, and how it compares
 
-On a public corpus of 1014 formulas taken from Word documents and converted to LaTeX by pandoc,
-`gomathgo` converts 1004 (99.0%) without an error. This is an easy corpus with a small vocabulary;
-hand-written LaTeX has not been measured yet and will score lower. Corpus, method and commands:
-[`docs/coverage.md`](docs/coverage.md).
+Measured on two public corpora ([`docs/coverage.md`](docs/coverage.md) has the corpora, the method
+and the commands):
 
-On the same corpus `gomathgo` was compared with treeblood, KaTeX, Temml and pandoc. It converts
-slightly fewer formulas than each of them (99.0% against 99.7–100%), and one pass over the corpus
-takes it 1.9 ms against 5.7 ms (treeblood), 9.7 ms (KaTeX) and 10.2 ms (Temml). The full tables,
-the method, the caveats and the raw result are in [`docs/comparison.md`](docs/comparison.md).
+- 28 736 hand-written formulas from 276 Wikipedia articles: 97.5% convert without an error. Most
+  of the rest use Wikipedia-only shortcuts such as `\R`, which are not LaTeX.
+- 1014 formulas taken from Word documents and converted to LaTeX by pandoc: 99.0%.
+
+On the same corpora `gomathgo` was compared with treeblood, KaTeX, Temml and pandoc. On the
+Wikipedia corpus it converts fewer formulas than KaTeX (99.1%) and Temml (99.2%) and about as many
+as pandoc (97.4%); one pass over the corpus takes it 42 ms against 143 ms (treeblood), 226 ms
+(KaTeX) and 272 ms (Temml). The full tables, the method, the caveats and the raw result are in
+[`docs/comparison.md`](docs/comparison.md).
 
 ## Output
 

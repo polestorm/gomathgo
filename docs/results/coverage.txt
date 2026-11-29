@@ -1,6 +1,6 @@
 formulas converted without error: 1004 of 1014 (99.0%)
 distinct formulas:                365 of 372 (98.1%)
-converter of the corpus:          pandoc 3.14
+source of the LaTeX text:         pandoc 3.14
 document the converter rejected:  libreoffice/ooxmlimport/math-malformed_xml.docx
 
 by set:
