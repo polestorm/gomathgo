@@ -1,10 +1,11 @@
 // Runs one reference converter over a formula list and prints one JSON object.
-// Usage: node run.mjs katex|temml formulas.jsonl passes
+// Usage: node run.mjs katex|temml formulas.jsonl passes [emit]
+// With "emit" the result also carries the converted output (used by the layout comparison).
 // The converters are used as black boxes through their documented entry points.
 import { readFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
 
-const [name, path, passesArg] = process.argv.slice(2);
+const [name, path, passesArg, emit] = process.argv.slice(2);
 const passes = Number(passesArg || 1);
 const formulas = readFileSync(path, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line));
 
@@ -33,7 +34,13 @@ for (let pass = 0; pass < passes; pass++) {
       error = String(e && e.message ? e.message : e).split("\n")[0];
     }
     if (pass === 0) {
-      results.push(out === null ? { ok: false, error } : { ok: true, bytes: Buffer.byteLength(out, "utf8") });
+      if (out === null) {
+        results.push({ ok: false, error });
+      } else if (emit === "emit") {
+        results.push({ ok: true, bytes: Buffer.byteLength(out, "utf8"), out });
+      } else {
+        results.push({ ok: true, bytes: Buffer.byteLength(out, "utf8") });
+      }
     }
   }
   times.push(performance.now() - start);

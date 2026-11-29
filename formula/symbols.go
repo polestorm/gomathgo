@@ -268,16 +268,23 @@ type accent struct {
 	under    bool
 	stretchy bool
 	brace    bool // indeksy przy całości idą nad i pod, jak przy \overbrace
+	plain    bool // zwykły dopisek (bez accent="true"): znak mniejszy, z odstępem od podstawy
+	rule     bool // kreska nad wzorem rysowana obramowaniem, nie znakiem
 }
 
+// accents: znak i sposób zapisu każdego akcentu dobrane doświadczalnie tak, żeby wyglądał poprawnie
+// w Chrome i w WebKit (docs/adr/0007-accents.md). Oba silniki kładą akcent inaczej: Chrome zakłada,
+// że znak jest narysowany wysoko w swoim polu (jak ˆ, ˜, ˉ), a WebKit kładzie pole znaku nad literą,
+// chyba że znak jest rozciągany. Dlatego akcenty daszkowe są rozciągane, kropki to zwykłe kropki,
+// a strzałka i kółko są zwykłym dopiskiem.
 var accents = map[string]accent{
-	"hat": {mark: "^"}, "widehat": {mark: "^", stretchy: true},
-	"tilde": {mark: "~"}, "widetilde": {mark: "~", stretchy: true},
-	"bar": {mark: "¯"}, "overline": {mark: "‾", stretchy: true},
+	"hat": {mark: "ˆ", stretchy: true}, "widehat": {mark: "\u0302", stretchy: true},
+	"tilde": {mark: "˜", stretchy: true}, "widetilde": {mark: "~", stretchy: true},
+	"bar": {mark: "ˉ", stretchy: true}, "overline": {rule: true},
 	"underline": {mark: "_", under: true, stretchy: true},
-	"vec":       {mark: "→"}, "dot": {mark: "˙"}, "ddot": {mark: "¨"}, "dddot": {mark: "⃛"},
-	"check": {mark: "ˇ"}, "breve": {mark: "˘"}, "acute": {mark: "´"}, "grave": {mark: "`"},
-	"mathring":           {mark: "˚"},
+	"vec":       {mark: "→", plain: true}, "dot": {mark: "."}, "ddot": {mark: ".."}, "dddot": {mark: "..."},
+	"check": {mark: "ˇ", stretchy: true}, "breve": {mark: "˘", stretchy: true}, "acute": {mark: "´"}, "grave": {mark: "`"},
+	"mathring":           {mark: "∘", plain: true},
 	"overrightarrow":     {mark: "→", stretchy: true},
 	"overleftarrow":      {mark: "←", stretchy: true},
 	"overleftrightarrow": {mark: "↔", stretchy: true},

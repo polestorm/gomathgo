@@ -42,6 +42,7 @@ type entry struct {
 
 type result struct {
 	OK    bool   `json:"ok"`
+	Out   string `json:"out,omitempty"`
 	Bytes int    `json:"bytes,omitempty"`
 	Error string `json:"error,omitempty"`
 }
@@ -108,7 +109,21 @@ var (
 func main() {
 	root := flag.String("root", "../..", "repository root")
 	self := flag.String("self", "", "internal: convert the list with the named Go library and print the result")
+	layoutMode := flag.Bool("layout", false, "compare the size of the laid-out formulas in headless Chrome instead of time and coverage")
 	flag.Parse()
+	if *layoutMode {
+		dir, err := os.Getwd()
+		if err != nil {
+			fatal(err)
+		}
+		if err := os.Chdir(*root); err != nil {
+			fatal(err)
+		}
+		if err := layout(dir); err != nil {
+			fatal(err)
+		}
+		return
+	}
 	if *self != "" {
 		if err := runSelf(*self, flag.Arg(0), *passes); err != nil {
 			fatal(err)

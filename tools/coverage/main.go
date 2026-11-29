@@ -82,9 +82,9 @@ func main() {
 	root := flag.String("root", ".", "repository root")
 	failures := flag.Bool("failures", false, "measure: print the failing formulas")
 	flag.BoolVar(&strict, "strict", false, "measure: LaTeX and amsmath only (formula.Options.Strict); the result name gets the suffix -strict")
-	flag.StringVar(&corpusName, "corpus", "docx", "corpus: docx (Office Math via pandoc) or wikipedia (hand-written)")
+	flag.StringVar(&corpusName, "corpus", "docx", "corpus: docx (Office Math via pandoc), wikipedia (hand-written, mathematics) or wikipedia-physical (hand-written, held out)")
 	flag.Usage = func() {
-		fmt.Fprintln(os.Stderr, "usage: coverage [-root dir] [-corpus docx|wikipedia] [-failures] fetch|extract|measure|pin")
+		fmt.Fprintln(os.Stderr, "usage: coverage [-root dir] [-corpus docx|wikipedia|wikipedia-physical] [-failures] fetch|extract|measure|pin")
 		flag.PrintDefaults()
 	}
 	flag.Parse()
@@ -95,14 +95,18 @@ func main() {
 	if err := os.Chdir(*root); err != nil {
 		fatal(err)
 	}
-	if corpusName != "docx" && corpusName != "wikipedia" {
+	wiki := strings.HasPrefix(corpusName, "wikipedia")
+	switch corpusName {
+	case "docx":
+	case "wikipedia-physical":
+		useHeldOut()
+		fallthrough
+	case "wikipedia":
+		formulasPath = "out/formulas-" + corpusName + ".jsonl"
+		resultName = "coverage-" + corpusName
+	default:
 		flag.Usage()
 		os.Exit(2)
-	}
-	wiki := corpusName == "wikipedia"
-	if wiki {
-		formulasPath = "out/formulas-wikipedia.jsonl"
-		resultName = "coverage-wikipedia"
 	}
 	if strict {
 		resultName += "-strict"

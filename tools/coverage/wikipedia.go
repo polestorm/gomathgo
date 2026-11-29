@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -20,11 +21,24 @@ import (
 // listy i wersję każdego artykułu (oldid) razem z sumą SHA-256 jego tekstu źródłowego.
 
 const (
-	wikiManifestPath = "testdata/public/wikipedia.json"
-	wikiSite         = "https://en.wikipedia.org"
-	wikiListTitle    = "Wikipedia:Vital articles/Level 4/Mathematics"
-	wikiAgent        = "gomathgo-coverage/0.1 (formula corpus measurement)"
+	wikiSite  = "https://en.wikipedia.org"
+	wikiAgent = "gomathgo-coverage/0.1 (formula corpus measurement)"
+	// wikiTunedManifest to wsad, według którego rozszerzano listę poleceń (ADR 0004–0006).
+	wikiTunedManifest = "testdata/public/wikipedia.json"
 )
+
+// Dwa wsady z Wikipedii. „wikipedia” (matematyka) posłużył do rozszerzania listy poleceń;
+// „wikipedia-physical” (nauki fizyczne) jest wsadem kontrolnym: mierzymy na nim i niczego według
+// niego nie dopisujemy przed zapisaniem wyniku. Artykuły z pierwszego wsadu do drugiego nie wchodzą.
+var (
+	wikiManifestPath = wikiTunedManifest
+	wikiListTitle    = "Wikipedia:Vital articles/Level 4/Mathematics"
+)
+
+func useHeldOut() {
+	wikiManifestPath = "testdata/public/wikipedia-physical.json"
+	wikiListTitle = "Wikipedia:Vital articles/Level 4/Physical sciences"
+}
 
 type wikiManifest struct {
 	Note  string     `json:"note"`
@@ -40,22 +54,35 @@ type wikiPage struct {
 }
 
 func wikiGet(client *http.Client, address string) ([]byte, error) {
-	req, err := http.NewRequest(http.MethodGet, address, nil)
-	if err != nil {
-		return nil, err
+	// Uprzejmość wobec serwera: jedno żądanie naraz, z przerwą; po odmowie (429, 503) czekamy
+	// tyle, ile serwer każe, najwyżej pięć razy.
+	for attempt := 0; ; attempt++ {
+		req, err := http.NewRequest(http.MethodGet, address, nil)
+		if err != nil {
+			return nil, err
+		}
+		req.Header.Set("User-Agent", wikiAgent)
+		resp, err := client.Do(req)
+		if err != nil {
+			return nil, err
+		}
+		data, err := io.ReadAll(io.LimitReader(resp.Body, 1<<26))
+		resp.Body.Close()
+		if resp.StatusCode == http.StatusOK {
+			time.Sleep(300 * time.Millisecond)
+			return data, err
+		}
+		busy := resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusServiceUnavailable
+		if !busy || attempt == 5 {
+			return nil, fmt.Errorf("%s: %s", address, resp.Status)
+		}
+		wait := 30 * time.Second
+		if n, err := strconv.Atoi(resp.Header.Get("Retry-After")); err == nil && n > 0 && n <= 600 {
+			wait = time.Duration(n) * time.Second
+		}
+		fmt.Fprintf(os.Stderr, "%s, waiting %s\n", resp.Status, wait)
+		time.Sleep(wait)
 	}
-	req.Header.Set("User-Agent", wikiAgent)
-	resp, err := client.Do(req)
-	if err != nil {
-		return nil, err
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("%s: %s", address, resp.Status)
-	}
-	// Uprzejmość wobec serwera: jedno żądanie naraz, z przerwą.
-	defer time.Sleep(100 * time.Millisecond)
-	return io.ReadAll(io.LimitReader(resp.Body, 1<<26))
 }
 
 func wikiRaw(client *http.Client, rev int64) ([]byte, error) {
@@ -162,9 +189,23 @@ func pinWikipedia() error {
 		Site: wikiSite,
 		List: wikiPage{Title: wikiListTitle, RevID: listRev, SHA256: sum(list)},
 	}
+	// wsad kontrolny nie powtarza artykułów wsadu, według którego rozszerzano listę poleceń
+	skip := map[string]bool{}
+	if wikiManifestPath != wikiTunedManifest {
+		if data, err := os.ReadFile(wikiTunedManifest); err == nil {
+			var tuned wikiManifest
+			if json.Unmarshal(data, &tuned) == nil {
+				for _, p := range tuned.Pages {
+					skip[p.Title] = true
+				}
+			}
+		}
+	}
 	names := make([]string, 0, len(revs))
 	for t := range revs {
-		names = append(names, t)
+		if !skip[t] {
+			names = append(names, t)
+		}
 	}
 	sort.Strings(names)
 	for i, t := range names {
@@ -295,7 +336,7 @@ func extractWikipedia() error {
 			}
 			index++
 			total++
-			enc.Encode(entry{Set: "wikipedia", File: p.Title, Index: index, Display: display, TeX: tex})
+			enc.Encode(entry{Set: corpusName, File: p.Title, Index: index, Display: display, TeX: tex})
 		})
 	}
 	if err := os.WriteFile(formulasPath, out.Bytes(), 0o644); err != nil {

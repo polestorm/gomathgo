@@ -18,6 +18,7 @@ const (
 	stylePairRight  = "text-align:right;justify-items:end;padding-right:0"
 	stylePairLeft   = "text-align:left;justify-items:start;padding-left:0"
 	styleBox        = "border:0.06em solid;padding:0.2em"
+	styleOverline   = "border-top:0.05em solid;padding-top:0.1em"
 	styleRuleLeft   = "border-left:0.04em solid"
 	styleRuleRight  = "border-right:0.04em solid"
 	styleRuleTop    = "border-top:0.04em solid"
@@ -264,6 +265,23 @@ func (w *writer) base(n *node) {
 	w.solo(n)
 }
 
+// stackBase zapisuje podstawę \\overset, \\underset i \\stackrel. Strzałka albo inny znak, który
+// słownik operatorów ma za rozciągany, dostaje stretchy="false": inaczej przeglądarka traktuje go
+// jak operator rozciągany w poziomie i odsuwa dopisek (w TeX-u podstawa się nie rozciąga).
+func (w *writer) stackBase(n *node) {
+	b := n
+	for b.kind == nRow && !b.fenced && len(b.kids) == 1 {
+		b = b.kids[0]
+	}
+	if b.kind == nOper && b.stretchy == 0 && !b.explicit {
+		o := *b
+		o.stretchy = -1
+		w.oper(&o, false, "")
+		return
+	}
+	w.base(n)
+}
+
 // scriptBase zapisuje podstawę z indeksami nad i pod.
 func (w *writer) scriptBase(n *node, fixed bool) {
 	base := n
@@ -356,9 +374,22 @@ func (w *writer) node(n *node, tight bool) {
 		w.str("</mmultiscripts>")
 	case nAccent:
 		a := n.accent
+		if a.rule {
+			w.str(`<mrow style="` + styleOverline + `">`)
+			if k := n.kids[0]; k.kind == nRow && !k.fenced {
+				w.row(k.kids, cNone)
+			} else {
+				w.node(k, true)
+			}
+			w.str("</mrow>")
+			return
+		}
 		tag, attr := "mover", ` accent="true"`
 		if a.under {
 			tag, attr = "munder", ` accentunder="true"`
+		}
+		if a.plain {
+			attr = ""
 		}
 		w.str("<" + tag + attr + ">")
 		w.solo(n.kids[0])
@@ -374,7 +405,7 @@ func (w *writer) node(n *node, tight bool) {
 			tag = "munder"
 		}
 		w.str("<" + tag + ">")
-		w.base(n.kids[0])
+		w.stackBase(n.kids[0])
 		w.solo(n.kids[1])
 		w.str("</" + tag + ">")
 	case nPhantom:
