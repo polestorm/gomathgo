@@ -31,7 +31,8 @@ przypięte w `testdata/public/wikipedia.json`; opis w `docs/coverage.md`). Pierw
 
    Po zmianach: 28 025 z 28 736 (97,5%). Każda konstrukcja ma wymaganie (CMD-037–041 i zmienione CMD-010,
    013, 018, 021, 024, 027, 029, SYN-009) i plik korpusu.
-2. **Nie dodajemy skrótów Wikipedii.** `\R`, `\N`, `\Z`, `\C`, `\Q`, `\Reals`, `\Complex`, `\bold`, `\sgn`,
+2. **Nie dodajemy skrótów Wikipedii.** (Zmienione tego samego dnia przez ADR 0005: skróty są przyjmowane
+   domyślnie, a tryb ścisły je odrzuca.) `\R`, `\N`, `\Z`, `\C`, `\Q`, `\Reals`, `\Complex`, `\bold`, `\sgn`,
    `\and`, `\or`, `\isin`, `\lang`, `\rarr`, `\Beta` i podobne definiuje program Wikipedii, nie LaTeX; w LaTeX-u
    bez własnych makr dają błąd, a `\C` i `\O` znaczą tam coś innego. To około 600 z 711 pozostałych błędów.
    KaTeX i Temml część z nich przyjmują, stąd ich wyższy wynik w porównaniu. Decyzja należy do właściciela

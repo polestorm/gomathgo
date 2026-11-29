@@ -58,22 +58,27 @@ code and checked by a test. Every command on the list appears in the test corpus
 (`testdata/corpus/`).
 
 Not supported, and reported as an error: macros, `\tag` and equation numbering, `\substack`,
-`\hline` and `|` in `array`, colours, the `equation` and `gather` environments, and the
-Wikipedia-only shortcuts such as `\R` or `\N`.
+`\hline` and `|` in `array`, colours, the `equation` and `gather` environments.
+
+**Wikipedia shortcuts.** Commands that Wikipedia's formula syntax defines and LaTeX does not
+(`\R`, `\N`, `\Z`, `\C`, `\Q`, `\and`, `\isin`, `\rarr`, `\bold`, `\sgn` and others) are accepted
+by default, because many people write them. Set `formula.Options{Strict: true}` (or `-strict` on
+the command line) to accept LaTeX and amsmath only; a formula without shortcuts gives the same
+output in both modes.
 
 ## How much it covers, and how it compares
 
 Measured on two public corpora ([`docs/coverage.md`](docs/coverage.md) has the corpora, the method
 and the commands):
 
-- 28 736 hand-written formulas from 276 Wikipedia articles: 97.5% convert without an error. Most
-  of the rest use Wikipedia-only shortcuts such as `\R`, which are not LaTeX.
+- 28 736 hand-written formulas from 276 Wikipedia articles: 99.7% convert without an error
+  (97.5% in strict mode, which rejects Wikipedia-only shortcuts such as `\R`).
 - 1014 formulas taken from Word documents and converted to LaTeX by pandoc: 99.0%.
 
 On the same corpora `gomathgo` was compared with treeblood, KaTeX, Temml and pandoc. On the
-Wikipedia corpus it converts fewer formulas than KaTeX (99.1%) and Temml (99.2%) and about as many
-as pandoc (97.4%); one pass over the corpus takes it 42 ms against 143 ms (treeblood), 226 ms
-(KaTeX) and 272 ms (Temml). The full tables, the method, the caveats and the raw result are in
+Wikipedia corpus it converts slightly more formulas than KaTeX (99.1%) and Temml (99.2%) with the
+default options and fewer in strict mode; one pass over the corpus takes it 44 ms against 143 ms
+(treeblood), 228 ms (KaTeX) and 274 ms (Temml). The full tables, the method, the caveats and the raw result are in
 [`docs/comparison.md`](docs/comparison.md).
 
 ## Output

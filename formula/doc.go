@@ -6,6 +6,9 @@
 // environments is fixed. A formula that uses anything outside the list is rejected with an [*Error]
 // that carries a code, a line and a column; no part of a formula is ever dropped silently.
 //
+// Besides LaTeX and amsmath, the shortcuts of Wikipedia's formula syntax (\R, \N, \and, \isin, …)
+// are accepted by default; [Options.Strict] turns them off.
+//
 // The output is safe to place in an HTML page as it is: it contains only elements and attributes
 // from a fixed list, no attribute value comes from the input, and all text from the input is
 // escaped. The same input always gives the same bytes. Parsing is a single pass with bounded

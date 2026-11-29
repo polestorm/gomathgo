@@ -6,9 +6,11 @@ the tool and the commands, so that anyone can repeat the measurement.
 | Corpus | Formulas | Converted | Result files |
 |---|---|---|---|
 | Word documents, converted to LaTeX by pandoc | 1014 | 1004 (99.0%) | [`coverage.txt`](results/coverage.txt), [`coverage.tsv`](results/coverage.tsv) |
-| Wikipedia, written by hand | 28 736 | 28 025 (97.5%) | [`coverage-wikipedia.txt`](results/coverage-wikipedia.txt), [`coverage-wikipedia.tsv`](results/coverage-wikipedia.tsv) |
+| Wikipedia, written by hand | 28 736 | 28 651 (99.7%) | [`coverage-wikipedia.txt`](results/coverage-wikipedia.txt), [`coverage-wikipedia.tsv`](results/coverage-wikipedia.tsv) |
+| the same, strict mode (LaTeX and amsmath only) | 28 736 | 28 025 (97.5%) | [`coverage-wikipedia-strict.txt`](results/coverage-wikipedia-strict.txt), [`coverage-wikipedia-strict.tsv`](results/coverage-wikipedia-strict.tsv) |
 
-Measured on 2026-11-29 at commit `08ea633`. The `.txt` file is the summary with the list of
+Measured on 2026-11-29 at commit `fc58052`. The Word corpus gives the same number in both modes.
+Add `-strict` to `measure` for the strict mode (`formula.Options.Strict`). The `.txt` file is the summary with the list of
 errors, the `.tsv` file has one row per formula.
 
 ## Corpus 1: formulas from Word documents
@@ -95,17 +97,18 @@ What this corpus is and is not:
   distinct formulas, from single letters to multi-line derivations.
 - It is written for Wikipedia's own converter, which defines shortcuts that are **not LaTeX**:
   `\R`, `\N`, `\Z`, `\C`, `\Q`, `\Reals`, `\bold`, `\sgn`, `\and`, `\isin` and others. `gomathgo`
-  rejects them. They account for about 600 of the 711 failures.
+  accepts them by default and rejects them in strict mode; 626 formulas depend on them.
 - It is one site and one subject area. Formulas in physics papers or in notebooks use other
   habits (more macros, more `\label` and `\tag`); that has not been measured.
 
 ### Result of 2026-11-29
 
-28 025 of 28 736 formulas (97.5%) convert without an error; 17 588 of 18 110 distinct formulas
-(97.1%). The first measurement, before the commands it pointed at were added, gave 94.1%; the
-additions and the reasons are recorded in `docs/adr/0004-scope-from-measurement.md` (in Polish).
-What still fails, most frequent first: the Wikipedia shortcuts above, `\color` (56), `|` in the
-column specification of `array` (14), `\varinjlim` and `\varprojlim` (9).
+28 651 of 28 736 formulas (99.7%) convert without an error; 18 029 of 18 110 distinct formulas
+(99.6%). In strict mode: 28 025 (97.5%). The first measurement, before the commands it pointed at
+were added, gave 94.1%; the additions and the reasons are recorded in
+`docs/adr/0004-scope-from-measurement.md` and `docs/adr/0005-wikipedia-shortcuts-and-strict-mode.md`
+(in Polish). What still fails, most frequent first: `\color` (56), `|` in the column specification
+of `array` (14), `\varinjlim` and `\varprojlim` (9).
 
 ## Result of 2026-11-29 (corpus 1)
 

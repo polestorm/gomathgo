@@ -48,11 +48,7 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
     pokrycie mogłoby biec w `go test` bez pandoc. Rekomendacja: zostawić, jak jest, do decyzji właściciela.
 14. **GitHub Actions nie startuje.** Po pierwszym wypchnięciu (2026-11-29) zadania nie ruszyły: konto zgłasza
     nieudaną płatność albo wyczerpany limit wydatków. Go 1.22 sprawdzone lokalnie (`GOTOOLCHAIN=go1.22.12`).
-15. **Skróty Wikipedii (`\R`, `\N`, `\Z`, `\C`, `\Q` i pokrewne).** Nie są LaTeX-em, ale to około 600 z 711
-    wzorów Wikipedii, które dają u nas błąd; KaTeX i Temml przyjmują `\R`, `\N`, `\Z`. Warianty: (a) zostawić
-    błąd (stan obecny; „podzbiór LaTeX” znaczy LaTeX), (b) dodać pięć liter `\R \N \Z \C \Q` jako pismo
-    podwójne, bo tak definiuje je większość autorów, (c) dodać całą listę Wikipedii. Rekomendacja: (a) dla
-    biblioteki; odbiorca, który chce (b), może te pięć poleceń zamienić przed wywołaniem. Skutek (a): w
-    porównaniu na Wikipedii zostajemy 1,6 punktu za KaTeX.
+15. **Skróty Wikipedii.** Rozstrzygnięte (decyzja właściciela z 2026-11-29, ADR 0005): przyjmowane domyślnie,
+    `Options.Strict` je wyłącza.
 16. **`\\[długość]` przyjmowane i pomijane** (ADR 0004, punkt 3). Jedyny wyjątek od zasady, że nic z wejścia
     nie znika. Rekomendacja: zostawić.

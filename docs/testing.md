@@ -46,6 +46,7 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 
 | 2026-11-29 | `eaf2287` | 68 wymagań, 66 plików korpusu, 545 poleceń i 11 środowisk, wszystkie z testem | 1004 z 1014 wzorów (99,0%); różnych: 365 z 372 (98,1%); wzory z 79 publicznych DOCX zamienione przez pandoc 3.14 (`docs/coverage.md`, `docs/results/coverage.*`) | etapy 4–5; pierwszy pomiar przed dodaniem sześciu relacji: 1003 z 1014 (98,9%); M7: `docs/comparison.md`, `docs/results/compare.*`; Go 1.22.12 sprawdzone lokalnie (`go vet`, `go test`) |
 | 2026-11-29 | `08ea633` | 73 wymagania, 81 plików korpusu, 580 poleceń i 16 środowisk, wszystkie z testem | Word: 1004 z 1014 (99,0%); Wikipedia (pisane ręcznie): 28 025 z 28 736 (97,5%), różnych 17 588 z 18 110 (97,1%) (`docs/coverage.md`, `docs/results/coverage*.{txt,tsv}`) | rozszerzenie zakresu według pomiaru (ADR 0004); pierwszy pomiar Wikipedii przed rozszerzeniem: 94,1%; M7 na trzech wsadach: `docs/comparison.md`; pokrycie instrukcji pakietu `formula` 97,3% |
+| 2026-11-29 | `fc58052` | 75 wymagań, 82 pliki korpusu, 651 poleceń (580 LaTeX i amsmath, 71 skrótów Wikipedii) i 16 środowisk, wszystkie z testem | Word: 1004 z 1014 (99,0%) w obu trybach; Wikipedia: 28 651 z 28 736 (99,7%) domyślnie, 28 025 (97,5%) w trybie ścisłym | skróty Wikipedii domyślnie, `Options.Strict` je wyłącza (ADR 0005, `TestStrict`); M7 powtórzone: `docs/comparison.md` |
 
 ## Fuzzing
 

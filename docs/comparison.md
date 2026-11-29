@@ -9,7 +9,7 @@ summary in [`results/compare.txt`](results/compare.txt).
 
 | Candidate | Version | What it is | How it is called |
 |---|---|---|---|
-| gomathgo | this repository | Go library, no dependencies | `formula.MathML(tex, formula.Options{Display: …})` |
+| gomathgo | this repository | Go library, no dependencies | `formula.MathML(tex, formula.Options{Display: …})`, default options (Wikipedia shortcuts accepted) |
 | [treeblood](https://github.com/wyatt915/treeblood) | 0.1.16 | Go library, no dependencies | `treeblood.DisplayStyle(tex, nil)` or `treeblood.InlineStyle(tex, nil)` |
 | [KaTeX](https://katex.org) | 0.19.1 | JavaScript library | `katex.renderToString(tex, {displayMode, output: "mathml", throwOnError: true, strict: "ignore"})` |
 | [Temml](https://temml.org) | 0.14.0 | JavaScript library | `temml.renderToString(tex, {displayMode, throwOnError: true})` |
@@ -105,70 +105,78 @@ position and a hash, as in `coverage.md`.
 
 ## Result
 
-Run of 2026-11-29, commit `08ea633`, Apple M4, macOS 27.0.1, Go 1.26.6, Node.js 26.11.1. Every
+Run of 2026-11-29, commit `fc58052`, Apple M4, macOS 27.0.1, Go 1.26.6, Node.js 26.11.1. Every
 number below is taken from [`results/compare.txt`](results/compare.txt).
 
 ### Hand-written formulas (Wikipedia, 28 736 formulas)
 
-| | Converted | Warm pass | Process | Peak memory | Output, 27 765 common formulas |
+| | Converted | Warm pass | Process | Peak memory | Output, 27 782 common formulas |
 |---|---|---|---|---|---|
-| gomathgo | 28 025 (97.5%) | 42.4 ms | 75.5 ms | 22.3 MB | 7 437 732 B |
-| treeblood 0.1.16 | 28 713 (99.9%) | 143.0 ms | 176.2 ms | 22.6 MB | 17 995 460 B |
-| KaTeX 0.19.1 | 28 486 (99.1%) | 226.0 ms | 390.5 ms | 97.4 MB | 11 424 257 B |
-| Temml 0.14.0 | 28 514 (99.2%) | 271.8 ms | 448.0 ms | 103.5 MB | 8 489 411 B |
-| pandoc 3.14 | 27 989 (97.4%) | — | 1572.4 ms | 211.9 MB | 11 110 917 B |
+| gomathgo | 28 651 (99.7%) | 44.0 ms | 77.5 ms | 22.1 MB | 7 450 141 B |
+| treeblood 0.1.16 | 28 713 (99.9%) | 142.5 ms | 177.0 ms | 23.2 MB | 18 023 302 B |
+| KaTeX 0.19.1 | 28 486 (99.1%) | 228.2 ms | 393.5 ms | 96.7 MB | 11 440 318 B |
+| Temml 0.14.0 | 28 514 (99.2%) | 274.2 ms | 451.1 ms | 103.2 MB | 8 507 008 B |
+| pandoc 3.14 | 27 989 (97.4%) | — | 1586.8 ms | 211.9 MB | 11 127 911 B |
 
 Advantage of `gomathgo`:
 
 | against | Converted formulas | Warm pass | Process | Peak memory | Output size |
 |---|---|---|---|---|---|
-| treeblood | −2.4 points | +70.3% | +57.1% | +1.5% | +58.7% |
-| KaTeX | −1.6 points | +81.2% | +80.7% | +77.1% | +34.9% |
-| Temml | −1.7 points | +84.4% | +83.1% | +78.4% | +12.4% |
-| pandoc | +0.1 points | — | +95.2% | +89.5% | +33.1% |
+| treeblood | −0.2 points | +69.1% | +56.2% | +4.6% | +58.7% |
+| KaTeX | +0.6 points | +80.7% | +80.3% | +77.1% | +34.9% |
+| Temml | +0.5 points | +83.9% | +82.8% | +78.6% | +12.4% |
+| pandoc | +2.3 points | — | +95.1% | +89.6% | +33.0% |
 
-`gomathgo` converts fewer of these formulas than KaTeX, Temml and treeblood. Most of the gap is
-the Wikipedia shortcuts `\R`, `\Z`, `\N` (about 480 formulas), which KaTeX and Temml accept and
-`gomathgo` does not, because they are not LaTeX; then `\color` and `|` in `array`. KaTeX and Temml
-in turn reject `align` in a formula that is not in display mode (68 formulas), `\C`, `\Q` and
-`\mbox`. The list of rejected formulas per candidate is at the end of `results/compare.txt`.
+Two things decide the coverage numbers on this corpus:
+
+- **Wikipedia shortcuts.** `\R`, `\Z`, `\N`, `\C`, `\Q`, `\bold`, `\sgn` and similar commands are
+  not LaTeX. `gomathgo` accepts them by default; with `Options.Strict` it rejects them and converts
+  28 025 formulas (97.5%, [`results/coverage-wikipedia-strict.txt`](results/coverage-wikipedia-strict.txt)),
+  which is below KaTeX and Temml. KaTeX and Temml accept some of the shortcuts (`\R`, `\N`, `\Z`)
+  and reject others (`\C`, `\Q`).
+- **Display mode.** KaTeX and Temml reject `align` in a formula that is not in display mode (68
+  formulas); whether a Wikipedia formula is a display formula is decided here by a heuristic
+  (see `coverage.md`).
+
+What `gomathgo` still rejects: `\color` (56 formulas), `|` in the column specification of `array`
+(14), `\varinjlim` and `\varprojlim` (9). The list of rejected formulas per candidate is at the
+end of `results/compare.txt`.
 
 ### Public DOCX corpus (1014 formulas)
 
 | | Converted | Warm pass | Process | Startup | Peak memory | Output, 1002 common formulas |
 |---|---|---|---|---|---|---|
-| gomathgo | 1004 (99.0%) | 2.27 ms | 5.7 ms | 2.5 ms | 11.2 MB | 280 221 B |
-| treeblood 0.1.16 | 1011 (99.7%) | 5.24 ms | 9.5 ms | 2.7 ms | 12.2 MB | 714 259 B |
-| KaTeX 0.19.1 | 1014 (100%) | 9.16 ms | 113.3 ms | 91.5 ms | 60.0 MB | 444 061 B |
-| Temml 0.14.0 | 1014 (100%) | 9.32 ms | 112.4 ms | 88.7 ms | 58.2 MB | 316 661 B |
-| pandoc 3.14 | 1014 (100%) | — | 91.3 ms | 28.0 ms | 114.8 MB | 423 041 B |
+| gomathgo | 1004 (99.0%) | 2.14 ms | 5.7 ms | 2.5 ms | 11.2 MB | 280 221 B |
+| treeblood 0.1.16 | 1011 (99.7%) | 5.26 ms | 9.6 ms | 2.7 ms | 12.3 MB | 714 259 B |
+| KaTeX 0.19.1 | 1014 (100%) | 9.34 ms | 112.9 ms | 90.3 ms | 60.0 MB | 444 061 B |
+| Temml 0.14.0 | 1014 (100%) | 9.53 ms | 111.9 ms | 89.5 ms | 58.3 MB | 316 661 B |
+| pandoc 3.14 | 1014 (100%) | — | 101.9 ms | 28.5 ms | 114.8 MB | 423 041 B |
 
 Advantage of `gomathgo`:
 
 | against | Converted formulas | Warm pass | Process | Peak memory | Output size |
 |---|---|---|---|---|---|
-| treeblood | −0.7 points | +56.7% | +39.8% | +8.3% | +60.8% |
-| KaTeX | −1.0 points | +75.2% | +95.0% | +81.3% | +36.9% |
-| Temml | −1.0 points | +75.6% | +94.9% | +80.7% | +11.5% |
-| pandoc | −1.0 points | — | +93.7% | +90.2% | +33.8% |
+| treeblood | −0.7 points | +59.4% | +40.3% | +9.5% | +60.8% |
+| KaTeX | −1.0 points | +77.1% | +94.9% | +81.4% | +36.9% |
+| Temml | −1.0 points | +77.6% | +94.9% | +80.8% | +11.5% |
+| pandoc | −1.0 points | — | +94.4% | +90.3% | +33.8% |
 
 `gomathgo` converts the fewest formulas of the five on this corpus: it rejects ten that contain
 characters outside its list (`½`, `²`, `〖`, `⟦` and two others), where the others pass the
 character through.
 
-### Test corpus of gomathgo (81 formulas, written for its command list)
+### Test corpus of gomathgo (82 formulas, written for its command list)
 
 | | Converted | Warm pass | Process | Peak memory | Output, 66 common formulas |
 |---|---|---|---|---|---|
-| gomathgo | 81 (100%, by construction) | 0.32 ms | 6.2 ms | 7.4 MB | 38 862 B |
-| treeblood 0.1.16 | 81 (100%) | 0.97 ms | 4.3 ms | 9.1 MB | 78 941 B |
-| KaTeX 0.19.1 | 77 (95.1%) | 2.25 ms | 104.8 ms | 55.4 MB | 56 016 B |
-| Temml 0.14.0 | 79 (97.5%) | 2.54 ms | 104.6 ms | 54.5 MB | 53 800 B |
-| pandoc 3.14 | 67 (82.7%) | — | 41.5 ms | 63.1 MB | 52 448 B |
+| gomathgo | 82 (100%, by construction) | 0.29 ms | 3.2 ms | 7.3 MB | 38 862 B |
+| treeblood 0.1.16 | 82 (100%) | 0.96 ms | 4.2 ms | 10.1 MB | 78 941 B |
+| KaTeX 0.19.1 | 77 (93.9%) | 2.21 ms | 102.0 ms | 55.4 MB | 56 016 B |
+| Temml 0.14.0 | 79 (96.3%) | 2.58 ms | 102.8 ms | 54.5 MB | 53 800 B |
+| pandoc 3.14 | 67 (81.7%) | — | 40.7 ms | 63.1 MB | 52 448 B |
 
 On an input this small the process time is mostly process start, and differences of a few
-milliseconds are within the noise: in this run the `gomathgo` process took 6.2 ms against 4.3 ms
-for treeblood (−46.4%), while one warm pass took 0.32 ms against 0.97 ms.
+milliseconds are within the noise.
 
 ### Invalid formulas
 
@@ -187,7 +195,7 @@ for treeblood (−46.4%), while one warm pass took 0.32 ms against 0.97 ms.
 
 | | Bytes |
 |---|---|
-| `gomathgo` command, stripped | 1 894 562 |
+| `gomathgo` command, stripped | 1 911 074 |
 | `katex.min.js` (whole package: 4 045 207) | 273 081 |
 | `temml.min.js` (whole package: 2 165 141) | 167 881 |
 | pandoc executable | 290 773 248 |
