@@ -53,3 +53,7 @@ i krótkie przykłady wzorów, które je dały). Nowe konstrukcje opisano wedłu
 `smallmatrix`, `\cfrac`, `\xrightarrow`, `\mod`, `\varGamma`); tabelę znaków zaprzeczonych ułożono z tabel
 Unicode. Z komunikatów błędów KaTeX i Temml w wyniku porównania widać, których poleceń te narzędzia nie
 przyjmują; ich kodu i tabel nadal nie otwierano.
+
+Skróty Wikipedii (ADR 0005) wpisano z pamięci strony pomocy Wikipedii „Displaying a formula” i z listy błędów
+pomiaru. Nazwy i wartości kolorów (ADR 0006) pochodzą z dokumentacji pakietu xcolor: zestaw podstawowy jako
+rgb, siedem nazw dvipsnames z pamięci definicji cmyk (do sprawdzenia: pytanie otwarte 17).

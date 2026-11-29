@@ -47,6 +47,7 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 | 2026-11-29 | `eaf2287` | 68 wymagań, 66 plików korpusu, 545 poleceń i 11 środowisk, wszystkie z testem | 1004 z 1014 wzorów (99,0%); różnych: 365 z 372 (98,1%); wzory z 79 publicznych DOCX zamienione przez pandoc 3.14 (`docs/coverage.md`, `docs/results/coverage.*`) | etapy 4–5; pierwszy pomiar przed dodaniem sześciu relacji: 1003 z 1014 (98,9%); M7: `docs/comparison.md`, `docs/results/compare.*`; Go 1.22.12 sprawdzone lokalnie (`go vet`, `go test`) |
 | 2026-11-29 | `08ea633` | 73 wymagania, 81 plików korpusu, 580 poleceń i 16 środowisk, wszystkie z testem | Word: 1004 z 1014 (99,0%); Wikipedia (pisane ręcznie): 28 025 z 28 736 (97,5%), różnych 17 588 z 18 110 (97,1%) (`docs/coverage.md`, `docs/results/coverage*.{txt,tsv}`) | rozszerzenie zakresu według pomiaru (ADR 0004); pierwszy pomiar Wikipedii przed rozszerzeniem: 94,1%; M7 na trzech wsadach: `docs/comparison.md`; pokrycie instrukcji pakietu `formula` 97,3% |
 | 2026-11-29 | `fc58052` | 75 wymagań, 82 pliki korpusu, 651 poleceń (580 LaTeX i amsmath, 71 skrótów Wikipedii) i 16 środowisk, wszystkie z testem | Word: 1004 z 1014 (99,0%) w obu trybach; Wikipedia: 28 651 z 28 736 (99,7%) domyślnie, 28 025 (97,5%) w trybie ścisłym | skróty Wikipedii domyślnie, `Options.Strict` je wyłącza (ADR 0005, `TestStrict`); M7 powtórzone: `docs/comparison.md` |
+| 2026-11-29 | `a41d9c5` | 77 wymagań, 84 pliki korpusu, 654 polecenia (583 LaTeX i amsmath, 71 skrótów Wikipedii) i 16 środowisk, wszystkie z testem | Word: 1004 z 1014 (99,01%) w obu trybach; Wikipedia: 28 722 z 28 736 (99,95%) domyślnie, 28 096 (97,77%) w trybie ścisłym | kolor z listy nazw i kreski w `array` (ADR 0006); granica rozmiaru wyniku 150 zamiast 100; wynik na Wikipedii osiągnięty przez dopasowanie do tego korpusu, nie jest prognozą dla innych źródeł; pokrycie instrukcji 97,3%; M7 powtórzone |
 
 ## Fuzzing
 
@@ -57,6 +58,7 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 | 2026-11-29 | `e6ec3fe` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 20m -parallel 2` (za zgodą właściciela) | 76 980 841 wykonań, 182 nowe wejścia (razem 727), bez awarii |
 | 2026-11-29 | `08ea633` (kod parsera po rozszerzeniu) | Mac, Apple M4, darwin/arm64 | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 100s -parallel 2` (krótki przebieg kontrolny) | 6 588 026 wykonań, 48 nowych wejść (razem 790), bez awarii |
 | 2026-11-29 | `104f8c9` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 15m -parallel 2` (za zgodą właściciela, po rozszerzeniu parsera) | 72 519 039 wykonań, 68 nowych wejść (razem 858), bez awarii |
+| 2026-11-29 | `a41d9c5` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 15m -parallel 2` (za zgodą właściciela, po dodaniu skrótów Wikipedii, koloru i kresek w `array`; w tle biegły krótkie testy) | 43 787 676 wykonań, 64 nowe wejścia (razem 956), bez awarii |
 
 Kampania 24 h na Synology (kryterium M3) należy do etapu 6.
 
@@ -90,5 +92,9 @@ czytelne; `smallmatrix` jest mniejsza od `pmatrix`; `\mathrel`, `\mathbin` i `\m
 przełączniki kroju i `\operatorname` z dowolnym argumentem działają. Do poprawienia: w `align` z dwiema
 parami kolumn odstęp między parami wynosi ok. 0,8 em (suma domyślnych odstępów komórek), w amsmath jest
 wyraźnie szerszy.
+
+Kolor i kreski w `array` (ADR 0006) obejrzane w WebKit tego samego dnia: kreski pionowe i poziome są ciągłe
+między komórkami, kolory `red`, `blue`, `RoyalBlue`, `RedOrange`, `OliveGreen` zgodne z nazwami, kolor obejmuje
+pierwiastek, kreskę ułamka i operator z granicami. W Chrome tych dwóch konstrukcji nie sprawdzono.
 
 Firefoksa na tym komputerze nie ma; ta część pytania otwartego 9 zostaje.

@@ -27,16 +27,13 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
 8. **Dostępność.** Czy SVG niesie źródło LaTeX w `<title>` albo `aria-label`, a MathML element `<annotation>`
    ze źródłem. Rekomendacja: tak, opcjonalnie; ma to znaczenie dla PDF/UA w `gopdfgo`.
 9. **Sprawdzenie wyniku w Firefoksie.** Chrome i WebKit sprawdzone (2026-11-29, `docs/testing.md`, „Skład
-   w przeglądarce”): w obu wyrównanie, odstęp ujemny, ramka i rozmiary `\big…` działają. Został Firefox. Do sprawdzenia: wyrównanie komórek (`justify-items`, `text-align`,
+   w przeglądarce”): w obu wyrównanie, odstęp ujemny, ramka i rozmiary `\big…` działają. Został Firefox oraz Chrome dla koloru i kresek w `array` (ADR 0006). Do sprawdzenia: wyrównanie komórek (`justify-items`, `text-align`,
    `columnalign`), odstęp ujemny przez `margin-left`, ramka `\boxed`, `minsize`/`maxsize` w `\big…`.
    Rekomendacja: zrobić to przed etapem 6 i zapisać wynik w `docs/testing.md`; ewentualne różnice rozstrzygać
    dopisaniem wartości do stałej listy `style`, nie warunkami na przeglądarkę.
-10. **Rozszerzenie zakresu.** Rozstrzygnięte roboczo w ADR 0004 (do potwierdzenia): dodane to, co wskazał
-    pomiar na Wikipedii i co jest LaTeX-em albo amsmath. Zostają do decyzji: `\color` (56 wzorów na 28 736;
-    wymaga stałej listy nazw kolorów w wyniku), `|` i `\hline` w `array` (16; nowe stałe wartości `style`),
-    `\substack`, `\varinjlim`, `\varprojlim`, `\cancel`, środowiska `equation`, `gather`, `multline`
-    (w Wikipedii nie wystąpiły). Rekomendacja: `|` w `array` dodać (macierze rozszerzone są częste poza
-    Wikipedią), resztę zostawić do następnego pomiaru.
+10. **Rozszerzenie zakresu.** Zrobione według pomiaru (ADR 0004 i 0006). Zostają z błędem: `\substack`,
+    `\varinjlim`, `\varprojlim`, `\cancel`, `\cline`, kreski podwójne, modele koloru, środowiska `equation`,
+    `gather`, `multline`. Rekomendacja: dodawać dopiero po pomiarze na innym źródle niż Wikipedia.
 11. **Atrybut `style` w wyniku.** ADR 0002 przyjmuje stałą listę wartości `style` (wyrównanie, ramka, odstęp
     ujemny). Jeśli właściciel woli wynik bez `style`, tracimy wyrównanie w Chrome albo trzeba dostarczać
     arkusz CSS obok wyniku. Rekomendacja: zostawić `style`.
@@ -52,3 +49,8 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
     `Options.Strict` je wyłącza.
 16. **`\\[długość]` przyjmowane i pomijane** (ADR 0004, punkt 3). Jedyny wyjątek od zasady, że nic z wejścia
     nie znika. Rekomendacja: zostawić.
+17. **Wartości kolorów dvipsnames.** Siedem wartości (`Orange`, `Purple`, `Brown`, `Violet`, `RoyalBlue`,
+    `RedOrange`, `OliveGreen`) wpisano z pamięci definicji cmyk (ADR 0006, punkt 2). Do sprawdzenia z tabelą
+    w dokumentacji xcolor przed wydaniem.
+18. **Odstęp między parami kolumn w `align`.** W WebKit wynosi ok. 0,8 em, w amsmath jest wyraźnie szerszy.
+    Poprawka wymaga kolejnej stałej wartości `style` (odstęp przed trzecią, piątą… kolumną).

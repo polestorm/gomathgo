@@ -5,11 +5,11 @@ the tool and the commands, so that anyone can repeat the measurement.
 
 | Corpus | Formulas | Converted | Result files |
 |---|---|---|---|
-| Word documents, converted to LaTeX by pandoc | 1014 | 1004 (99.0%) | [`coverage.txt`](results/coverage.txt), [`coverage.tsv`](results/coverage.tsv) |
-| Wikipedia, written by hand | 28 736 | 28 651 (99.7%) | [`coverage-wikipedia.txt`](results/coverage-wikipedia.txt), [`coverage-wikipedia.tsv`](results/coverage-wikipedia.tsv) |
-| the same, strict mode (LaTeX and amsmath only) | 28 736 | 28 025 (97.5%) | [`coverage-wikipedia-strict.txt`](results/coverage-wikipedia-strict.txt), [`coverage-wikipedia-strict.tsv`](results/coverage-wikipedia-strict.tsv) |
+| Word documents, converted to LaTeX by pandoc | 1014 | 1004 (99.01%) | [`coverage.txt`](results/coverage.txt), [`coverage.tsv`](results/coverage.tsv) |
+| Wikipedia, written by hand | 28 736 | 28 722 (99.95%) | [`coverage-wikipedia.txt`](results/coverage-wikipedia.txt), [`coverage-wikipedia.tsv`](results/coverage-wikipedia.tsv) |
+| the same, strict mode (LaTeX and amsmath only) | 28 736 | 28 096 (97.77%) | [`coverage-wikipedia-strict.txt`](results/coverage-wikipedia-strict.txt), [`coverage-wikipedia-strict.tsv`](results/coverage-wikipedia-strict.tsv) |
 
-Measured on 2026-11-29 at commit `fc58052`. The Word corpus gives the same number in both modes.
+Measured on 2026-11-29 at commit `a41d9c5`. The Word corpus gives the same number in both modes.
 Add `-strict` to `measure` for the strict mode (`formula.Options.Strict`). The `.txt` file is the summary with the list of
 errors, the `.tsv` file has one row per formula.
 
@@ -98,17 +98,26 @@ What this corpus is and is not:
 - It is written for Wikipedia's own converter, which defines shortcuts that are **not LaTeX**:
   `\R`, `\N`, `\Z`, `\C`, `\Q`, `\Reals`, `\bold`, `\sgn`, `\and`, `\isin` and others. `gomathgo`
   accepts them by default and rejects them in strict mode; 626 formulas depend on them.
+- Colour (`\color{red}`) is used in the LaTeX way here, as a switch to the end of the group;
+  Wikipedia's own converter colours only the next group in some cases, so a few formulas may come
+  out coloured further than their authors saw.
 - It is one site and one subject area. Formulas in physics papers or in notebooks use other
   habits (more macros, more `\label` and `\tag`); that has not been measured.
 
 ### Result of 2026-11-29
 
-28 651 of 28 736 formulas (99.7%) convert without an error; 18 029 of 18 110 distinct formulas
-(99.6%). In strict mode: 28 025 (97.5%). The first measurement, before the commands it pointed at
-were added, gave 94.1%; the additions and the reasons are recorded in
-`docs/adr/0004-scope-from-measurement.md` and `docs/adr/0005-wikipedia-shortcuts-and-strict-mode.md`
-(in Polish). What still fails, most frequent first: `\color` (56), `|` in the column specification
-of `array` (14), `\varinjlim` and `\varprojlim` (9).
+28 722 of 28 736 formulas (99.95%) convert without an error; 18 096 of 18 110 distinct formulas
+(99.92%). In strict mode: 28 096 (97.77%).
+
+**This number was reached by tuning on this corpus.** The first measurement gave 94.1%. The
+command list was then extended three times according to what failed here: LaTeX and amsmath
+constructs (97.5%), the Wikipedia shortcuts (99.7%), colour names and rules in `array` (99.95%).
+The decisions are recorded in ADR 0004, 0005 and 0006 under `docs/adr/` (in Polish). The result
+therefore says that `gomathgo` now covers what these 276 articles use; it is not an estimate for
+hand-written LaTeX from other sources, which has not been measured.
+
+What still fails (14 formulas): `\varinjlim` and `\varprojlim` (9), `\cancel` (2), a row gap that
+is not a length (2), `cases` with three columns (1).
 
 ## Result of 2026-11-29 (corpus 1)
 

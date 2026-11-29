@@ -42,7 +42,7 @@ przypięte w `testdata/public/wikipedia.json`; opis w `docs/coverage.md`). Pierw
    atrybutu, a wartości z wejścia nie wolno nam wpisać do `style`. Treść wzoru zostaje cała. Argument, który
    nie jest długością, nadal daje błąd. Jeśli właściciel uzna to za złamanie zasady „nic nie znika po cichu”,
    wracamy do błędu (koszt: 23 wzory na 28 736).
-4. **Zostają błędem, do decyzji:** `\color` (56 wzorów; wymaga atrybutu z wartością zależną od wejścia, więc
+4. **Zostają błędem, do decyzji** (kolor i kreski w `array` dodane tego samego dnia, ADR 0006)**:** `\color` (56 wzorów; wymaga atrybutu z wartością zależną od wejścia, więc
    stałej listy nazw kolorów), `|` i `\hline` w `array` (16; wymaga kolejnych stałych wartości `style` dla
    obramowań komórek), `\varinjlim` i `\varprojlim` (9), `\cancel` (1), `cases` z trzema kolumnami (1).
 

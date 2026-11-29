@@ -46,7 +46,7 @@ go run github.com/polestorm/gomathgo/cmd/gomathgo -display '\int_0^\infty e^{-x^
 
 Superscripts, subscripts and primes; fractions and binomials; roots; sums, products and integrals
 with limits; `\left … \middle … \right` and `\big` delimiters; matrices, `cases`, `aligned`,
-`split`, `gathered`, `align`, `alignat` and `array`; `\over`, `\choose`, `\cfrac`, `\not`,
+`split`, `gathered`, `align`, `alignat` and `array` with rules; `\over`, `\choose`, `\cfrac`, `\not`,
 `\xrightarrow`; accents, braces and arrows over and under; function names and
 `\operatorname`; Greek letters and several hundred symbols; math alphabets (`\mathbf`, `\mathbb`,
 `\mathcal`, …); `\text`; spacing commands; `\phantom`, `\boxed`, `\overset`, `\underset`,
@@ -57,8 +57,11 @@ The complete, closed list of commands and environments is in
 code and checked by a test. Every command on the list appears in the test corpus
 (`testdata/corpus/`).
 
+Colour by name (`\color{red}`, `\textcolor{blue}{…}`, 35 xcolor names) and rules in `array` (`|`
+and `\hline`) are supported.
+
 Not supported, and reported as an error: macros, `\tag` and equation numbering, `\substack`,
-`\hline` and `|` in `array`, colours, the `equation` and `gather` environments.
+colour models and hexadecimal colours, the `equation` and `gather` environments.
 
 **Wikipedia shortcuts.** Commands that Wikipedia's formula syntax defines and LaTeX does not
 (`\R`, `\N`, `\Z`, `\C`, `\Q`, `\and`, `\isin`, `\rarr`, `\bold`, `\sgn` and others) are accepted
@@ -71,14 +74,16 @@ output in both modes.
 Measured on two public corpora ([`docs/coverage.md`](docs/coverage.md) has the corpora, the method
 and the commands):
 
-- 28 736 hand-written formulas from 276 Wikipedia articles: 99.7% convert without an error
-  (97.5% in strict mode, which rejects Wikipedia-only shortcuts such as `\R`).
-- 1014 formulas taken from Word documents and converted to LaTeX by pandoc: 99.0%.
+- 28 736 hand-written formulas from 276 Wikipedia articles: 99.95% convert without an error
+  (97.77% in strict mode, which rejects Wikipedia-only shortcuts such as `\R`). The command list
+  was extended according to what failed on this corpus, so this is not an estimate for LaTeX from
+  other sources.
+- 1014 formulas taken from Word documents and converted to LaTeX by pandoc: 99.01%.
 
 On the same corpora `gomathgo` was compared with treeblood, KaTeX, Temml and pandoc. On the
-Wikipedia corpus it converts slightly more formulas than KaTeX (99.1%) and Temml (99.2%) with the
-default options and fewer in strict mode; one pass over the corpus takes it 44 ms against 143 ms
-(treeblood), 228 ms (KaTeX) and 274 ms (Temml). The full tables, the method, the caveats and the raw result are in
+Wikipedia corpus it converts more formulas than KaTeX (99.13%) and Temml (99.23%) with the
+default options and fewer in strict mode; one pass over the corpus takes it 48 ms against 145 ms
+(treeblood), 231 ms (KaTeX) and 275 ms (Temml). The full tables, the method, the caveats and the raw result are in
 [`docs/comparison.md`](docs/comparison.md).
 
 ## Output

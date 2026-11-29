@@ -1,10 +1,10 @@
-formulas converted without error: 28096 of 28736 (97.8%)
-distinct formulas:                17655 of 18110 (97.5%)
+formulas converted without error: 28096 of 28736 (97.77%)
+distinct formulas:                17655 of 18110 (97.49%)
 mode:                             strict (LaTeX and amsmath only)
 source of the LaTeX text:         none: the content of <math> tags as written (list revision 1387065919, 276 articles)
 
 by set:
-  wikipedia              28096 of 28736 (97.8%)
+  wikipedia              28096 of 28736 (97.77%)
 
 errors (formulas, all occurrences):
     310  unknown-command \R
