@@ -1,0 +1,1 @@
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi mathvariant="normal">∇</mi><mo>×</mo><mi>𝐁</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mrow><mo form="prefix">(</mo><mi>𝐉</mi><mo>+</mo><msub><mi>ε</mi><mn>0</mn></msub><mfrac><mrow><mi>∂</mi><mi>𝐄</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mo form="postfix">)</mo></mrow></math>

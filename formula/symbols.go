@@ -1,0 +1,262 @@
+package formula
+
+import "strings"
+
+// Klasy atomów jak w TeX-u (The TeXbook, rozdział 17). cNone oznacza „nie atom” (odstęp, początek
+// listy).
+type class uint8
+
+const (
+	cNone class = iota
+	cOrd
+	cOp
+	cBin
+	cRel
+	cOpen
+	cClose
+	cPunct
+	cInner
+)
+
+const (
+	fIdent   uint8 = 1 << iota // zapis jako <mi>, nie <mo>
+	fUpright                   // <mi mathvariant="normal">: znak, który przeglądarka sama by pochyliła
+	fLimits                    // operator n-arny: indeksy domyślnie nad i pod znakiem
+)
+
+type symbol struct {
+	text  string
+	class class
+	flags uint8
+}
+
+// Tabela „polecenie → znak Unicode” ułożona z dokumentacji LaTeX i amsmath oraz tablic Unicode
+// (docs/provenance.md). Zapis: pary „nazwa znak”.
+var symbols = map[string]symbol{}
+
+// symbolOf odwraca tabelę dla znaków spoza ASCII wpisanych wprost; przy powtórzeniu znaku wygrywa
+// pierwsze polecenie z listy.
+var symbolOf = map[rune]symbol{}
+
+// symbolNames trzyma nazwy w kolejności definicji, pogrupowane; z nich powstaje lista
+// w requirements/commands.md.
+var symbolGroups []symbolGroup
+
+type symbolGroup struct {
+	title string
+	names []string
+}
+
+func define(title string, cl class, flags uint8, spec string) {
+	f := strings.Fields(spec)
+	g := symbolGroup{title: title}
+	for i := 0; i+1 < len(f); i += 2 {
+		s := symbol{text: f[i+1], class: cl, flags: flags}
+		if _, dup := symbols[f[i]]; dup {
+			panic("formula: symbol defined twice: " + f[i])
+		}
+		symbols[f[i]] = s
+		g.names = append(g.names, f[i])
+		r := []rune(f[i+1])
+		if len(r) == 1 && r[0] >= 0x80 {
+			if _, ok := symbolOf[r[0]]; !ok {
+				symbolOf[r[0]] = s
+			}
+		}
+	}
+	symbolGroups = append(symbolGroups, g)
+}
+
+func init() {
+	define("małe litery greckie", cOrd, fIdent, `
+		alpha α beta β gamma γ delta δ epsilon ϵ varepsilon ε zeta ζ eta η theta θ vartheta ϑ
+		iota ι kappa κ varkappa ϰ lambda λ mu μ nu ν xi ξ omicron ο pi π varpi ϖ rho ρ varrho ϱ
+		sigma σ varsigma ς tau τ upsilon υ phi ϕ varphi φ chi χ psi ψ omega ω digamma ϝ`)
+	define("wielkie litery greckie", cOrd, fIdent|fUpright, `
+		Gamma Γ Delta Δ Theta Θ Lambda Λ Xi Ξ Pi Π Sigma Σ Upsilon Υ Phi Φ Psi Ψ Omega Ω`)
+	define("symbole zwykłe", cOrd, fIdent, `
+		infty ∞ emptyset ∅ varnothing ∅ partial ∂ hbar ℏ hslash ℏ ell ℓ Re ℜ Im ℑ wp ℘
+		aleph ℵ beth ℶ gimel ℷ daleth ℸ imath ı jmath ȷ angle ∠ measuredangle ∡ sphericalangle ∢
+		triangle △ square □ Box □ blacksquare ■ blacktriangle ▲ lozenge ◊ blacklozenge ⧫
+		diamondsuit ♢ heartsuit ♡ clubsuit ♣ spadesuit ♠ top ⊤ bot ⊥ flat ♭ natural ♮ sharp ♯
+		degree ° checkmark ✓ maltese ✠ S § P ¶ pounds £ copyright © complement ∁ eth ð mho ℧
+		Bbbk 𝕜 Finv Ⅎ Game ⅁ bigstar ★ % % $ $ # # & & _ _`)
+	define("symbole zwykłe pisane prosto", cOrd, fIdent|fUpright, `
+		nabla ∇`)
+	define("symbole zwykłe zapisywane jako operator", cOrd, 0, `
+		forall ∀ exists ∃ nexists ∄ neg ¬ lnot ¬ prime ′ backprime ‵ surd √
+		ldots … cdots ⋯ vdots ⋮ ddots ⋱ dots … dotsc … dotsb ⋯ dotsm ⋯ dotsi ⋯ dotso …`)
+	define("działania dwuargumentowe", cBin, 0, `
+		times × div ÷ cdot ⋅ centerdot ⋅ pm ± mp ∓ ast ∗ star ⋆ circ ∘ bullet ∙ cap ∩ cup ∪
+		sqcap ⊓ sqcup ⊔ vee ∨ lor ∨ wedge ∧ land ∧ setminus ∖ smallsetminus ∖ wr ≀ diamond ⋄
+		oplus ⊕ ominus ⊖ otimes ⊗ oslash ⊘ odot ⊙ uplus ⊎ amalg ⨿ bigtriangleup △
+		bigtriangledown ▽ triangleleft ◃ triangleright ▹ dagger † ddagger ‡ ltimes ⋉ rtimes ⋊
+		boxplus ⊞ boxminus ⊟ boxtimes ⊠ boxdot ⊡ barwedge ⊼ veebar ⊻ dotplus ∔
+		divideontimes ⋇ circledast ⊛ circledcirc ⊚ circleddash ⊝ intercal ⊺ bigcirc ◯
+		Cap ⋒ Cup ⋓ curlyvee ⋎ curlywedge ⋏ leftthreetimes ⋋ rightthreetimes ⋌`)
+	define("relacje", cRel, 0, `
+		leq ≤ le ≤ geq ≥ ge ≥ neq ≠ ne ≠ equiv ≡ sim ∼ simeq ≃ approx ≈ cong ≅ propto ∝
+		varpropto ∝ ll ≪ gg ≫ lll ⋘ ggg ⋙ prec ≺ succ ≻ preceq ⪯ succeq ⪰ subset ⊂ supset ⊃
+		subseteq ⊆ supseteq ⊇ nsubseteq ⊈ nsupseteq ⊉ subsetneq ⊊ supsetneq ⊋ subseteqq ⫅
+		supseteqq ⫆ sqsubset ⊏ sqsupset ⊐ sqsubseteq ⊑ sqsupseteq ⊒ in ∈ ni ∋ owns ∋ notin ∉
+		mid ∣ nmid ∤ parallel ∥ nparallel ∦ perp ⊥ vdash ⊢ dashv ⊣ models ⊨ vDash ⊨ Vdash ⊩
+		Vvdash ⊪ nvdash ⊬ nvDash ⊭ asymp ≍ doteq ≐ bowtie ⋈ smile ⌣ frown ⌢ leqslant ⩽
+		geqslant ⩾ lesssim ≲ gtrsim ≳ lessgtr ≶ gtrless ≷ lesseqgtr ⋚ gtreqless ⋛ approxeq ≊
+		triangleq ≜ coloneqq ≔ eqqcolon ≕ nless ≮ ngtr ≯ nleq ≰ ngeq ≱ nsim ≁ ncong ≇
+		nprec ⊀ nsucc ⊁ therefore ∴ because ∵ between ≬ vartriangleleft ⊲ vartriangleright ⊳
+		trianglelefteq ⊴ trianglerighteq ⊵ multimap ⊸ pitchfork ⋔ backsim ∽ eqcirc ≖
+		circeq ≗ bumpeq ≏ Bumpeq ≎ precsim ≾ succsim ≿ Subset ⋐ Supset ⋑ lessdot ⋖ gtrdot ⋗
+		doteqdot ≑ fallingdotseq ≒ risingdotseq ≓ curlyeqprec ⋞ curlyeqsucc ⋟ preccurlyeq ≼
+		succcurlyeq ≽ leqq ≦ geqq ≧ lneqq ≨ gneqq ≩ backepsilon ϶`)
+	define("strzałki", cRel, 0, `
+		to → rightarrow → gets ← leftarrow ← leftrightarrow ↔ Rightarrow ⇒ Leftarrow ⇐
+		Leftrightarrow ⇔ implies ⟹ impliedby ⟸ iff ⟺ mapsto ↦ longmapsto ⟼ longrightarrow ⟶
+		longleftarrow ⟵ longleftrightarrow ⟷ Longrightarrow ⟹ Longleftarrow ⟸
+		Longleftrightarrow ⟺ uparrow ↑ downarrow ↓ updownarrow ↕ Uparrow ⇑ Downarrow ⇓
+		Updownarrow ⇕ nearrow ↗ searrow ↘ swarrow ↙ nwarrow ↖ hookrightarrow ↪
+		hookleftarrow ↩ rightharpoonup ⇀ rightharpoondown ⇁ leftharpoonup ↼ leftharpoondown ↽
+		rightleftharpoons ⇌ leftrightharpoons ⇋ rightrightarrows ⇉ leftleftarrows ⇇
+		rightleftarrows ⇄ leftrightarrows ⇆ twoheadrightarrow ↠ twoheadleftarrow ↞
+		rightarrowtail ↣ leftarrowtail ↢ leadsto ⇝ rightsquigarrow ⇝ leftrightsquigarrow ↭
+		nrightarrow ↛ nleftarrow ↚ nRightarrow ⇏ nLeftarrow ⇍ nleftrightarrow ↮
+		nLeftrightarrow ⇎ circlearrowleft ↺ circlearrowright ↻ curvearrowleft ↶
+		curvearrowright ↷ upharpoonleft ↿ upharpoonright ↾ downharpoonleft ⇃
+		downharpoonright ⇂ Lleftarrow ⇚ Rrightarrow ⇛ dashrightarrow ⇢ dashleftarrow ⇠
+		looparrowleft ↫ looparrowright ↬ Lsh ↰ Rsh ↱ upuparrows ⇈ downdownarrows ⇊`)
+	define("operatory n-arne z granicami nad i pod znakiem", cOp, fLimits, `
+		sum ∑ prod ∏ coprod ∐ bigcup ⋃ bigcap ⋂ bigvee ⋁ bigwedge ⋀ bigoplus ⨁ bigotimes ⨂
+		bigodot ⨀ biguplus ⨄ bigsqcup ⨆`)
+	define("całki (granice domyślnie z boku)", cOp, 0, `
+		int ∫ iint ∬ iiint ∭ iiiint ⨌ oint ∮ oiint ∯ oiiint ∰`)
+	define("znaki przestankowe", cPunct, 0, `
+		colon : ldotp . cdotp ⋅`)
+	define("ograniczniki otwierające", cOpen, 0, `
+		{ { lbrace { lbrack [ langle ⟨ lfloor ⌊ lceil ⌈ lvert | lVert ‖ ulcorner ⌜ llcorner ⌞
+		lgroup ⟮ lmoustache ⎰`)
+	define("ograniczniki zamykające", cClose, 0, `
+		} } rbrace } rbrack ] rangle ⟩ rfloor ⌋ rceil ⌉ rvert | rVert ‖ urcorner ⌝ lrcorner ⌟
+		rgroup ⟯ rmoustache ⎱`)
+	define("ograniczniki bez strony", cOrd, 0, `
+		vert | Vert ‖ | ‖ backslash \`)
+}
+
+// asciiSymbols: znaki ASCII o stałym znaczeniu. Litery i cyfry obsługuje parser.
+var asciiSymbols = map[rune]symbol{
+	'+': {"+", cBin, 0},
+	'-': {"−", cBin, 0},
+	'*': {"∗", cBin, 0},
+	'/': {"/", cOrd, 0},
+	'=': {"=", cRel, 0},
+	'<': {"<", cRel, 0},
+	'>': {">", cRel, 0},
+	':': {":", cRel, 0},
+	',': {",", cPunct, 0},
+	';': {";", cPunct, 0},
+	'.': {".", cOrd, 0},
+	'!': {"!", cOrd, 0},
+	'?': {"?", cOrd, 0},
+	'(': {"(", cOpen, 0},
+	'[': {"[", cOpen, 0},
+	')': {")", cClose, 0},
+	']': {"]", cClose, 0},
+	'|': {"|", cOrd, 0},
+	'@': {"@", cOrd, fIdent},
+}
+
+// delimiters: co może stać po \left, \middle, \right i poleceniach \big. Pusty napis to „.”.
+var charDelimiters = map[rune]string{
+	'(': "(", ')': ")", '[': "[", ']': "]", '|': "|", '/': "/", '.': "", '<': "⟨", '>': "⟩",
+}
+
+var commandDelimiters = map[string]string{
+	"{": "{", "}": "}", "lbrace": "{", "rbrace": "}", "lbrack": "[", "rbrack": "]",
+	"vert": "|", "Vert": "‖", "|": "‖", "lvert": "|", "rvert": "|", "lVert": "‖", "rVert": "‖",
+	"langle": "⟨", "rangle": "⟩", "lfloor": "⌊", "rfloor": "⌋", "lceil": "⌈", "rceil": "⌉",
+	"lgroup": "⟮", "rgroup": "⟯", "lmoustache": "⎰", "rmoustache": "⎱",
+	"ulcorner": "⌜", "urcorner": "⌝", "llcorner": "⌞", "lrcorner": "⌟",
+	"backslash": `\`, "uparrow": "↑", "downarrow": "↓", "updownarrow": "↕",
+	"Uparrow": "⇑", "Downarrow": "⇓", "Updownarrow": "⇕",
+}
+
+// fences: ograniczniki, które słownik operatorów MathML Core zna w postaci prefix i postfix jako
+// rozciągane, symetryczne i bez odstępów; pozostałym wszystko to podajemy atrybutami.
+func isFence(s string) bool {
+	switch s {
+	case "(", ")", "[", "]", "{", "}", "|", "‖", "⟨", "⟩", "⌊", "⌋", "⌈", "⌉":
+		return true
+	}
+	return false
+}
+
+// functions: nazwy funkcji; true oznacza indeksy nad i pod nazwą we wzorze wystawionym.
+var functions = map[string]bool{
+	"arccos": false, "arcsin": false, "arctan": false, "arg": false, "cos": false, "cosh": false,
+	"cot": false, "coth": false, "csc": false, "deg": false, "dim": false, "exp": false,
+	"hom": false, "ker": false, "lg": false, "ln": false, "log": false, "sec": false,
+	"sin": false, "sinh": false, "tan": false, "tanh": false,
+	"det": true, "gcd": true, "inf": true, "lim": true, "liminf": true, "limsup": true,
+	"max": true, "min": true, "Pr": true, "sup": true,
+}
+
+var functionText = map[string]string{"liminf": "lim inf", "limsup": "lim sup"}
+
+type accent struct {
+	mark     string
+	under    bool
+	stretchy bool
+	brace    bool // indeksy przy całości idą nad i pod, jak przy \overbrace
+}
+
+var accents = map[string]accent{
+	"hat": {mark: "^"}, "widehat": {mark: "^", stretchy: true},
+	"tilde": {mark: "~"}, "widetilde": {mark: "~", stretchy: true},
+	"bar": {mark: "¯"}, "overline": {mark: "‾", stretchy: true},
+	"underline": {mark: "_", under: true, stretchy: true},
+	"vec":       {mark: "→"}, "dot": {mark: "˙"}, "ddot": {mark: "¨"}, "dddot": {mark: "⃛"},
+	"check": {mark: "ˇ"}, "breve": {mark: "˘"}, "acute": {mark: "´"}, "grave": {mark: "`"},
+	"mathring":           {mark: "˚"},
+	"overrightarrow":     {mark: "→", stretchy: true},
+	"overleftarrow":      {mark: "←", stretchy: true},
+	"overleftrightarrow": {mark: "↔", stretchy: true},
+	"underrightarrow":    {mark: "→", under: true, stretchy: true},
+	"underleftarrow":     {mark: "←", under: true, stretchy: true},
+	"overbrace":          {mark: "⏞", stretchy: true, brace: true},
+	"underbrace":         {mark: "⏟", under: true, stretchy: true, brace: true},
+}
+
+// spaces: polecenia odstępów i ich szerokość; "nbsp" to spacja wyrazowa.
+var spaces = map[string]string{
+	",": "0.1667em", "thinspace": "0.1667em",
+	":": "0.2222em", ">": "0.2222em", "medspace": "0.2222em",
+	";": "0.2778em", "thickspace": "0.2778em",
+	"!": "-0.1667em", "negthinspace": "-0.1667em",
+	"negmedspace": "-0.2222em", "negthickspace": "-0.2778em",
+	"enspace": "0.5em", "quad": "1em", "qquad": "2em",
+	" ": "nbsp",
+}
+
+// bigSizes: wysokość ogranicznika stałej wielkości. Wartości z plain TeX (8,5, 11,5, 14,5
+// i 17,5 pt połowy wysokości przy 10 pt).
+var bigSizes = map[string]string{"big": "1.2em", "Big": "1.8em", "bigg": "2.4em", "Bigg": "3em"}
+
+type environment struct {
+	open, close string
+	align       string // wyrównanie kolumn, powtarzane cyklicznie
+	maxCols     int    // 0: bez ograniczenia
+	display     bool   // komórki w stylu wystawionym
+	pairs       bool   // kolumny parami (prawa, lewa) bez odstępu w parze
+}
+
+var environments = map[string]environment{
+	"matrix":   {align: "c"},
+	"pmatrix":  {open: "(", close: ")", align: "c"},
+	"bmatrix":  {open: "[", close: "]", align: "c"},
+	"Bmatrix":  {open: "{", close: "}", align: "c"},
+	"vmatrix":  {open: "|", close: "|", align: "c"},
+	"Vmatrix":  {open: "‖", close: "‖", align: "c"},
+	"cases":    {open: "{", align: "l", maxCols: 2},
+	"aligned":  {align: "rl", display: true, pairs: true},
+	"split":    {align: "rl", display: true, pairs: true},
+	"gathered": {align: "c", maxCols: 1, display: true},
+	"array":    {},
+}

@@ -1,0 +1,37 @@
+# Plan etapów
+
+| Etap | Zakres | Stan |
+|---|---|---|
+| 0 | szkielet: moduł, licencja, ADR 0001, rodowód, plan; potem repozytorium git i GitHub (prywatne) | katalog gotowy (2026-11-29), repozytorium nie założone |
+| 1 | skaner i parser podzbioru LaTeX → drzewo wewnętrzne; błędy z kodem i pozycją; limity; testy M3–M5 | zrobiony (2026-11-29) |
+| 2 | wyjście MathML Core dla trzonu: indeksy, ułamki, pierwiastki, symbole, litery greckie, funkcje, kroje, `\text`, odstępy; testy M1, M2 | zrobiony (2026-11-29) |
+| 3 | reszta zakresu z ADR 0001: operatory n-arne z granicami, ograniczniki rozciągane, macierze i układy, akcenty, nakrycia, `\boxed`, `\phantom` | zrobiony (2026-11-29); postać wyniku w ADR 0002 |
+| 4 | polecenie `cmd/gomathgo` (LaTeX → MathML), przykład adaptera do `gomdgo` w README, pomiar pokrycia M6 (`tools/coverage`) | częściowo: polecenie `cmd/gomathgo` jest (2026-11-29); przykład adaptera czeka na `Config.Math` w `gomdgo`, pomiar M6 na wzory LaTeX z `godocxgo` |
+| 5 | `tools/compare` i `docs/comparison.md`: porównanie z KaTeX, Temml, pandoc (M7); korpus publiczny z manifestem | nie rozpoczęty |
+| 6 | fuzzing 24 h na Synology, pierwsze wydanie (MathML), publikacja | nie rozpoczęty |
+| 7 | etap B: czytnik czcionki (metryki, tabela MATH), pudełka i klej, reguły składu, wyjście SVG | nie rozpoczęty |
+| 8 | etap B: ograniczniki i pierwiastki rozciągane, macierze, porównanie z MathJax (M8), wydanie z SVG | nie rozpoczęty |
+
+## Prace u sąsiadów (poza tym repozytorium)
+
+| Gdzie | Co | Zależność |
+|---|---|---|
+| `gomdgo` | składnia `$…$`, `$$…$$`, blok `math`; pole `Config.Math`; ADR odwracający wykluczenie wzorów; nowy przebieg K5 | niezależne od etapów tutaj; potrzebne przed etapem 4 |
+| `godocxgo` | drzewo Office Math w modelu i jego zapis w LaTeX (pytanie otwarte 12 tamże); pomiar na 1020 wzorach | potrzebuje listy poleceń z etapów 2–3, żeby pisać tylko to, co `gomathgo` rozumie |
+| `gopressgo`, QMS.Studio | adapter `gomdgo` → `gomathgo`, zachowanie zastępcze przy błędzie | po etapie 4 |
+| `gopeekgo` | wzory w podglądzie (MathML wystarcza, WebKit go składa) | po etapie 4 |
+
+## Szacunek nakładów
+
+Szacunek z sesji `gomdgo` (2026-11-29, nie pomiar), w dniach pracy sesji:
+
+| Zakres | Nakład |
+|---|---|
+| etapy 1–3 (parser i MathML) | 3–5 dni |
+| etapy 4–5 (polecenie, pokrycie, porównania) | 2–3 dni |
+| etap 6 | 1 dzień + 24 h fuzzingu |
+| etapy 7–8 (SVG) | 3–5 tygodni; największe ryzyko |
+| `gomdgo` (u sąsiada) | 1–2 dni + 24 h fuzzingu |
+| `godocxgo` (u sąsiada) | 3–5 dni |
+
+Etapy 1–6 razem z pracami u sąsiadów dają działający łańcuch DOCX → Markdown → HTML w około dwa tygodnie.

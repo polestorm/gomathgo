@@ -1,0 +1,802 @@
+package formula
+
+import (
+	"strings"
+	"unicode"
+)
+
+type parser struct {
+	lx      lexer
+	tok     token
+	has     bool
+	depth   int
+	variant variant
+}
+
+func (p *parser) peek() token {
+	if !p.has {
+		p.tok = p.lx.next()
+		p.has = true
+	}
+	return p.tok
+}
+
+func (p *parser) next() token {
+	t := p.peek()
+	p.has = false
+	return t
+}
+
+func (p *parser) enter(pos int) {
+	p.depth++
+	if p.depth > MaxNestingDepth {
+		fail(ErrNestingTooDeep, pos, "", "")
+	}
+}
+
+func (p *parser) leave() { p.depth-- }
+
+func tokenText(t token) string {
+	switch t.kind {
+	case tCmd:
+		return `\` + t.name
+	case tChar:
+		return string(t.r)
+	case tOpen:
+		return "{"
+	case tClose:
+		return "}"
+	case tSup:
+		return "^"
+	case tSub:
+		return "_"
+	case tAlign:
+		return "&"
+	case tPrime:
+		return "'"
+	}
+	return ""
+}
+
+// unexpected zgłasza element, który kończy listę w miejscu, gdzie nikt na niego nie czeka.
+func unexpected(t token) {
+	switch {
+	case t.kind == tClose:
+		fail(ErrUnbalancedBraces, t.pos, "}", "no matching {")
+	case t.kind == tAlign, t.kind == tCmd && t.name == `\`:
+		fail(ErrMisplacedAlignment, t.pos, tokenText(t), "only allowed inside an environment")
+	case t.kind == tCmd && t.name == "end":
+		fail(ErrUnbalancedEnvironment, t.pos, `\end`, `no matching \begin`)
+	case t.kind == tCmd:
+		fail(ErrUnbalancedDelimiters, t.pos, `\`+t.name, `no matching \left`)
+	}
+	fail(ErrMissingArgument, t.pos, tokenText(t), "")
+}
+
+func isTerminator(t token) bool {
+	if t.kind != tCmd {
+		return false
+	}
+	switch t.name {
+	case "right", "middle", "end", `\`:
+		return true
+	}
+	return false
+}
+
+var styles = map[string]bool{
+	"displaystyle": true, "textstyle": true, "scriptstyle": true, "scriptscriptstyle": true,
+}
+
+// parseList czyta elementy do znaku, który kończy listę: końca źródła, „}”, „&”, \\, \right,
+// \middle, \end, a w argumencie opcjonalnym także „]”. Znaku końca nie zjada.
+func (p *parser) parseList(optional bool) []*node {
+	var l list
+	for {
+		t := p.peek()
+		switch t.kind {
+		case tEOF, tClose, tAlign:
+			return l.done()
+		case tChar:
+			if optional && t.r == ']' {
+				return l.done()
+			}
+		case tCmd:
+			if isTerminator(t) {
+				return l.done()
+			}
+			if styles[t.name] {
+				// przełącznik stylu obejmuje resztę listy; liczymy go do głębokości, bo
+				// każdy kolejny zagnieżdża drzewo
+				p.next()
+				p.enter(t.pos)
+				n := &node{kind: nStyle, class: cOrd, text: t.name, kids: p.parseList(optional)}
+				p.leave()
+				l.add(n)
+				return l.done()
+			}
+		}
+		l.add(p.parseItem())
+	}
+}
+
+// list zbiera elementy i skleja sąsiednie cyfry w jedną liczbę, a litery kroju tekstowego w jeden
+// wyraz. Tekst sklejamy w buforze, bo dopisywanie do napisu dałoby czas kwadratowy.
+type list struct {
+	out []*node
+	run *node
+	buf strings.Builder
+}
+
+func (l *list) add(n *node) {
+	mergeable := n.kind == nNumber || n.kind == nIdent && n.word
+	if l.run != nil && mergeable && l.run.kind == n.kind && l.run.v == n.v {
+		l.buf.WriteString(n.text)
+		return
+	}
+	l.flush()
+	l.out = append(l.out, n)
+	if mergeable {
+		l.run = n
+		l.buf.WriteString(n.text)
+	}
+}
+
+func (l *list) flush() {
+	if l.run != nil {
+		l.run.text = l.buf.String()
+		l.buf.Reset()
+		l.run = nil
+	}
+}
+
+func (l *list) done() []*node {
+	l.flush()
+	return l.out
+}
+
+func (p *parser) parseItem() *node {
+	t := p.peek()
+	var base *node
+	if t.kind == tSup || t.kind == tSub || t.kind == tPrime {
+		base = row(nil) // indeks bez podstawy: podstawa pusta, jak w TeX-u
+	} else {
+		p.next()
+		base = p.atom(t)
+	}
+	return p.scripts(base)
+}
+
+func primes(n int) string {
+	switch n {
+	case 1:
+		return "′"
+	case 2:
+		return "″"
+	case 3:
+		return "‴"
+	case 4:
+		return "⁗"
+	}
+	return strings.Repeat("′", n)
+}
+
+func (p *parser) scripts(base *node) *node {
+	var sub, sup *node
+	limits := 0
+	for {
+		t := p.peek()
+		switch {
+		case t.kind == tSup:
+			if sup != nil {
+				fail(ErrDoubleSuperscript, t.pos, "^", "")
+			}
+			p.next()
+			sup = p.parseArg(t)
+			continue
+		case t.kind == tSub:
+			if sub != nil {
+				fail(ErrDoubleSubscript, t.pos, "_", "")
+			}
+			p.next()
+			sub = p.parseArg(t)
+			continue
+		case t.kind == tPrime:
+			if sup != nil {
+				fail(ErrDoubleSuperscript, t.pos, "'", "")
+			}
+			n := 0
+			for p.peek().kind == tPrime {
+				p.next()
+				n++
+			}
+			sup = &node{kind: nOper, class: cOrd, text: primes(n)}
+			if u := p.peek(); u.kind == tSup {
+				p.next()
+				sup = row([]*node{sup, p.parseArg(u)})
+			}
+			continue
+		case t.kind == tCmd && (t.name == "limits" || t.name == "nolimits"):
+			isOp := base.kind == nFunc || base.kind == nOper && base.class == cOp
+			if !isOp || sub != nil || sup != nil {
+				fail(ErrMisplacedLimits, t.pos, `\`+t.name, "must directly follow an operator")
+			}
+			p.next()
+			limits = 1
+			if t.name == "nolimits" {
+				limits = -1
+			}
+			continue
+		}
+		break
+	}
+	if sub == nil && sup == nil {
+		return base
+	}
+	n := &node{kind: nScript, class: base.class, kids: []*node{base}, sub: sub, sup: sup}
+	switch {
+	case limits != 0:
+		n.under = limits > 0
+		n.fixed = limits > 0
+	case base.kind == nOper || base.kind == nFunc:
+		n.under = base.limits
+	case base.kind == nAccent:
+		n.under = base.accent.brace
+	}
+	return n
+}
+
+// parseArg czyta argument: grupę albo jeden element bez indeksów.
+func (p *parser) parseArg(cmd token) *node {
+	t := p.next()
+	switch t.kind {
+	case tOpen:
+		return p.group(t)
+	case tEOF, tClose, tAlign, tSup, tSub, tPrime:
+		fail(ErrMissingArgument, t.pos, tokenText(cmd), "")
+	case tCmd:
+		if isTerminator(t) || styles[t.name] || t.name == "limits" || t.name == "nolimits" {
+			fail(ErrMissingArgument, t.pos, tokenText(cmd), "")
+		}
+	}
+	p.enter(t.pos)
+	n := p.atom(t)
+	p.leave()
+	return n
+}
+
+func (p *parser) group(open token) *node {
+	p.enter(open.pos)
+	kids := p.parseList(false)
+	t := p.next()
+	if t.kind == tEOF {
+		fail(ErrUnbalancedBraces, open.pos, "{", "no matching }")
+	}
+	if t.kind != tClose {
+		unexpected(t)
+	}
+	p.leave()
+	return row(kids)
+}
+
+func (p *parser) ident(text string, upright bool) *node {
+	return &node{kind: nIdent, class: cOrd, text: text, upright: upright}
+}
+
+func (p *parser) symbol(s symbol) *node {
+	if s.flags&fIdent == 0 {
+		n := &node{kind: nOper, class: s.class, text: s.text, limits: s.flags&fLimits != 0}
+		switch s.class {
+		case cOpen, cClose:
+			n.stretchy = -1
+			if s.text == "|" || s.text == "‖" {
+				n.form = "prefix"
+				if s.class == cClose {
+					n.form = "postfix"
+				}
+			}
+		case cOrd:
+			if s.text == "|" || s.text == "‖" {
+				n.stretchy = -1
+			}
+		case cRel:
+			if s.text == ":" {
+				n.lspace, n.rspace = "0.2778em", "0.2778em"
+			}
+		}
+		return n
+	}
+	n := p.ident(s.text, s.flags&fUpright != 0)
+	r := []rune(s.text)
+	if len(r) == 1 {
+		if g, ok := mapGreek(p.variant, r[0]); ok {
+			n.text, n.upright = string(g), false
+		}
+	}
+	return n
+}
+
+func (p *parser) char(t token) *node {
+	r := t.r
+	switch {
+	case r < 0x80 && isLetter(byte(r)):
+		n := p.ident(string(mapRune(p.variant, r)), p.variant == vRoman)
+		n.v, n.word = p.variant, p.variant.wordLike()
+		return n
+	case r < 0x80 && isDigit(byte(r)):
+		return &node{kind: nNumber, class: cOrd, text: string(mapRune(p.variant, r)), v: p.variant}
+	case r == '.' && p.lx.pos < len(p.lx.src) && isDigit(p.lx.src[p.lx.pos]):
+		return &node{kind: nNumber, class: cOrd, text: ".", v: p.variant} // przecinek dziesiętny
+	case r == '~':
+		return &node{kind: nSpace, text: "nbsp"}
+	}
+	if s, ok := asciiSymbols[r]; ok {
+		return p.symbol(s)
+	}
+	if r >= 0x80 {
+		if s, ok := symbolOf[r]; ok {
+			return p.symbol(s)
+		}
+		if unicode.IsLetter(r) {
+			return p.ident(string(r), false)
+		}
+	}
+	fail(ErrUnsupportedCharacter, t.pos, string(r), "")
+	return nil
+}
+
+func (p *parser) delimiter(cmd token) string {
+	t := p.next()
+	switch t.kind {
+	case tChar:
+		if d, ok := charDelimiters[t.r]; ok {
+			return d
+		}
+	case tCmd:
+		if d, ok := commandDelimiters[t.name]; ok {
+			return d
+		}
+	}
+	fail(ErrInvalidDelimiter, t.pos, `\`+cmd.name, "must be followed by a delimiter")
+	return ""
+}
+
+// fence buduje ogranicznik rozciągany; pusty („.”) nie daje węzła.
+func fence(d, form string, cl class) *node {
+	n := &node{kind: nOper, class: cl, text: d}
+	if form == "infix" {
+		n.explicit = true // \middle: słownik nie ma dla tej postaci rozciągania
+		return n
+	}
+	n.form = form
+	n.explicit = !isFence(d)
+	return n
+}
+
+func (p *parser) left(cmd token) *node {
+	p.enter(cmd.pos)
+	var kids []*node
+	if d := p.delimiter(cmd); d != "" {
+		kids = append(kids, fence(d, "prefix", cOpen))
+	}
+	for {
+		kids = append(kids, p.parseList(false)...)
+		t := p.next()
+		if t.kind == tCmd && t.name == "middle" {
+			if d := p.delimiter(t); d != "" {
+				kids = append(kids, fence(d, "infix", cOrd))
+			}
+			continue
+		}
+		if t.kind == tCmd && t.name == "right" {
+			if d := p.delimiter(t); d != "" {
+				kids = append(kids, fence(d, "postfix", cClose))
+			}
+			break
+		}
+		if t.kind == tEOF {
+			fail(ErrUnbalancedDelimiters, cmd.pos, `\left`, `no matching \right`)
+		}
+		unexpected(t)
+	}
+	p.leave()
+	return &node{kind: nRow, class: cInner, kids: kids, fenced: true}
+}
+
+func (p *parser) big(cmd token, size string, side byte) *node {
+	d := p.delimiter(cmd)
+	if d == "" {
+		return row(nil)
+	}
+	n := &node{kind: nOper, class: cOrd, text: d, explicit: true, size: size}
+	switch side {
+	case 'l':
+		n.class = cOpen
+	case 'r':
+		n.class = cClose
+	case 'm':
+		n.class = cRel
+		n.lspace, n.rspace = "0.2778em", "0.2778em"
+	}
+	return n
+}
+
+// rawGroup czyta argument o stałej postaci (nazwa środowiska, kolumny, nazwa operatora): tekst
+// w nawiasach klamrowych bez zagnieżdżenia. Poleceń w nim nie ma, chyba że wywołujący na nie
+// pozwala i sam je sprawdza.
+func (p *parser) rawGroup(cmd token, commands bool) (string, int) {
+	t := p.next()
+	if t.kind != tOpen {
+		fail(ErrMissingArgument, t.pos, `\`+cmd.name, "")
+	}
+	start := p.lx.pos
+	for i := start; i < len(p.lx.src); {
+		switch c := p.lx.src[i]; {
+		case c == '}':
+			p.lx.pos = i + 1
+			return p.lx.src[start:i], start
+		case c == '{', c == '%', c == '\n', c == '\\' && !commands:
+			fail(ErrInvalidArgument, i, `\`+cmd.name, "plain text in braces expected")
+		}
+		_, size := p.lx.runeAt(i)
+		i += size
+	}
+	fail(ErrUnbalancedBraces, t.pos, "{", "no matching }")
+	return "", 0
+}
+
+// rawText czyta argument \text: tekst, nie wzór. Odstępy zwijają się do jednego, jak w LaTeX-u.
+func (p *parser) rawText(cmd token, v variant) *node {
+	open := p.next()
+	if open.kind != tOpen {
+		fail(ErrMissingArgument, open.pos, `\`+cmd.name, "the text must be in braces")
+	}
+	src := p.lx.src
+	var b strings.Builder
+	depth, i, space := 1, p.lx.pos, false
+	put := func(r rune) {
+		if space && b.Len() > 0 {
+			b.WriteByte(' ')
+		}
+		if space && b.Len() == 0 {
+			b.WriteRune(0xA0)
+		}
+		space = false
+		b.WriteRune(r)
+	}
+loop:
+	for {
+		if i >= len(src) {
+			fail(ErrUnbalancedBraces, open.pos, "{", "no matching }")
+		}
+		switch c := src[i]; c {
+		case '{':
+			depth++
+			i++
+		case '}':
+			depth--
+			i++
+			if depth == 0 {
+				break loop
+			}
+		case ' ', '\t', '\n', '\r':
+			space = true
+			i++
+		case '~':
+			put(0xA0)
+			i++
+		case '%':
+			for i < len(src) && src[i] != '\n' {
+				_, size := p.lx.runeAt(i)
+				i += size
+			}
+		case '$':
+			fail(ErrInvalidArgument, i, `\`+cmd.name, "math inside text is not supported")
+		case '\\':
+			if i+1 >= len(src) {
+				fail(ErrUnbalancedBraces, open.pos, "{", "no matching }")
+			}
+			switch e := src[i+1]; e {
+			case '{', '}', '$', '%', '&', '#', '_':
+				put(rune(e))
+			case ' ':
+				space = true
+			default:
+				j := i + 1
+				for j < len(src) && isLetter(src[j]) {
+					j++
+				}
+				if j == i+1 {
+					_, size := p.lx.runeAt(j)
+					j += size
+				}
+				fail(ErrUnknownCommand, i, src[i:j], "not supported inside text")
+			}
+			i += 2
+		default:
+			r, size := p.lx.runeAt(i)
+			put(mapRune(v, r))
+			i += size
+		}
+	}
+	if space {
+		b.WriteRune(0xA0)
+	}
+	p.lx.pos = i
+	return &node{kind: nText, class: cOrd, text: b.String()}
+}
+
+func (p *parser) operatorName(cmd token) *node {
+	limits := false
+	if p.lx.pos < len(p.lx.src) && p.lx.src[p.lx.pos] == '*' {
+		p.lx.pos++
+		limits = true
+	}
+	raw, pos := p.rawGroup(cmd, true)
+	var b strings.Builder
+	for i := 0; i < len(raw); i++ {
+		c := raw[i]
+		switch {
+		case isLetter(c), isDigit(c), c == '-':
+			b.WriteByte(c)
+		case c == ' ', c == '\t':
+		case c == '\\' && i+1 < len(raw) && raw[i+1] == ',':
+			b.WriteString("\u2009") // wąska spacja w nazwie, np. arg max
+			i++
+		default:
+			fail(ErrInvalidArgument, pos+i, `\operatorname`, `letters, digits, - and \, expected`)
+		}
+	}
+	if b.Len() == 0 {
+		fail(ErrInvalidArgument, pos, `\operatorname`, "empty name")
+	}
+	return &node{kind: nFunc, class: cOp, text: b.String(), limits: limits}
+}
+
+func (p *parser) frac(cmd token, style string, binom bool) *node {
+	n := &node{kind: nFrac, class: cOrd, style: style, noLine: binom}
+	n.kids = []*node{p.parseArg(cmd), p.parseArg(cmd)}
+	if !binom {
+		return n
+	}
+	return &node{kind: nRow, class: cOrd, fenced: true, kids: []*node{
+		{kind: nOper, class: cOpen, text: "(", form: "prefix"},
+		n,
+		{kind: nOper, class: cClose, text: ")", form: "postfix"},
+	}}
+}
+
+func (p *parser) sqrt(cmd token) *node {
+	n := &node{kind: nSqrt, class: cOrd}
+	var index *node
+	if t := p.peek(); t.kind == tChar && t.r == '[' {
+		p.next()
+		p.enter(t.pos)
+		index = row(p.parseList(true))
+		c := p.next()
+		if c.kind == tEOF {
+			fail(ErrMissingArgument, t.pos, `\sqrt`, "no matching ]")
+		}
+		if c.kind != tChar {
+			unexpected(c)
+		}
+		p.leave()
+	}
+	n.kids = []*node{p.parseArg(cmd)}
+	if index != nil {
+		n.kids = append(n.kids, index)
+	}
+	return n
+}
+
+func (p *parser) begin(cmd token) *node {
+	name, pos := p.rawGroup(cmd, false)
+	env, ok := environments[name]
+	if !ok {
+		fail(ErrUnknownEnvironment, pos, name, "")
+	}
+	n := &node{kind: nTable, class: cOrd, env: env, cols: env.align}
+	if env.open != "" || env.close != "" {
+		n.class = cInner
+	}
+	if name == "array" {
+		spec, at := p.rawGroup(cmd, false)
+		var b strings.Builder
+		for i := 0; i < len(spec); i++ {
+			switch c := spec[i]; c {
+			case 'l', 'c', 'r':
+				b.WriteByte(c)
+			case ' ':
+			default:
+				fail(ErrInvalidArgument, at+i, `\begin{array}`, "column specification: only l, c and r are supported")
+			}
+		}
+		if b.Len() == 0 {
+			fail(ErrInvalidArgument, at, `\begin{array}`, "empty column specification")
+		}
+		n.cols = b.String()
+		n.env.maxCols = b.Len()
+	}
+	p.enter(cmd.pos)
+	var cells []*node
+	for {
+		cells = append(cells, row(p.parseList(false)))
+		t := p.next()
+		switch {
+		case t.kind == tAlign:
+			if n.env.maxCols > 0 && len(cells) >= n.env.maxCols {
+				fail(ErrMisplacedAlignment, t.pos, "&", "too many columns for "+name)
+			}
+			continue
+		case t.kind == tCmd && t.name == `\`:
+			if p.lx.pos < len(p.lx.src) && p.lx.src[p.lx.pos] == '[' {
+				fail(ErrInvalidArgument, p.lx.pos, `\\`, "the optional argument is not supported")
+			}
+			n.rows = append(n.rows, cells)
+			cells = nil
+			continue
+		case t.kind == tCmd && t.name == "end":
+			got, at := p.rawGroup(t, false)
+			if got != name {
+				fail(ErrUnbalancedEnvironment, at, got, `\begin{`+name+`} ended by another \end`)
+			}
+		case t.kind == tEOF:
+			fail(ErrUnbalancedEnvironment, cmd.pos, name, `no matching \end`)
+		default:
+			unexpected(t)
+		}
+		break
+	}
+	// pusty ostatni wiersz po końcowym \\ nie jest wierszem
+	if len(cells) > 1 || len(cells[0].kids) > 0 || len(n.rows) == 0 {
+		n.rows = append(n.rows, cells)
+	}
+	p.leave()
+	return n
+}
+
+func (p *parser) withVariant(cmd token, v variant) *node {
+	old := p.variant
+	p.variant = v
+	n := p.parseArg(cmd)
+	p.variant = old
+	return n
+}
+
+func (p *parser) atom(t token) *node {
+	switch t.kind {
+	case tOpen:
+		return p.group(t)
+	case tChar:
+		return p.char(t)
+	case tCmd:
+		return p.command(t)
+	}
+	unexpected(t)
+	return nil
+}
+
+func (p *parser) command(t token) *node {
+	name := t.name
+	if s, ok := symbols[name]; ok {
+		return p.symbol(s)
+	}
+	if limits, ok := functions[name]; ok {
+		text := name
+		if s, ok := functionText[name]; ok {
+			text = s
+		}
+		return &node{kind: nFunc, class: cOp, text: text, limits: limits}
+	}
+	if w, ok := spaces[name]; ok {
+		return &node{kind: nSpace, text: w}
+	}
+	if v, ok := mathVariants[name]; ok {
+		return p.withVariant(t, v)
+	}
+	if v, ok := textVariants[name]; ok {
+		return p.rawText(t, v)
+	}
+	if a, ok := accents[name]; ok {
+		return &node{kind: nAccent, class: cOrd, accent: a, kids: []*node{p.parseArg(t)}}
+	}
+	if size, side := bigCommand(name); size != "" {
+		return p.big(t, size, side)
+	}
+	switch name {
+	case "frac":
+		return p.frac(t, "", false)
+	case "dfrac":
+		return p.frac(t, "d", false)
+	case "tfrac":
+		return p.frac(t, "t", false)
+	case "binom":
+		return p.frac(t, "", true)
+	case "dbinom":
+		return p.frac(t, "d", true)
+	case "tbinom":
+		return p.frac(t, "t", true)
+	case "sqrt":
+		return p.sqrt(t)
+	case "left":
+		return p.left(t)
+	case "begin":
+		return p.begin(t)
+	case "operatorname":
+		return p.operatorName(t)
+	case "overset", "stackrel", "underset":
+		script, base := p.parseArg(t), p.parseArg(t)
+		return &node{kind: nStack, class: classOf(base), text: name, kids: []*node{base, script}}
+	case "prescript":
+		sup, sub, base := p.parseArg(t), p.parseArg(t), p.parseArg(t)
+		return &node{kind: nMulti, class: cOrd, kids: []*node{base}, sub: sub, sup: sup}
+	case "phantom", "hphantom", "vphantom":
+		return &node{kind: nPhantom, class: cOrd, text: name[:1], kids: []*node{p.parseArg(t)}}
+	case "boxed":
+		return &node{kind: nBoxed, class: cOrd, kids: []*node{p.parseArg(t)}}
+	case "bmod":
+		return &node{kind: nOper, class: cBin, text: "mod", lspace: "0.2222em", rspace: "0.2222em"}
+	case "pmod":
+		arg := p.parseArg(t)
+		return row([]*node{
+			{kind: nSpace, text: "1em"},
+			{kind: nOper, class: cOpen, text: "(", stretchy: -1},
+			{kind: nIdent, class: cOrd, text: "mod"},
+			{kind: nSpace, text: "0.3333em"},
+			arg,
+			{kind: nOper, class: cClose, text: ")", stretchy: -1},
+		})
+	case "limits", "nolimits":
+		fail(ErrMisplacedLimits, t.pos, `\`+name, "must directly follow an operator")
+	}
+	if isTerminator(t) || styles[name] {
+		unexpected(t)
+	}
+	fail(ErrUnknownCommand, t.pos, `\`+name, "")
+	return nil
+}
+
+// bigCommand rozpoznaje \big, \Big, \bigg, \Bigg z opcjonalnym l, r albo m.
+func bigCommand(name string) (size string, side byte) {
+	if size, ok := bigSizes[name]; ok {
+		return size, 0
+	}
+	if n := len(name); n > 3 {
+		switch c := name[n-1]; c {
+		case 'l', 'r', 'm':
+			if size, ok := bigSizes[name[:n-1]]; ok {
+				return size, c
+			}
+		}
+	}
+	return "", 0
+}
+
+// classOf: klasa atomu po zdjęciu grupy z jednym elementem (\overset{?}{=} zostaje relacją).
+func classOf(n *node) class {
+	for n.kind == nRow && !n.fenced && len(n.kids) == 1 {
+		n = n.kids[0]
+	}
+	return n.class
+}
+
+func parse(src string, maxLength int) (root *node, err *Error) {
+	defer func() {
+		if r := recover(); r != nil {
+			f, ok := r.(*failure)
+			if !ok {
+				panic(r)
+			}
+			root, err = nil, f.toError(src)
+		}
+	}()
+	if len(src) > maxLength {
+		fail(ErrInputTooLong, 0, "", "")
+	}
+	p := &parser{lx: lexer{src: src}}
+	kids := p.parseList(false)
+	if t := p.next(); t.kind != tEOF {
+		unexpected(t)
+	}
+	return row(kids), nil
+}

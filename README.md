@@ -1,0 +1,88 @@
+# gomathgo
+
+Mathematical formulas in pure Go: a subset of LaTeX in, MathML Core out (SVG later).
+
+Status: **early, not released**. The parser and the MathML output are implemented and tested
+(stages 1–3 of `docs/roadmap.md`); the public corpus measurement, the comparison with other tools
+and the SVG output are not done yet. The API may still change.
+
+## Goals
+
+- **No dependencies** outside the Go standard library.
+- **Safe by construction**: the output contains only elements and attributes from a fixed list, no
+  attribute value comes from the input, and every piece of text from the input is escaped. No
+  scripts, no links, no external references.
+- **No macros**: `\def`, `\newcommand` and friends are not supported, so a formula cannot expand
+  without bound. One pass over the input, linear time, also for hostile input; the output is at
+  most 100 times longer than the input.
+- **Honest about what it cannot do**: an unsupported command is an error with a code, a line and a
+  column, never a silently dropped piece of a formula. The caller decides what to show instead.
+- **Deterministic**: the same input gives the same output, byte for byte.
+- **Independent of any Markdown parser.** The library does not import
+  [gomdgo](https://github.com/polestorm/gomdgo); a caller connects the two in a few lines.
+
+## Use
+
+```go
+import "github.com/polestorm/gomathgo/formula"
+
+out, err := formula.MathML(`e^{i\pi} + 1 = 0`, formula.Options{})
+// <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>e</mi>…
+
+out, err = formula.MathML(`\frac{a}{b} + \foo`, formula.Options{Display: true})
+var e *formula.Error
+if errors.As(err, &e) {
+	// e.Code == formula.ErrUnknownCommand, e.Line == 1, e.Column == 15, e.Command == `\foo`
+}
+```
+
+From the command line:
+
+```sh
+go run github.com/polestorm/gomathgo/cmd/gomathgo -display '\int_0^\infty e^{-x^2}\,dx'
+```
+
+## What is supported
+
+Superscripts, subscripts and primes; fractions and binomials; roots; sums, products and integrals
+with limits; `\left … \middle … \right` and `\big` delimiters; matrices, `cases`, `aligned`,
+`split`, `gathered` and `array`; accents, braces and arrows over and under; function names and
+`\operatorname`; Greek letters and several hundred symbols; math alphabets (`\mathbf`, `\mathbb`,
+`\mathcal`, …); `\text`; spacing commands; `\phantom`, `\boxed`, `\overset`, `\underset`,
+`\prescript`.
+
+The complete, closed list of commands and environments is in
+[`requirements/commands.md`](requirements/commands.md); it is generated from the tables in the
+code and checked by a test. Every command on the list appears in the test corpus
+(`testdata/corpus/`).
+
+Not supported, and reported as an error: macros, `\tag` and equation numbering, `\not`,
+`\substack`, `\hline`, colours, the top-level `align` and `equation` environments.
+
+## Output
+
+MathML Core: browsers lay it out themselves, so no fonts and no layout engine are needed. The
+decisions behind the exact form of the output (operator spacing, the fixed list of `style` values
+used for column alignment) are recorded in `docs/adr/0002-mathml-mapping.md`.
+
+SVG output, for places without a MathML layout engine (PDF first of all), needs a typesetting
+engine and the metrics of a mathematical font and is planned as a separate stage.
+
+## Use with gomdgo (planned)
+
+`gomdgo` will hand formulas (`$…$`, `$$…$$`, a fenced `math` block) to a function supplied by the
+caller, the same way it hands a `mermaid` block to `gomermaidgo`. The adapter lives in the
+caller's module.
+
+## Tests
+
+```sh
+go test ./...
+```
+
+What each test checks is described in `docs/testing.md` (in Polish, like the rest of the design
+documents).
+
+## License
+
+Apache 2.0, see `LICENSE`.

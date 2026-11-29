@@ -1,0 +1,73 @@
+# Wymagania: zamknięta lista poleceń
+
+Źródło: dokumentacja LaTeX i amsmath (nazwy i znaczenie), tablice Unicode i raport UTR #25 (znaki).
+Tabelę układamy sami (`docs/provenance.md`).
+
+**Dla `godocxgo`:** pisarz Markdown może wydawać tylko polecenia i środowiska z listy na końcu tego
+pliku. Lista jest wypisywana z tabel w kodzie (`go test ./formula -update`), a test
+`TestCommandListDocumented` pilnuje, żeby dokument i biblioteka się nie rozeszły.
+
+| Id | Wymaganie |
+|---|---|
+| CMD-001 | Lista poleceń i środowisk jest stała i zamknięta; każde z nich występuje w co najmniej jednym pliku korpusu. |
+| CMD-002 | Lista w tym pliku jest wypisana z tabel w kodzie i zgodna z nimi. |
+| CMD-003 | Każde polecenie symbolu daje dokładnie jeden znak Unicode. |
+| CMD-010 | Litery greckie: małe są identyfikatorami pisanymi kursywą, wielkie pismem prostym (jak w LaTeX-u). `\epsilon` to ϵ (U+03F5), `\varepsilon` to ε; `\phi` to ϕ (U+03D5), `\varphi` to φ. |
+| CMD-011 | Symbole zwykłe (klasa Ord): identyfikatory (`\infty`, `\partial`, `\nabla`, `\hbar`…) oraz znaki zapisywane jako operator bez odstępów (`\forall`, `\exists`, `\neg`, `\prime`). Znaki `\% \$ \# \& \_` dają swój znak. |
+| CMD-012 | Działania dwuargumentowe (klasa Bin). |
+| CMD-013 | Relacje (klasa Rel), także zaprzeczone, które mają własny znak Unicode (`\neq`, `\notin`, `\nmid`…). Polecenia `\not` nie ma. |
+| CMD-014 | Strzałki (klasa Rel). |
+| CMD-015 | Operatory n-arne (`\sum`, `\prod`, `\bigcup`…): we wzorze wystawionym indeksy stoją nad i pod znakiem, w wierszu z boku. Całki mają indeksy z boku. `\limits` wymusza położenie nad i pod (także w wierszu), `\nolimits` z boku. |
+| CMD-016 | Znaki przestankowe (`\colon`, `\ldotp`, `\cdotp`) i wielokropki (`\ldots`, `\cdots`, `\vdots`, `\ddots`, `\dots` i odmiany `\dotsc`, `\dotsb`, `\dotsm`, `\dotsi`, `\dotso`). |
+| CMD-017 | Ograniczniki bez `\left`: otwierające, zamykające i bez strony (`\vert`, `\Vert`, `\|`, `\backslash`); nie rozciągają się. |
+| CMD-018 | Nazwy funkcji pisane prosto; `\lim`, `\max`, `\min`, `\sup`, `\inf`, `\det`, `\gcd`, `\Pr`, `\liminf`, `\limsup` mają we wzorze wystawionym indeksy pod nazwą. `\operatorname{nazwa}` tworzy nazwę z liter, cyfr, `-` i `\,`; `\operatorname*` daje indeksy pod nazwą. |
+| CMD-019 | Odstępy: `\,` (3/18 em), `\:` i `\>` (4/18), `\;` (5/18), `\!` (−3/18), nazwy długie (`\thinspace`, `\medspace`, `\thickspace`, `\negthinspace`, `\negmedspace`, `\negthickspace`), `\enspace` (0,5 em), `\quad` (1 em), `\qquad` (2 em), `\ ` i `~` (spacja wyrazowa). |
+| CMD-020 | Kroje: `\mathrm`, `\mathbf`, `\mathit`, `\mathbb`, `\mathcal`, `\mathscr`, `\mathfrak`, `\mathsf`, `\mathtt`, `\boldsymbol`, `\bm`, `\mathnormal`. Krój działa na litery łacińskie i cyfry w argumencie; `\mathbf` i `\mathit` także na wielkie litery greckie, `\boldsymbol` na wszystkie greckie. Pozostałe znaki zostają bez zmiany. |
+| CMD-021 | Tekst: `\text`, `\textrm`, `\textnormal`, `\mbox`, `\textbf`, `\textit`, `\textsf`, `\texttt`. Argument jest tekstem, nie wzorem: odstępy zwijają się do jednego, klamry grupują bez śladu, `\{ \} \$ \% \& \# \_` dają znak, `~` i `\ ` spację. Wzór w tekście (`$`) daje `invalid-argument`, inne polecenie `unknown-command`. |
+| CMD-022 | Akcenty (`\hat`, `\bar`, `\vec`, `\tilde`, `\dot`, `\ddot`, `\dddot`, `\check`, `\breve`, `\acute`, `\grave`, `\mathring`), akcenty szerokie (`\widehat`, `\widetilde`) i nakrycia (`\overline`, `\underline`, strzałki nad i pod, `\overbrace`, `\underbrace`). Indeks przy `\overbrace` i `\underbrace` staje nad albo pod klamrą. |
+| CMD-023 | Ograniczniki stałej wielkości: `\big`, `\Big`, `\bigg`, `\Bigg` (1,2, 1,8, 2,4 i 3 em) w odmianach bez strony, `l` (otwierający), `r` (zamykający) i `m` (relacja). |
+| CMD-024 | Ułamki `\frac`, `\dfrac` (styl wystawiony), `\tfrac` (styl tekstowy) i symbole Newtona `\binom`, `\dbinom`, `\tbinom`. |
+| CMD-025 | Pierwiastki: `\sqrt{x}` i `\sqrt[n]{x}`. |
+| CMD-026 | `\left … \middle … \right` z ogranicznikami rozciąganymi do wysokości zawartości. |
+| CMD-027 | Macierze: `matrix`, `pmatrix`, `bmatrix`, `Bmatrix`, `vmatrix`, `Vmatrix`; kolumny wyśrodkowane, dowolna liczba kolumn. |
+| CMD-028 | `cases`: klamra z lewej, najwyżej dwie kolumny wyrównane do lewej. |
+| CMD-029 | `aligned` i `split`: kolumny parami (prawa, lewa), komórki w stylu wystawionym. `gathered`: jedna kolumna wyśrodkowana. |
+| CMD-030 | `array` ze specyfikacją kolumn z liter `l`, `c`, `r`; liczba komórek w wierszu nie przekracza liczby kolumn. |
+| CMD-031 | `\overset{a}{b}`, `\underset{a}{b}`, `\stackrel{a}{b}`: dopisek nad albo pod; całość ma klasę podstawy. |
+| CMD-032 | `\prescript{górny}{dolny}{podstawa}`: indeksy przed podstawą. |
+| CMD-033 | `\phantom`, `\hphantom`, `\vphantom`: miejsce bez znaku. |
+| CMD-034 | `\boxed`: ramka wokół wzoru. |
+| CMD-035 | `\bmod` (działanie) i `\pmod{n}` (w nawiasie, po odstępie 1 em). |
+| CMD-036 | Przełączniki stylu `\displaystyle`, `\textstyle`, `\scriptstyle`, `\scriptscriptstyle` działają do końca grupy. |
+
+## Lista
+
+<!-- lista: początek (go test -update) -->
+
+| Grupa | Polecenia |
+|---|---|
+| małe litery greckie | `\alpha` α `\beta` β `\gamma` γ `\delta` δ `\epsilon` ϵ `\varepsilon` ε `\zeta` ζ `\eta` η `\theta` θ `\vartheta` ϑ `\iota` ι `\kappa` κ `\varkappa` ϰ `\lambda` λ `\mu` μ `\nu` ν `\xi` ξ `\omicron` ο `\pi` π `\varpi` ϖ `\rho` ρ `\varrho` ϱ `\sigma` σ `\varsigma` ς `\tau` τ `\upsilon` υ `\phi` ϕ `\varphi` φ `\chi` χ `\psi` ψ `\omega` ω `\digamma` ϝ |
+| wielkie litery greckie | `\Gamma` Γ `\Delta` Δ `\Theta` Θ `\Lambda` Λ `\Xi` Ξ `\Pi` Π `\Sigma` Σ `\Upsilon` Υ `\Phi` Φ `\Psi` Ψ `\Omega` Ω |
+| symbole zwykłe | `\infty` ∞ `\emptyset` ∅ `\varnothing` ∅ `\partial` ∂ `\hbar` ℏ `\hslash` ℏ `\ell` ℓ `\Re` ℜ `\Im` ℑ `\wp` ℘ `\aleph` ℵ `\beth` ℶ `\gimel` ℷ `\daleth` ℸ `\imath` ı `\jmath` ȷ `\angle` ∠ `\measuredangle` ∡ `\sphericalangle` ∢ `\triangle` △ `\square` □ `\Box` □ `\blacksquare` ■ `\blacktriangle` ▲ `\lozenge` ◊ `\blacklozenge` ⧫ `\diamondsuit` ♢ `\heartsuit` ♡ `\clubsuit` ♣ `\spadesuit` ♠ `\top` ⊤ `\bot` ⊥ `\flat` ♭ `\natural` ♮ `\sharp` ♯ `\degree` ° `\checkmark` ✓ `\maltese` ✠ `\S` § `\P` ¶ `\pounds` £ `\copyright` © `\complement` ∁ `\eth` ð `\mho` ℧ `\Bbbk` 𝕜 `\Finv` Ⅎ `\Game` ⅁ `\bigstar` ★ `\%` % `\$` $ `\#` # `\&` & `\_` _ |
+| symbole zwykłe pisane prosto | `\nabla` ∇ |
+| symbole zwykłe zapisywane jako operator | `\forall` ∀ `\exists` ∃ `\nexists` ∄ `\neg` ¬ `\lnot` ¬ `\prime` ′ `\backprime` ‵ `\surd` √ `\ldots` … `\cdots` ⋯ `\vdots` ⋮ `\ddots` ⋱ `\dots` … `\dotsc` … `\dotsb` ⋯ `\dotsm` ⋯ `\dotsi` ⋯ `\dotso` … |
+| działania dwuargumentowe | `\times` × `\div` ÷ `\cdot` ⋅ `\centerdot` ⋅ `\pm` ± `\mp` ∓ `\ast` ∗ `\star` ⋆ `\circ` ∘ `\bullet` ∙ `\cap` ∩ `\cup` ∪ `\sqcap` ⊓ `\sqcup` ⊔ `\vee` ∨ `\lor` ∨ `\wedge` ∧ `\land` ∧ `\setminus` ∖ `\smallsetminus` ∖ `\wr` ≀ `\diamond` ⋄ `\oplus` ⊕ `\ominus` ⊖ `\otimes` ⊗ `\oslash` ⊘ `\odot` ⊙ `\uplus` ⊎ `\amalg` ⨿ `\bigtriangleup` △ `\bigtriangledown` ▽ `\triangleleft` ◃ `\triangleright` ▹ `\dagger` † `\ddagger` ‡ `\ltimes` ⋉ `\rtimes` ⋊ `\boxplus` ⊞ `\boxminus` ⊟ `\boxtimes` ⊠ `\boxdot` ⊡ `\barwedge` ⊼ `\veebar` ⊻ `\dotplus` ∔ `\divideontimes` ⋇ `\circledast` ⊛ `\circledcirc` ⊚ `\circleddash` ⊝ `\intercal` ⊺ `\bigcirc` ◯ `\Cap` ⋒ `\Cup` ⋓ `\curlyvee` ⋎ `\curlywedge` ⋏ `\leftthreetimes` ⋋ `\rightthreetimes` ⋌ |
+| relacje | `\leq` ≤ `\le` ≤ `\geq` ≥ `\ge` ≥ `\neq` ≠ `\ne` ≠ `\equiv` ≡ `\sim` ∼ `\simeq` ≃ `\approx` ≈ `\cong` ≅ `\propto` ∝ `\varpropto` ∝ `\ll` ≪ `\gg` ≫ `\lll` ⋘ `\ggg` ⋙ `\prec` ≺ `\succ` ≻ `\preceq` ⪯ `\succeq` ⪰ `\subset` ⊂ `\supset` ⊃ `\subseteq` ⊆ `\supseteq` ⊇ `\nsubseteq` ⊈ `\nsupseteq` ⊉ `\subsetneq` ⊊ `\supsetneq` ⊋ `\subseteqq` ⫅ `\supseteqq` ⫆ `\sqsubset` ⊏ `\sqsupset` ⊐ `\sqsubseteq` ⊑ `\sqsupseteq` ⊒ `\in` ∈ `\ni` ∋ `\owns` ∋ `\notin` ∉ `\mid` ∣ `\nmid` ∤ `\parallel` ∥ `\nparallel` ∦ `\perp` ⊥ `\vdash` ⊢ `\dashv` ⊣ `\models` ⊨ `\vDash` ⊨ `\Vdash` ⊩ `\Vvdash` ⊪ `\nvdash` ⊬ `\nvDash` ⊭ `\asymp` ≍ `\doteq` ≐ `\bowtie` ⋈ `\smile` ⌣ `\frown` ⌢ `\leqslant` ⩽ `\geqslant` ⩾ `\lesssim` ≲ `\gtrsim` ≳ `\lessgtr` ≶ `\gtrless` ≷ `\lesseqgtr` ⋚ `\gtreqless` ⋛ `\approxeq` ≊ `\triangleq` ≜ `\coloneqq` ≔ `\eqqcolon` ≕ `\nless` ≮ `\ngtr` ≯ `\nleq` ≰ `\ngeq` ≱ `\nsim` ≁ `\ncong` ≇ `\nprec` ⊀ `\nsucc` ⊁ `\therefore` ∴ `\because` ∵ `\between` ≬ `\vartriangleleft` ⊲ `\vartriangleright` ⊳ `\trianglelefteq` ⊴ `\trianglerighteq` ⊵ `\multimap` ⊸ `\pitchfork` ⋔ `\backsim` ∽ `\eqcirc` ≖ `\circeq` ≗ `\bumpeq` ≏ `\Bumpeq` ≎ `\precsim` ≾ `\succsim` ≿ `\Subset` ⋐ `\Supset` ⋑ `\lessdot` ⋖ `\gtrdot` ⋗ `\doteqdot` ≑ `\fallingdotseq` ≒ `\risingdotseq` ≓ `\curlyeqprec` ⋞ `\curlyeqsucc` ⋟ `\preccurlyeq` ≼ `\succcurlyeq` ≽ `\leqq` ≦ `\geqq` ≧ `\lneqq` ≨ `\gneqq` ≩ `\backepsilon` ϶ |
+| strzałki | `\to` → `\rightarrow` → `\gets` ← `\leftarrow` ← `\leftrightarrow` ↔ `\Rightarrow` ⇒ `\Leftarrow` ⇐ `\Leftrightarrow` ⇔ `\implies` ⟹ `\impliedby` ⟸ `\iff` ⟺ `\mapsto` ↦ `\longmapsto` ⟼ `\longrightarrow` ⟶ `\longleftarrow` ⟵ `\longleftrightarrow` ⟷ `\Longrightarrow` ⟹ `\Longleftarrow` ⟸ `\Longleftrightarrow` ⟺ `\uparrow` ↑ `\downarrow` ↓ `\updownarrow` ↕ `\Uparrow` ⇑ `\Downarrow` ⇓ `\Updownarrow` ⇕ `\nearrow` ↗ `\searrow` ↘ `\swarrow` ↙ `\nwarrow` ↖ `\hookrightarrow` ↪ `\hookleftarrow` ↩ `\rightharpoonup` ⇀ `\rightharpoondown` ⇁ `\leftharpoonup` ↼ `\leftharpoondown` ↽ `\rightleftharpoons` ⇌ `\leftrightharpoons` ⇋ `\rightrightarrows` ⇉ `\leftleftarrows` ⇇ `\rightleftarrows` ⇄ `\leftrightarrows` ⇆ `\twoheadrightarrow` ↠ `\twoheadleftarrow` ↞ `\rightarrowtail` ↣ `\leftarrowtail` ↢ `\leadsto` ⇝ `\rightsquigarrow` ⇝ `\leftrightsquigarrow` ↭ `\nrightarrow` ↛ `\nleftarrow` ↚ `\nRightarrow` ⇏ `\nLeftarrow` ⇍ `\nleftrightarrow` ↮ `\nLeftrightarrow` ⇎ `\circlearrowleft` ↺ `\circlearrowright` ↻ `\curvearrowleft` ↶ `\curvearrowright` ↷ `\upharpoonleft` ↿ `\upharpoonright` ↾ `\downharpoonleft` ⇃ `\downharpoonright` ⇂ `\Lleftarrow` ⇚ `\Rrightarrow` ⇛ `\dashrightarrow` ⇢ `\dashleftarrow` ⇠ `\looparrowleft` ↫ `\looparrowright` ↬ `\Lsh` ↰ `\Rsh` ↱ `\upuparrows` ⇈ `\downdownarrows` ⇊ |
+| operatory n-arne z granicami nad i pod znakiem | `\sum` ∑ `\prod` ∏ `\coprod` ∐ `\bigcup` ⋃ `\bigcap` ⋂ `\bigvee` ⋁ `\bigwedge` ⋀ `\bigoplus` ⨁ `\bigotimes` ⨂ `\bigodot` ⨀ `\biguplus` ⨄ `\bigsqcup` ⨆ |
+| całki (granice domyślnie z boku) | `\int` ∫ `\iint` ∬ `\iiint` ∭ `\iiiint` ⨌ `\oint` ∮ `\oiint` ∯ `\oiiint` ∰ |
+| znaki przestankowe | `\colon` : `\ldotp` . `\cdotp` ⋅ |
+| ograniczniki otwierające | `\{` { `\lbrace` { `\lbrack` [ `\langle` ⟨ `\lfloor` ⌊ `\lceil` ⌈ `\lvert` \| `\lVert` ‖ `\ulcorner` ⌜ `\llcorner` ⌞ `\lgroup` ⟮ `\lmoustache` ⎰ |
+| ograniczniki zamykające | `\}` } `\rbrace` } `\rbrack` ] `\rangle` ⟩ `\rfloor` ⌋ `\rceil` ⌉ `\rvert` \| `\rVert` ‖ `\urcorner` ⌝ `\lrcorner` ⌟ `\rgroup` ⟯ `\rmoustache` ⎱ |
+| ograniczniki bez strony | `\vert` \| `\Vert` ‖ `\\|` ‖ `\backslash` \ |
+| nazwy funkcji | `\Pr` `\arccos` `\arcsin` `\arctan` `\arg` `\cos` `\cosh` `\cot` `\coth` `\csc` `\deg` `\det` `\dim` `\exp` `\gcd` `\hom` `\inf` `\ker` `\lg` `\lim` `\liminf` `\limsup` `\ln` `\log` `\max` `\min` `\sec` `\sin` `\sinh` `\sup` `\tan` `\tanh` |
+| odstępy | `\ ` `\!` `\,` `\:` `\;` `\>` `\enspace` `\medspace` `\negmedspace` `\negthickspace` `\negthinspace` `\qquad` `\quad` `\thickspace` `\thinspace` |
+| kroje we wzorze | `\bm` `\boldsymbol` `\mathbb` `\mathbf` `\mathcal` `\mathfrak` `\mathit` `\mathnormal` `\mathrm` `\mathscr` `\mathsf` `\mathtt` |
+| tekst | `\mbox` `\text` `\textbf` `\textit` `\textnormal` `\textrm` `\textsf` `\texttt` |
+| akcenty i nakrycia | `\acute` `\bar` `\breve` `\check` `\dddot` `\ddot` `\dot` `\grave` `\hat` `\mathring` `\overbrace` `\overleftarrow` `\overleftrightarrow` `\overline` `\overrightarrow` `\tilde` `\underbrace` `\underleftarrow` `\underline` `\underrightarrow` `\vec` `\widehat` `\widetilde` |
+| ograniczniki stałej wielkości | `\big` `\bigl` `\bigm` `\bigr` `\Big` `\Bigl` `\Bigm` `\Bigr` `\bigg` `\biggl` `\biggm` `\biggr` `\Bigg` `\Biggl` `\Biggm` `\Biggr` |
+| przełączniki stylu | `\displaystyle` `\scriptscriptstyle` `\scriptstyle` `\textstyle` |
+| budowa wzoru | `\frac` `\dfrac` `\tfrac` `\binom` `\dbinom` `\tbinom` `\sqrt` `\left` `\middle` `\right` `\begin` `\end` `\\` `\operatorname` `\overset` `\underset` `\stackrel` `\prescript` `\phantom` `\hphantom` `\vphantom` `\boxed` `\bmod` `\pmod` `\limits` `\nolimits` |
+| środowiska | `Bmatrix` `Vmatrix` `aligned` `array` `bmatrix` `cases` `gathered` `matrix` `pmatrix` `split` `vmatrix` |
+
+<!-- lista: koniec -->
