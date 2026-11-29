@@ -67,7 +67,65 @@ func define(title string, cl class, flags uint8, spec string) {
 	symbolGroups = append(symbolGroups, g)
 }
 
+// Skróty Wikipedii: polecenia, które definiuje jej program do wzorów, a których LaTeX nie ma
+// (Help:Displaying a formula). Przyjmujemy je domyślnie, bo tak pisze wielu autorów; Options.Strict
+// je wyłącza (ADR 0005). Tabele są osobne, żeby tryb ścisły znał dokładnie LaTeX i amsmath.
+var (
+	wikiSymbols = map[string]symbol{}
+	wikiGroups  []symbolGroup
+	// wikiFunctions: nazwy funkcji; indeksy zawsze z boku.
+	wikiFunctions = map[string]bool{"sgn": true, "arccot": true, "arcsec": true, "arccsc": true}
+	// wikiVariants: kroje.
+	wikiVariants = map[string]variant{"bold": vBold, "Bbb": vDouble}
+	// wikiDelimiters: ograniczniki po \left, \right i \big.
+	wikiDelimiters = map[string]string{"lang": "⟨", "rang": "⟩"}
+)
+
+func defineWiki(title string, cl class, flags uint8, spec string) {
+	f := strings.Fields(spec)
+	g := symbolGroup{title: title}
+	for i := 0; i+1 < len(f); i += 2 {
+		if _, dup := symbols[f[i]]; dup {
+			panic("formula: Wikipedia shortcut shadows a LaTeX command: " + f[i])
+		}
+		if _, dup := wikiSymbols[f[i]]; dup {
+			panic("formula: symbol defined twice: " + f[i])
+		}
+		wikiSymbols[f[i]] = symbol{text: f[i+1], class: cl, flags: flags}
+		g.names = append(g.names, f[i])
+	}
+	wikiGroups = append(wikiGroups, g)
+}
+
+// isWiki mówi, czy polecenie jest skrótem Wikipedii (w dowolnej z tabel).
+func isWiki(name string) bool {
+	_, s := wikiSymbols[name]
+	_, v := wikiVariants[name]
+	_, d := wikiDelimiters[name]
+	return s || v || d || wikiFunctions[name]
+}
+
 func init() {
+	defineWiki("skróty Wikipedii: zbiory liczbowe", cOrd, fIdent, `
+		N ℕ Z ℤ Q ℚ R ℝ C ℂ natnums ℕ reals ℝ Reals ℝ cnums ℂ Complex ℂ`)
+	defineWiki("skróty Wikipedii: symbole zwykłe", cOrd, fIdent, `
+		empty ∅ infin ∞ part ∂ alef ℵ alefsym ℵ weierp ℘ thetasym ϑ clubs ♣ spades ♠
+		hearts ♡ diamonds ♢ sect §`)
+	defineWiki("skróty Wikipedii: wielkie litery greckie o kształcie łacińskich", cOrd, fIdent|fUpright, `
+		Alpha Α Beta Β Epsilon Ε Zeta Ζ Eta Η Iota Ι Kappa Κ Mu Μ Nu Ν Omicron Ο Rho Ρ
+		Tau Τ Chi Χ`)
+	defineWiki("skróty Wikipedii: kwantyfikator", cOrd, 0, `
+		exist ∃`)
+	defineWiki("skróty Wikipedii: działania", cBin, 0, `
+		and ∧ or ∨ sdot ⋅ bull ∙ plusmn ±`)
+	defineWiki("skróty Wikipedii: relacje i strzałki", cRel, 0, `
+		isin ∈ sub ⊂ sube ⊆ supe ⊇ rarr → larr ← harr ↔ lrarr ↔ rArr ⇒ lArr ⇐ hArr ⇔ lrArr ⇔
+		Rarr ⇒ Larr ⇐ Harr ⇔ Lrarr ⇔ uarr ↑ darr ↓ uArr ⇑ dArr ⇓ Uarr ⇑ Darr ⇓`)
+	defineWiki("skróty Wikipedii: ograniczniki", cOpen, 0, `
+		lang ⟨`)
+	defineWiki("skróty Wikipedii: ograniczniki zamykające", cClose, 0, `
+		rang ⟩`)
+
 	define("małe litery greckie", cOrd, fIdent, `
 		alpha α beta β gamma γ delta δ epsilon ϵ varepsilon ε zeta ζ eta η theta θ vartheta ϑ
 		iota ι kappa κ varkappa ϰ lambda λ mu μ nu ν xi ξ omicron ο pi π varpi ϖ rho ρ varrho ϱ

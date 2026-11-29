@@ -129,7 +129,7 @@ func commandGroups() []commandGroup {
 		sort.Strings(out)
 		return out
 	}
-	var groups []commandGroup
+	var groups, wiki []commandGroup
 	for _, g := range symbolGroups {
 		groups = append(groups, commandGroup{g.title, g.names})
 	}
@@ -139,7 +139,14 @@ func commandGroups() []commandGroup {
 			big = append(big, size+side)
 		}
 	}
-	return append(groups,
+	for _, g := range wikiGroups {
+		wiki = append(wiki, commandGroup{g.title, g.names})
+	}
+	wiki = append(wiki,
+		commandGroup{"skróty Wikipedii: nazwy funkcji", keys(wikiFunctions)},
+		commandGroup{"skróty Wikipedii: kroje", keys(wikiVariants)},
+	)
+	groups = append(groups,
 		commandGroup{"nazwy funkcji", keys(functions)},
 		commandGroup{"odstępy", keys(spaces)},
 		commandGroup{"kroje we wzorze", keys(mathVariants)},
@@ -150,6 +157,7 @@ func commandGroups() []commandGroup {
 		commandGroup{"przełączniki kroju", keys(fontSwitches)},
 		commandGroup{"budowa wzoru", structuralCommands},
 	)
+	return append(groups, wiki...)
 }
 
 var commandInSource = regexp.MustCompile(`\\([A-Za-z]+|.)`)
@@ -199,6 +207,8 @@ func commandList() string {
 		for _, name := range g.names {
 			text := ""
 			if s, ok := symbols[name]; ok {
+				text = " " + s.text
+			} else if s, ok := wikiSymbols[name]; ok {
 				text = " " + s.text
 			}
 			if name == "|" {
@@ -251,7 +261,14 @@ func TestCommandListDocumented(t *testing.T) {
 
 // REQ: CMD-003
 func TestSymbolTable(t *testing.T) {
+	all := map[string]symbol{}
 	for name, s := range symbols {
+		all[name] = s
+	}
+	for name, s := range wikiSymbols {
+		all[name] = s
+	}
+	for name, s := range all {
 		if s.text == "" || strings.ContainsAny(s.text, "<>\"") {
 			t.Errorf(`\%s: bad text %q`, name, s.text)
 		}

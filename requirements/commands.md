@@ -4,7 +4,7 @@
 Tabelę układamy sami (`docs/provenance.md`).
 
 **Dla `godocxgo`:** pisarz Markdown może wydawać tylko polecenia i środowiska z listy na końcu tego
-pliku. Lista jest wypisywana z tabel w kodzie (`go test ./formula -update`), a test
+pliku, bez grup „skróty Wikipedii” (to nie LaTeX; wyłącza je `Options.Strict`). Lista jest wypisywana z tabel w kodzie (`go test ./formula -update`), a test
 `TestCommandListDocumented` pilnuje, żeby dokument i biblioteka się nie rozeszły.
 
 | Id | Wymaganie |
@@ -44,6 +44,7 @@ pliku. Lista jest wypisywana z tabel w kodzie (`go test ./formula -update`), a t
 | CMD-039 | `\xrightarrow[pod]{nad}` i `\xleftarrow[pod]{nad}`: strzałka rozciągana do szerokości napisów, z odstępem 5/18 em po bokach napisu; całość jest relacją. |
 | CMD-040 | `\mathrel`, `\mathbin`, `\mathop`, `\mathord` nadają argumentowi klasę atomu. Relacja dostaje odstęp 5/18 em z obu stron, działanie 4/18 em (chyba że stoi bez argumentu, jak każde działanie), operator zachowuje się jak nazwa funkcji, a `\mathord` zdejmuje odstępy z operatora. |
 | CMD-041 | Przełączniki kroju z plain TeX `\rm`, `\bf`, `\it`, `\cal`, `\sf`, `\tt` działają do końca grupy; jako argument bez klamer dają `invalid-argument`. |
+| CMD-042 | Skróty Wikipedii, czyli polecenia jej programu do wzorów, których LaTeX nie ma: zbiory liczbowe (`\R`, `\N`, `\Z`, `\C`, `\Q`, `\reals`…), symbole (`\empty`, `\infin`, `\part`, `\exist`…), wielkie litery greckie o kształcie łacińskich (`\Alpha`, `\Beta`…), działania (`\and`, `\or`, `\sdot`…), relacje i strzałki (`\isin`, `\sube`, `\rarr`, `\hArr`…), ograniczniki `\lang` i `\rang`, funkcje `\sgn`, `\arccot`, `\arcsec`, `\arccsc`, kroje `\bold` i `\Bbb`. Są przyjmowane domyślnie i odrzucane w trybie ścisłym (API-006). Żaden nie zasłania polecenia LaTeX-a z listy. |
 
 ## Lista
 
@@ -75,6 +76,16 @@ pliku. Lista jest wypisywana z tabel w kodzie (`go test ./formula -update`), a t
 | przełączniki stylu | `\displaystyle` `\scriptscriptstyle` `\scriptstyle` `\textstyle` |
 | przełączniki kroju | `\bf` `\cal` `\it` `\rm` `\sf` `\tt` |
 | budowa wzoru | `\frac` `\dfrac` `\tfrac` `\binom` `\dbinom` `\tbinom` `\sqrt` `\left` `\middle` `\right` `\begin` `\end` `\\` `\operatorname` `\overset` `\underset` `\stackrel` `\prescript` `\phantom` `\hphantom` `\vphantom` `\boxed` `\bmod` `\pmod` `\limits` `\nolimits` `\cfrac` `\over` `\atop` `\choose` `\not` `\mod` `\xrightarrow` `\xleftarrow` `\mathord` `\mathop` `\mathbin` `\mathrel` |
+| skróty Wikipedii: zbiory liczbowe | `\N` ℕ `\Z` ℤ `\Q` ℚ `\R` ℝ `\C` ℂ `\natnums` ℕ `\reals` ℝ `\Reals` ℝ `\cnums` ℂ `\Complex` ℂ |
+| skróty Wikipedii: symbole zwykłe | `\empty` ∅ `\infin` ∞ `\part` ∂ `\alef` ℵ `\alefsym` ℵ `\weierp` ℘ `\thetasym` ϑ `\clubs` ♣ `\spades` ♠ `\hearts` ♡ `\diamonds` ♢ `\sect` § |
+| skróty Wikipedii: wielkie litery greckie o kształcie łacińskich | `\Alpha` Α `\Beta` Β `\Epsilon` Ε `\Zeta` Ζ `\Eta` Η `\Iota` Ι `\Kappa` Κ `\Mu` Μ `\Nu` Ν `\Omicron` Ο `\Rho` Ρ `\Tau` Τ `\Chi` Χ |
+| skróty Wikipedii: kwantyfikator | `\exist` ∃ |
+| skróty Wikipedii: działania | `\and` ∧ `\or` ∨ `\sdot` ⋅ `\bull` ∙ `\plusmn` ± |
+| skróty Wikipedii: relacje i strzałki | `\isin` ∈ `\sub` ⊂ `\sube` ⊆ `\supe` ⊇ `\rarr` → `\larr` ← `\harr` ↔ `\lrarr` ↔ `\rArr` ⇒ `\lArr` ⇐ `\hArr` ⇔ `\lrArr` ⇔ `\Rarr` ⇒ `\Larr` ⇐ `\Harr` ⇔ `\Lrarr` ⇔ `\uarr` ↑ `\darr` ↓ `\uArr` ⇑ `\dArr` ⇓ `\Uarr` ⇑ `\Darr` ⇓ |
+| skróty Wikipedii: ograniczniki | `\lang` ⟨ |
+| skróty Wikipedii: ograniczniki zamykające | `\rang` ⟩ |
+| skróty Wikipedii: nazwy funkcji | `\arccot` `\arccsc` `\arcsec` `\sgn` |
+| skróty Wikipedii: kroje | `\Bbb` `\bold` |
 | środowiska | `Bmatrix` `Vmatrix` `align` `align*` `alignat` `alignat*` `aligned` `array` `bmatrix` `cases` `gathered` `matrix` `pmatrix` `smallmatrix` `split` `vmatrix` |
 
 <!-- lista: koniec -->

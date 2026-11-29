@@ -68,6 +68,7 @@ const (
 // Wsad wybiera flaga -corpus; od niego zależą plik wzorów i nazwa wyniku.
 var (
 	corpusName   string
+	strict       bool
 	formulasPath = "out/formulas.jsonl"
 	resultName   = "coverage"
 )
@@ -80,6 +81,7 @@ func converterPath() string {
 func main() {
 	root := flag.String("root", ".", "repository root")
 	failures := flag.Bool("failures", false, "measure: print the failing formulas")
+	flag.BoolVar(&strict, "strict", false, "measure: LaTeX and amsmath only (formula.Options.Strict); the result name gets the suffix -strict")
 	flag.StringVar(&corpusName, "corpus", "docx", "corpus: docx (Office Math via pandoc) or wikipedia (hand-written)")
 	flag.Usage = func() {
 		fmt.Fprintln(os.Stderr, "usage: coverage [-root dir] [-corpus docx|wikipedia] [-failures] fetch|extract|measure|pin")
@@ -101,6 +103,9 @@ func main() {
 	if wiki {
 		formulasPath = "out/formulas-wikipedia.jsonl"
 		resultName = "coverage-wikipedia"
+	}
+	if strict {
+		resultName += "-strict"
 	}
 	var err error
 	switch cmd := flag.Arg(0); {
@@ -388,7 +393,7 @@ func measure(failures bool) error {
 	seen := map[string]bool{}
 	reasons := map[string]int{}
 	for _, e := range list {
-		_, err := formula.MathML(e.TeX, formula.Options{Display: e.Display})
+		_, err := formula.MathML(e.TeX, formula.Options{Display: e.Display, Strict: strict})
 		result, command := "ok", ""
 		var fe *formula.Error
 		if errors.As(err, &fe) {
@@ -436,6 +441,11 @@ func measure(failures bool) error {
 	var sm bytes.Buffer
 	fmt.Fprintf(&sm, "formulas converted without error: %s\n", total)
 	fmt.Fprintf(&sm, "distinct formulas:                %s\n", unique)
+	if strict {
+		sm.WriteString("mode:                             strict (LaTeX and amsmath only)\n")
+	} else {
+		sm.WriteString("mode:                             default (Wikipedia shortcuts accepted)\n")
+	}
 	for i, line := range strings.Split(strings.TrimSpace(string(converter)), "\n") {
 		if i == 0 {
 			fmt.Fprintf(&sm, "source of the LaTeX text:         %s\n", line)

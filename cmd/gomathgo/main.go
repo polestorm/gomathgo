@@ -1,6 +1,6 @@
 // Command gomathgo turns a LaTeX formula into MathML.
 //
-//	gomathgo [-display] 'x^2 + y^2'
+//	gomathgo [-display] [-strict] 'x^2 + y^2'
 //	echo '\frac{a}{b}' | gomathgo -display
 //
 // The formula is taken from the arguments or, without arguments, from standard input. The MathML
@@ -26,8 +26,9 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	flags := flag.NewFlagSet("gomathgo", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	display := flags.Bool("display", false, "render a displayed formula (display=\"block\")")
+	strict := flags.Bool("strict", false, "accept only LaTeX and amsmath commands, not the Wikipedia shortcuts (\\R, \\N, ...)")
 	flags.Usage = func() {
-		fmt.Fprintln(stderr, "usage: gomathgo [-display] [formula]")
+		fmt.Fprintln(stderr, "usage: gomathgo [-display] [-strict] [formula]")
 		flags.PrintDefaults()
 	}
 	if err := flags.Parse(args); err != nil {
@@ -43,7 +44,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		}
 		src = string(b)
 	}
-	out, err := formula.MathML(src, formula.Options{Display: *display})
+	out, err := formula.MathML(src, formula.Options{Display: *display, Strict: *strict})
 	if err != nil {
 		fmt.Fprintln(stderr, err)
 		return 1

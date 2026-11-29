@@ -65,7 +65,7 @@ func measure(src string) (time.Duration, int) {
 	size := 0
 	for i := 0; i < 3; i++ {
 		start := time.Now()
-		root, err := parse(src, len(src))
+		root, err := parse(src, len(src), false)
 		if err == nil {
 			size = len(render(root, false))
 		}

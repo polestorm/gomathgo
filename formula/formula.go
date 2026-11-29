@@ -14,6 +14,11 @@ const (
 type Options struct {
 	// Display selects a displayed formula (display="block") instead of an inline one.
 	Display bool
+	// Strict accepts only LaTeX and amsmath commands. By default the shortcuts of Wikipedia's
+	// formula syntax are accepted as well: \R, \N, \Z, \C and \Q for the number sets, \and, \or,
+	// \isin, \rarr, \bold and the others listed in requirements/commands.md. They are not LaTeX,
+	// and with Strict set they are rejected with [ErrUnknownCommand] like any other unknown command.
+	Strict bool
 }
 
 // MathML turns a formula written in the supported subset of LaTeX math into a MathML Core <math>
@@ -26,7 +31,7 @@ type Options struct {
 // A formula that uses anything outside the supported subset is rejected as a whole: the error is
 // an [*Error] with a code, a line and a column, and no partial output is returned.
 func MathML(src string, opt Options) ([]byte, error) {
-	root, err := parse(src, MaxInputLength)
+	root, err := parse(src, MaxInputLength, opt.Strict)
 	if err != nil {
 		return nil, err
 	}

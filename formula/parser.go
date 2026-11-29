@@ -12,6 +12,20 @@ type parser struct {
 	has     bool
 	depth   int
 	variant variant
+	strict  bool // tylko LaTeX i amsmath: skróty Wikipedii są błędem
+}
+
+// lookup szuka polecenia symbolu: w tabeli LaTeX-a, a poza trybem ścisłym także wśród skrótów Wikipedii.
+func (p *parser) lookup(name string) (symbol, bool) {
+	if s, ok := symbols[name]; ok {
+		return s, true
+	}
+	if !p.strict {
+		if s, ok := wikiSymbols[name]; ok {
+			return s, true
+		}
+	}
+	return symbol{}, false
 }
 
 func (p *parser) peek() token {
@@ -385,6 +399,9 @@ func (p *parser) delimiter(cmd token) string {
 		}
 	case tCmd:
 		if d, ok := commandDelimiters[t.name]; ok {
+			return d
+		}
+		if d, ok := wikiDelimiters[t.name]; ok && !p.strict {
 			return d
 		}
 	}
@@ -785,8 +802,16 @@ func (p *parser) atom(t token) *node {
 
 func (p *parser) command(t token) *node {
 	name := t.name
-	if s, ok := symbols[name]; ok {
+	if s, ok := p.lookup(name); ok {
 		return p.symbol(s)
+	}
+	if !p.strict {
+		if wikiFunctions[name] {
+			return &node{kind: nFunc, class: cOp, text: name}
+		}
+		if v, ok := wikiVariants[name]; ok {
+			return p.withVariant(t, v)
+		}
 	}
 	if limits, ok := functions[name]; ok {
 		text := name
@@ -885,6 +910,9 @@ func (p *parser) command(t token) *node {
 	if isTerminator(t) || styles[name] {
 		unexpected(t)
 	}
+	if isWiki(name) {
+		fail(ErrUnknownCommand, t.pos, `\`+name, "a Wikipedia shortcut, not LaTeX; rejected in strict mode")
+	}
 	fail(ErrUnknownCommand, t.pos, `\`+name, "")
 	return nil
 }
@@ -900,7 +928,7 @@ func (p *parser) not(cmd token) *node {
 			n = p.char(t)
 		}
 	case tCmd:
-		if s, ok := symbols[t.name]; ok {
+		if s, ok := p.lookup(t.name); ok {
 			n = p.symbol(s)
 		}
 	}
@@ -938,7 +966,7 @@ func classOf(n *node) class {
 	return n.class
 }
 
-func parse(src string, maxLength int) (root *node, err *Error) {
+func parse(src string, maxLength int, strict bool) (root *node, err *Error) {
 	defer func() {
 		if r := recover(); r != nil {
 			f, ok := r.(*failure)
@@ -951,7 +979,7 @@ func parse(src string, maxLength int) (root *node, err *Error) {
 	if len(src) > maxLength {
 		fail(ErrInputTooLong, 0, "", "")
 	}
-	p := &parser{lx: lexer{src: src}}
+	p := &parser{lx: lexer{src: src}, strict: strict}
 	kids := p.parseList(false)
 	if t := p.next(); t.kind != tEOF {
 		unexpected(t)
