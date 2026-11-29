@@ -231,7 +231,7 @@ func layout(dir string) error {
 					worst = append(worst, r)
 				}
 			}
-			if verdict != "same" {
+			if verdict == "suspect" || verdict == "close" {
 				h := sha256.Sum256([]byte(r.e.TeX))
 				fmt.Fprintf(&tsv, "%s\t%s\t%s\t%d\t%s\t%.2f\t%.2f\t%.2f\t%.2f\t%.2f\t%.2f\t%s\n", in.name, r.e.Set, r.e.File, r.e.Index,
 					hex.EncodeToString(h[:8]), r.g.W, r.g.H, r.t.W, r.t.H, r.k.W, r.k.H, verdict)

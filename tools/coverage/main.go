@@ -439,7 +439,10 @@ func measure(failures bool) error {
 		if e.Display {
 			kind = "display"
 		}
-		fmt.Fprintf(&rows, "%s\t%s\t%d\t%s\t%s\t%s\t%s\n", e.Set, e.File, e.Index, kind, sum([]byte(e.TeX))[:16], result, command)
+		// Wiersz dostaje tylko wzór z błędem; liczbę wzorów bez błędu podaje podsumowanie.
+		if err != nil {
+			fmt.Fprintf(&rows, "%s\t%s\t%d\t%s\t%s\t%s\t%s\n", e.Set, e.File, e.Index, kind, sum([]byte(e.TeX))[:16], result, command)
+		}
 	}
 
 	var sm bytes.Buffer
