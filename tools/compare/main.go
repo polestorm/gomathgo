@@ -694,7 +694,7 @@ func summary(rep report) string {
 			if len(c.WarmPassMs) > 0 {
 				warm = fmt.Sprintf("%.2f", median(c.WarmPassMs))
 			}
-			fmt.Fprintf(&b, "%-10s %-8s %10d %7.1f%% %13s %13.1f %12.1f %10.1f %14d\n", c.Name, c.Version, c.Converted,
+			fmt.Fprintf(&b, "%-10s %-8s %10d %7.2f%% %13s %13.1f %12.1f %10.1f %14d\n", c.Name, c.Version, c.Converted,
 				100*float64(c.Converted)/float64(co.Formulas), warm, median(c.ProcessMs), median(c.StartupMs),
 				medianInt(c.PeakRSSBytes)/(1<<20), c.BytesOnCommon)
 		}

@@ -1,20 +1,18 @@
-formulas converted without error: 28025 of 28736 (97.5%)
-distinct formulas:                17588 of 18110 (97.1%)
+formulas converted without error: 28096 of 28736 (97.8%)
+distinct formulas:                17655 of 18110 (97.5%)
 mode:                             strict (LaTeX and amsmath only)
 source of the LaTeX text:         none: the content of <math> tags as written (list revision 1387065919, 276 articles)
 
 by set:
-  wikipedia              28025 of 28736 (97.5%)
+  wikipedia              28096 of 28736 (97.8%)
 
 errors (formulas, all occurrences):
     310  unknown-command \R
      91  unknown-command \Z
      76  unknown-command \N
-     56  unknown-command \color
      32  unknown-command \C
      23  unknown-command \Q
      20  unknown-command \bold
-     14  invalid-argument \begin{array}
      14  unknown-command \sgn
      11  unknown-command \Complex
      10  unknown-command \Reals
@@ -25,7 +23,7 @@ errors (formulas, all occurrences):
       3  unknown-command \bull
       3  unknown-command \isin
       3  unknown-command \varprojlim
-      2  unknown-command \hline
+      2  unknown-command \cancel
       2  unknown-command \rarr
       2  unknown-command \sdot
       1  invalid-argument \\
@@ -35,7 +33,6 @@ errors (formulas, all occurrences):
       1  unknown-command \arccot
       1  unknown-command \arccsc
       1  unknown-command \arcsec
-      1  unknown-command \cancel
       1  unknown-command \empty
       1  unknown-command \exist
       1  unknown-command \lrarr

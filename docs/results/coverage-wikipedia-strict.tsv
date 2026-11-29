@@ -3447,7 +3447,7 @@ wikipedia	Circle	11	display	e79d09a75307b818	ok
 wikipedia	Circle	12	display	0314521d4af28f0c	ok	
 wikipedia	Circle	13	display	5034267dffa3b3ae	ok	
 wikipedia	Circle	14	inline	a480d0eeb8013513	ok	
-wikipedia	Circle	15	display	9fd4c2377081a0df	unknown-command	\color
+wikipedia	Circle	15	display	9fd4c2377081a0df	ok	
 wikipedia	Circle	16	display	434d38f1dd2d7fbd	ok	
 wikipedia	Circle	17	display	6f7a1cc0ed2fa66b	ok	
 wikipedia	Circle	18	inline	5f69886da6a97bce	ok	
@@ -4064,7 +4064,7 @@ wikipedia	Computable function	6	inline	2e6d3d996f44d01d	ok
 wikipedia	Computable function	7	inline	906ec97dd231f3fe	ok	
 wikipedia	Computable function	8	inline	906ec97dd231f3fe	ok	
 wikipedia	Computable function	9	inline	2e6d3d996f44d01d	ok	
-wikipedia	Computable function	10	inline	433b4f3886a0fac5	unknown-command	\color
+wikipedia	Computable function	10	inline	433b4f3886a0fac5	ok	
 wikipedia	Computable function	11	inline	559aead08264d579	ok	
 wikipedia	Computable function	12	inline	7b5432e81c263b6b	ok	
 wikipedia	Computable function	13	inline	56cd42d9cebdd11c	ok	
@@ -5268,13 +5268,13 @@ wikipedia	Cross product	1	inline	a9f51566bd6705f7	ok
 wikipedia	Cross product	2	inline	349ba76d907adfab	ok	
 wikipedia	Cross product	3	inline	a9f51566bd6705f7	ok	
 wikipedia	Cross product	4	display	744ae599d5886028	ok	
-wikipedia	Cross product	5	inline	07e7890b0a2ab32f	unknown-command	\color
-wikipedia	Cross product	6	display	835ad898c224ae5f	unknown-command	\color
-wikipedia	Cross product	7	display	377e1a74e69dbe4d	unknown-command	\color
-wikipedia	Cross product	8	display	b4d451a2fb362709	unknown-command	\color
-wikipedia	Cross product	9	display	fe36e67bbbebad86	unknown-command	\color
-wikipedia	Cross product	10	display	87a2942f33ad13c3	unknown-command	\color
-wikipedia	Cross product	11	display	2546b70eb5ed2f9a	unknown-command	\color
+wikipedia	Cross product	5	inline	07e7890b0a2ab32f	ok	
+wikipedia	Cross product	6	display	835ad898c224ae5f	ok	
+wikipedia	Cross product	7	display	377e1a74e69dbe4d	ok	
+wikipedia	Cross product	8	display	b4d451a2fb362709	ok	
+wikipedia	Cross product	9	display	fe36e67bbbebad86	ok	
+wikipedia	Cross product	10	display	87a2942f33ad13c3	ok	
+wikipedia	Cross product	11	display	2546b70eb5ed2f9a	ok	
 wikipedia	Cross product	12	display	1d52d70794352fc8	ok	
 wikipedia	Cross product	13	display	8cbcc327aa799ddd	ok	
 wikipedia	Cross product	14	display	4555dc60f73e5b03	ok	
@@ -5883,8 +5883,8 @@ wikipedia	Derivative	209	inline	8ce86a6ae65d3692	ok
 wikipedia	Derivative	210	inline	08f271887ce94707	ok	
 wikipedia	Design of experiments	1	inline	38d2cdf40ebf56e5	ok	
 wikipedia	Design of experiments	2	display	486c74091bbdccf5	ok	
-wikipedia	Design of experiments	3	display	c591e14e66421846	unknown-command	\hline
-wikipedia	Design of experiments	4	display	39b1064c02482dca	unknown-command	\hline
+wikipedia	Design of experiments	3	display	c591e14e66421846	ok	
+wikipedia	Design of experiments	4	display	39b1064c02482dca	ok	
 wikipedia	Design of experiments	5	inline	789c7b2024125d61	ok	
 wikipedia	Design of experiments	6	inline	561290d39d0ca9a6	ok	
 wikipedia	Design of experiments	7	display	ea2306e12e092405	ok	
@@ -6596,18 +6596,18 @@ wikipedia	Dot product	99	inline	8fd0b5c24f4f7eb3	ok
 wikipedia	Dot product	100	inline	3b65934b4766c738	ok	
 wikipedia	Dot product	101	inline	fd90c09364e41f48	ok	
 wikipedia	Dot product	102	display	3d99c4cd30de8e62	ok	
-wikipedia	Dot product	103	inline	279e5af9f939819f	unknown-command	\color
-wikipedia	Dot product	104	inline	22abd383ba3f3e18	unknown-command	\color
+wikipedia	Dot product	103	inline	279e5af9f939819f	ok	
+wikipedia	Dot product	104	inline	22abd383ba3f3e18	ok	
 wikipedia	Dot product	105	inline	2b4af44cb17349bb	ok	
-wikipedia	Dot product	106	inline	8f96a21345944f56	unknown-command	\color
-wikipedia	Dot product	107	inline	cbc034d673d18d86	unknown-command	\color
-wikipedia	Dot product	108	inline	6e973a5d078352bb	unknown-command	\color
-wikipedia	Dot product	109	inline	43d8e3f041f92d90	unknown-command	\color
-wikipedia	Dot product	110	inline	279e5af9f939819f	unknown-command	\color
-wikipedia	Dot product	111	inline	22abd383ba3f3e18	unknown-command	\color
-wikipedia	Dot product	112	inline	83bd03e0062a777d	unknown-command	\color
-wikipedia	Dot product	113	inline	83bd03e0062a777d	unknown-command	\color
-wikipedia	Dot product	114	display	2c89da8a3f20f934	unknown-command	\color
+wikipedia	Dot product	106	inline	8f96a21345944f56	ok	
+wikipedia	Dot product	107	inline	cbc034d673d18d86	ok	
+wikipedia	Dot product	108	inline	6e973a5d078352bb	ok	
+wikipedia	Dot product	109	inline	43d8e3f041f92d90	ok	
+wikipedia	Dot product	110	inline	279e5af9f939819f	ok	
+wikipedia	Dot product	111	inline	22abd383ba3f3e18	ok	
+wikipedia	Dot product	112	inline	83bd03e0062a777d	ok	
+wikipedia	Dot product	113	inline	83bd03e0062a777d	ok	
+wikipedia	Dot product	114	display	2c89da8a3f20f934	ok	
 wikipedia	Dot product	115	display	27caf7be3f94b675	ok	
 wikipedia	Dot product	116	display	7e158a48999b1470	ok	
 wikipedia	Dot product	117	display	cd2cfc9edea2afdb	ok	
@@ -7437,7 +7437,7 @@ wikipedia	Ellipse	265	inline	63d60b991261197f	ok
 wikipedia	Ellipse	266	inline	4642c043f277ebf7	ok	
 wikipedia	Ellipse	267	inline	6f68af9b5b0173ed	ok	
 wikipedia	Ellipse	268	display	11b648886a96d21d	ok	
-wikipedia	Ellipse	269	display	b6cddb0b2a88941f	unknown-command	\color
+wikipedia	Ellipse	269	display	b6cddb0b2a88941f	ok	
 wikipedia	Ellipse	270	display	4cc3cb8d8ff00343	ok	
 wikipedia	Ellipse	271	inline	6099df4d5689ac3b	ok	
 wikipedia	Ellipse	272	inline	7fe17336654350ca	ok	
@@ -7540,38 +7540,38 @@ wikipedia	Ellipse	368	inline	f0242a419961441b	ok
 wikipedia	Ellipse	369	inline	e5a0ea50bd109dfc	ok	
 wikipedia	Ellipse	370	display	97d62c0bef06fb2f	ok	
 wikipedia	Ellipse	371	inline	8731f2af40957120	ok	
-wikipedia	Ellipse	372	display	b98221bbabe7893f	unknown-command	\color
+wikipedia	Ellipse	372	display	b98221bbabe7893f	ok	
 wikipedia	Ellipse	373	inline	f7208e52c024d33a	ok	
 wikipedia	Ellipse	374	display	b21bd8691699eca8	ok	
 wikipedia	Ellipse	375	inline	2a62eacdbcb55cf0	ok	
 wikipedia	Ellipse	376	inline	09833bd254812ccd	ok	
-wikipedia	Ellipse	377	display	68356e01c1be5843	unknown-command	\color
+wikipedia	Ellipse	377	display	68356e01c1be5843	ok	
 wikipedia	Ellipse	378	inline	680f13182963e42f	ok	
 wikipedia	Ellipse	379	display	066ac093a08ef90b	ok	
 wikipedia	Ellipse	380	display	15845d7a55700723	ok	
 wikipedia	Ellipse	381	inline	7d1feb75d8bfd212	ok	
 wikipedia	Ellipse	382	inline	3f79bb7b435b0532	ok	
-wikipedia	Ellipse	383	display	f5a042244d9ca65e	unknown-command	\color
-wikipedia	Ellipse	384	display	82745c6df5d84408	unknown-command	\color
+wikipedia	Ellipse	383	display	f5a042244d9ca65e	ok	
+wikipedia	Ellipse	384	display	82745c6df5d84408	ok	
 wikipedia	Ellipse	385	inline	d539da816c376741	ok	
 wikipedia	Ellipse	386	inline	3e98c3783c92f95a	ok	
 wikipedia	Ellipse	387	inline	cf9c79a88ed2c919	ok	
 wikipedia	Ellipse	388	inline	575d731aa0234dca	ok	
-wikipedia	Ellipse	389	display	b360cfc5be17a696	unknown-command	\color
+wikipedia	Ellipse	389	display	b360cfc5be17a696	ok	
 wikipedia	Ellipse	390	inline	98e8fbdfbf708df9	ok	
-wikipedia	Ellipse	391	inline	015e1836bc6a4b30	unknown-command	\color
+wikipedia	Ellipse	391	inline	015e1836bc6a4b30	ok	
 wikipedia	Ellipse	392	inline	f0242a419961441b	ok	
 wikipedia	Ellipse	393	inline	e5a0ea50bd109dfc	ok	
-wikipedia	Ellipse	394	display	b75fb75e60017c61	unknown-command	\color
+wikipedia	Ellipse	394	display	b75fb75e60017c61	ok	
 wikipedia	Ellipse	395	inline	8731f2af40957120	ok	
-wikipedia	Ellipse	396	display	e065cfacaaaa57ab	unknown-command	\color
+wikipedia	Ellipse	396	display	e065cfacaaaa57ab	ok	
 wikipedia	Ellipse	397	inline	94ba16fed823e2da	ok	
 wikipedia	Ellipse	398	inline	264f186a5a84bd1a	ok	
 wikipedia	Ellipse	399	display	5a1ac3ff14ba38a1	ok	
 wikipedia	Ellipse	400	inline	fd2a96816aae3bd4	ok	
-wikipedia	Ellipse	401	display	ccd9ed7412bd607a	unknown-command	\color
+wikipedia	Ellipse	401	display	ccd9ed7412bd607a	ok	
 wikipedia	Ellipse	402	inline	684888c0ebb17f37	ok	
-wikipedia	Ellipse	403	inline	f656aa4e2e6f9686	unknown-command	\color
+wikipedia	Ellipse	403	inline	f656aa4e2e6f9686	ok	
 wikipedia	Ellipse	404	inline	d37a9b696c1dd2b1	ok	
 wikipedia	Ellipse	405	inline	7a2234f60e69a99e	ok	
 wikipedia	Ellipse	406	inline	e3c0f3bbab3e75fe	ok	
@@ -9981,7 +9981,7 @@ wikipedia	Fibonacci sequence	194	display	843535257c1d9ae7	ok
 wikipedia	Fibonacci sequence	195	display	043ac82913e7c7cf	ok	
 wikipedia	Fibonacci sequence	196	display	964dee798ce97c71	ok	
 wikipedia	Fibonacci sequence	197	display	99903314f574bde3	ok	
-wikipedia	Fibonacci sequence	198	display	62ecd5bd25f071a1	unknown-command	\color
+wikipedia	Fibonacci sequence	198	display	62ecd5bd25f071a1	ok	
 wikipedia	Fibonacci sequence	199	display	2af304e078fbb1d7	ok	
 wikipedia	Fibonacci sequence	200	display	863b3cded500e80e	ok	
 wikipedia	Fibonacci sequence	201	inline	d8c5e1feefd58efd	ok	
@@ -11347,7 +11347,7 @@ wikipedia	Fraction	54	display	af48652e411d948a	ok
 wikipedia	Fraction	55	display	b9f360d645d03a33	ok	
 wikipedia	Fraction	56	display	1ec86d7a411a8cd3	ok	
 wikipedia	Fraction	57	display	7219b226cc530c2f	ok	
-wikipedia	Fraction	58	display	c5d10a76357e8d0f	unknown-command	\color
+wikipedia	Fraction	58	display	c5d10a76357e8d0f	unknown-command	\cancel
 wikipedia	Fraction	59	display	a4c32d8e7c6f24c2	ok	
 wikipedia	Fraction	60	display	3d7ffcadd8f747e4	ok	
 wikipedia	Fraction	61	display	b0b7456e7e9a0787	ok	
@@ -12863,31 +12863,31 @@ wikipedia	Gamma function	304	inline	f57058791d1a5f97	ok
 wikipedia	Gamma function	305	inline	821b38218fed5f5c	ok	
 wikipedia	Gamma function	306	inline	2d711642b726b044	ok	
 wikipedia	Gaussian elimination	1	display	b241cac831773ddd	ok	
-wikipedia	Gaussian elimination	2	display	af77cc0d94077e69	unknown-command	\color
+wikipedia	Gaussian elimination	2	display	af77cc0d94077e69	ok	
 wikipedia	Gaussian elimination	3	display	8528e96bba47d31a	ok	
 wikipedia	Gaussian elimination	4	inline	0b762b6043e8f462	ok	
-wikipedia	Gaussian elimination	5	inline	f6d587bd31160cd0	invalid-argument	\begin{array}
+wikipedia	Gaussian elimination	5	inline	f6d587bd31160cd0	ok	
 wikipedia	Gaussian elimination	6	inline	1a46a517d145a16e	ok	
 wikipedia	Gaussian elimination	7	inline	6793b4cd6e7924a0	ok	
-wikipedia	Gaussian elimination	8	inline	bf65931c00653d6e	invalid-argument	\begin{array}
+wikipedia	Gaussian elimination	8	inline	bf65931c00653d6e	ok	
 wikipedia	Gaussian elimination	9	inline	091cea7fc99b68db	ok	
 wikipedia	Gaussian elimination	10	inline	020f1cef3b63f2be	ok	
-wikipedia	Gaussian elimination	11	inline	f01ad170ef796a7a	invalid-argument	\begin{array}
+wikipedia	Gaussian elimination	11	inline	f01ad170ef796a7a	ok	
 wikipedia	Gaussian elimination	12	inline	fffd41f5f59dcffb	ok	
 wikipedia	Gaussian elimination	13	inline	fbbe23fd5ac2d15c	ok	
-wikipedia	Gaussian elimination	14	inline	7e72ecbdad61cab8	invalid-argument	\begin{array}
+wikipedia	Gaussian elimination	14	inline	7e72ecbdad61cab8	ok	
 wikipedia	Gaussian elimination	15	inline	c79f79d52ff675c9	ok	
 wikipedia	Gaussian elimination	16	inline	2d0fafdb4e847b27	ok	
-wikipedia	Gaussian elimination	17	inline	5e63361c8eb05ca0	invalid-argument	\begin{array}
+wikipedia	Gaussian elimination	17	inline	5e63361c8eb05ca0	ok	
 wikipedia	Gaussian elimination	18	inline	1b0bb4f90986ee9a	ok	
 wikipedia	Gaussian elimination	19	inline	98eb0d1b8af0763f	ok	
-wikipedia	Gaussian elimination	20	inline	cdef2eea142b070a	invalid-argument	\begin{array}
+wikipedia	Gaussian elimination	20	inline	cdef2eea142b070a	ok	
 wikipedia	Gaussian elimination	21	display	aee46ebd0e26b403	ok	
 wikipedia	Gaussian elimination	22	display	7987c9753c706bef	ok	
 wikipedia	Gaussian elimination	23	inline	27145a090c3551bd	ok	
 wikipedia	Gaussian elimination	24	display	6ec532cd7901046b	ok	
-wikipedia	Gaussian elimination	25	display	52a38aab98979cc1	invalid-argument	\begin{array}
-wikipedia	Gaussian elimination	26	display	9d838b1ec953bb5b	invalid-argument	\begin{array}
+wikipedia	Gaussian elimination	25	display	52a38aab98979cc1	ok	
+wikipedia	Gaussian elimination	26	display	9d838b1ec953bb5b	ok	
 wikipedia	Gaussian elimination	27	display	1fe6ee786e38d2a0	ok	
 wikipedia	Gaussian elimination	28	inline	00c00f8247bf728a	ok	
 wikipedia	Gaussian elimination	29	inline	a64e897db39c6a7f	ok	
@@ -14490,8 +14490,8 @@ wikipedia	Hyperbola	170	inline	e5a0ea50bd109dfc	ok
 wikipedia	Hyperbola	171	display	7bb7241bc3489614	ok	
 wikipedia	Hyperbola	172	inline	01e2d1cf438a4a6d	ok	
 wikipedia	Hyperbola	173	inline	67ec96db4cb1d41e	ok	
-wikipedia	Hyperbola	174	display	4dbe162eec969ab4	unknown-command	\color
-wikipedia	Hyperbola	175	inline	3aef1f44ef53f880	unknown-command	\color
+wikipedia	Hyperbola	174	display	4dbe162eec969ab4	ok	
+wikipedia	Hyperbola	175	inline	3aef1f44ef53f880	ok	
 wikipedia	Hyperbola	176	inline	d551fc8646df151d	ok	
 wikipedia	Hyperbola	177	inline	9ffbfe3b688e4353	ok	
 wikipedia	Hyperbola	178	inline	559aead08264d579	ok	
@@ -14643,16 +14643,16 @@ wikipedia	Hyperbola	323	display	cc2c8f76a443f03b	ok
 wikipedia	Hyperbola	324	display	57317c0e9324ef3d	ok	
 wikipedia	Hyperbola	325	inline	aeb41586998433be	ok	
 wikipedia	Hyperbola	326	inline	56677fd5b13300d0	ok	
-wikipedia	Hyperbola	327	display	3de1ed84e20748cb	unknown-command	\color
+wikipedia	Hyperbola	327	display	3de1ed84e20748cb	ok	
 wikipedia	Hyperbola	328	inline	3e23e8160039594a	ok	
 wikipedia	Hyperbola	329	inline	9c58381a9432bdcb	ok	
-wikipedia	Hyperbola	330	display	5bc0e4a92e0db45d	unknown-command	\color
+wikipedia	Hyperbola	330	display	5bc0e4a92e0db45d	ok	
 wikipedia	Hyperbola	331	inline	b313eb1509f53899	ok	
 wikipedia	Hyperbola	332	inline	f921c3d1b773b6cd	ok	
 wikipedia	Hyperbola	333	inline	1e1380ecd51645ef	ok	
-wikipedia	Hyperbola	334	display	084663702c09e444	unknown-command	\color
+wikipedia	Hyperbola	334	display	084663702c09e444	ok	
 wikipedia	Hyperbola	335	inline	7ed012145bc2041e	ok	
-wikipedia	Hyperbola	336	display	0e3f83775644468e	unknown-command	\color
+wikipedia	Hyperbola	336	display	0e3f83775644468e	ok	
 wikipedia	Hyperbola	337	inline	0ac7dbd96a68cdda	ok	
 wikipedia	Hyperbola	338	inline	148de9c5a7a44d19	ok	
 wikipedia	Hyperbola	339	display	37ddb9334f5e9710	ok	
@@ -15068,7 +15068,7 @@ wikipedia	Information theory	50	inline	82b259a6baf64c65	ok
 wikipedia	Information theory	51	display	48fd7dd1717274b0	ok	
 wikipedia	Information theory	52	display	e564e0c50fa313e8	ok	
 wikipedia	Information theory	53	display	dcd20b6734ea45ed	ok	
-wikipedia	Information theory	54	display	179dff80cb953382	invalid-argument	\begin{array}
+wikipedia	Information theory	54	display	179dff80cb953382	ok	
 wikipedia	Information theory	55	inline	4b68ab3847feda7d	ok	
 wikipedia	Information theory	56	inline	18f5384d58bcb1bb	ok	
 wikipedia	Information theory	57	inline	18f5384d58bcb1bb	ok	
@@ -16936,8 +16936,8 @@ wikipedia	Linear algebra	16	display	c9efd37d1b5dc7ca	ok
 wikipedia	Linear algebra	17	display	a934bfbbaa817b52	ok	
 wikipedia	Linear algebra	18	display	2016f7dba2b86041	ok	
 wikipedia	Linear algebra	19	inline	adf84c34f434e11e	ok	
-wikipedia	Linear algebra	20	display	199079785263b538	invalid-argument	\begin{array}
-wikipedia	Linear algebra	21	display	00cce727059451ff	invalid-argument	\begin{array}
+wikipedia	Linear algebra	20	display	199079785263b538	ok	
+wikipedia	Linear algebra	21	display	00cce727059451ff	ok	
 wikipedia	Linear algebra	22	display	0919be6d199b9249	ok	
 wikipedia	Linear algebra	23	inline	62c66a7a5dd70c31	ok	
 wikipedia	Linear algebra	24	inline	1b16b1df538ba12d	ok	
@@ -17619,7 +17619,7 @@ wikipedia	Mathematical constant	24	inline	333e0a1e27815d0c	ok
 wikipedia	Mathematical constant	25	inline	62c285b6b8f8d397	ok	
 wikipedia	Mathematical constant	26	inline	333e0a1e27815d0c	ok	
 wikipedia	Mathematical constant	27	inline	6acfa636b55b0d1d	ok	
-wikipedia	Mathematical constant	28	display	dd98ae94fd64b308	unknown-command	\color
+wikipedia	Mathematical constant	28	display	dd98ae94fd64b308	ok	
 wikipedia	Mathematical constant	29	inline	52acf6d1df57564f	ok	
 wikipedia	Mathematical constant	30	inline	c07c425e82944369	ok	
 wikipedia	Mathematical constant	31	inline	f4282f29dc3663bc	ok	
@@ -17886,7 +17886,7 @@ wikipedia	Matrix (mathematics)	20	inline	f52294dc7e72b649	ok
 wikipedia	Matrix (mathematics)	21	inline	239f55d6193ade08	ok	
 wikipedia	Matrix (mathematics)	22	inline	7cbfd13c2a17cd54	ok	
 wikipedia	Matrix (mathematics)	23	inline	54fa620d81d89b54	ok	
-wikipedia	Matrix (mathematics)	24	display	848d577ae4398540	unknown-command	\color
+wikipedia	Matrix (mathematics)	24	display	848d577ae4398540	ok	
 wikipedia	Matrix (mathematics)	25	inline	7cbfd13c2a17cd54	ok	
 wikipedia	Matrix (mathematics)	26	display	7b0667cb958a1ef4	ok	
 wikipedia	Matrix (mathematics)	27	inline	1ec3a4997236e3c3	ok	
@@ -17907,7 +17907,7 @@ wikipedia	Matrix (mathematics)	41	display	923e4d4e444f88ae	ok
 wikipedia	Matrix (mathematics)	42	display	92835a5c9f97597d	unknown-command	\bold
 wikipedia	Matrix (mathematics)	43	display	8d883213c1314546	ok	
 wikipedia	Matrix (mathematics)	44	display	be577ed015a5272e	ok	
-wikipedia	Matrix (mathematics)	45	display	3a7b3607698adcb4	unknown-command	\color
+wikipedia	Matrix (mathematics)	45	display	3a7b3607698adcb4	ok	
 wikipedia	Matrix (mathematics)	46	display	8ba4441c5b830c32	ok	
 wikipedia	Matrix (mathematics)	47	display	bfc986961740d79a	ok	
 wikipedia	Matrix (mathematics)	48	display	1482922a838cd23a	ok	
@@ -19352,10 +19352,10 @@ wikipedia	Number	29	inline	e8f19fc28423d827	ok
 wikipedia	Number	30	inline	3aea6c89c7e4024f	ok	
 wikipedia	Number	31	display	ce659956a7496f7c	ok	
 wikipedia	Number	32	display	23e4d6aa732d9eca	ok	
-wikipedia	Number	33	inline	9f9adc6045fbdaaf	unknown-command	\color
-wikipedia	Number	34	inline	c4f4b550550f9145	unknown-command	\color
-wikipedia	Number	35	inline	c4f4b550550f9145	unknown-command	\color
-wikipedia	Number	36	inline	c372e570c3bae0b2	unknown-command	\color
+wikipedia	Number	33	inline	9f9adc6045fbdaaf	ok	
+wikipedia	Number	34	inline	c4f4b550550f9145	ok	
+wikipedia	Number	35	inline	c4f4b550550f9145	ok	
+wikipedia	Number	36	inline	c372e570c3bae0b2	ok	
 wikipedia	Number	37	display	7f7ec68966a805f6	ok	
 wikipedia	Number	38	display	60a42c02076cfd57	ok	
 wikipedia	Number	39	inline	d15ddbab3e29a5c3	ok	
@@ -19509,7 +19509,7 @@ wikipedia	Numeral system	2	inline	4f418fcf6f0b6284	ok
 wikipedia	Numeral system	3	inline	53d960941f031d79	ok	
 wikipedia	Numeral system	4	inline	b7bbce0a1666c429	ok	
 wikipedia	Numeral system	5	inline	ed3006bf9da0abbd	ok	
-wikipedia	Numeral system	6	display	9b48acaf4b97fb6e	invalid-argument	\begin{array}
+wikipedia	Numeral system	6	display	9b48acaf4b97fb6e	ok	
 wikipedia	Numeral system	7	inline	a4ba44f7625d6c32	ok	
 wikipedia	Numeral system	8	inline	91b1b809383aa06d	ok	
 wikipedia	Numeral system	9	inline	9572a7bb5611f8a0	ok	
@@ -20288,8 +20288,8 @@ wikipedia	Parabola	58	inline	9b6256f7a85abab1	ok
 wikipedia	Parabola	59	inline	c9259651aba811ad	ok	
 wikipedia	Parabola	60	inline	4ae4c8f7f303824b	ok	
 wikipedia	Parabola	61	inline	d6e67a84a0456799	ok	
-wikipedia	Parabola	62	inline	30ea917ded742a69	unknown-command	\color
-wikipedia	Parabola	63	inline	8405f412a6e9cff4	unknown-command	\color
+wikipedia	Parabola	62	inline	30ea917ded742a69	ok	
+wikipedia	Parabola	63	inline	8405f412a6e9cff4	ok	
 wikipedia	Parabola	64	inline	c33eb003dc4eec09	ok	
 wikipedia	Parabola	65	inline	c3b56ad863d49a9f	ok	
 wikipedia	Parabola	66	inline	eac0d502991fc166	ok	
@@ -20515,11 +20515,11 @@ wikipedia	Parabola	285	inline	e5a0ea50bd109dfc	ok
 wikipedia	Parabola	286	display	2ffeafc1134f15db	ok	
 wikipedia	Parabola	287	inline	efdba7ae3dfe0df5	ok	
 wikipedia	Parabola	288	inline	115e61be1bdb2ce3	ok	
-wikipedia	Parabola	289	inline	4848f7de1a188def	unknown-command	\color
+wikipedia	Parabola	289	inline	4848f7de1a188def	ok	
 wikipedia	Parabola	290	inline	29eba82b6dd47f9b	ok	
-wikipedia	Parabola	291	display	dc9d21e3b6080393	unknown-command	\color
-wikipedia	Parabola	292	inline	38ccc973fbd353fc	unknown-command	\color
-wikipedia	Parabola	293	display	9708b5c7612d7566	unknown-command	\color
+wikipedia	Parabola	291	display	dc9d21e3b6080393	ok	
+wikipedia	Parabola	292	inline	38ccc973fbd353fc	ok	
+wikipedia	Parabola	293	display	9708b5c7612d7566	ok	
 wikipedia	Parabola	294	inline	efdba7ae3dfe0df5	ok	
 wikipedia	Parabola	295	inline	2c0211ccf5a7b3bd	ok	
 wikipedia	Parabola	296	display	d295341926730687	ok	
@@ -20908,7 +20908,7 @@ wikipedia	Percentage	3	inline	758085263cbf5d84	ok
 wikipedia	Percentage	4	inline	821379079fdba20b	ok	
 wikipedia	Percentage	5	inline	8e96ad865374f736	ok	
 wikipedia	Percentage	6	inline	5462a10960fb1cd9	ok	
-wikipedia	Percentage	7	inline	5fc0652ad68fc3d0	unknown-command	\color
+wikipedia	Percentage	7	inline	5fc0652ad68fc3d0	ok	
 wikipedia	Percentage	8	inline	c8889342ba80e378	ok	
 wikipedia	Permutation	1	display	b9f6160da07a156e	ok	
 wikipedia	Permutation	2	inline	1c102ce6ad03c134	ok	
@@ -21055,7 +21055,7 @@ wikipedia	Permutation	142	inline	26417a6151801b6c	ok
 wikipedia	Permutation	143	inline	746fa3f05157f7f1	ok	
 wikipedia	Permutation	144	inline	e7a4fef1c5f1375f	ok	
 wikipedia	Permutation	145	inline	e7a4fef1c5f1375f	ok	
-wikipedia	Permutation	146	display	a448f43a3d8f1c46	invalid-argument	\begin{array}
+wikipedia	Permutation	146	display	a448f43a3d8f1c46	ok	
 wikipedia	Permutation	147	inline	4eec0d1aa07a057c	ok	
 wikipedia	Permutation	148	inline	b3c2d5fbc6f3663c	ok	
 wikipedia	Permutation	149	inline	5d6403a6f19d4318	ok	
@@ -21847,8 +21847,8 @@ wikipedia	Polynomial	75	display	e3cc8dc4ad80b773	ok
 wikipedia	Polynomial	76	display	f20f5713b6a95a57	ok	
 wikipedia	Polynomial	77	display	eda5eb81202b6801	ok	
 wikipedia	Polynomial	78	display	82de248c155859ae	ok	
-wikipedia	Polynomial	79	display	25f5d5923b007dfb	unknown-command	\color
-wikipedia	Polynomial	80	display	c1683e60bf84586b	unknown-command	\color
+wikipedia	Polynomial	79	display	25f5d5923b007dfb	ok	
+wikipedia	Polynomial	80	display	c1683e60bf84586b	ok	
 wikipedia	Polynomial	81	display	9b98b99c75e05f5e	ok	
 wikipedia	Polynomial	82	display	cee50bf607ccf30f	ok	
 wikipedia	Polynomial	83	display	c2c87ae6a41ad44a	ok	
@@ -22843,7 +22843,7 @@ wikipedia	Propositional logic	229	inline	bfbe91cb8f2cd977	ok
 wikipedia	Propositional logic	230	inline	05599c2bfcf26eee	ok	
 wikipedia	Propositional logic	231	inline	bfbe91cb8f2cd977	ok	
 wikipedia	Propositional logic	232	inline	64b43958409166b4	ok	
-wikipedia	Propositional logic	233	inline	a579f1b3dda929dd	invalid-argument	\begin{array}
+wikipedia	Propositional logic	233	inline	a579f1b3dda929dd	ok	
 wikipedia	Propositional logic	234	inline	bfbe91cb8f2cd977	ok	
 wikipedia	Propositional logic	235	inline	959f488598ceedf4	ok	
 wikipedia	Propositional logic	236	inline	f301f970eb09c336	ok	

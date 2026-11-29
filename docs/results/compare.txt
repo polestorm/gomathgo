@@ -1,22 +1,22 @@
-date 2026-11-29, commit fc58052, Apple M4, macOS 27.0.1, darwin/arm64, go1.26.6
+date 2026-11-29, commit e8b0d15, Apple M4, macOS 27.0.1, darwin/arm64, go1.26.6
 medians: warm pass of 30 passes in one process, process time and peak memory of 7 runs
 
 corpus "docx": 1014 formulas; formulas of the public DOCX documents in testdata/public/sources.json, converted to LaTeX by pandoc 3.14
 converted by all: 1002
 
            version   converted    share  warm pass ms    process ms   startup ms    peak MB bytes (common)
-gomathgo                  1004    99.0%          2.14           5.7          2.5       11.2         280221
-treeblood  0.1.16         1011    99.7%          5.26           9.6          2.7       12.3         714259
-katex      0.19.1         1014   100.0%          9.34         112.9         90.3       60.0         444061
-temml      0.14.0         1014   100.0%          9.53         111.9         89.5       58.3         316661
-pandoc     3.14           1014   100.0%             —         101.9         28.5      114.8         423041
+gomathgo                  1004    99.0%          2.36           6.4          2.9       11.2         280221
+treeblood  0.1.16         1011    99.7%          5.38          10.0          2.9       12.0         714259
+katex      0.19.1         1014   100.0%          9.41         116.1         91.6       59.9         444061
+temml      0.14.0         1014   100.0%          9.39         113.6         91.8       58.2         316661
+pandoc     3.14           1014   100.0%             —          93.0         28.9      114.8         423041
 
 advantage of gomathgo, (reference − gomathgo) / reference × 100%:
                warm pass       process   peak mem bytes (common)
-treeblood         +59.4%        +40.3%      +9.5%         +60.8%
-katex             +77.1%        +94.9%     +81.4%         +36.9%
-temml             +77.6%        +94.9%     +80.8%         +11.5%
-pandoc                 —        +94.4%     +90.3%         +33.8%
+treeblood         +56.2%        +36.3%      +6.9%         +60.8%
+katex             +75.0%        +94.5%     +81.3%         +36.9%
+temml             +74.9%        +94.4%     +80.8%         +11.5%
+pandoc                 —        +93.2%     +90.3%         +33.8%
 
 formulas not converted, by candidate and message:
     4  gomathgo: unsupported-character ½
@@ -28,27 +28,26 @@ formulas not converted, by candidate and message:
     1  gomathgo: unsupported-character ︸
 
 corpus "wikipedia": 28736 formulas; hand-written formulas: <math> tags of the Wikipedia articles pinned in testdata/public/wikipedia.json
-converted by all: 27782
+converted by all: 27846
 
            version   converted    share  warm pass ms    process ms   startup ms    peak MB bytes (common)
-gomathgo                 28651    99.7%         44.01          77.5          3.3       22.1        7450141
-treeblood  0.1.16        28713    99.9%        142.51         177.0          3.4       23.2       18023302
-katex      0.19.1        28486    99.1%        228.16         393.5         92.3       96.7       11440318
-temml      0.14.0        28514    99.2%        274.20         451.1         91.0      103.2        8507008
-pandoc     3.14          27989    97.4%             —        1586.8         29.0      211.9       11127911
+gomathgo                 28722   100.0%         47.47          81.2          3.4       22.6        7533626
+treeblood  0.1.16        28713    99.9%        145.62         178.7          3.4       22.9       18190973
+katex      0.19.1        28486    99.1%        227.69         394.4         92.2       96.9       11550990
+temml      0.14.0        28514    99.2%        275.40         452.9         92.4      103.6        8618112
+pandoc     3.14          27989    97.4%             —        1634.8         29.7      211.9       11228308
 
 advantage of gomathgo, (reference − gomathgo) / reference × 100%:
                warm pass       process   peak mem bytes (common)
-treeblood         +69.1%        +56.2%      +4.6%         +58.7%
-katex             +80.7%        +80.3%     +77.1%         +34.9%
-temml             +83.9%        +82.8%     +78.6%         +12.4%
-pandoc                 —        +95.1%     +89.6%         +33.0%
+treeblood         +67.4%        +54.6%      +1.4%         +58.6%
+katex             +79.2%        +79.4%     +76.7%         +34.8%
+temml             +82.8%        +82.1%     +78.2%         +12.6%
+pandoc                 —        +95.0%     +89.3%         +32.9%
 
 formulas not converted, by candidate and message:
   747  pandoc: not converted (TeX left in the output)
    68  katex: {align} can be used only in display mode.
    68  temml: {align} can be used only in display mode.
-   56  gomathgo: unknown-command \color
    34  katex: Undefined control sequence: \C
    34  temml: Unsupported function name: \C
    30  katex: Undefined control sequence: \mbox
@@ -58,7 +57,6 @@ formulas not converted, by candidate and message:
    27  katex: Undefined control sequence: \Q
    27  temml: Unsupported function name: \Q
    23  treeblood: error: TreeBlood encountered an unexpected error while processing
-   14  gomathgo: invalid-argument \begin{array}
    14  katex: Undefined control sequence: \sgn
    13  katex: Got function '\operatorname@' with no arguments as superscript
     8  katex: {alignat} can be used only in display mode.
@@ -70,7 +68,7 @@ formulas not converted, by candidate and message:
     4  temml: Unsupported function name: \and
     3  gomathgo: unknown-command \varprojlim
     2  gomathgo: invalid-argument \\
-    2  gomathgo: unknown-command \hline
+    2  gomathgo: unknown-command \cancel
     2  katex: Expected group as argument to '\sqrt'
     2  katex: Got function '\max' with no arguments as subscript
     2  katex: Got function '\overset' with no arguments as subscript
@@ -78,7 +76,6 @@ formulas not converted, by candidate and message:
     2  temml: Got function '\max' with no arguments as subscript
     2  temml: Got function '\overset' with no arguments as subscript
     1  gomathgo: misplaced-alignment &
-    1  gomathgo: unknown-command \cancel
     1  katex: Expected group as argument to '\Big'
     1  katex: Expected group as argument to '\big'
     1  katex: Expected group as argument to '\left'
@@ -105,30 +102,32 @@ formulas not converted, by candidate and message:
     1  temml: Unsupported function name: \arcsec
     1  temml: Unsupported function name: \or
 
-corpus "own": 82 formulas; testdata/corpus/*.tex, the test corpus of gomathgo (written for its own command list)
-converted by all: 66
+corpus "own": 84 formulas; testdata/corpus/*.tex, the test corpus of gomathgo (written for its own command list)
+converted by all: 67
 
            version   converted    share  warm pass ms    process ms   startup ms    peak MB bytes (common)
-gomathgo                    82   100.0%          0.29           3.2          2.7        7.3          38862
-treeblood  0.1.16           82   100.0%          0.96           4.2          2.7       10.1          78941
-katex      0.19.1           77    93.9%          2.21         102.0         91.3       55.4          56016
-temml      0.14.0           79    96.3%          2.58         102.8         90.1       54.5          53800
-pandoc     3.14             67    81.7%             —          40.7         28.5       63.1          52448
+gomathgo                    84   100.0%          0.35           3.3          2.8        7.4          40977
+treeblood  0.1.16           84   100.0%          1.00           4.4          2.7       10.3          82122
+katex      0.19.1           78    92.9%          2.31         102.7         92.8       55.8          58444
+temml      0.14.0           80    95.2%          2.66         106.7         94.7       54.6          56309
+pandoc     3.14             68    81.0%             —          39.3         28.1       64.1          54446
 
 advantage of gomathgo, (reference − gomathgo) / reference × 100%:
                warm pass       process   peak mem bytes (common)
-treeblood         +69.2%        +24.9%     +27.8%         +50.8%
-katex             +86.6%        +96.9%     +86.8%         +30.6%
-temml             +88.6%        +96.9%     +86.6%         +27.8%
-pandoc                 —        +92.2%     +88.4%         +25.9%
+treeblood         +64.8%        +25.3%     +27.5%         +50.1%
+katex             +84.7%        +96.8%     +86.7%         +29.9%
+temml             +86.7%        +96.9%     +86.4%         +27.2%
+pandoc                 —        +91.7%     +88.4%         +24.7%
 
 formulas not converted, by candidate and message:
-   15  pandoc: not converted (TeX left in the output)
+   16  pandoc: not converted (TeX left in the output)
+    1  katex: Invalid color: ' orange '
     1  katex: Invalid delimiter type 'htmlmathml'
     1  katex: Undefined control sequence: \Q
     1  katex: Undefined control sequence: \iiiint
     1  katex: Undefined control sequence: \mbox
     1  katex: Undefined control sequence: \prescript
+    1  temml: Invalid color: ' orange '
     1  temml: Invalid delimiter '\ulcorner' after '\left'
     1  temml: Unsupported function name: \Q
     1  temml: Unsupported function name: \mbox
@@ -146,7 +145,7 @@ x^2^3                      error      accepted   error      error      accepted
 \end{matrix}               error      error      error      error      error     
 
 sizes in bytes:
-     1911074  gomathgo command (go build -trimpath -ldflags="-s -w")
+     1911634  gomathgo command (go build -trimpath -ldflags="-s -w")
      4045207  node_modules/katex (whole package)
       273081  node_modules/katex/dist/katex.min.js
      2165141  node_modules/temml (whole package)

@@ -375,7 +375,7 @@ func (t tally) String() string {
 	if t.all == 0 {
 		return "0 of 0"
 	}
-	return fmt.Sprintf("%d of %d (%.1f%%)", t.ok, t.all, 100*float64(t.ok)/float64(t.all))
+	return fmt.Sprintf("%d of %d (%.2f%%)", t.ok, t.all, 100*float64(t.ok)/float64(t.all))
 }
 
 func measure(failures bool) error {
