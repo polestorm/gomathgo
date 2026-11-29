@@ -4,3 +4,4 @@
 # wyniki robocze i wyniki narzędzi odniesienia nie trafiają do repozytorium
 /out/
 /ref/
+/testdata/fetched/

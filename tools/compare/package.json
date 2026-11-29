@@ -1,0 +1,10 @@
+{
+  "name": "gomathgo-compare",
+  "private": true,
+  "description": "Reference converters for tools/compare, used as black boxes",
+  "type": "module",
+  "dependencies": {
+    "katex": "0.19.1",
+    "temml": "0.14.0"
+  }
+}

@@ -26,8 +26,8 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
    pokazywać jedną drogę.
 8. **Dostępność.** Czy SVG niesie źródło LaTeX w `<title>` albo `aria-label`, a MathML element `<annotation>`
    ze źródłem. Rekomendacja: tak, opcjonalnie; ma to znaczenie dla PDF/UA w `gopdfgo`.
-9. **Sprawdzenie wyniku w Firefoksie i WebKit.** Skład obejrzeliśmy tylko w Chrome (ADR 0002, punkt 6).
-   WebKit ma znaczenie dla `gopeekgo`. Do sprawdzenia: wyrównanie komórek (`justify-items`, `text-align`,
+9. **Sprawdzenie wyniku w Firefoksie.** Chrome i WebKit sprawdzone (2026-11-29, `docs/testing.md`, „Skład
+   w przeglądarce”): w obu wyrównanie, odstęp ujemny, ramka i rozmiary `\big…` działają. Został Firefox. Do sprawdzenia: wyrównanie komórek (`justify-items`, `text-align`,
    `columnalign`), odstęp ujemny przez `margin-left`, ramka `\boxed`, `minsize`/`maxsize` w `\big…`.
    Rekomendacja: zrobić to przed etapem 6 i zapisać wynik w `docs/testing.md`; ewentualne różnice rozstrzygać
    dopisaniem wartości do stałej listy `style`, nie warunkami na przeglądarkę.
@@ -38,3 +38,13 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
 11. **Atrybut `style` w wyniku.** ADR 0002 przyjmuje stałą listę wartości `style` (wyrównanie, ramka, odstęp
     ujemny). Jeśli właściciel woli wynik bez `style`, tracimy wyrównanie w Chrome albo trzeba dostarczać
     arkusz CSS obok wyniku. Rekomendacja: zostawić `style`.
+12. **Korpus wzorów pisanych ręcznie.** Pomiar M6 (99,0%, ADR 0003) jest na wzorach z zamiany programowej
+    DOCX → LaTeX, o małym słowniku. Wzory pisane ręcznie (np. z publicznych dokumentów Markdown albo LaTeX)
+    dadzą niższy wynik i dopiero one pokażą, czego brakuje z listy w pytaniu 10. Do rozstrzygnięcia: czy taki
+    pomiar robimy przed pierwszym wydaniem i z jakiego źródła (licencja, manifest, sposób wycięcia wzorów).
+    Rekomendacja: tak, przed etapem 6, jako drugi wsad `tools/coverage`; README podaje wtedy obie liczby.
+13. **Treść wzorów korpusu publicznego w repozytorium.** ADR 0003 trzyma tylko manifest i skróty. Gdyby wzory
+    z zestawów na licencjach MIT, Apache 2.0 i z materiałów urzędowych wolno było zapisać (bez normy Ecma),
+    pokrycie mogłoby biec w `go test` bez pandoc. Rekomendacja: zostawić, jak jest, do decyzji właściciela.
+14. **GitHub Actions nie startuje.** Po pierwszym wypchnięciu (2026-11-29) zadania nie ruszyły: konto zgłasza
+    nieudaną płatność albo wyczerpany limit wydatków. Go 1.22 sprawdzone lokalnie (`GOTOOLCHAIN=go1.22.12`).

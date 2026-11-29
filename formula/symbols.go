@@ -107,7 +107,8 @@ func init() {
 		trianglelefteq ⊴ trianglerighteq ⊵ multimap ⊸ pitchfork ⋔ backsim ∽ eqcirc ≖
 		circeq ≗ bumpeq ≏ Bumpeq ≎ precsim ≾ succsim ≿ Subset ⋐ Supset ⋑ lessdot ⋖ gtrdot ⋗
 		doteqdot ≑ fallingdotseq ≒ risingdotseq ≓ curlyeqprec ⋞ curlyeqsucc ⋟ preccurlyeq ≼
-		succcurlyeq ≽ leqq ≦ geqq ≧ lneqq ≨ gneqq ≩ backepsilon ϶`)
+		succcurlyeq ≽ leqq ≦ geqq ≧ lneqq ≨ gneqq ≩ backepsilon ϶ lnsim ⋦ gnsim ⋧
+		precnsim ⋨ succnsim ⋩ precneqq ⪵ succneqq ⪶`)
 	define("strzałki", cRel, 0, `
 		to → rightarrow → gets ← leftarrow ← leftrightarrow ↔ Rightarrow ⇒ Leftarrow ⇐
 		Leftrightarrow ⇔ implies ⟹ impliedby ⟸ iff ⟺ mapsto ↦ longmapsto ⟼ longrightarrow ⟶

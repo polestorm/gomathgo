@@ -27,8 +27,10 @@ przebiegi (≤ 2 min, `-parallel 2`). Wyniki zapisujemy tutaj z hostem i sprzęt
 ## Korpus
 
 - własny, w `testdata/corpus/`, po jednym wzorze na plik, z odwołaniem `REQ:` do wymagania;
-- publiczny do pomiaru pokrycia (M6) i porównań (M7): wzory z publicznej części korpusu `godocxgo`
-  po zamianie na LaTeX, pobierane z manifestu z przypiętym commitem i sumą kontrolną.
+- publiczny do pomiaru pokrycia (M6) i porównań (M7): wzory Office Math z 79 publicznych dokumentów DOCX
+  (manifest `testdata/public/sources.json` z adresami i sumami SHA-256), zamienione na LaTeX przez pandoc;
+  narzędzie `tools/coverage` (`fetch`, `extract`, `measure`), metoda w `docs/coverage.md`, decyzje w ADR 0003.
+  Treści wzorów nie ma w repozytorium; wynik wskazuje wzór przez plik, numer i skrót.
 
 Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 
@@ -37,17 +39,37 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 | Data | Commit | M1 (konstrukcje z testem) | M6 (pokrycie korpusu) | Uwagi |
 |---|---|---|---|---|
 | 2026-11-29 | — | 0 | — | szkielet |
-| 2026-11-29 | — (katalog nie jest jeszcze repozytorium) | 68 wymagań, 66 plików korpusu, 539 poleceń i 11 środowisk, wszystkie z testem | — (czeka na wzory LaTeX z `godocxgo`) | etapy 1–3; pokrycie instrukcji pakietu `formula` 97,0% (`go test -cover`); Go 1.26.6, darwin/arm64 |
+| 2026-11-29 | `e6ec3fe` | 68 wymagań, 66 plików korpusu, 539 poleceń i 11 środowisk, wszystkie z testem | — (czeka na wzory LaTeX z `godocxgo`) | etapy 1–3; pokrycie instrukcji pakietu `formula` 97,0% (`go test -cover`); Go 1.26.6, darwin/arm64 |
 
 ## Fuzzing
 
 | Data | Commit | Host i sprzęt | Przebieg | Wynik |
 |---|---|---|---|---|
-| 2026-11-29 | — | Mac, Apple M4, darwin/arm64 | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 90s -parallel 2` (krótki przebieg kontrolny) | 6 566 746 wykonań, 446 nowych wejść, bez awarii |
+| 2026-11-29 | przed `e6ec3fe` (ten sam kod) | Mac, Apple M4, darwin/arm64 | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 90s -parallel 2` (krótki przebieg kontrolny) | 6 566 746 wykonań, 446 nowych wejść, bez awarii |
 
 Kampania 24 h na Synology (kryterium M3) należy do etapu 6.
 
 ## Skład w przeglądarce
 
 Wynik korpusu obejrzany 2026-11-29 w Chrome na macOS (strona z plikami `*.mathml`, pomiar położenia
-elementów skryptem). Ustalenia zapisane w ADR 0002, punkt 6. Firefox i WebKit: pytanie otwarte 9.
+elementów skryptem). Ustalenia zapisane w ADR 0002, punkt 6.
+
+WebKit sprawdzony 2026-11-29 (macOS 27.0.1, WebKit 22625.1.29, `WKWebView` poza ekranem, czcionka systemowa;
+położenia elementów odczytane skryptem `getBoundingClientRect` i obejrzany zrzut strony). Dwanaście wzorów
+z wyniku `cmd/gomathgo -display`:
+
+| Co | Wynik w WebKit |
+|---|---|
+| `aligned`: kolumna prawa do prawej, lewa do lewej, bez odstępu między nimi | zgodne: prawe krawędzie treści równe krawędzi komórki, znak `=` zaczyna się na styku |
+| `cases`: obie kolumny do lewej | zgodne |
+| `array` z `{lcr}` | zgodne: lewa, środek, prawa |
+| `matrix` | kolumny wyśrodkowane |
+| `\!` (odstęp ujemny przez `margin-left`) | działa: następny znak przesunięty w lewo o 0,1667 em |
+| `\,` | 0,1667 em |
+| `\boxed` | ramka i odstęp wewnętrzny są |
+| `\big`, `\Big`, `\bigg`, `\Bigg` | wysokości rosną kolejno |
+| `\left( \frac{a}{b} \right)` | nawiasy rozciągnięte na wysokość ułamka |
+| `x = -y + \sin x` | minus bez odstępów, `=` i `+` z odstępami, odstęp po nazwie funkcji |
+| `\sum` i `\int` w trybie wystawionym | granice sumy nad i pod znakiem, granice całki z boku |
+
+Firefoksa na tym komputerze nie ma; ta część pytania otwartego 9 zostaje.

@@ -37,3 +37,12 @@ Etapy 1–3 (sesja z 2026-11-29): czytana była specyfikacja MathML Core (W3C, C
 Tabele symboli, krojów i poleceń ułożono z pamięci dokumentacji LaTeX i amsmath oraz z układu bloków Unicode.
 Wynik biblioteki oglądano w Chrome. Nie otwierano kodu, tabel ani testów żadnego silnika wzorów i nie
 uruchamiano żadnego z nich.
+
+Etapy 4–5 (ta sama sesja, 2026-11-29): jako czarne skrzynki uruchamiano pandoc 3.14 (zamiana DOCX na LaTeX
+i LaTeX na MathML), KaTeX 0.19.1 i Temml 0.14.0 (pakiety npm w `tools/compare/node_modules`, poza
+repozytorium) oraz bibliotekę Go `github.com/wyatt915/treeblood` 0.1.16 (zależność modułu `tools/compare`,
+nie modułu głównego). Czytano: plik `README.md` pakietu Temml, wypis `go doc` pakietu treeblood (sygnatury
+funkcji publicznych), komunikaty błędów tych narzędzi i wyniki wyszukiwania o bibliotekach Go. Kodu, tabel
+ani testów żadnego z nich nie otwierano; wyniku MathML odniesień nie oglądano poza jednym wzorem `x^2`
+z KaTeX i Temml przy uruchamianiu narzędzia pomiaru (liczymy tylko bajty). Sześć relacji dodanych po pomiarze
+(`\lnsim` … `\succneqq`) wpisano z dokumentacji `amssymb` i tabel Unicode.

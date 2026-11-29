@@ -1,0 +1,436 @@
+{
+  "note": "Public DOCX documents that contain Office Math, the source of the formula corpus for the coverage measurement (M6) and the comparison (M7). Fetched and verified by tools/coverage into testdata/fetched/ (not in the repository). See docs/coverage.md.",
+  "sets": [
+    {
+      "name": "open-xml-sdk",
+      "note": "Test assets of the Open XML SDK, github.com/dotnet/Open-XML-SDK, commit 431ab05cf160248cc3885a4a766026d4f8243792. Repository license: MIT.",
+      "files": [
+        {
+          "path": "TestDataStorage/O14ISOStrict/Word/argSz-Argument Size (Sub-Superscript Function Superscript)-val--2.docx",
+          "url": "https://raw.githubusercontent.com/dotnet/Open-XML-SDK/431ab05cf160248cc3885a4a766026d4f8243792/test/DocumentFormat.OpenXml.Tests.Assets/assets/TestDataStorage/O14ISOStrict/Word/argSz-Argument%20Size%20%28Sub-Superscript%20Function%20Superscript%29-val--2.docx",
+          "sha256": "735ca35a3bb45a8ca25ca805b6095e7d45d3f5677ba7933abbaca561ad5b32e6"
+        },
+        {
+          "path": "TestDataStorage/O14ISOStrict/Word/rSp-Row Spacing (Equation-Array Function)-val-1080.docx",
+          "url": "https://raw.githubusercontent.com/dotnet/Open-XML-SDK/431ab05cf160248cc3885a4a766026d4f8243792/test/DocumentFormat.OpenXml.Tests.Assets/assets/TestDataStorage/O14ISOStrict/Word/rSp-Row%20Spacing%20%28Equation-Array%20Function%29-val-1080.docx",
+          "sha256": "407ef3a7e784427fb2ad375e894a17fe7c62b1ea5fafc76137925522e813306c"
+        },
+        {
+          "path": "TestDataStorage/v2FxTestFiles/wordprocessing/equation/equation.docx",
+          "url": "https://raw.githubusercontent.com/dotnet/Open-XML-SDK/431ab05cf160248cc3885a4a766026d4f8243792/test/DocumentFormat.OpenXml.Tests.Assets/assets/TestDataStorage/v2FxTestFiles/wordprocessing/equation/equation.docx",
+          "sha256": "a0d7a34186e37e303ef10f6469834221d92ae74c886078d7f32f2dc1a7fd96a5"
+        },
+        {
+          "path": "TestFiles/Complex01.docx",
+          "url": "https://raw.githubusercontent.com/dotnet/Open-XML-SDK/431ab05cf160248cc3885a4a766026d4f8243792/test/DocumentFormat.OpenXml.Tests.Assets/assets/TestFiles/Complex01.docx",
+          "sha256": "d75bb3978e5cbbbd251c2cd1f4c4f123e7c3253292757f203418b8bfdf79ee2c"
+        },
+        {
+          "path": "TestFiles/Document.docx",
+          "url": "https://raw.githubusercontent.com/dotnet/Open-XML-SDK/431ab05cf160248cc3885a4a766026d4f8243792/test/DocumentFormat.OpenXml.Tests.Assets/assets/TestFiles/Document.docx",
+          "sha256": "20cc6b37a7d715ed13c1decf73fd420fbca2bd9b2619063a0d824e1042f2540b"
+        },
+        {
+          "path": "TestFiles/Strict01.docx",
+          "url": "https://raw.githubusercontent.com/dotnet/Open-XML-SDK/431ab05cf160248cc3885a4a766026d4f8243792/test/DocumentFormat.OpenXml.Tests.Assets/assets/TestFiles/Strict01.docx",
+          "sha256": "60697d46b7ec6e23cd50cf63d66d6866c964453cb6962f729cebffca6d0b803f"
+        }
+      ]
+    },
+    {
+      "name": "open-xml-powertools",
+      "note": "Test files of Open-Xml-PowerTools (archived), github.com/OfficeDev/Open-Xml-PowerTools, commit 5881422a881f6ccefce2b9801b5dc6a753670d6e. Repository license: MIT.",
+      "files": [
+        {
+          "path": "HC031-Complicated-Document.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/HC031-Complicated-Document.docx",
+          "sha256": "a8a2606fb50ba4b3e3edb13ee0c287e70f617c15be791b88da5b384c07f8c278"
+        },
+        {
+          "path": "RP/RP013-Deleted-Math-Control-Char-Accepted.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/RP/RP013-Deleted-Math-Control-Char-Accepted.docx",
+          "sha256": "52e2629d4eed6241b6e2f798e47ea88eb404340fa1ac2160ad8a1f05a2f65dbd"
+        },
+        {
+          "path": "RP/RP013-Deleted-Math-Control-Char-Rejected.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/RP/RP013-Deleted-Math-Control-Char-Rejected.docx",
+          "sha256": "a2b765916b051df6c4d0369a3ba4d2b45c399002652cd8bbb4f0ffac62920437"
+        },
+        {
+          "path": "RP/RP013-Deleted-Math-Control-Char.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/RP/RP013-Deleted-Math-Control-Char.docx",
+          "sha256": "11a31570249f8a4aa22a1b16168db0b811dc63ebd3d74ca434fd6d6756f44a8e"
+        },
+        {
+          "path": "RP/RP014-Inserted-Math-Control-Char-Accepted.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/RP/RP014-Inserted-Math-Control-Char-Accepted.docx",
+          "sha256": "a71ac054e3deffd7429635cbbd36e896594240d1230bbe8b824fa4b5ba4415f8"
+        },
+        {
+          "path": "RP/RP014-Inserted-Math-Control-Char-Rejected.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/RP/RP014-Inserted-Math-Control-Char-Rejected.docx",
+          "sha256": "b5f4b620069d7c770f57fb74333f5f05bf5fc817b228107a39837d224be02bf9"
+        },
+        {
+          "path": "RP/RP014-Inserted-Math-Control-Char.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/RP/RP014-Inserted-Math-Control-Char.docx",
+          "sha256": "c353629881b60797d5a889a9ffc20c0eed45b2e2f0657b620ad4e943be623733"
+        },
+        {
+          "path": "WC/WC012-Math-After.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC012-Math-After.docx",
+          "sha256": "0d28c5dfad72d550882b2ddb7e56f94203569df0770c74fb72a193fcb8ccf20a"
+        },
+        {
+          "path": "WC/WC012-Math-Before.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC012-Math-Before.docx",
+          "sha256": "db997fc4b7159c100a95bb85fedeea6d62b6043ef8430db94f5cb390a92d8c05"
+        },
+        {
+          "path": "WC/WC021-Math-After-1.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC021-Math-After-1.docx",
+          "sha256": "6191ba71ec48f25fe1720a8c598ac8f97e913f8023d8151d5fd9042d77d574f0"
+        },
+        {
+          "path": "WC/WC021-Math-After-2.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC021-Math-After-2.docx",
+          "sha256": "f4c472d0a2996c76591f7d298c6dc1a01197cad2c3541adc3e38875927fc2234"
+        },
+        {
+          "path": "WC/WC021-Math-Before-1.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC021-Math-Before-1.docx",
+          "sha256": "beb4fbaf17821f08e01e97eaeceaed3e08a19fab8847a0758c4cc5376f656ae4"
+        },
+        {
+          "path": "WC/WC021-Math-Before-2.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC021-Math-Before-2.docx",
+          "sha256": "3cfd54fecfe24c0d09f3da1d802b8dc9d42d467c9c46ead5aa77aa8b223f7720"
+        },
+        {
+          "path": "WC/WC022-Image-Math-Para-After.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC022-Image-Math-Para-After.docx",
+          "sha256": "055406b52273eb4b64841f057cbdb3aa88befffa5357c98c49b904a831e79646"
+        },
+        {
+          "path": "WC/WC022-Image-Math-Para-Before.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC022-Image-Math-Para-Before.docx",
+          "sha256": "7a590950de28bbb5493f4dadd6211884c4f23fd8339795dde9322d3bf1a2832c"
+        },
+        {
+          "path": "WC/WC023-Table-4-Row-Image-After-Delete-1-Row.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC023-Table-4-Row-Image-After-Delete-1-Row.docx",
+          "sha256": "c090feee8e5d091767b01628ee2f330bc01d9deef26d370b8fbca7d02f711b70"
+        },
+        {
+          "path": "WC/WC023-Table-4-Row-Image-Before.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC023-Table-4-Row-Image-Before.docx",
+          "sha256": "0415a167c3655257f723728d241ec411276d3ed1068b0e21ae486d1f85bb5139"
+        },
+        {
+          "path": "WC/WC030-Image-Math-After.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC030-Image-Math-After.docx",
+          "sha256": "76d0baf9d19380618d5953a232e84bd71c379131411e02031544527650a887a5"
+        },
+        {
+          "path": "WC/WC031-Two-Maths-After.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC031-Two-Maths-After.docx",
+          "sha256": "f1c827ee3767cda4f75f9ff58771d8a3954cf8ab402ccf0e45fa66c80cb3b146"
+        },
+        {
+          "path": "WC/WC031-Two-Maths-Before.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC031-Two-Maths-Before.docx",
+          "sha256": "2a3c00d4aa97dc8250a3877a1e8bc582d35219a93a9dc20a8023af4dfda9b52d"
+        },
+        {
+          "path": "WC/WC041-Table-5-Mod.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC041-Table-5-Mod.docx",
+          "sha256": "042f55651eeda321070a804b46e0a5914816516cdcf9e0559bce8a5ba6afe8b9"
+        },
+        {
+          "path": "WC/WC042-Table-5-Mod.docx",
+          "url": "https://raw.githubusercontent.com/OfficeDev/Open-Xml-PowerTools/5881422a881f6ccefce2b9801b5dc6a753670d6e/TestFiles/WC/WC042-Table-5-Mod.docx",
+          "sha256": "dcfc52809123d83af767cd81d30d6c8210c318bf8dbbe985aa80fb5e12edd4bf"
+        }
+      ]
+    },
+    {
+      "name": "apache-tika",
+      "note": "Test documents of Apache Tika, github.com/apache/tika, commit bc502d9c81ae0cfea8c223bb907c5b61c4bc2133. Repository license: Apache 2.0.",
+      "files": [
+        {
+          "path": "testWORD_2006ml.docx",
+          "url": "https://raw.githubusercontent.com/apache/tika/bc502d9c81ae0cfea8c223bb907c5b61c4bc2133/tika-parsers/tika-parsers-standard/tika-parsers-standard-modules/tika-parser-microsoft-module/src/test/resources/test-documents/testWORD_2006ml.docx",
+          "sha256": "a27f2b9244f5147cce25a05d4cddb1eec9c72259a41d52a7bf5eb3806b28207c"
+        },
+        {
+          "path": "testWORD_omml.docx",
+          "url": "https://raw.githubusercontent.com/apache/tika/bc502d9c81ae0cfea8c223bb907c5b61c4bc2133/tika-parsers/tika-parsers-standard/tika-parsers-standard-modules/tika-parser-microsoft-module/src/test/resources/test-documents/testWORD_omml.docx",
+          "sha256": "3bbb21e239accfbfa89b9fadf4d333603373994251724472cff9f6192537a375"
+        }
+      ]
+    },
+    {
+      "name": "libreoffice",
+      "note": "Test documents of LibreOffice Writer (OOXML import and export), github.com/LibreOffice/core, commit d4620e97689856a7cdecd6bcf649cc89a6849128. Repository license: MPL 2.0.",
+      "files": [
+        {
+          "path": "ooxmlexport/2120112713.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/2120112713.docx",
+          "sha256": "0d6777d1574d198afd8caaa08b02571bc22c622d71628702c35b896f7689518b"
+        },
+        {
+          "path": "ooxmlexport/2120112713_OpenBrace.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/2120112713_OpenBrace.docx",
+          "sha256": "7a61d8569f9c5dc1eba49bb05416933998b0c0203216233aed63f6519e36308e"
+        },
+        {
+          "path": "ooxmlexport/EquationAsScientificNumbering.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/EquationAsScientificNumbering.docx",
+          "sha256": "34b4729cb333ebd321bd48c171ecd45689cf4611086b836a2264bda0c9d8293b"
+        },
+        {
+          "path": "ooxmlexport/EquationWithAboveAndBelowCaption.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/EquationWithAboveAndBelowCaption.docx",
+          "sha256": "c374744274fc17a8963628b3def12a872862da978db000922b36724d8fbf2a59"
+        },
+        {
+          "path": "ooxmlexport/floatingtbl_with_formula.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/floatingtbl_with_formula.docx",
+          "sha256": "4aa628bda291091a6b19ddc1ad9239f0b9ff8a0769844363fe7a45d9867d4905"
+        },
+        {
+          "path": "ooxmlexport/math-accents.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-accents.docx",
+          "sha256": "3248b895b4113e9dd1674cdbbd1ad6329f750bde9509e0db9b7c654e18a37b00"
+        },
+        {
+          "path": "ooxmlexport/math-bold-italic.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-bold-italic.docx",
+          "sha256": "13ecf025f52a58b83904b45af8bb614c5a11b0da347e701575a9729ec63b4319"
+        },
+        {
+          "path": "ooxmlexport/math-color-constructs.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-color-constructs.docx",
+          "sha256": "144113290f7a9bb4aafdf19872480319e3b2425701b03babe09ebf7c7d7a265c"
+        },
+        {
+          "path": "ooxmlexport/math-color-ctrlpr.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-color-ctrlpr.docx",
+          "sha256": "d6f6fca4409fecdcead5644fced776aebb811bdb398fecb9514b928ea7bf04a8"
+        },
+        {
+          "path": "ooxmlexport/math-color.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-color.docx",
+          "sha256": "6ed39fc2960611fce973d420aa5dd5a212db7a431c9ebfc438b5f2bced135d43"
+        },
+        {
+          "path": "ooxmlexport/math-construct-sizes.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-construct-sizes.docx",
+          "sha256": "eed8f8e031ecc4f6c368287507c0034e360326fffff18e2fa6ec15a317948459"
+        },
+        {
+          "path": "ooxmlexport/math-d.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-d.docx",
+          "sha256": "52bdd01bc742108215aac9c44e231aaee5f893a20fbfb23b9cfda466445a0708"
+        },
+        {
+          "path": "ooxmlexport/math-escape.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-escape.docx",
+          "sha256": "4e85548db9ff177e627527cde528555fec3bc2f432652bde1a116e4da80ed1a7"
+        },
+        {
+          "path": "ooxmlexport/math-escaping.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-escaping.docx",
+          "sha256": "5ab5dbd6054923049fa006935c5d6a94b0552c2c171e2167a2ba7c3098829a59"
+        },
+        {
+          "path": "ooxmlexport/math-font-size-mixed.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-font-size-mixed.docx",
+          "sha256": "34a66e1254622982e57c6b18ca579a717ebf2c592b7d983ac55def4cc511e8f8"
+        },
+        {
+          "path": "ooxmlexport/math-font-size.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-font-size.docx",
+          "sha256": "5f15b9a03b9ee13a98c5d0e025c45cfdbd48adae56508e151388177fefc92746"
+        },
+        {
+          "path": "ooxmlexport/math-lim.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-lim.docx",
+          "sha256": "8e9f17cce185ac28b2a2fdcb9e446af6656fabe670d0adf7d2f39f9f158e5e83"
+        },
+        {
+          "path": "ooxmlexport/math-literal.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-literal.docx",
+          "sha256": "0f3ad864e3e4ccfd9a4131f66211927884b0290a5a7c15a22cdd683c4adf7da6"
+        },
+        {
+          "path": "ooxmlexport/math-matrix.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-matrix.docx",
+          "sha256": "dd84c0d6d5d392007adab77944d3e2d0a87558b881b4b97d86682a539d781c63"
+        },
+        {
+          "path": "ooxmlexport/math-mso2k7.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-mso2k7.docx",
+          "sha256": "49a16f38ab3fab079f67a1b0fb19dd3adf99baa5bb7dc9358707eb1bf001dead"
+        },
+        {
+          "path": "ooxmlexport/math-nary.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-nary.docx",
+          "sha256": "f7507103c8c4b52567bae284333729f9c562289ccfe9faefe289aea1c8bb4f34"
+        },
+        {
+          "path": "ooxmlexport/math-operator-without-operand.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-operator-without-operand.docx",
+          "sha256": "257be44c4be9b1bb8e633f09ab22faf340408a0fd62047fe0c7cc333204bc5b6"
+        },
+        {
+          "path": "ooxmlexport/math-overbrace_underbrace.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-overbrace_underbrace.docx",
+          "sha256": "7b4640dd9a756c83de1de8492990d1c9c312a7343bc3f66d83c7b4299d7e96a7"
+        },
+        {
+          "path": "ooxmlexport/math-overstrike.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-overstrike.docx",
+          "sha256": "cbced0b9bf191a45d9d51d731b3cea8c62bd695e2d11dbab3953a542202ca5cb"
+        },
+        {
+          "path": "ooxmlexport/math-placeholders.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-placeholders.docx",
+          "sha256": "de59fe7e6b66d21d2621c46d83e3a240bbbf8aee1ff9448ae3182ed96d93f65f"
+        },
+        {
+          "path": "ooxmlexport/math-rad.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-rad.docx",
+          "sha256": "6aeb7a5343166ebb0687228295633a23902cc44f20e2aac69f7a06d06c377862"
+        },
+        {
+          "path": "ooxmlexport/math-run-styles.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-run-styles.docx",
+          "sha256": "445990b296c18ec9848b5f6aee99fa2ae14154dfad15e175ee5db7f88c705a2e"
+        },
+        {
+          "path": "ooxmlexport/math-subscripts.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-subscripts.docx",
+          "sha256": "8dc0a463435b387e20527dd39dcd8fb5f1cad919c3861bac5068806fd4992bcc"
+        },
+        {
+          "path": "ooxmlexport/math-vertical_stacks.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/math-vertical_stacks.docx",
+          "sha256": "fe0d9581f9974dc87ed67af38e94ac29d2e4fcd5ec823c9cf100f90d13717b23"
+        },
+        {
+          "path": "ooxmlexport/strict.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/strict.docx",
+          "sha256": "6e71a4d554ea90df1ddcc9b6fbbcc677a94c6617cb35f9e5b7d4ccab46f1a79e"
+        },
+        {
+          "path": "ooxmlexport/tableCurrupt.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/tableCurrupt.docx",
+          "sha256": "98ae9de23e4b4fe965381cb994003877f6747bd67961566d4090a902fd8c324d"
+        },
+        {
+          "path": "ooxmlexport/tdf115030.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/tdf115030.docx",
+          "sha256": "2c25f1ff67a872cc739c7e8791203f779e4f0e7614d024984569c67cadfd66ae"
+        },
+        {
+          "path": "ooxmlexport/tdf130907.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/tdf130907.docx",
+          "sha256": "b84418ceff89bfa58d4faf8d385fa82e80f7a271bdd7053d31cdb84c0ca0bab0"
+        },
+        {
+          "path": "ooxmlexport/tdf132305.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/tdf132305.docx",
+          "sha256": "2ee7b7501511b0664994029f6430f3fdeaf2d25d3047ea4598a6963408bcc2f4"
+        },
+        {
+          "path": "ooxmlexport/tdf133030.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/tdf133030.docx",
+          "sha256": "d914e4d4391588944541900fd2819902e2a0dcd7927429c9c5bc758c85c00aac"
+        },
+        {
+          "path": "ooxmlexport/tdf158023_export.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/tdf158023_export.docx",
+          "sha256": "7531ddd8febb5e4a53702478e0d5a12a414f15becfeb558a864e35d038b1fbb2"
+        },
+        {
+          "path": "ooxmlexport/tdf162070_export.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/tdf162070_export.docx",
+          "sha256": "05ee4a1df14d6e39104a302520d87c9d9fc35cdfe12f95e0c751f11325cdce80"
+        },
+        {
+          "path": "ooxmlexport/tdf171433_equation.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlexport/data/tdf171433_equation.docx",
+          "sha256": "fec06799347729584a52ff83f20609b2856d36a43229f646f6a45ee5f63866a2"
+        },
+        {
+          "path": "ooxmlimport/inline-formula-text-mode.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlimport/data/inline-formula-text-mode.docx",
+          "sha256": "bd3bc66e050f6622250100464a95755c9c057e04eb11e4cbabc5b0597ac2adf9"
+        },
+        {
+          "path": "ooxmlimport/math-malformed_xml.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlimport/data/math-malformed_xml.docx",
+          "sha256": "30c88782e665853021b628403cebd395634b2f774c9e59a3089eb7971490aa1d"
+        },
+        {
+          "path": "ooxmlimport/tdf158023_import.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlimport/data/tdf158023_import.docx",
+          "sha256": "8a091ce2d8e43a0966a6f0687992e31bd853fbd24adb711eb26f7920e674c3ba"
+        },
+        {
+          "path": "ooxmlimport/tdf169843.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlimport/data/tdf169843.docx",
+          "sha256": "7e788bd74ab138afa6102ae29afba5d368429b8cc9e200007515465c1b3c3324"
+        },
+        {
+          "path": "ooxmlimport/tdf170171.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlimport/data/tdf170171.docx",
+          "sha256": "880ea2bcd0febc85e7706c0cb9d11db06357e96c438ebcc3316bed397d784260"
+        },
+        {
+          "path": "ooxmlimport/tdf170236.docx",
+          "url": "https://raw.githubusercontent.com/LibreOffice/core/d4620e97689856a7cdecd6bcf649cc89a6849128/sw/qa/extras/ooxmlimport/data/tdf170236.docx",
+          "sha256": "d04a7466a1145dd84101532ee98ee90cff04b47e672e7395fdb562056daac6ab"
+        }
+      ]
+    },
+    {
+      "name": "sejm",
+      "note": "Prints of the Sejm of the Republic of Poland, 10th term, from api.sejm.gov.pl: official materials (article 4 of the Polish copyright act). The addresses carry no version; the checksum pins the content.",
+      "files": [
+        {
+          "path": "1624/1624-ustawa.docx",
+          "url": "https://api.sejm.gov.pl/sejm/term10/prints/1624/1624-ustawa.docx",
+          "sha256": "4a787fbe2dfc461899988f0d0bca3102da311335247b7634f5ffb23a9a2a46e0"
+        },
+        {
+          "path": "750/750-ustawa.docx",
+          "url": "https://api.sejm.gov.pl/sejm/term10/prints/750/750-ustawa.docx",
+          "sha256": "d1cc548f3a15fb9aba95d1bb458e46ecc751d93dce10496891ed73592ab01f08"
+        },
+        {
+          "path": "979/V15_910-10.NK.docx",
+          "url": "https://api.sejm.gov.pl/sejm/term10/prints/979/V15_910-10.NK.docx",
+          "sha256": "d88bf4eba09d69236182fbcfce50ac1e5292bface3a89ad1069083c12bdb7e7c"
+        }
+      ]
+    },
+    {
+      "name": "ecma-376-1",
+      "note": "ECMA-376, 1st edition (2006), in DOCX, from the Ecma website. Ecma allows verbatim copies with the notice; the files are downloaded, not redistributed.",
+      "archive": "https://ecma-international.org/wp-content/uploads/ECMA-376_1st_edition_december_2006.zip",
+      "archive_sha256": "c8b695305ef2d6acf277af04e4eeac8453ff4c7b4f70a33fb28f6465001458f7",
+      "files": [
+        {
+          "path": "Office Open XML Part 3 - Primer.docx",
+          "sha256": "98499c630464559c11699579fa99e26d286ca28a8b906aa9beae1a9d8ef5f588"
+        },
+        {
+          "path": "Office Open XML Part 4 - Markup Language Reference.docx",
+          "sha256": "6c6e0e2ceb1f9566618410607bdc6a0aeae5612788f7de6027c7ea37d7608361"
+        }
+      ]
+    }
+  ]
+}
