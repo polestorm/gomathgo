@@ -1,17 +1,24 @@
 # Coverage of a public formula corpus
 
-How many real formulas does `gomathgo` convert without an error? This page describes two corpora,
-the tool and the commands, so that anyone can repeat the measurement.
+How many real formulas does `gomathgo` convert without an error? This page describes three
+corpora, the tool and the commands, so that anyone can repeat the measurement.
 
 | Corpus | Formulas | Converted | Result files |
 |---|---|---|---|
 | Word documents, converted to LaTeX by pandoc | 1014 | 1004 (99.01%) | [`coverage.txt`](results/coverage.txt), [`coverage.tsv`](results/coverage.tsv) |
 | Wikipedia, written by hand | 28 736 | 28 722 (99.95%) | [`coverage-wikipedia.txt`](results/coverage-wikipedia.txt), [`coverage-wikipedia.tsv`](results/coverage-wikipedia.tsv) |
 | the same, strict mode (LaTeX and amsmath only) | 28 736 | 28 096 (97.77%) | [`coverage-wikipedia-strict.txt`](results/coverage-wikipedia-strict.txt), [`coverage-wikipedia-strict.tsv`](results/coverage-wikipedia-strict.tsv) |
+| **Wikipedia, physical sciences: held out** | 12 990 | 12 962 (99.78%) | [`coverage-wikipedia-physical.txt`](results/coverage-wikipedia-physical.txt), [`coverage-wikipedia-physical.tsv`](results/coverage-wikipedia-physical.tsv) |
+| the same, strict mode | 12 990 | 12 904 (99.34%) | [`coverage-wikipedia-physical-strict.txt`](results/coverage-wikipedia-physical-strict.txt), [`coverage-wikipedia-physical-strict.tsv`](results/coverage-wikipedia-physical-strict.tsv) |
 
-Measured on 2026-11-29 at commit `a41d9c5`. The Word corpus gives the same number in both modes.
-Add `-strict` to `measure` for the strict mode (`formula.Options.Strict`). The `.txt` file is the summary with the list of
-errors, the `.tsv` file has one row per formula.
+Measured on 2026-11-29 at commit `0ef86fb`. The Word corpus gives the same number in both modes.
+Add `-strict` to `measure` for the strict mode (`formula.Options.Strict`).
+
+**Which number to quote.** The held-out corpus is the honest one: nothing in `gomathgo` was changed
+because of it. The mathematics corpus was used to decide what to add, so its 99.95% describes a
+corpus the library was tuned on. The `.txt` file is the summary with the list of
+errors, the `.tsv` file has one row per formula that failed (identified by document, position
+and a hash; the formulas not listed converted).
 
 ## Corpus 1: formulas from Word documents
 
@@ -118,6 +125,29 @@ hand-written LaTeX from other sources, which has not been measured.
 
 What still fails (14 formulas): `\varinjlim` and `\varprojlim` (9), `\cancel` (2), a row gap that
 is not a length (2), `cases` with three columns (1).
+
+## Corpus 3: held-out formulas from Wikipedia (physical sciences)
+
+Built exactly like corpus 2, from the list
+[Wikipedia:Vital articles/Level 4/Physical sciences](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_4/Physical_sciences)
+(physics, chemistry, astronomy, earth science): 1109 articles on the list, 434 with a `<math>` tag,
+none of them in corpus 2. Manifest: [`testdata/public/wikipedia-physical.json`](../testdata/public/wikipedia-physical.json).
+Commands: the same as for corpus 2 with `-corpus wikipedia-physical`.
+
+**The rule for this corpus:** it is measured, and nothing is added to `gomathgo` because of what
+fails on it. It was pinned and measured for the first time on 2026-11-29, after all the additions
+made for corpus 2, and the first result is the one published here. If the command list is ever
+extended according to this corpus, it stops being held out and a new one is needed.
+
+### Result of 2026-11-29
+
+12 962 of 12 990 formulas (99.78%) convert without an error; 9363 of 9390 distinct formulas
+(99.71%). In strict mode: 12 904 (99.34%).
+
+The 28 failures: `\textbf` or `\textrm` followed by a letter instead of a group (13), a row gap
+that is not a length (4), more columns than `cases` allows (4), `\definecolor` (2), `\cancel`
+and `\cancelto` (2), `\lessapprox` (1), misplaced `\limits` (1), unbalanced braces in the source
+(1).
 
 ## Result of 2026-11-29 (corpus 1)
 

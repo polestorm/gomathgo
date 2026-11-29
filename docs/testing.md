@@ -31,6 +31,9 @@ przebiegi (≤ 2 min, `-parallel 2`). Wyniki zapisujemy tutaj z hostem i sprzęt
   (manifest `testdata/public/sources.json` z adresami i sumami SHA-256), zamienione na LaTeX przez pandoc;
   narzędzie `tools/coverage` (`fetch`, `extract`, `measure`), metoda w `docs/coverage.md`, decyzje w ADR 0003.
   Treści wzorów nie ma w repozytorium; wynik wskazuje wzór przez plik, numer i skrót;
+- publiczny kontrolny: 12 990 wzorów z 434 artykułów Wikipedii o naukach fizycznych
+  (`testdata/public/wikipedia-physical.json`, `-corpus wikipedia-physical`); **według tego korpusu niczego
+  nie dopisujemy**, inaczej przestaje być kontrolny;
 - publiczny, pisany ręcznie: 28 736 wzorów ze znaczników `<math>` w 276 artykułach angielskiej Wikipedii
   (manifest `testdata/public/wikipedia.json` z numerami wersji i sumami), `tools/coverage -corpus wikipedia`,
   decyzje w ADR 0004.
@@ -48,6 +51,7 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 | 2026-11-29 | `08ea633` | 73 wymagania, 81 plików korpusu, 580 poleceń i 16 środowisk, wszystkie z testem | Word: 1004 z 1014 (99,0%); Wikipedia (pisane ręcznie): 28 025 z 28 736 (97,5%), różnych 17 588 z 18 110 (97,1%) (`docs/coverage.md`, `docs/results/coverage*.{txt,tsv}`) | rozszerzenie zakresu według pomiaru (ADR 0004); pierwszy pomiar Wikipedii przed rozszerzeniem: 94,1%; M7 na trzech wsadach: `docs/comparison.md`; pokrycie instrukcji pakietu `formula` 97,3% |
 | 2026-11-29 | `fc58052` | 75 wymagań, 82 pliki korpusu, 651 poleceń (580 LaTeX i amsmath, 71 skrótów Wikipedii) i 16 środowisk, wszystkie z testem | Word: 1004 z 1014 (99,0%) w obu trybach; Wikipedia: 28 651 z 28 736 (99,7%) domyślnie, 28 025 (97,5%) w trybie ścisłym | skróty Wikipedii domyślnie, `Options.Strict` je wyłącza (ADR 0005, `TestStrict`); M7 powtórzone: `docs/comparison.md` |
 | 2026-11-29 | `a41d9c5` | 77 wymagań, 84 pliki korpusu, 654 polecenia (583 LaTeX i amsmath, 71 skrótów Wikipedii) i 16 środowisk, wszystkie z testem | Word: 1004 z 1014 (99,01%) w obu trybach; Wikipedia: 28 722 z 28 736 (99,95%) domyślnie, 28 096 (97,77%) w trybie ścisłym | kolor z listy nazw i kreski w `array` (ADR 0006); granica rozmiaru wyniku 150 zamiast 100; wynik na Wikipedii osiągnięty przez dopasowanie do tego korpusu, nie jest prognozą dla innych źródeł; pokrycie instrukcji 97,3%; M7 powtórzone |
+| 2026-11-29 | `0ef86fb` | 77 wymagań, 84 pliki korpusu, 654 polecenia i 16 środowisk | **korpus kontrolny** (Wikipedia, nauki fizyczne, 434 artykuły, nic według niego nie dopisano): 12 962 z 12 990 (99,78%), w trybie ścisłym 12 904 (99,34%); pozostałe korpusy bez zmian | akcenty i dopiski poprawione po porównaniu składu (ADR 0007); skład: `docs/comparison.md`, rozdział „Layout”, `docs/results/layout.*`; pliki `.tsv` wyników zawierają już tylko wzory z błędem |
 
 ## Fuzzing
 
@@ -96,5 +100,14 @@ wyraźnie szerszy.
 Kolor i kreski w `array` (ADR 0006) obejrzane w WebKit tego samego dnia: kreski pionowe i poziome są ciągłe
 między komórkami, kolory `red`, `blue`, `RoyalBlue`, `RedOrange`, `OliveGreen` zgodne z nazwami, kolor obejmuje
 pierwiastek, kreskę ułamka i operator z granicami. W Chrome tych dwóch konstrukcji nie sprawdzono.
+
+Porównanie składu z odniesieniami (2026-11-29, `tools/compare -layout`, Chrome 158 bez okna): rozmiar wzoru
+z gomathgo, Temml i KaTeX tą samą czcionką. Na wzorach, co do których oba odniesienia się zgadzają, gomathgo
+mieści się w 5% dla 98,32% (matematyka) i 97,90% (korpus kontrolny). Około stu oznaczonych wzorów przeczytano,
+próbkę złożono obok siebie w Chrome i WebKit. Znalezione i poprawione błędy: akcenty nachodzące na literę
+(Chrome) albo odpływające (WebKit), dopisek `\overset` daleko nad strzałką (ADR 0007). Pozostałe różnice to
+miejsca, gdzie trzymamy się reguł TeX-a (odstępy wokół operatora bez argumentu, `\bigl|`, `\underset`).
+Wniosek: wcześniejsze „obejrzenie” zrzutów w małej skali tych błędów nie wychwyciło; od teraz zmiana
+w `mathml.go` wymaga powtórzenia `-layout` i obejrzenia oznaczonych wzorów.
 
 Firefoksa na tym komputerze nie ma; ta część pytania otwartego 9 zostaje.

@@ -1,0 +1,29 @@
+set	file	index	kind	sha256	result	command
+wikipedia-physical	Brown dwarf	5	inline	e7e16fd8d64c2b0b	unknown-command	\lessapprox
+wikipedia-physical	Covalent bond	2	display	85d80feaa6e4d21e	misplaced-limits	\limits
+wikipedia-physical	Electromagnetic radiation	5	display	c60cbd6d9a6c4390	unknown-command	\definecolor
+wikipedia-physical	Electromagnetic radiation	7	display	2352e456b2b4e58f	unknown-command	\definecolor
+wikipedia-physical	Equivalence principle	14	display	28483c21cbd3f7e9	missing-argument	\textrm
+wikipedia-physical	Greenhouse effect	25	inline	e6258ccdb98dd8ae	unbalanced-braces	}
+wikipedia-physical	Kinetic energy	43	display	27b7a99a42279824	missing-argument	\textrm
+wikipedia-physical	Kinetic energy	48	display	f8d4e7186fac25f2	missing-argument	\textrm
+wikipedia-physical	Lagrangian mechanics	128	display	8d7b01bc28e10501	unknown-command	\cancelto
+wikipedia-physical	Navier–Stokes equations	253	display	67791ccbbd5f41e5	invalid-argument	\\
+wikipedia-physical	Navier–Stokes equations	254	display	3e6b31e8a9082b9e	invalid-argument	\\
+wikipedia-physical	Navier–Stokes equations	265	display	2caec1139e80fc65	invalid-argument	\\
+wikipedia-physical	Navier–Stokes equations	266	display	a74609029576e963	invalid-argument	\\
+wikipedia-physical	Speed of sound	18	display	dc467e4c21c53f1a	misplaced-alignment	&
+wikipedia-physical	Spin (physics)	62	display	7142c7ff139aa8f9	misplaced-alignment	&
+wikipedia-physical	Statics	1	inline	9015790bd5d50e57	missing-argument	\textbf
+wikipedia-physical	Statics	3	inline	cb71cdd8b80d4cda	missing-argument	\textbf
+wikipedia-physical	Statics	4	inline	4047bbcf5af60d0e	missing-argument	\textbf
+wikipedia-physical	Statics	5	inline	c9f313a1b45406cf	missing-argument	\textbf
+wikipedia-physical	Statics	6	inline	20744f544facea9c	missing-argument	\textbf
+wikipedia-physical	Statics	7	inline	ef47455a2f951b54	missing-argument	\textbf
+wikipedia-physical	Statics	8	inline	2ba2d0af0e612a73	missing-argument	\textbf
+wikipedia-physical	Statics	12	inline	e36a0037ea036286	missing-argument	\textbf
+wikipedia-physical	Statics	13	inline	d8bca2e64cda4dc8	missing-argument	\textbf
+wikipedia-physical	Statics	14	inline	ef47455a2f951b54	missing-argument	\textbf
+wikipedia-physical	Statics	16	display	0b58b23434f6382b	misplaced-alignment	&
+wikipedia-physical	Statics	17	display	cbda38143888df13	misplaced-alignment	&
+wikipedia-physical	Uncertainty principle	23	display	7fdf471a53744cec	unknown-command	\cancel

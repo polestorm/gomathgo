@@ -9,18 +9,21 @@ jawny błąd zamiast cichego pominięcia części wzoru. Projekt jest agnostyczn
 Stan (2026-11-29): **etapy 1–3 i 5 zrobione** (parser, błędy, limity, wyjście MathML Core, korpus, wymagania,
 porównanie z odniesieniami), z etapu 4 jest polecenie `cmd/gomathgo` i pomiar M6 na dwóch wsadach: wzory
 z publicznych DOCX (99,01%) i wzory pisane ręcznie z Wikipedii (99,95%; 97,77% w trybie ścisłym; wynik
-osiągnięty przez dopasowanie do tego korpusu); zakres rozszerzony według pomiaru (ADR 0004), skróty
+osiągnięty przez dopasowanie do tego korpusu) oraz korpus kontrolny z nauk fizycznych (99,78%; według niego
+niczego nie dopisujemy); zakres rozszerzony według pomiaru (ADR 0004), skróty
 Wikipedii przyjmowane domyślnie i wyłączane przez `Options.Strict` (ADR 0005), kolor z listy nazw i kreski
-w `array` (ADR 0006). Repozytorium: `github.com/polestorm/gomathgo`, prywatne; commit i push na prośbę właściciela.
+w `array` (ADR 0006), akcenty dobrane doświadczalnie w Chrome i WebKit (ADR 0007). Repozytorium: `github.com/polestorm/gomathgo`, prywatne; commit i push na prośbę właściciela.
 Zacznij od `README.md`, potem `docs/adr/0001-scope-and-acceptance.md`, `docs/adr/0002-mathml-mapping.md`,
-`docs/adr/0003-public-corpus-and-comparison.md`, `docs/adr/0004-scope-from-measurement.md`, `docs/adr/0005-wikipedia-shortcuts-and-strict-mode.md`, `docs/adr/0006-colour-and-array-rules.md`,
+`docs/adr/0003-public-corpus-and-comparison.md`, `docs/adr/0004-scope-from-measurement.md`, `docs/adr/0005-wikipedia-shortcuts-and-strict-mode.md`, `docs/adr/0006-colour-and-array-rules.md`, `docs/adr/0007-accents.md`,
 `docs/roadmap.md`, `docs/testing.md`, `docs/coverage.md`,
 `docs/comparison.md`, `docs/provenance.md`, `docs/notes-from-gomdgo.md` i `docs/adr/open-questions.md`.
 
 Pomiary: `go run ./tools/coverage [-corpus wikipedia] fetch|extract|measure` (M6; wsad domyślny wymaga pandoc) i `go run . -root ../..`
 w `tools/compare` (M7; osobny moduł, wymaga Node.js, `npm ci --ignore-scripts` i pandoc). Wyniki lądują
 w `docs/results/`; liczby w dokumentach bierzemy stamtąd, nie poprawiamy ręcznie. Pomiar czasu tylko na
-wolnym komputerze (bez fuzzingu w tle).
+wolnym komputerze (bez fuzzingu w tle). Po zmianie w `formula/mathml.go` powtórz porównanie składu
+(`go run . -root ../.. -layout -show 40` w `tools/compare`, wymaga Chrome) i przeczytaj oznaczone wzory; sam
+zrzut ekranu w małej skali nie wystarcza (tak przeoczono błędne akcenty).
 
 Kod: `formula/lexer.go` (skaner), `parser.go` (drzewo, limity, błędy), `symbols.go` i `variant.go` (zamknięte
 tabele), `mathml.go` (zapis). Nowe polecenie to wpis w tabeli, plik korpusu z `% REQ:`, wymaganie

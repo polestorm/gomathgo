@@ -37,9 +37,9 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
 11. **Atrybut `style` w wyniku.** ADR 0002 przyjmuje stałą listę wartości `style` (wyrównanie, ramka, odstęp
     ujemny). Jeśli właściciel woli wynik bez `style`, tracimy wyrównanie w Chrome albo trzeba dostarczać
     arkusz CSS obok wyniku. Rekomendacja: zostawić `style`.
-12. **Korpus wzorów pisanych ręcznie.** Zrobiony na Wikipedii (ADR 0004, `docs/coverage.md`): 97,5%.
-    Otwarte zostaje, czy mierzyć też inne źródło (artykuły fizyczne, notatniki, dokumenty Markdown), bo
-    Wikipedia to jedna witryna i jeden styl. Rekomendacja: nie przed pierwszym wydaniem.
+12. **Korpus wzorów pisanych ręcznie.** Zrobione: korpus, według którego rozszerzano zakres (matematyka,
+    99,95%), i korpus kontrolny (nauki fizyczne, 99,78%, `docs/coverage.md`). Otwarte zostaje źródło spoza
+    Wikipedii (artykuły naukowe, notatniki). Rekomendacja: nie przed pierwszym wydaniem.
 13. **Treść wzorów korpusu publicznego w repozytorium.** ADR 0003 trzyma tylko manifest i skróty. Gdyby wzory
     z zestawów na licencjach MIT, Apache 2.0 i z materiałów urzędowych wolno było zapisać (bez normy Ecma),
     pokrycie mogłoby biec w `go test` bez pandoc. Rekomendacja: zostawić, jak jest, do decyzji właściciela.
@@ -54,3 +54,13 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
     w dokumentacji xcolor przed wydaniem.
 18. **Odstęp między parami kolumn w `align`.** W WebKit wynosi ok. 0,8 em, w amsmath jest wyraźnie szerszy.
     Poprawka wymaga kolejnej stałej wartości `style` (odstęp przed trzecią, piątą… kolumną).
+19. **Braki wskazane przez korpus kontrolny.** `\textbf x` i `\textrm x` bez klamer (13 wzorów), `\cancel`,
+    `\cancelto`, `\lessapprox`, `\definecolor`. Nie dopisano ich celowo: korpus kontrolny ma zostać
+    kontrolnym. Do decyzji, czy i kiedy je dodać; po dodaniu potrzebny jest nowy korpus kontrolny.
+20. **Akcenty w Firefoksie i z inną czcionką.** Zestaw z ADR 0007 dobrano w Chrome 158 i WebKit z czcionką
+    STIX Two Math. `\widetilde` nie rozciąga się w Chrome nad kilkoma literami, `\acute` i `\grave` stoją
+    w WebKit nieco za wysoko.
+21. **Pomiar czasu do powtórzenia na wolnej maszynie.** Przebieg M7 z commita `c2d7bf1` biegł przy obciążeniu
+    ok. 2,4 (inne sesje, indeksowanie Spotlight); czasy bezwzględne są o 30–50% wyższe niż w cichym przebiegu
+    z `a41d9c5`, proporcje podobne. Rekomendacja: powtórzyć `tools/compare` na nowym Macu razem z kampanią
+    fuzzingu i podmienić tabele czasu.

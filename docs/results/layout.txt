@@ -1,0 +1,20 @@
+date 2026-11-29, commit 0ef86fb, Google Chrome 158.0.8127.88, font STIX Two Math, 20px
+reference agreement: Temml and KaTeX within 5%; suspect: gomathgo more than 10% away from both
+
+corpus "own": 84 distinct formulas, 78 converted by gomathgo, Temml 0.14.0 and KaTeX 0.19.1
+  Temml and KaTeX agree on the size:        39 (50.00%)
+  of those, gomathgo within  5% of them:    36 (92.31%)
+  of those, gomathgo within 10% of them:    37 (94.87%)
+  of those, gomathgo further away (suspect): 2 (5.13%)
+
+corpus "wikipedia": 18142 distinct formulas, 17912 converted by gomathgo, Temml 0.14.0 and KaTeX 0.19.1
+  Temml and KaTeX agree on the size:        14188 (79.21%)
+  of those, gomathgo within  5% of them:    13949 (98.32%)
+  of those, gomathgo within 10% of them:    14104 (99.41%)
+  of those, gomathgo further away (suspect): 84 (0.59%)
+
+corpus "wikipedia-physical": 9436 distinct formulas, 9223 converted by gomathgo, Temml 0.14.0 and KaTeX 0.19.1
+  Temml and KaTeX agree on the size:        7615 (82.57%)
+  of those, gomathgo within  5% of them:    7455 (97.90%)
+  of those, gomathgo within 10% of them:    7492 (98.38%)
+  of those, gomathgo further away (suspect): 123 (1.62%)

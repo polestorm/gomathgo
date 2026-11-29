@@ -1,0 +1,19 @@
+formulas converted without error: 12962 of 12990 (99.78%)
+distinct formulas:                9363 of 9390 (99.71%)
+mode:                             default (Wikipedia shortcuts accepted)
+source of the LaTeX text:         none: the content of <math> tags as written (list revision 1387796667, 434 articles)
+
+by set:
+  wikipedia-physical     12962 of 12990 (99.78%)
+
+errors (formulas, all occurrences):
+     10  missing-argument \textbf
+      4  invalid-argument \\
+      4  misplaced-alignment &
+      3  missing-argument \textrm
+      2  unknown-command \definecolor
+      1  misplaced-limits \limits
+      1  unbalanced-braces }
+      1  unknown-command \cancel
+      1  unknown-command \cancelto
+      1  unknown-command \lessapprox

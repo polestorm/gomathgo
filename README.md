@@ -74,16 +74,18 @@ output in both modes.
 Measured on two public corpora ([`docs/coverage.md`](docs/coverage.md) has the corpora, the method
 and the commands):
 
-- 28 736 hand-written formulas from 276 Wikipedia articles: 99.95% convert without an error
-  (97.77% in strict mode, which rejects Wikipedia-only shortcuts such as `\R`). The command list
-  was extended according to what failed on this corpus, so this is not an estimate for LaTeX from
-  other sources.
+- **Held-out corpus**, 12 990 hand-written formulas from 434 Wikipedia articles on physical
+  sciences: 99.78% convert without an error (99.34% in strict mode, which rejects Wikipedia-only
+  shortcuts such as `\R`). Nothing in the library was changed because of this corpus.
+- 28 736 hand-written formulas from 276 Wikipedia articles on mathematics: 99.95% (97.77% strict).
+  The command list was extended according to what failed here, so this number describes a corpus
+  the library was tuned on.
 - 1014 formulas taken from Word documents and converted to LaTeX by pandoc: 99.01%.
 
 On the same corpora `gomathgo` was compared with treeblood, KaTeX, Temml and pandoc. On the
-Wikipedia corpus it converts more formulas than KaTeX (99.13%) and Temml (99.23%) with the
-default options and fewer in strict mode; one pass over the corpus takes it 48 ms against 145 ms
-(treeblood), 231 ms (KaTeX) and 275 ms (Temml). The full tables, the method, the caveats and the raw result are in
+held-out corpus it converts more formulas than KaTeX (98.48%) and Temml (98.55%), and one pass
+over the corpus takes it 41 ms against 128 ms (treeblood), 167 ms (KaTeX) and 225 ms (Temml). The
+size of the laid-out formulas was compared with Temml and KaTeX in headless Chrome as well. The full tables, the method, the caveats and the raw result are in
 [`docs/comparison.md`](docs/comparison.md).
 
 ## Output

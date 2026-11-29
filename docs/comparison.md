@@ -26,16 +26,18 @@ records their versions. All four are used as black boxes through their documente
    at pinned revisions. Wikipedia formulas are written for its own converter, which defines a few
    shortcuts that are not LaTeX (`\R`, `\N`, `\Z` and others); candidates differ in whether they
    accept them.
-2. **`docx`**: the public formula corpus described in [`coverage.md`](coverage.md): formulas of 79
+2. **`wikipedia-physical`**: a held-out corpus built the same way from 434 articles on physical
+   sciences. Nothing in `gomathgo` was changed because of it, so it is the fairest of the inputs.
+3. **`docx`**: the public formula corpus described in [`coverage.md`](coverage.md): formulas of 79
    public DOCX documents, converted to LaTeX by pandoc. Because pandoc wrote these formulas, pandoc
    reads all of them by construction, and the vocabulary is small. The corpus favours no one among
    the other candidates, but it is an easy corpus.
-3. **`own`**: `testdata/corpus/*.tex`, the test corpus of `gomathgo`, one file per formula with the
+4. **`own`**: `testdata/corpus/*.tex`, the test corpus of `gomathgo`, one file per formula with the
    leading `%` lines removed. It was written for the command list of `gomathgo`, so **the 100% of
    `gomathgo` on it means nothing**. It is here for two reasons: to show which of these constructs
    the others reject, and to measure time and output size on richer formulas than the DOCX corpus
    has.
-4. **`probe`**: eight invalid formulas (an unknown command, a missing argument, a double
+5. **`probe`**: eight invalid formulas (an unknown command, a missing argument, a double
    superscript, unbalanced delimiters and environments). It shows whether a candidate reports an
    error at all; see "Reading the coverage numbers" below.
 
@@ -93,6 +95,8 @@ go run ./tools/coverage fetch
 go run ./tools/coverage extract
 go run ./tools/coverage -corpus wikipedia fetch
 go run ./tools/coverage -corpus wikipedia extract
+go run ./tools/coverage -corpus wikipedia-physical fetch
+go run ./tools/coverage -corpus wikipedia-physical extract
 cd tools/compare
 npm ci --ignore-scripts
 go run . -root ../..          # options: -passes 30 -runs 7
@@ -105,64 +109,94 @@ position and a hash, as in `coverage.md`.
 
 ## Result
 
-Run of 2026-11-29, commit `a41d9c5`, Apple M4, macOS 27.0.1, Go 1.26.6, Node.js 26.11.1. Every
+Run of 2026-11-29, commit `c2d7bf1`, Apple M4, macOS 27.0.1, Go 1.26.6, Node.js 26.11.1. Every
 number below is taken from [`results/compare.txt`](results/compare.txt).
 
-### Hand-written formulas (Wikipedia, 28 736 formulas)
+**Noise in this run.** The machine was not idle (load average about 2.4 from other work), and all
+candidates were slower than in an earlier, quiet run at commit `a41d9c5`: one pass over the
+mathematics corpus took `gomathgo` 48 ms then and 75 ms now, KaTeX 231 ms then and 293 ms now. The
+counts and sizes do not depend on load; the times should be read as rough, and the measurement is
+to be repeated on an idle machine.
 
-| | Converted | Warm pass | Process | Peak memory | Output, 27 846 common formulas |
+### Held-out hand-written formulas (Wikipedia, physical sciences, 12 990 formulas)
+
+Nothing in `gomathgo` was changed because of this corpus.
+
+| | Converted | Warm pass | Process | Peak memory | Output, 12 576 common formulas |
 |---|---|---|---|---|---|
-| gomathgo | 28 722 (99.95%) | 47.9 ms | 81.1 ms | 22.6 MB | 7 533 626 B |
-| treeblood 0.1.16 | 28 713 (99.92%) | 144.7 ms | 181.2 ms | 22.6 MB | 18 190 973 B |
-| KaTeX 0.19.1 | 28 486 (99.13%) | 231.3 ms | 396.1 ms | 97.4 MB | 11 550 990 B |
-| Temml 0.14.0 | 28 514 (99.23%) | 275.2 ms | 454.8 ms | 103.8 MB | 8 618 112 B |
-| pandoc 3.14 | 27 989 (97.40%) | — | 1615.6 ms | 211.9 MB | 11 228 308 B |
+| gomathgo | 12 962 (99.78%) | 41.4 ms | 67.8 ms | 16.7 MB | 4 051 579 B |
+| treeblood 0.1.16 | 12 879 (99.15%) | 128.2 ms | 151.5 ms | 17.2 MB | 10 259 216 B |
+| KaTeX 0.19.1 | 12 792 (98.48%) | 167.0 ms | 363.8 ms | 83.6 MB | 6 300 480 B |
+| Temml 0.14.0 | 12 801 (98.55%) | 224.8 ms | 433.1 ms | 89.9 MB | 4 861 935 B |
+| pandoc 3.14 | 12 679 (97.61%) | — | 1203.6 ms | 167.9 MB | 6 105 774 B |
 
 Advantage of `gomathgo`:
 
 | against | Converted formulas | Warm pass | Process | Peak memory | Output size |
 |---|---|---|---|---|---|
-| treeblood | +0.03 points | +66.9% | +55.3% | +0.3% | +58.6% |
-| KaTeX | +0.82 points | +79.3% | +79.5% | +76.8% | +34.8% |
-| Temml | +0.72 points | +82.6% | +82.2% | +78.2% | +12.6% |
-| pandoc | +2.55 points | — | +95.0% | +89.3% | +32.9% |
+| treeblood | +0.63 points | +67.7% | +55.3% | +3.2% | +60.5% |
+| KaTeX | +1.30 points | +75.2% | +81.4% | +80.0% | +35.7% |
+| Temml | +1.23 points | +81.6% | +84.4% | +81.5% | +16.7% |
+| pandoc | +2.17 points | — | +94.4% | +90.1% | +33.6% |
 
-Read these coverage numbers with three things in mind:
+With `Options.Strict` `gomathgo` converts 12 904 formulas (99.34%), still above the others. Part
+of the lead comes from the Wikipedia shortcuts and from `align` outside display mode, as described
+below; treeblood's number includes formulas it accepts without understanding (see "Invalid
+formulas").
 
-- **This corpus guided the development of `gomathgo`.** Its command list was extended according to
-  what failed here (see `coverage.md`), so 99.95% is a result on a corpus the library was tuned
-  on, not a prediction for other hand-written LaTeX. The other candidates were not tuned on it.
+### Hand-written formulas the library was tuned on (Wikipedia, mathematics, 28 736 formulas)
+
+| | Converted | Warm pass | Process | Peak memory | Output, 27 846 common formulas |
+|---|---|---|---|---|---|
+| gomathgo | 28 722 (99.95%) | 75.0 ms | 120.3 ms | 24.0 MB | 7 522 275 B |
+| treeblood 0.1.16 | 28 713 (99.92%) | 192.8 ms | 241.1 ms | 24.1 MB | 18 190 973 B |
+| KaTeX 0.19.1 | 28 486 (99.13%) | 293.4 ms | 544.3 ms | 97.1 MB | 11 550 990 B |
+| Temml 0.14.0 | 28 514 (99.23%) | 392.7 ms | 656.2 ms | 104.0 MB | 8 618 112 B |
+| pandoc 3.14 | 27 989 (97.40%) | — | 1925.0 ms | 211.9 MB | 11 228 308 B |
+
+Advantage of `gomathgo`:
+
+| against | Converted formulas | Warm pass | Process | Peak memory | Output size |
+|---|---|---|---|---|---|
+| treeblood | +0.03 points | +61.1% | +50.1% | +0.2% | +58.6% |
+| KaTeX | +0.82 points | +74.4% | +77.9% | +75.3% | +34.9% |
+| Temml | +0.72 points | +80.9% | +81.7% | +76.9% | +12.7% |
+| pandoc | +2.55 points | — | +93.7% | +88.7% | +33.0% |
+
+Read the coverage numbers of both Wikipedia corpora with three things in mind:
+
+- **The mathematics corpus guided the development of `gomathgo`.** Its command list was extended
+  according to what failed there (see `coverage.md`), so 99.95% is a result on a corpus the library
+  was tuned on. The held-out corpus above is the one to quote.
 - **Wikipedia shortcuts.** `\R`, `\Z`, `\N`, `\C`, `\Q`, `\bold`, `\sgn` and similar commands are
   not LaTeX. `gomathgo` accepts them by default; with `Options.Strict` it rejects them and converts
-  28 096 formulas (97.77%, [`results/coverage-wikipedia-strict.txt`](results/coverage-wikipedia-strict.txt)),
-  which is below KaTeX and Temml. KaTeX and Temml accept some of the shortcuts (`\R`, `\N`, `\Z`)
-  and reject others (`\C`, `\Q`).
-- **Display mode.** KaTeX and Temml reject `align` in a formula that is not in display mode (68
-  formulas); whether a Wikipedia formula is a display formula is decided here by a heuristic
-  (see `coverage.md`).
+  28 096 formulas of the mathematics corpus (97.77%), which is below KaTeX and Temml, and 12 904 of
+  the held-out corpus (99.34%), which is above them. KaTeX and Temml accept some of the shortcuts
+  (`\R`, `\N`, `\Z`) and reject others (`\C`, `\Q`).
+- **Display mode.** KaTeX and Temml reject `align` in a formula that is not in display mode;
+  whether a Wikipedia formula is a display formula is decided here by a heuristic (see
+  `coverage.md`).
 
-What `gomathgo` still rejects (14 formulas): `\varinjlim` and `\varprojlim`, `\cancel`, a row gap
-that is not a length, `cases` with three columns. The list of rejected formulas per candidate is
-at the end of `results/compare.txt`.
+The list of rejected formulas per candidate is at the end of `results/compare.txt`.
 
 ### Public DOCX corpus (1014 formulas)
 
 | | Converted | Warm pass | Process | Startup | Peak memory | Output, 1002 common formulas |
 |---|---|---|---|---|---|---|
-| gomathgo | 1004 (99.01%) | 2.24 ms | 6.3 ms | 2.9 ms | 11.3 MB | 280 221 B |
-| treeblood 0.1.16 | 1011 (99.70%) | 5.45 ms | 10.1 ms | 3.0 ms | 12.3 MB | 714 259 B |
-| KaTeX 0.19.1 | 1014 (100%) | 9.56 ms | 117.1 ms | 92.8 ms | 60.0 MB | 444 061 B |
-| Temml 0.14.0 | 1014 (100%) | 9.52 ms | 114.5 ms | 92.5 ms | 58.3 MB | 316 661 B |
-| pandoc 3.14 | 1014 (100%) | — | 102.9 ms | 29.1 ms | 114.8 MB | 423 041 B |
+| gomathgo | 1004 (99.01%) | 2.36 ms | 6.0 ms | 2.7 ms | 11.4 MB | 280 239 B |
+| treeblood 0.1.16 | 1011 (99.70%) | 5.14 ms | 9.3 ms | 2.6 ms | 12.6 MB | 714 259 B |
+| KaTeX 0.19.1 | 1014 (100%) | 8.95 ms | 111.9 ms | 91.2 ms | 60.1 MB | 444 061 B |
+| Temml 0.14.0 | 1014 (100%) | 10.57 ms | 146.6 ms | 123.8 ms | 58.3 MB | 316 661 B |
+| pandoc 3.14 | 1014 (100%) | — | 141.9 ms | 36.2 ms | 114.8 MB | 423 041 B |
 
 Advantage of `gomathgo`:
 
 | against | Converted formulas | Warm pass | Process | Peak memory | Output size |
 |---|---|---|---|---|---|
-| treeblood | −0.69 points | +58.9% | +37.2% | +8.1% | +60.8% |
-| KaTeX | −0.99 points | +76.6% | +94.6% | +81.2% | +36.9% |
-| Temml | −0.99 points | +76.5% | +94.5% | +80.6% | +11.5% |
-| pandoc | −0.99 points | — | +93.8% | +90.1% | +33.8% |
+| treeblood | −0.69 points | +54.0% | +35.0% | +9.0% | +60.8% |
+| KaTeX | −0.99 points | +73.6% | +94.6% | +81.0% | +36.9% |
+| Temml | −0.99 points | +77.7% | +95.9% | +80.4% | +11.5% |
+| pandoc | −0.99 points | — | +95.8% | +90.0% | +33.8% |
 
 `gomathgo` converts the fewest formulas of the five on this corpus: it rejects ten that contain
 characters outside its list (`½`, `²`, `〖`, `⟦` and two others), where the others pass the
@@ -172,11 +206,11 @@ character through.
 
 | | Converted | Warm pass | Process | Peak memory | Output, 67 common formulas |
 |---|---|---|---|---|---|
-| gomathgo | 84 (100%, by construction) | 0.33 ms | 3.6 ms | 7.5 MB | 40 977 B |
-| treeblood 0.1.16 | 84 (100%) | 1.01 ms | 4.4 ms | 10.3 MB | 82 122 B |
-| KaTeX 0.19.1 | 78 (92.86%) | 2.15 ms | 103.0 ms | 55.8 MB | 58 444 B |
-| Temml 0.14.0 | 80 (95.24%) | 2.70 ms | 104.4 ms | 54.6 MB | 56 309 B |
-| pandoc 3.14 | 68 (80.95%) | — | 41.9 ms | 64.1 MB | 54 446 B |
+| gomathgo | 84 (100%, by construction) | 0.37 ms | 3.7 ms | 7.5 MB | 40 954 B |
+| treeblood 0.1.16 | 84 (100%) | 1.16 ms | 5.2 ms | 10.4 MB | 82 122 B |
+| KaTeX 0.19.1 | 78 (92.86%) | 2.53 ms | 120.0 ms | 55.8 MB | 58 444 B |
+| Temml 0.14.0 | 80 (95.24%) | 3.16 ms | 122.6 ms | 54.5 MB | 56 309 B |
+| pandoc 3.14 | 68 (80.95%) | — | 47.5 ms | 64.1 MB | 54 446 B |
 
 On an input this small the process time is mostly process start, and differences of a few
 milliseconds are within the noise.
@@ -198,7 +232,7 @@ milliseconds are within the noise.
 
 | | Bytes |
 |---|---|
-| `gomathgo` command, stripped | 1 911 634 |
+| `gomathgo` command, stripped | 1 911 650 |
 | `katex.min.js` (whole package: 4 045 207) | 273 081 |
 | `temml.min.js` (whole package: 2 165 141) | 167 881 |
 | pandoc executable | 290 773 248 |
@@ -206,8 +240,59 @@ milliseconds are within the noise.
 The JavaScript files need a JavaScript runtime; the size of a Go program that links treeblood was
 not measured.
 
+## Layout: are the formulas the same size?
+
+Accepting a formula is not the same as laying it out well. `tools/compare -layout` checks one
+measurable part of that: the size of the laid-out formula.
+
+**Method.** Every distinct formula of a corpus that `gomathgo`, Temml and KaTeX all convert is
+laid out by headless Chrome three times, once from each converter's MathML, on pages with the
+same font (`STIX Two Math`, 20 px). The tool records the width and height of each formula. Two
+sizes "agree" when both dimensions differ by at most 5% (dimensions below 8 px are compared as
+8 px). Only formulas on which Temml and KaTeX agree with each other are judged; among those, a
+formula is a *suspect* when the `gomathgo` size is more than 10% away from both.
+
+```sh
+cd tools/compare
+go run . -root ../.. -layout            # needs Chrome; -chrome sets the path
+go run . -root ../.. -layout -show 40   # also print the LaTeX of 40 suspects per corpus
+```
+
+**Limits of the method.** It compares sizes, not appearance: a misplaced accent of the right size
+passes, and a correct formula of a different size is flagged. KaTeX's MathML is meant to accompany
+its HTML output and is not tuned for display on its own, so the pair of references agrees on only
+about 80% of the formulas. Pages are rendered without the references' own style sheets. One
+engine, one font.
+
+**Result of 2026-11-29**, commit `0ef86fb`, Chrome 158 ([`results/layout.txt`](results/layout.txt),
+flagged formulas in [`results/layout.tsv`](results/layout.tsv)):
+
+| Corpus | Formulas judged | gomathgo within 5% | within 10% | suspects |
+|---|---|---|---|---|
+| Wikipedia, mathematics | 14 188 | 98.32% | 99.41% | 84 (0.59%) |
+| Wikipedia, physical sciences (held out) | 7 615 | 97.90% | 98.38% | 123 (1.62%) |
+| test corpus of gomathgo | 39 | 92.31% | 94.87% | 2 |
+
+**What the suspects are.** About a hundred of them were read, with the three results rendered
+side by side for a sample. They fall into these groups:
+
+| Group | Who is closer to TeX |
+|---|---|
+| A formula with `\hat` is lower in `gomathgo` (most suspects): its accent sits closer to the letter | a matter of accent placement; checked by eye in Chrome and WebKit |
+| A binary operator without an operand (`a +`, `(\R,+,\cdot)`, `\lvert z+\rangle`) has no space around it in `gomathgo` | `gomathgo` (TeXbook, rule for Bin atoms) |
+| `\bigl|`, `\bigr|`, `\big|` have no space around them in `gomathgo` | `gomathgo` (they are Open, Close and Ord atoms) |
+| `\underset{…}{\operatorname{argmin}}` in an inline formula: the script is under the name in `gomathgo`, beside it in the references | `gomathgo` (`\underset` always stacks) |
+| `\mathop{dt}`: the references stack the two letters | `gomathgo` |
+
+**What it found in gomathgo.** Before the fixes of commit `98233dc` the same comparison, and the
+side-by-side pictures made for it, exposed two real defects: accents overlapped the letter in
+Chrome or floated above it in WebKit, and the script of `\overset` and `\stackrel` sat far above
+an arrow. Both are fixed (ADR 0007, in Polish). The share of suspects went *up* after the fix,
+because a well-placed accent makes the formula lower than in the references; this is the kind of
+error the size metric cannot tell from a defect, and the reason the suspects were read.
+
 ## What is not compared
 
-- The quality of the layout. No candidate's MathML was rendered and judged here.
+- The appearance of the layout beyond its size (see "Layout" above).
 - Hand-written LaTeX from other sources than Wikipedia (papers, notebooks, Markdown documents).
 - MathJax: it is the reference for the planned SVG output, not for MathML.

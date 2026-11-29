@@ -1,0 +1,87 @@
+set	file	index	kind	sha256	result	command
+wikipedia-physical	Brown dwarf	5	inline	e7e16fd8d64c2b0b	unknown-command	\lessapprox
+wikipedia-physical	Covalent bond	2	display	85d80feaa6e4d21e	misplaced-limits	\limits
+wikipedia-physical	Electromagnetic radiation	5	display	c60cbd6d9a6c4390	unknown-command	\definecolor
+wikipedia-physical	Electromagnetic radiation	7	display	2352e456b2b4e58f	unknown-command	\definecolor
+wikipedia-physical	Equivalence principle	14	display	28483c21cbd3f7e9	missing-argument	\textrm
+wikipedia-physical	Greenhouse effect	25	inline	e6258ccdb98dd8ae	unbalanced-braces	}
+wikipedia-physical	Hamiltonian mechanics	50	inline	c82cbdf06a631b61	unknown-command	\Reals
+wikipedia-physical	Hamiltonian mechanics	166	inline	7daa3824cf7edb8b	unknown-command	\Reals
+wikipedia-physical	Hamiltonian mechanics	168	inline	7b42a3c12fc7765c	unknown-command	\Reals
+wikipedia-physical	Harmonic oscillator	59	display	86b995b2c9bd0c41	unknown-command	\sgn
+wikipedia-physical	Kinetic energy	43	display	27b7a99a42279824	missing-argument	\textrm
+wikipedia-physical	Kinetic energy	48	display	f8d4e7186fac25f2	missing-argument	\textrm
+wikipedia-physical	Lagrange point	14	display	efd658cfc164b617	unknown-command	\sgn
+wikipedia-physical	Lagrangian mechanics	128	display	8d7b01bc28e10501	unknown-command	\cancelto
+wikipedia-physical	Lepton	3	display	c8226cc10b503750	unknown-command	\rarr
+wikipedia-physical	Lepton	4	display	39d2471506c82030	unknown-command	\rarr
+wikipedia-physical	Lepton	5	display	e3e88646a705f8c8	unknown-command	\rarr
+wikipedia-physical	Lepton	6	inline	1dee73a20e528222	unknown-command	\Tau
+wikipedia-physical	Lepton	9	display	c98f1ee04dc33819	unknown-command	\Tau
+wikipedia-physical	Lepton	10	inline	f7479c0eb767262f	unknown-command	\rarr
+wikipedia-physical	Lepton	11	inline	e78a19d15ea2cf18	unknown-command	\rarr
+wikipedia-physical	Lepton	12	inline	9c4a8d4d36461826	unknown-command	\rarr
+wikipedia-physical	Lepton	13	display	1f455193fc7202c2	unknown-command	\Tau
+wikipedia-physical	Lepton	14	inline	0817976f379e699d	unknown-command	\rarr
+wikipedia-physical	Lepton	15	inline	a58b9577444fde06	unknown-command	\rarr
+wikipedia-physical	Navier–Stokes equations	253	display	67791ccbbd5f41e5	invalid-argument	\\
+wikipedia-physical	Navier–Stokes equations	254	display	3e6b31e8a9082b9e	invalid-argument	\\
+wikipedia-physical	Navier–Stokes equations	265	display	2caec1139e80fc65	invalid-argument	\\
+wikipedia-physical	Navier–Stokes equations	266	display	a74609029576e963	invalid-argument	\\
+wikipedia-physical	Quantum field theory	16	inline	2a9ef439894c534f	unknown-command	\rang
+wikipedia-physical	Quantum field theory	17	display	30334f75dbc799a1	unknown-command	\rang
+wikipedia-physical	Quantum field theory	22	inline	e0bb7c3a5e21c0dc	unknown-command	\rang
+wikipedia-physical	Quantum field theory	24	inline	2a9ef439894c534f	unknown-command	\rang
+wikipedia-physical	Quantum field theory	26	display	980e8db52cc86ae3	unknown-command	\rang
+wikipedia-physical	Quantum field theory	33	inline	2a9ef439894c534f	unknown-command	\rang
+wikipedia-physical	Quantum field theory	34	display	edc04caa5a0bc012	unknown-command	\rang
+wikipedia-physical	Quantum field theory	35	inline	2a9ef439894c534f	unknown-command	\rang
+wikipedia-physical	Quantum field theory	37	display	18f3abb6d64d774c	unknown-command	\rang
+wikipedia-physical	Quantum field theory	40	inline	c2f667eaf908d958	unknown-command	\rang
+wikipedia-physical	Quantum field theory	41	inline	1e7e629e65ba9fc5	unknown-command	\rang
+wikipedia-physical	Quantum field theory	42	display	f6bdf6e19b2b355f	unknown-command	\lang
+wikipedia-physical	Quantum field theory	43	display	bfdec2c21ef623f0	unknown-command	\lang
+wikipedia-physical	Quantum field theory	45	display	e0c95c828bb7c052	unknown-command	\lang
+wikipedia-physical	Quantum field theory	51	inline	bad72fa72245743a	unknown-command	\rang
+wikipedia-physical	Quantum field theory	52	inline	da6c9ae7d54b140d	unknown-command	\rang
+wikipedia-physical	Quantum field theory	53	display	383286ad924c46b5	unknown-command	\lang
+wikipedia-physical	Quantum field theory	56	display	3a3e3872943687aa	unknown-command	\lang
+wikipedia-physical	Quantum field theory	60	display	b6411d0dffe2c390	unknown-command	\lang
+wikipedia-physical	Quantum field theory	61	inline	237e23a92f81e853	unknown-command	\lang
+wikipedia-physical	Quantum field theory	62	display	137be85f749cd1db	unknown-command	\lang
+wikipedia-physical	Quantum field theory	64	display	e299fb0326d52973	unknown-command	\lang
+wikipedia-physical	Quantum field theory	65	display	d695ac38e03dbaf7	unknown-command	\lang
+wikipedia-physical	Quantum field theory	77	display	5df5add7be8481da	unknown-command	\lang
+wikipedia-physical	Reynolds number	12	inline	144475d6368390ed	unknown-command	\bold
+wikipedia-physical	Schrödinger equation	13	inline	592562259a28d4ae	unknown-command	\Complex
+wikipedia-physical	Spacetime	53	display	0b2c0cb08f1731d4	unknown-command	\Tau
+wikipedia-physical	Speed of sound	18	display	dc467e4c21c53f1a	misplaced-alignment	&
+wikipedia-physical	Spin (physics)	8	inline	eab5375e8dcad13e	unknown-command	\lang
+wikipedia-physical	Spin (physics)	9	inline	61a0e550ceba1874	unknown-command	\lang
+wikipedia-physical	Spin (physics)	62	display	7142c7ff139aa8f9	misplaced-alignment	&
+wikipedia-physical	Statics	1	inline	9015790bd5d50e57	missing-argument	\textbf
+wikipedia-physical	Statics	3	inline	cb71cdd8b80d4cda	missing-argument	\textbf
+wikipedia-physical	Statics	4	inline	4047bbcf5af60d0e	missing-argument	\textbf
+wikipedia-physical	Statics	5	inline	c9f313a1b45406cf	missing-argument	\textbf
+wikipedia-physical	Statics	6	inline	20744f544facea9c	missing-argument	\textbf
+wikipedia-physical	Statics	7	inline	ef47455a2f951b54	missing-argument	\textbf
+wikipedia-physical	Statics	8	inline	2ba2d0af0e612a73	missing-argument	\textbf
+wikipedia-physical	Statics	12	inline	e36a0037ea036286	missing-argument	\textbf
+wikipedia-physical	Statics	13	inline	d8bca2e64cda4dc8	missing-argument	\textbf
+wikipedia-physical	Statics	14	inline	ef47455a2f951b54	missing-argument	\textbf
+wikipedia-physical	Statics	16	display	0b58b23434f6382b	misplaced-alignment	&
+wikipedia-physical	Statics	17	display	cbda38143888df13	misplaced-alignment	&
+wikipedia-physical	Uncertainty principle	23	display	7fdf471a53744cec	unknown-command	\cancel
+wikipedia-physical	Uncertainty principle	289	inline	76f0cde4d184ab5b	unknown-command	\R
+wikipedia-physical	Uncertainty principle	290	display	2955d9346f057971	unknown-command	\R
+wikipedia-physical	Uncertainty principle	291	display	2190164a8de4e433	unknown-command	\R
+wikipedia-physical	Wave	7	inline	b53f9683364fb5fd	unknown-command	\R
+wikipedia-physical	Wave equation	175	display	22ca231b0eefb4f7	unknown-command	\R
+wikipedia-physical	Wave equation	178	display	e95a86382e8c575f	unknown-command	\R
+wikipedia-physical	Wave equation	183	display	16951d32daec98cc	unknown-command	\R
+wikipedia-physical	Wave equation	184	inline	18f5af16bd34d11c	unknown-command	\sgn
+wikipedia-physical	Wave equation	189	display	f5a173be32d11031	unknown-command	\R
+wikipedia-physical	Wave equation	191	inline	fc139a21fa628429	unknown-command	\sgn
+wikipedia-physical	Wave equation	200	display	017ee0fb9e9f8e76	unknown-command	\C
+wikipedia-physical	Wave equation	201	display	b1ade0ea8ae339d1	unknown-command	\C
+wikipedia-physical	Weak interaction	10	display	b1317833388850c2	unknown-command	\sgn
