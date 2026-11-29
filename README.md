@@ -14,7 +14,7 @@ converters); the SVG output is not done yet. The API may still change.
   scripts, no links, no external references.
 - **No macros**: `\def`, `\newcommand` and friends are not supported, so a formula cannot expand
   without bound. One pass over the input, linear time, also for hostile input; the output is at
-  most 100 times longer than the input.
+  most 150 times longer than the input.
 - **Honest about what it cannot do**: an unsupported command is an error with a code, a line and a
   column, never a silently dropped piece of a formula. The caller decides what to show instead.
 - **Deterministic**: the same input gives the same output, byte for byte.

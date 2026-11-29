@@ -136,6 +136,15 @@ func (p *parser) parseItems(optional, infix bool) []*node {
 				p.variant = v
 				continue
 			}
+			if t.name == "color" {
+				// kolor, jak przełącznik stylu, obejmuje resztę listy
+				p.next()
+				p.enter(t.pos)
+				n := &node{kind: nStyle, class: cOrd, color: p.colorName(t), kids: p.parseItems(optional, infix)}
+				p.leave()
+				l.add(n)
+				return l.done()
+			}
 			if infixFractions[t.name] {
 				if !infix {
 					fail(ErrInvalidArgument, t.pos, `\`+t.name, "ambiguous: a second fraction in one group; use braces")
@@ -629,6 +638,48 @@ func (p *parser) operatorName(cmd token) *node {
 	return &node{kind: nClass, class: cOp, kids: []*node{arg}, limits: limits}
 }
 
+// colorName czyta nazwę koloru i zwraca wartość ze stałej tabeli. Modelu koloru w argumencie
+// opcjonalnym (\color[rgb]{…}) nie ma: wartość atrybutu nie może pochodzić z wejścia.
+func (p *parser) colorName(cmd token) string {
+	if t := p.peek(); t.kind == tChar && t.r == '[' {
+		fail(ErrInvalidArgument, t.pos, `\`+cmd.name, "colour models are not supported; use a colour name")
+	}
+	raw, pos := p.rawGroup(cmd, false)
+	value, ok := colors[strings.TrimSpace(raw)]
+	if !ok {
+		fail(ErrInvalidArgument, pos, `\`+cmd.name, "unknown colour name")
+	}
+	return value
+}
+
+// arraySpec czyta specyfikację kolumn: litery l, c, r i kreski pionowe między nimi.
+func (p *parser) arraySpec(cmd token, n *node) {
+	spec, at := p.rawGroup(cmd, false)
+	var b strings.Builder
+	lines := []bool{false}
+	for i := 0; i < len(spec); i++ {
+		switch c := spec[i]; c {
+		case 'l', 'c', 'r':
+			b.WriteByte(c)
+			lines = append(lines, false)
+		case '|':
+			if lines[len(lines)-1] {
+				fail(ErrInvalidArgument, at+i, `\begin{array}`, "column specification: a double rule is not supported")
+			}
+			lines[len(lines)-1] = true
+		case ' ':
+		default:
+			fail(ErrInvalidArgument, at+i, `\begin{array}`, "column specification: only l, c, r and | are supported")
+		}
+	}
+	if b.Len() == 0 {
+		fail(ErrInvalidArgument, at, `\begin{array}`, "empty column specification")
+	}
+	n.cols = b.String()
+	n.vlines = lines
+	n.env.maxCols = b.Len()
+}
+
 // parenthesized: symbol Newtona to ułamek bez kreski w nawiasach.
 func parenthesized(n *node) *node {
 	return &node{kind: nRow, class: cOrd, fenced: true, kids: []*node{
@@ -724,26 +775,24 @@ func (p *parser) begin(cmd token) *node {
 		}
 	}
 	if name == "array" {
-		spec, at := p.rawGroup(cmd, false)
-		var b strings.Builder
-		for i := 0; i < len(spec); i++ {
-			switch c := spec[i]; c {
-			case 'l', 'c', 'r':
-				b.WriteByte(c)
-			case ' ':
-			default:
-				fail(ErrInvalidArgument, at+i, `\begin{array}`, "column specification: only l, c and r are supported")
-			}
-		}
-		if b.Len() == 0 {
-			fail(ErrInvalidArgument, at, `\begin{array}`, "empty column specification")
-		}
-		n.cols = b.String()
-		n.env.maxCols = b.Len()
+		p.arraySpec(cmd, n)
 	}
 	p.enter(cmd.pos)
 	var cells []*node
 	for {
+		if len(cells) == 0 && name == "array" {
+			// \hline stoi na początku wiersza: kreska nad nim (po ostatnim \\: pod ostatnim wierszem)
+			for t := p.peek(); t.kind == tCmd && t.name == "hline"; t = p.peek() {
+				if n.hlines[len(n.rows)] {
+					fail(ErrInvalidArgument, t.pos, `\hline`, "a double rule is not supported")
+				}
+				if n.hlines == nil {
+					n.hlines = map[int]bool{}
+				}
+				n.hlines[len(n.rows)] = true
+				p.next()
+			}
+		}
 		cells = append(cells, row(p.parseList(false)))
 		t := p.next()
 		switch {
@@ -855,6 +904,16 @@ func (p *parser) command(t token) *node {
 		return p.frac(t, "d", false)
 	case "tfrac":
 		return p.frac(t, "t", false)
+	case "textcolor":
+		p.enter(t.pos)
+		n := &node{kind: nStyle, class: cOrd, color: p.colorName(t)}
+		n.kids = []*node{p.parseArg(t)}
+		p.leave()
+		return n
+	case "color":
+		fail(ErrInvalidArgument, t.pos, `\color`, "a colour switch cannot be an argument; put it in a group")
+	case "hline":
+		fail(ErrMisplacedAlignment, t.pos, `\hline`, "only allowed at the start of a row of array")
 	case "cfrac":
 		if u := p.peek(); u.kind == tChar && u.r == '[' {
 			fail(ErrInvalidArgument, u.pos, `\cfrac`, "the optional argument is not supported")

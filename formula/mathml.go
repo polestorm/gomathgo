@@ -18,6 +18,10 @@ const (
 	stylePairRight  = "text-align:right;justify-items:end;padding-right:0"
 	stylePairLeft   = "text-align:left;justify-items:start;padding-left:0"
 	styleBox        = "border:0.06em solid;padding:0.2em"
+	styleRuleLeft   = "border-left:0.04em solid"
+	styleRuleRight  = "border-right:0.04em solid"
+	styleRuleTop    = "border-top:0.04em solid"
+	styleRuleBottom = "border-bottom:0.04em solid"
 	styleNegPrefix  = "margin-left:"
 	xmlns           = "http://www.w3.org/1998/Math/MathML"
 	applyFunction   = "<mo>&#x2061;</mo>"
@@ -162,6 +166,16 @@ func (w *writer) space(width string) {
 
 func (w *writer) style(n *node, prev class) {
 	w.str("<mstyle")
+	switch {
+	case n.color != "":
+		w.str(` mathcolor="`)
+		w.str(n.color)
+		w.str(`"`)
+		w.str(">")
+		w.row(n.kids, prev)
+		w.str("</mstyle>")
+		return
+	}
 	switch n.text {
 	case "displaystyle":
 		w.str(displayAttrs)
@@ -502,10 +516,16 @@ func (w *writer) table(n *node) {
 	} else {
 		w.str("<mtable>")
 	}
-	for _, cells := range n.rows {
+	for r, cells := range n.rows {
 		w.str("<mtr>")
 		for i, cell := range cells {
 			align := n.cols[i%len(n.cols)]
+			if n.vlines != nil || n.hlines != nil {
+				w.ruledCell(n, r, i, align)
+				w.row(cell.kids, cNone)
+				w.str("</mtd>")
+				continue
+			}
 			switch {
 			case align == 'r' && env.pairs:
 				w.str(`<mtd columnalign="right" style="` + stylePairRight + `">`)
@@ -530,6 +550,44 @@ func (w *writer) table(n *node) {
 		}
 		w.str("</mrow>")
 	}
+}
+
+// ruledCell otwiera komórkę tabeli array z kreskami. Wartość style składa się ze stałych kawałków
+// w stałej kolejności: wyrównanie, kreska lewa, prawa, górna, dolna.
+func (w *writer) ruledCell(n *node, r, i int, align byte) {
+	var parts []string
+	w.str("<mtd")
+	switch align {
+	case 'r':
+		w.str(` columnalign="right"`)
+		parts = append(parts, styleRight)
+	case 'l':
+		w.str(` columnalign="left"`)
+		parts = append(parts, styleLeft)
+	}
+	if i == 0 && len(n.vlines) > 0 && n.vlines[0] {
+		parts = append(parts, styleRuleLeft)
+	}
+	if i+1 < len(n.vlines) && n.vlines[i+1] {
+		parts = append(parts, styleRuleRight)
+	}
+	if n.hlines[r] {
+		parts = append(parts, styleRuleTop)
+	}
+	if r == len(n.rows)-1 && n.hlines[len(n.rows)] {
+		parts = append(parts, styleRuleBottom)
+	}
+	if len(parts) > 0 {
+		w.str(` style="`)
+		for k, part := range parts {
+			if k > 0 {
+				w.str(";")
+			}
+			w.str(part)
+		}
+		w.str(`"`)
+	}
+	w.str(">")
 }
 
 func render(root *node, display bool) []byte {

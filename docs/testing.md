@@ -14,7 +14,7 @@ i `../gomdgo/docs/testing.md`. Wszystkie testy uruchamia `go test ./...`.
 | `TestSymbolTable` | M1 | każde polecenie symbolu daje jeden znak Unicode |
 | `TestSafeOutput` | M2 | wynik całego korpusu i wejść wrogich: poprawny XML, tylko elementy, atrybuty i wartości ze stałej listy (`allowedOutput`), tekst tylko w elementach znakowych |
 | `TestCheckOutputRejects` | M2 | sprawdzian wyniku odrzuca to, przed czym broni |
-| `TestPathological` | M3 | 33 wzorce złośliwe: czas dla 800 kB najwyżej 12 razy dłuższy niż dla 200 kB (wzrost kwadratowy dałby 16), wynik najwyżej 100 razy dłuższy od wejścia |
+| `TestPathological` | M3 | 48 wzorców złośliwych: czas dla 800 kB najwyżej 12 razy dłuższy niż dla 200 kB (wzrost kwadratowy dałby 16), wynik najwyżej 150 razy dłuższy od wejścia |
 | `TestLimits` | M3 | limit długości i głębokości; każda konstrukcja zagnieżdżająca liczy się do głębokości |
 | `TestDeterministic` | M4 | 21 przebiegów korpusu daje ten sam wynik bajt w bajt |
 | `TestErrors` | M5 | każdy z 16 kodów błędu ma przypadek z wierszem, kolumną i poleceniem; przy błędzie nie ma wyniku |

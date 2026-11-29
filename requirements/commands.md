@@ -32,7 +32,7 @@ pliku, bez grup „skróty Wikipedii” (to nie LaTeX; wyłącza je `Options.Str
 | CMD-027 | Macierze: `matrix`, `pmatrix`, `bmatrix`, `Bmatrix`, `vmatrix`, `Vmatrix`; kolumny wyśrodkowane, dowolna liczba kolumn. `smallmatrix`: to samo w stylu indeksu, bez nawiasów. |
 | CMD-028 | `cases`: klamra z lewej, najwyżej dwie kolumny wyrównane do lewej. |
 | CMD-029 | `aligned` i `split`: kolumny parami (prawa, lewa), komórki w stylu wystawionym. `gathered`: jedna kolumna wyśrodkowana. Środowiska najwyższego poziomu `align`, `align*`, `alignat{n}` i `alignat*{n}` dają ten sam układ co `aligned`; numerów równań nie ma, liczba `n` jest sprawdzana (same cyfry) i poza tym nieużywana. |
-| CMD-030 | `array` ze specyfikacją kolumn z liter `l`, `c`, `r`; liczba komórek w wierszu nie przekracza liczby kolumn. |
+| CMD-030 | `array` ze specyfikacją kolumn z liter `l`, `c`, `r`; liczba komórek w wierszu nie przekracza liczby kolumn. Znak `\|` w specyfikacji daje kreskę pionową w tym miejscu, a `\hline` na początku wiersza kreskę poziomą nad nim (po ostatnim `\\`: pod ostatnim wierszem). Kreska podwójna (`\|\|`, `\hline\hline`) daje `invalid-argument`; `\hline` poza początkiem wiersza `array` daje `misplaced-alignment`. |
 | CMD-031 | `\overset{a}{b}`, `\underset{a}{b}`, `\stackrel{a}{b}`: dopisek nad albo pod; całość ma klasę podstawy. |
 | CMD-032 | `\prescript{górny}{dolny}{podstawa}`: indeksy przed podstawą. |
 | CMD-033 | `\phantom`, `\hphantom`, `\vphantom`: miejsce bez znaku. |
@@ -45,6 +45,7 @@ pliku, bez grup „skróty Wikipedii” (to nie LaTeX; wyłącza je `Options.Str
 | CMD-040 | `\mathrel`, `\mathbin`, `\mathop`, `\mathord` nadają argumentowi klasę atomu. Relacja dostaje odstęp 5/18 em z obu stron, działanie 4/18 em (chyba że stoi bez argumentu, jak każde działanie), operator zachowuje się jak nazwa funkcji, a `\mathord` zdejmuje odstępy z operatora. |
 | CMD-041 | Przełączniki kroju z plain TeX `\rm`, `\bf`, `\it`, `\cal`, `\sf`, `\tt` działają do końca grupy; jako argument bez klamer dają `invalid-argument`. |
 | CMD-042 | Skróty Wikipedii, czyli polecenia jej programu do wzorów, których LaTeX nie ma: zbiory liczbowe (`\R`, `\N`, `\Z`, `\C`, `\Q`, `\reals`…), symbole (`\empty`, `\infin`, `\part`, `\exist`…), wielkie litery greckie o kształcie łacińskich (`\Alpha`, `\Beta`…), działania (`\and`, `\or`, `\sdot`…), relacje i strzałki (`\isin`, `\sube`, `\rarr`, `\hArr`…), ograniczniki `\lang` i `\rang`, funkcje `\sgn`, `\arccot`, `\arcsec`, `\arccsc`, kroje `\bold` i `\Bbb`. Są przyjmowane domyślnie i odrzucane w trybie ścisłym (API-006). Żaden nie zasłania polecenia LaTeX-a z listy. |
+| CMD-043 | Kolor: `\color{nazwa}` działa do końca grupy, `\textcolor{nazwa}{wzór}` na argument. Nazwa pochodzi ze stałej listy: 19 nazw podstawowych pakietu xcolor (`black`, `white`, `red`, `green`, `blue`, `cyan`, `magenta`, `yellow`, `darkgray`, `gray`, `lightgray`, `brown`, `lime`, `olive`, `orange`, `pink`, `purple`, `teal`, `violet`) i 16 nazw z zestawu dvipsnames (`Black`, `White`, `Red`, `Green`, `Blue`, `Cyan`, `Magenta`, `Yellow`, `Gray`, `Orange`, `Purple`, `Brown`, `Violet`, `RoyalBlue`, `RedOrange`, `OliveGreen`). Inna nazwa, model koloru w argumencie opcjonalnym i zapis szesnastkowy dają `invalid-argument`. |
 
 ## Lista
 
@@ -75,7 +76,7 @@ pliku, bez grup „skróty Wikipedii” (to nie LaTeX; wyłącza je `Options.Str
 | ograniczniki stałej wielkości | `\big` `\bigl` `\bigm` `\bigr` `\Big` `\Bigl` `\Bigm` `\Bigr` `\bigg` `\biggl` `\biggm` `\biggr` `\Bigg` `\Biggl` `\Biggm` `\Biggr` |
 | przełączniki stylu | `\displaystyle` `\scriptscriptstyle` `\scriptstyle` `\textstyle` |
 | przełączniki kroju | `\bf` `\cal` `\it` `\rm` `\sf` `\tt` |
-| budowa wzoru | `\frac` `\dfrac` `\tfrac` `\binom` `\dbinom` `\tbinom` `\sqrt` `\left` `\middle` `\right` `\begin` `\end` `\\` `\operatorname` `\overset` `\underset` `\stackrel` `\prescript` `\phantom` `\hphantom` `\vphantom` `\boxed` `\bmod` `\pmod` `\limits` `\nolimits` `\cfrac` `\over` `\atop` `\choose` `\not` `\mod` `\xrightarrow` `\xleftarrow` `\mathord` `\mathop` `\mathbin` `\mathrel` |
+| budowa wzoru | `\frac` `\dfrac` `\tfrac` `\binom` `\dbinom` `\tbinom` `\sqrt` `\left` `\middle` `\right` `\begin` `\end` `\\` `\operatorname` `\overset` `\underset` `\stackrel` `\prescript` `\phantom` `\hphantom` `\vphantom` `\boxed` `\bmod` `\pmod` `\limits` `\nolimits` `\cfrac` `\over` `\atop` `\choose` `\not` `\mod` `\xrightarrow` `\xleftarrow` `\mathord` `\mathop` `\mathbin` `\mathrel` `\color` `\textcolor` `\hline` |
 | skróty Wikipedii: zbiory liczbowe | `\N` ℕ `\Z` ℤ `\Q` ℚ `\R` ℝ `\C` ℂ `\natnums` ℕ `\reals` ℝ `\Reals` ℝ `\cnums` ℂ `\Complex` ℂ |
 | skróty Wikipedii: symbole zwykłe | `\empty` ∅ `\infin` ∞ `\part` ∂ `\alef` ℵ `\alefsym` ℵ `\weierp` ℘ `\thetasym` ϑ `\clubs` ♣ `\spades` ♠ `\hearts` ♡ `\diamonds` ♢ `\sect` § |
 | skróty Wikipedii: wielkie litery greckie o kształcie łacińskich | `\Alpha` Α `\Beta` Β `\Epsilon` Ε `\Zeta` Ζ `\Eta` Η `\Iota` Ι `\Kappa` Κ `\Mu` Μ `\Nu` Ν `\Omicron` Ο `\Rho` Ρ `\Tau` Τ `\Chi` Χ |

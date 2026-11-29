@@ -60,9 +60,13 @@ type node struct {
 	// nAccent
 	accent accent
 	// nTable
-	rows [][]*node // komórka to nRow
-	env  environment
-	cols string // wyrównanie kolumn
+	rows   [][]*node // komórka to nRow
+	env    environment
+	cols   string       // wyrównanie kolumn
+	vlines []bool       // array: kreska pionowa przed kolumną i (ostatni wpis: za ostatnią kolumną)
+	hlines map[int]bool // array: kreska pozioma nad wierszem i (liczba wierszy: pod ostatnim)
+	// nStyle
+	color string // \color, \textcolor: wartość mathcolor ze stałej tabeli
 }
 
 func row(kids []*node) *node { return &node{kind: nRow, class: cOrd, kids: kids} }

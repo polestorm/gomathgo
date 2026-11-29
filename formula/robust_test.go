@@ -58,6 +58,21 @@ var pathological = []struct{ name, head, unit, tail string }{
 	{"invalid UTF-8", "x", "\xff", ""},
 	{"operator names", "", `\operatorname{a}`, ""},
 	{"limits", "", `\sum\limits_a^b`, ""},
+	{"infix fractions", "", `a \over `, ""},
+	{"infix fractions in groups", "", `{a \over b}`, ""},
+	{"font switches", "", `\rm a\bf b`, ""},
+	{"negations", "", `\not=`, ""},
+	{"colour switches", "", `\color{red}`, ""},
+	{"coloured groups", "", `{\color{red}x}`, ""},
+	{"text colours", "", `\textcolor{blue}`, ""},
+	{"ruled cells", `\begin{array}{|r|r|r|r|}`, `\\\hline&&&`, `\end{array}`},
+	{"ruled rows", `\begin{array}{|l|}`, `\\\hline`, `\end{array}`},
+	{"rules", `\begin{array}{`, "|c", `}\end{array}`},
+	{"class commands", "", `\mathrel{R}`, ""},
+	{"operator formulas", "", `\operatorname{a+b}`, ""},
+	{"extensible arrows", "", `\xrightarrow[a]{b}`, ""},
+	{"row gaps", `\begin{matrix}`, `\\[2pt]`, `\end{matrix}`},
+	{"Wikipedia shortcuts", "", `\R\and`, ""},
 }
 
 func measure(src string) (time.Duration, int) {
@@ -110,8 +125,9 @@ func TestPathological(t *testing.T) {
 }
 
 // maxExpansion: ile bajtów wyniku może przypaść na bajt wejścia. Najdroższy jest znak „&”
-// w środowisku aligned: jeden bajt daje pustą komórkę z atrybutami wyrównania.
-const maxExpansion = 100
+// w środowisku array z kreskami: jeden bajt daje pustą komórkę z wyrównaniem i dwiema kreskami
+// (122 bajty). Przed dodaniem kresek granicą było 100 (komórka aligned: 88 bajtów).
+const maxExpansion = 150
 
 // REQ: DET-004 SAFE-006
 func FuzzMathML(f *testing.F) {

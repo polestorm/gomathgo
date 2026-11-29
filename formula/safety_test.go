@@ -35,7 +35,7 @@ var allowedOutput = map[string]map[string][]string{
 	},
 	"mrow":          {"style": {"border:0.06em solid;padding:0.2em"}},
 	"mfrac":         {"linethickness": {"0"}, "displaystyle": {"true", "false"}, "scriptlevel": {"0"}},
-	"mstyle":        {"displaystyle": {"true", "false"}, "scriptlevel": {"0", "1", "2"}},
+	"mstyle":        {"displaystyle": {"true", "false"}, "scriptlevel": {"0", "1", "2"}, "mathcolor": colorValues},
 	"msqrt":         {},
 	"mroot":         {},
 	"msub":          {},
@@ -52,9 +52,40 @@ var allowedOutput = map[string]map[string][]string{
 	"mtr":           {},
 	"mtd": {
 		"columnalign": {"left", "right"},
-		"style": {"text-align:left;justify-items:start", "text-align:right;justify-items:end", "text-align:right;justify-items:end;padding-right:0",
-			"text-align:left;justify-items:start;padding-left:0"},
+		"style": append([]string{"text-align:left;justify-items:start", "text-align:right;justify-items:end", "text-align:right;justify-items:end;padding-right:0",
+			"text-align:left;justify-items:start;padding-left:0"}, ruledCellStyles()...),
 	},
+}
+
+// colorValues: wartości mathcolor, wypisane tu niezależnie od tabeli w kodzie.
+var colorValues = []string{
+	"#000000", "#ffffff", "#ff0000", "#00ff00", "#0000ff", "#00ffff", "#ff00ff", "#ffff00",
+	"#404040", "#808080", "#bfbfbf", "#bf8040", "#bfff00", "#808000", "#ff8000", "#ffbfbf",
+	"#bf0040", "#008080", "#800080", "#ff6321", "#8c24ff", "#661300", "#361fff", "#0080ff",
+	"#ff3b21", "#379908",
+}
+
+// ruledCellStyles: wartości style komórki array z kreskami: wyrównanie (brak, lewe, prawe), po nim
+// dowolny podzbiór kresek w kolejności lewa, prawa, górna, dolna. 3 × 16 − 3 wartości.
+func ruledCellStyles() []string {
+	aligns := []string{"", "text-align:left;justify-items:start", "text-align:right;justify-items:end"}
+	rules := []string{"border-left:0.04em solid", "border-right:0.04em solid", "border-top:0.04em solid", "border-bottom:0.04em solid"}
+	var out []string
+	for _, a := range aligns {
+		for mask := 1; mask < 16; mask++ {
+			parts := []string{}
+			if a != "" {
+				parts = append(parts, a)
+			}
+			for k, rule := range rules {
+				if mask&(1<<k) != 0 {
+					parts = append(parts, rule)
+				}
+			}
+			out = append(out, strings.Join(parts, ";"))
+		}
+	}
+	return out
 }
 
 // Elementy o stałej liczbie dzieci (MathML Core, rozdział 3).

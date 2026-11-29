@@ -96,7 +96,7 @@ var structuralCommands = []string{
 	"begin", "end", `\`, "operatorname", "overset", "underset", "stackrel", "prescript",
 	"phantom", "hphantom", "vphantom", "boxed", "bmod", "pmod", "limits", "nolimits",
 	"cfrac", "over", "atop", "choose", "not", "mod", "xrightarrow", "xleftarrow",
-	"mathord", "mathop", "mathbin", "mathrel",
+	"mathord", "mathop", "mathbin", "mathrel", "color", "textcolor", "hline",
 }
 
 type commandGroup struct {
