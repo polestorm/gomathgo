@@ -76,10 +76,11 @@ type corpus struct {
 	Candidates []candidate `json:"candidates"`
 	Rows       []row       `json:"rows"`
 	// Texts jest wypełnione tylko dla wsadu „probe”: to nasze własne wejścia, więc wolno je zapisać.
-	Texts []string `json:"texts,omitempty"`
+	Texts   []string `json:"texts,omitempty"`
+	AllRows []row    `json:"probe_rows,omitempty"`
 }
 
-// row to wynik jednego wzoru u wszystkich kandydatów; wzór wskazuje skrót, nie treść.
+// row to wynik jednego wzoru, którego nie przyjęli wszyscy kandydaci; wzór wskazuje skrót, nie treść.
 type row struct {
 	Set     string            `json:"set"`
 	File    string            `json:"file"`
@@ -444,9 +445,12 @@ func (r *runner) measure(name, source string, list []entry) (corpus, error) {
 			rw.Results[c.Name] = c.Results[i]
 			all = all && c.Results[i].OK
 		}
-		co.Rows = append(co.Rows, rw)
+		// Wiersz zapisujemy tylko wtedy, gdy któryś kandydat wzoru nie przyjął; pozostałe wzory
+		// przyjęli wszyscy i ich liczbę podaje pole converted_by_all.
 		if all {
 			co.Common++
+		} else {
+			co.Rows = append(co.Rows, rw)
 		}
 		for j := range co.Candidates {
 			c := &co.Candidates[j]
@@ -602,6 +606,10 @@ func run(dir string) error {
 	if err != nil {
 		return fmt.Errorf("%w; run tools/coverage extract first", err)
 	}
+	wiki, err := readList("out/formulas-wikipedia.jsonl")
+	if err != nil {
+		return fmt.Errorf("%w; run tools/coverage -corpus wikipedia extract first", err)
+	}
 	own, err := ownCorpus()
 	if err != nil {
 		return err
@@ -613,6 +621,7 @@ func run(dir string) error {
 		list         []entry
 	}{
 		{"docx", "formulas of the public DOCX documents in testdata/public/sources.json, converted to LaTeX by " + first, docx},
+		{"wikipedia", "hand-written formulas: <math> tags of the Wikipedia articles pinned in testdata/public/wikipedia.json", wiki},
 		{"own", "testdata/corpus/*.tex, the test corpus of gomathgo (written for its own command list)", own},
 		{"probe", "invalid formulas: does the candidate report an error?", probes()},
 	} {
@@ -621,9 +630,15 @@ func run(dir string) error {
 			return err
 		}
 		if in.name == "probe" {
-			for _, e := range in.list {
+			for i, e := range in.list {
 				co.Texts = append(co.Texts, e.TeX)
+				rw := row{Set: e.Set, File: e.File, Index: e.Index, Results: map[string]result{}}
+				for _, c := range co.Candidates {
+					rw.Results[c.Name] = c.Results[i]
+				}
+				co.AllRows = append(co.AllRows, rw)
 			}
+			co.Rows = nil
 		}
 		rep.Corpora = append(rep.Corpora, co)
 	}
@@ -658,7 +673,7 @@ func summary(rep report) string {
 				fmt.Fprintf(&b, " %-10s", c.Name)
 			}
 			b.WriteString("\n")
-			for i, rw := range co.Rows {
+			for i, rw := range co.AllRows {
 				fmt.Fprintf(&b, "%-26s", co.Texts[i])
 				for _, c := range co.Candidates {
 					verdict := "error"

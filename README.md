@@ -46,7 +46,8 @@ go run github.com/polestorm/gomathgo/cmd/gomathgo -display '\int_0^\infty e^{-x^
 
 Superscripts, subscripts and primes; fractions and binomials; roots; sums, products and integrals
 with limits; `\left … \middle … \right` and `\big` delimiters; matrices, `cases`, `aligned`,
-`split`, `gathered` and `array`; accents, braces and arrows over and under; function names and
+`split`, `gathered`, `align`, `alignat` and `array`; `\over`, `\choose`, `\cfrac`, `\not`,
+`\xrightarrow`; accents, braces and arrows over and under; function names and
 `\operatorname`; Greek letters and several hundred symbols; math alphabets (`\mathbf`, `\mathbb`,
 `\mathcal`, …); `\text`; spacing commands; `\phantom`, `\boxed`, `\overset`, `\underset`,
 `\prescript`.
@@ -56,8 +57,9 @@ The complete, closed list of commands and environments is in
 code and checked by a test. Every command on the list appears in the test corpus
 (`testdata/corpus/`).
 
-Not supported, and reported as an error: macros, `\tag` and equation numbering, `\not`,
-`\substack`, `\hline`, colours, the top-level `align` and `equation` environments.
+Not supported, and reported as an error: macros, `\tag` and equation numbering, `\substack`,
+`\hline` and `|` in `array`, colours, the `equation` and `gather` environments, and the
+Wikipedia-only shortcuts such as `\R` or `\N`.
 
 ## How much it covers, and how it compares
 

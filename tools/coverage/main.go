@@ -62,15 +62,27 @@ type entry struct {
 const (
 	manifestPath = "testdata/public/sources.json"
 	fetchedDir   = "testdata/fetched"
-	formulasPath = "out/formulas.jsonl"
 	resultsDir   = "docs/results"
 )
+
+// Wsad wybiera flaga -corpus; od niego zależą plik wzorów i nazwa wyniku.
+var (
+	corpusName   string
+	formulasPath = "out/formulas.jsonl"
+	resultName   = "coverage"
+)
+
+// converterPath to plik obok listy wzorów z opisem, skąd wzięły się wzory.
+func converterPath() string {
+	return strings.TrimSuffix(formulasPath, ".jsonl") + ".converter"
+}
 
 func main() {
 	root := flag.String("root", ".", "repository root")
 	failures := flag.Bool("failures", false, "measure: print the failing formulas")
+	flag.StringVar(&corpusName, "corpus", "docx", "corpus: docx (Office Math via pandoc) or wikipedia (hand-written)")
 	flag.Usage = func() {
-		fmt.Fprintln(os.Stderr, "usage: coverage [-root dir] [-failures] fetch|extract|measure")
+		fmt.Fprintln(os.Stderr, "usage: coverage [-root dir] [-corpus docx|wikipedia] [-failures] fetch|extract|measure|pin")
 		flag.PrintDefaults()
 	}
 	flag.Parse()
@@ -81,13 +93,28 @@ func main() {
 	if err := os.Chdir(*root); err != nil {
 		fatal(err)
 	}
+	if corpusName != "docx" && corpusName != "wikipedia" {
+		flag.Usage()
+		os.Exit(2)
+	}
+	wiki := corpusName == "wikipedia"
+	if wiki {
+		formulasPath = "out/formulas-wikipedia.jsonl"
+		resultName = "coverage-wikipedia"
+	}
 	var err error
-	switch flag.Arg(0) {
-	case "fetch":
+	switch cmd := flag.Arg(0); {
+	case cmd == "pin" && wiki:
+		err = pinWikipedia()
+	case cmd == "fetch" && wiki:
+		err = fetchWikipedia()
+	case cmd == "extract" && wiki:
+		err = extractWikipedia()
+	case cmd == "fetch":
 		err = fetch()
-	case "extract":
+	case cmd == "extract":
 		err = extract()
-	case "measure":
+	case cmd == "measure":
 		err = measure(*failures)
 	default:
 		flag.Usage()
@@ -295,7 +322,7 @@ func extract() error {
 	for _, name := range skipped {
 		info += "unreadable: " + name + "\n"
 	}
-	return os.WriteFile(filepath.Join(filepath.Dir(formulasPath), "formulas.converter"), []byte(info), 0o644)
+	return os.WriteFile(converterPath(), []byte(info), 0o644)
 }
 
 // walk przechodzi drzewo pandoc (JSON) w kolejności dokumentu i woła fn dla każdego węzła Math.
@@ -351,7 +378,7 @@ func measure(failures bool) error {
 	if err != nil {
 		return err
 	}
-	converter, _ := os.ReadFile(filepath.Join(filepath.Dir(formulasPath), "formulas.converter"))
+	converter, _ := os.ReadFile(converterPath())
 
 	var rows bytes.Buffer
 	rows.WriteString("set\tfile\tindex\tkind\tsha256\tresult\tcommand\n")
@@ -411,7 +438,7 @@ func measure(failures bool) error {
 	fmt.Fprintf(&sm, "distinct formulas:                %s\n", unique)
 	for i, line := range strings.Split(strings.TrimSpace(string(converter)), "\n") {
 		if i == 0 {
-			fmt.Fprintf(&sm, "converter of the corpus:          %s\n", line)
+			fmt.Fprintf(&sm, "source of the LaTeX text:         %s\n", line)
 		} else {
 			fmt.Fprintf(&sm, "document the converter rejected:  %s\n", strings.TrimPrefix(line, "unreadable: "))
 		}
@@ -438,10 +465,10 @@ func measure(failures bool) error {
 	if err := os.MkdirAll(resultsDir, 0o755); err != nil {
 		return err
 	}
-	if err := os.WriteFile(filepath.Join(resultsDir, "coverage.tsv"), rows.Bytes(), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(resultsDir, resultName+".tsv"), rows.Bytes(), 0o644); err != nil {
 		return err
 	}
-	if err := os.WriteFile(filepath.Join(resultsDir, "coverage.txt"), sm.Bytes(), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(resultsDir, resultName+".txt"), sm.Bytes(), 0o644); err != nil {
 		return err
 	}
 	os.Stdout.Write(sm.Bytes())

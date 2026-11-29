@@ -74,13 +74,16 @@ func init() {
 		sigma σ varsigma ς tau τ upsilon υ phi ϕ varphi φ chi χ psi ψ omega ω digamma ϝ`)
 	define("wielkie litery greckie", cOrd, fIdent|fUpright, `
 		Gamma Γ Delta Δ Theta Θ Lambda Λ Xi Ξ Pi Π Sigma Σ Upsilon Υ Phi Φ Psi Ψ Omega Ω`)
+	define("wielkie litery greckie pisane kursywą", cOrd, fIdent, `
+		varGamma 𝛤 varDelta 𝛥 varTheta 𝛩 varLambda 𝛬 varXi 𝛯 varPi 𝛱 varSigma 𝛴
+		varUpsilon 𝛶 varPhi 𝛷 varPsi 𝛹 varOmega 𝛺`)
 	define("symbole zwykłe", cOrd, fIdent, `
 		infty ∞ emptyset ∅ varnothing ∅ partial ∂ hbar ℏ hslash ℏ ell ℓ Re ℜ Im ℑ wp ℘
 		aleph ℵ beth ℶ gimel ℷ daleth ℸ imath ı jmath ȷ angle ∠ measuredangle ∡ sphericalangle ∢
 		triangle △ square □ Box □ blacksquare ■ blacktriangle ▲ lozenge ◊ blacklozenge ⧫
 		diamondsuit ♢ heartsuit ♡ clubsuit ♣ spadesuit ♠ top ⊤ bot ⊥ flat ♭ natural ♮ sharp ♯
 		degree ° checkmark ✓ maltese ✠ S § P ¶ pounds £ copyright © complement ∁ eth ð mho ℧
-		Bbbk 𝕜 Finv Ⅎ Game ⅁ bigstar ★ % % $ $ # # & & _ _`)
+		Bbbk 𝕜 Finv Ⅎ Game ⅁ bigstar ★ Diamond ◇ % % $ $ # # & & _ _`)
 	define("symbole zwykłe pisane prosto", cOrd, fIdent|fUpright, `
 		nabla ∇`)
 	define("symbole zwykłe zapisywane jako operator", cOrd, 0, `
@@ -108,6 +111,7 @@ func init() {
 		circeq ≗ bumpeq ≏ Bumpeq ≎ precsim ≾ succsim ≿ Subset ⋐ Supset ⋑ lessdot ⋖ gtrdot ⋗
 		doteqdot ≑ fallingdotseq ≒ risingdotseq ≓ curlyeqprec ⋞ curlyeqsucc ⋟ preccurlyeq ≼
 		succcurlyeq ≽ leqq ≦ geqq ≧ lneqq ≨ gneqq ≩ backepsilon ϶ lnsim ⋦ gnsim ⋧
+		subsetneqq ⫋ supsetneqq ⫌ thickapprox ≈ thicksim ∼
 		precnsim ⋨ succnsim ⋩ precneqq ⪵ succneqq ⪶`)
 	define("strzałki", cRel, 0, `
 		to → rightarrow → gets ← leftarrow ← leftrightarrow ↔ Rightarrow ⇒ Leftarrow ⇐
@@ -246,6 +250,8 @@ type environment struct {
 	maxCols     int    // 0: bez ograniczenia
 	display     bool   // komórki w stylu wystawionym
 	pairs       bool   // kolumny parami (prawa, lewa) bez odstępu w parze
+	small       bool   // całość w stylu indeksu (smallmatrix)
+	count       bool   // po nazwie stoi argument z liczbą par kolumn (alignat)
 }
 
 var environments = map[string]environment{
@@ -260,4 +266,33 @@ var environments = map[string]environment{
 	"split":    {align: "rl", display: true, pairs: true},
 	"gathered": {align: "c", maxCols: 1, display: true},
 	"array":    {},
+	// Środowiska amsmath najwyższego poziomu. Numeracji równań nie ma, więc odmiana z gwiazdką
+	// daje to samo.
+	"align":       {align: "rl", display: true, pairs: true},
+	"align*":      {align: "rl", display: true, pairs: true},
+	"alignat":     {align: "rl", display: true, pairs: true, count: true},
+	"alignat*":    {align: "rl", display: true, pairs: true, count: true},
+	"smallmatrix": {align: "c", small: true},
 }
+
+// negated: relacje, których zaprzeczenie ma własny znak Unicode; pozostałym \not dopisuje
+// U+0338 (ukośnik łączący).
+var negated = map[string]string{
+	"=": "≠", "<": "≮", ">": "≯", "∈": "∉", "∋": "∌", "≡": "≢", "∼": "≁", "≃": "≄", "≈": "≉",
+	"≅": "≇", "⊂": "⊄", "⊃": "⊅", "⊆": "⊈", "⊇": "⊉", "≤": "≰", "≥": "≱", "∣": "∤", "|": "∤",
+	"∥": "∦", "‖": "∦", "∃": "∄", "≺": "⊀", "≻": "⊁", "⊢": "⊬", "⊨": "⊭", "→": "↛", "←": "↚",
+	"⇒": "⇏", "⇐": "⇍", "⇔": "⇎", "↔": "↮",
+}
+
+// fontSwitches: przełączniki kroju z plain TeX; działają do końca grupy.
+var fontSwitches = map[string]variant{
+	"rm": vRoman, "bf": vBold, "it": vItalic, "cal": vScript, "sf": vSans, "tt": vMono,
+}
+
+// classCommands: polecenia, które nadają argumentowi klasę atomu.
+var classCommands = map[string]class{
+	"mathord": cOrd, "mathop": cOp, "mathbin": cBin, "mathrel": cRel,
+}
+
+// extensibleArrows: strzałki rozciągane nad napisem (amsmath).
+var extensibleArrows = map[string]string{"xrightarrow": "→", "xleftarrow": "←"}

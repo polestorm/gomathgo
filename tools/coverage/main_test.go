@@ -58,3 +58,28 @@ func TestFindInZip(t *testing.T) {
 		t.Errorf("found a document that is not there: %q", got)
 	}
 }
+
+func TestListTitles(t *testing.T) {
+	list := "==Algebra==\n# {{Icon|FA}} '''''[[Algebra]]''''' ([[Wikipedia:Vital articles/Level 2|Level 2]])\n" +
+		"## [[Equation|Equations]]\n# [[Algebra]]\ntext [[Not an item]]\n# [[File:x.png]] [[Skipped]]\n# [[Group (mathematics)|groups]]\n"
+	got := listTitles([]byte(list))
+	want := []string{"Algebra", "Equation", "Group (mathematics)"}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("listTitles = %q, want %q", got, want)
+	}
+}
+
+func TestWikiFormulas(t *testing.T) {
+	text := "Inline <math>x^2</math> and <math display=\"block\">y</math>\n" +
+		": <math>z</math>\n<!-- <math>hidden</math> --><math chem>H2O</math>\n: see <math>w</math>"
+	type found struct {
+		display bool
+		tex     string
+	}
+	var got []found
+	wikiFormulas(text, func(display bool, tex string) { got = append(got, found{display, tex}) })
+	want := []found{{false, "x^2"}, {true, "y"}, {true, "z"}, {false, "w"}}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("wikiFormulas = %v, want %v", got, want)
+	}
+}

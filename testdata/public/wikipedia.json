@@ -1,0 +1,1391 @@
+{
+  "note": "Articles of the English Wikipedia named by the list (first link of every list item), at the pinned revisions, kept when their source contains a \u003cmath\u003e tag. Text: CC BY-SA 4.0, not stored in this repository. See docs/coverage.md.",
+  "site": "https://en.wikipedia.org",
+  "list": {
+    "title": "Wikipedia:Vital articles/Level 4/Mathematics",
+    "oldid": 1387065919,
+    "sha256": "008b4a475cca5fbeca8314187adee2f2e308d5d1787b10b858029c03aae6c764"
+  },
+  "pages": [
+    {
+      "title": "0",
+      "oldid": 1388176903,
+      "sha256": "bfa1056990dd65e313ed91eea8d001ca8576b7695394fa84e987233c5f28bd0a"
+    },
+    {
+      "title": "1",
+      "oldid": 1386668178,
+      "sha256": "595125526403211d82ee7e971b05c88f66d03a28111ed8fd2eebbfea4b382cc1"
+    },
+    {
+      "title": "Abelian group",
+      "oldid": 1377868708,
+      "sha256": "6e044fce011da4b4deedc3e7bb00a3746def3384d3f06b93be71c35824d1bd51"
+    },
+    {
+      "title": "Abstract algebra",
+      "oldid": 1386672401,
+      "sha256": "7d76d77ea4651ac580b3fab049cec46b3760f659ca94b4723fd40405af9a73f3"
+    },
+    {
+      "title": "Addition",
+      "oldid": 1384589507,
+      "sha256": "0c3ed488e1db880100c965a455ae0117749e324501f8f05e6df1ec7875840d66"
+    },
+    {
+      "title": "Algebra",
+      "oldid": 1388307476,
+      "sha256": "89a82d9524afc28424e00922ecdbce3ec5d6ceae6061ad92eede714b73743db0"
+    },
+    {
+      "title": "Algebraic geometry",
+      "oldid": 1375506639,
+      "sha256": "a983fcb6223c6d2f3aa3ff6f6cf01803c699f70ca9c84f0c182a4217f591657d"
+    },
+    {
+      "title": "Algebraic number field",
+      "oldid": 1386674760,
+      "sha256": "f243e170f622eac656de35599d1b9ee3a824bc42a687e8da2bc43240b0c0a763"
+    },
+    {
+      "title": "Algebraic number theory",
+      "oldid": 1379653075,
+      "sha256": "4df508d20ee09a5743dab6914f8865a9ebb3751152b3a8ff06568c8b56242454"
+    },
+    {
+      "title": "Algebraic structure",
+      "oldid": 1388311056,
+      "sha256": "598289a5ad309de82d7f81f7861715561817cc93eaef4c1c9dd33d20cb5b6074"
+    },
+    {
+      "title": "Algebraic topology",
+      "oldid": 1386283447,
+      "sha256": "dffdfd598ff1db75435f04603e53a1478c6f9276ee3598d12e04c87d1c727eba"
+    },
+    {
+      "title": "Algebraic variety",
+      "oldid": 1386488707,
+      "sha256": "f303f43124ad3646caa2c6ffabdc8becc5db4623c677e00cb8197f2673091c21"
+    },
+    {
+      "title": "Analytic geometry",
+      "oldid": 1383468283,
+      "sha256": "d9303f3f1ac142e931d4a71cd1e23b79722172b0198d7b4b5f8596ce470d7335"
+    },
+    {
+      "title": "Analytic number theory",
+      "oldid": 1371074263,
+      "sha256": "a6358245dca05a64febbb015703c5722ff04a0a9941cea1212b8f52cf3c2a430"
+    },
+    {
+      "title": "Angle",
+      "oldid": 1381976791,
+      "sha256": "317b107e34cc061598d844ac9648dd4d9cd996b75d6ccf2f84ddfd704101aca6"
+    },
+    {
+      "title": "Approximation theory",
+      "oldid": 1374950781,
+      "sha256": "16bd4c35a61590c96243a1ffffe01f2d30852cbe71dd22419884f920aa94f748"
+    },
+    {
+      "title": "Area",
+      "oldid": 1386491061,
+      "sha256": "fbc9af0e144828e819d1263b412de75535dbe77902cbf937867db8d974e5847a"
+    },
+    {
+      "title": "Arithmetic",
+      "oldid": 1382155750,
+      "sha256": "48faec1a6d3fff313d6567669fba8ff6c194a2ecd3003bb1cf770b7aa5025211"
+    },
+    {
+      "title": "Associative property",
+      "oldid": 1354426247,
+      "sha256": "839d0c1e6b7a541807a7d67d470c3e05115c410858aa32210d6cbfa0dab920dd"
+    },
+    {
+      "title": "Average",
+      "oldid": 1387539632,
+      "sha256": "ea78226c7424f380811992ab559c5d4b84c0c878f32bd519394b071e818914a5"
+    },
+    {
+      "title": "Axiom",
+      "oldid": 1383243841,
+      "sha256": "fffa5325d1e972e8ae8801dd802a26401a51907cbe93c50b822eac9e3dc70fe9"
+    },
+    {
+      "title": "Axiom of choice",
+      "oldid": 1388506227,
+      "sha256": "87f3b2f4ad85f93377f04093b98ff05df2b47d29cd88e6f423a8248165594743"
+    },
+    {
+      "title": "Bayes' theorem",
+      "oldid": 1381079899,
+      "sha256": "e5d028a3aa93e06bda40b0594db5f6e54a7e86a02523f16c0dbf58dfaf83270e"
+    },
+    {
+      "title": "Bayesian inference",
+      "oldid": 1385049036,
+      "sha256": "78080adbc246bf24098f9bb04d270950000eb7f9c8b18a1a9a6b0189db9c779f"
+    },
+    {
+      "title": "Binary number",
+      "oldid": 1388358139,
+      "sha256": "5ffe79557f81e1cc3b1c351baf67cde9a0887e22d254719f1a856562e799bfcc"
+    },
+    {
+      "title": "Binomial distribution",
+      "oldid": 1383975864,
+      "sha256": "8152ca73a0bdc868f63fd1e60957f143559d31db2258fee1d54493f89c3eac10"
+    },
+    {
+      "title": "Boolean algebra",
+      "oldid": 1384514441,
+      "sha256": "3d8bb89478d8a8a36dc5297145367a99ec74e13e142e8b5d810fc1620888c55c"
+    },
+    {
+      "title": "Calculus",
+      "oldid": 1376334098,
+      "sha256": "a57bc128e0a399102679c30ee28420a71f9b1e4f7c864a22b6866f3c4381e91a"
+    },
+    {
+      "title": "Calculus of variations",
+      "oldid": 1383393756,
+      "sha256": "c38c166fc882b41d2cf5b959891250f66798c1c540d8f7fba876f8527253e91d"
+    },
+    {
+      "title": "Cardinality",
+      "oldid": 1388208272,
+      "sha256": "72110912cbc3e44e9adc7b07a22bf26d478a0d0f42f02afeb3629acb366afea6"
+    },
+    {
+      "title": "Cartesian coordinate system",
+      "oldid": 1380824743,
+      "sha256": "a9045789dd0907fe50e3b0f5af0da0e2f79c2488b4827383bb6649f1cac0f1eb"
+    },
+    {
+      "title": "Category theory",
+      "oldid": 1378301089,
+      "sha256": "47b5a836d2538d07d791b74cd858374f5555289ae3256a2afa59959ce74562ba"
+    },
+    {
+      "title": "Cauchy's integral formula",
+      "oldid": 1386194119,
+      "sha256": "a43e2c8303fed390ccf5bf480263d7af41094735ea59d3b9df465aa0a24f9eb9"
+    },
+    {
+      "title": "Central limit theorem",
+      "oldid": 1383643841,
+      "sha256": "323919f40e4b29626f1bb21b4fd6cb4493f93520538cba6ca80ec99622951bb7"
+    },
+    {
+      "title": "Chaos theory",
+      "oldid": 1387789895,
+      "sha256": "61e5393552c059b8b6ffd96cc87a8b5377ffdd1ad4df124ed8cc7947dbcbf63f"
+    },
+    {
+      "title": "Chi-squared test",
+      "oldid": 1387317426,
+      "sha256": "7696386a091f7433ea84a2505d85200e6b83edb2dc09c62bb4462e2584bae4ef"
+    },
+    {
+      "title": "Circle",
+      "oldid": 1385036285,
+      "sha256": "0588f0aad78c997e4aeec6023dae1d44d73ba9c30f9a0807649dc54d09d7b8a3"
+    },
+    {
+      "title": "Class field theory",
+      "oldid": 1388108861,
+      "sha256": "a0717189094179551af50505afaec5dab9f8d7edb5f7ea47223fd4f5baf1f819"
+    },
+    {
+      "title": "Coding theory",
+      "oldid": 1387298803,
+      "sha256": "601c05637bc7ecaa0f8963b0739861f0c530cd11c9428a10056e056af1d28e84"
+    },
+    {
+      "title": "Combination",
+      "oldid": 1366053287,
+      "sha256": "95c809f5872831afc18339c25a1fd1eb6485fad2d5a60baba617544d5a849d4a"
+    },
+    {
+      "title": "Commutative algebra",
+      "oldid": 1387258784,
+      "sha256": "227c9cec5f3e460ff42c4d0d33eddf7962d639c5d76024762d4a78fc6489ff6e"
+    },
+    {
+      "title": "Commutative property",
+      "oldid": 1381326473,
+      "sha256": "7212b3daaf8bfd3da3f03b50a10b035b1a76a1d8f0eeef68ac8017a882330dec"
+    },
+    {
+      "title": "Commutative ring",
+      "oldid": 1351900525,
+      "sha256": "a0e65bdfeb8f80943eb2872d26ac9e8678ba69d3799c17d4b66606b295c991e2"
+    },
+    {
+      "title": "Compact space",
+      "oldid": 1371474874,
+      "sha256": "d15aee45522c2535b28899dbe35fa62dd7c2888b93f37875d820600bf7e9f904"
+    },
+    {
+      "title": "Complex analysis",
+      "oldid": 1378401623,
+      "sha256": "f8b218e3ae2abbcfd6858c46eb59c9b401536ff78a09f4fa48ce9bfcf150a730"
+    },
+    {
+      "title": "Complex number",
+      "oldid": 1385633439,
+      "sha256": "050faddfdd8eeef3fa31c4779cf9892cdc6f3763845da43fc905aae62ded20e8"
+    },
+    {
+      "title": "Computability theory",
+      "oldid": 1383078344,
+      "sha256": "44c554c0fabac7b54dd935f9dacdb4b84d23a9d2f6533a5cec8722ab01fe014c"
+    },
+    {
+      "title": "Computable function",
+      "oldid": 1339844853,
+      "sha256": "302b42ab06d8339c747c8292231a3c9c5afd438b1e5f312bceb945ffa943fa9c"
+    },
+    {
+      "title": "Computational complexity theory",
+      "oldid": 1388103641,
+      "sha256": "acc75d8c566edb2919a3122a111a598a31243162f1579675ba0a98bba1163858"
+    },
+    {
+      "title": "Conic section",
+      "oldid": 1381940044,
+      "sha256": "84d8ca35433e11f61129855d123c3f20619cd31c353836b861de993e8656e606"
+    },
+    {
+      "title": "Conjecture",
+      "oldid": 1388596328,
+      "sha256": "65a72869edeb48c57a9f5c5b62b8ba1b28ca8c9fd4fa09fe4d2135c369028c5f"
+    },
+    {
+      "title": "Continuous function",
+      "oldid": 1388230315,
+      "sha256": "e509e9cca8063acf6acc994c61ca33d4bab89fcdd8b5493420f999de91980d30"
+    },
+    {
+      "title": "Control theory",
+      "oldid": 1388230713,
+      "sha256": "9c50a3858e2712f137bf8c26c59d5954f4a8bab144d100a64af84a12e87b9d27"
+    },
+    {
+      "title": "Convex set",
+      "oldid": 1362370265,
+      "sha256": "11e3b79620fa3eb556845facf12cf7d75a43c3f2fa6ee6f497582c68f7f3090a"
+    },
+    {
+      "title": "Correlation",
+      "oldid": 1388232070,
+      "sha256": "7a2d9eae8410d720f946347355ecaa32328f8ced5eb2e4d53d5c469364f5be7a"
+    },
+    {
+      "title": "Covariance",
+      "oldid": 1386634285,
+      "sha256": "6995dddf00783a541ee66d231d6c8e9fdbefb655adff0a7363c1fb3ecfc798c6"
+    },
+    {
+      "title": "Cross product",
+      "oldid": 1386475747,
+      "sha256": "8b79431cbb431f0d324a44f98de524ccb91dfebea154402f992d527cbe5c9b20"
+    },
+    {
+      "title": "Cube",
+      "oldid": 1387667844,
+      "sha256": "d1fb3b19e97591d0cc7afd17719dadc6ac0d73105c7a1a849faf371aa4a4d2a9"
+    },
+    {
+      "title": "Curve",
+      "oldid": 1379856521,
+      "sha256": "67546ab847f43e3ed7ab615fc01fa6d6293d55b5cb6135f26ca6de0b6248414c"
+    },
+    {
+      "title": "Decimal",
+      "oldid": 1386634286,
+      "sha256": "f40a2784aa53e0affb75164ad7e7420793c7bcf10f39fd24fcfb08042c5c8038"
+    },
+    {
+      "title": "Del",
+      "oldid": 1386345492,
+      "sha256": "b915bd10a556e40edd9e37e2d42fea439f6192ada1b7315137c8cad937f0ca74"
+    },
+    {
+      "title": "Derivative",
+      "oldid": 1382704127,
+      "sha256": "c0d1dad8ef53df490db11734b82cdcb1093e612c70041b3ea599e7753ae4826c"
+    },
+    {
+      "title": "Design of experiments",
+      "oldid": 1383127801,
+      "sha256": "0d1ecc2af9525bea0bafed4f1761059375b2faf4392ae920808953075affeeb7"
+    },
+    {
+      "title": "Determinant",
+      "oldid": 1388093811,
+      "sha256": "61a223eab7a2da6df720aa136088c56faaaec0e3c100cfda012dbd4df84d0a38"
+    },
+    {
+      "title": "Differential calculus",
+      "oldid": 1384315182,
+      "sha256": "306367fbbe4e4c6a22cca3f98aac2723058593edf60699b25746a35bb57c5bfa"
+    },
+    {
+      "title": "Differential equation",
+      "oldid": 1388604307,
+      "sha256": "16e079baeb8ec3e6e43e843165fa8bc22ca3ced5d032dc98a476c35b3e440340"
+    },
+    {
+      "title": "Differential geometry",
+      "oldid": 1378295527,
+      "sha256": "b8e2450658fb587794f229c5fd3053663b0840a2512ece4cdcc92dfc8785c543"
+    },
+    {
+      "title": "Dimension",
+      "oldid": 1387048129,
+      "sha256": "44e066a5d84ad8e7e6eb73071eb1af645dcbe5a7ef5bad4afee84f83c2d449f2"
+    },
+    {
+      "title": "Diophantine equation",
+      "oldid": 1386908255,
+      "sha256": "ad2d62a6c38d9e3b48899b4b5c6f01daabe85ee6389ee1b556dd896c74d4f739"
+    },
+    {
+      "title": "Discrete mathematics",
+      "oldid": 1382591078,
+      "sha256": "5d95be88b02119540e6d94133411d94e24bc48ae9256f92bc8d1b78db5056859"
+    },
+    {
+      "title": "Discrete uniform distribution",
+      "oldid": 1388249142,
+      "sha256": "2c5d4e081c6430ed4fd47c336dd566e4c7e2c21549d91f3900667926e6575b57"
+    },
+    {
+      "title": "Distance",
+      "oldid": 1385791725,
+      "sha256": "b8b8e176c4ec4be15ad6f4ec6b4bd9cf410bff7b3e33607ba9edbb6c4d832a47"
+    },
+    {
+      "title": "Distributive property",
+      "oldid": 1371443742,
+      "sha256": "a96b04b9e895176189a25b1109fbde659bcffe3d1fca6c637f445775f9445d7e"
+    },
+    {
+      "title": "Division (mathematics)",
+      "oldid": 1381876376,
+      "sha256": "9c2007b72c927025551062b1ed0f6ad9fea12ad8829d3746b8c2aafb068cefe3"
+    },
+    {
+      "title": "Dot product",
+      "oldid": 1388408127,
+      "sha256": "1703f6758e3e9bd4392a6285961d015dc5b6c037785cff39af61bc805baa8f27"
+    },
+    {
+      "title": "Dynamical system",
+      "oldid": 1380996654,
+      "sha256": "4b49fe60218f2236dd99db2e9fdf8049501cdd6e8bda287b3b7cd413b7564800"
+    },
+    {
+      "title": "E (mathematical constant)",
+      "oldid": 1388450149,
+      "sha256": "9bbae8a0b4a653f66bf9551d2350c807004131cfc768ebcbba4fad24c208b621"
+    },
+    {
+      "title": "Eigenvalues and eigenvectors",
+      "oldid": 1387255999,
+      "sha256": "5e018f65b994cc4ce3bf2bdb07322678a1b15fe8c1734f4116cef3fa9d4c6111"
+    },
+    {
+      "title": "Elementary algebra",
+      "oldid": 1387426109,
+      "sha256": "d5913b4ce2ef620a557bc5eb33e5853c8c5b0002bab7bd3682e4663ed10112bb"
+    },
+    {
+      "title": "Ellipse",
+      "oldid": 1388581527,
+      "sha256": "55b19397184ea8346daed3c5cbb91e9644cbe23d602ae50c052c6de15b835d68"
+    },
+    {
+      "title": "Empty set",
+      "oldid": 1374008418,
+      "sha256": "9afa9db824c0f80deecf19690fa252d5aefd8654abf62643362405260ac3b46d"
+    },
+    {
+      "title": "Equality (mathematics)",
+      "oldid": 1384699883,
+      "sha256": "a86a004c3906310a4de12553781de8510a433f046a5752a6bf4b0e35f24eb40b"
+    },
+    {
+      "title": "Equation",
+      "oldid": 1386669612,
+      "sha256": "bd07e8ab067cfdbcd26496cd47b50b6a62a83e1fd19b4ad89145540116c858fb"
+    },
+    {
+      "title": "Equation solving",
+      "oldid": 1325039164,
+      "sha256": "00a07474cb59ec65c5b4c86cfdc86155cc02d88e7afd5ae5f80d78df12dc63db"
+    },
+    {
+      "title": "Equivalence relation",
+      "oldid": 1364233757,
+      "sha256": "1e0da55b9026e99e64ece1bfe6eb8313f5877a4a37dffae6d393a280806268aa"
+    },
+    {
+      "title": "Euclid's theorem",
+      "oldid": 1387950997,
+      "sha256": "9d68afcd5615cde78643c893a54f2c5d0f2cf598ef97851a7c7ec4ecbb289c69"
+    },
+    {
+      "title": "Euclidean algorithm",
+      "oldid": 1379044559,
+      "sha256": "d8e026aa1e592f5551814e6ca6d4d08ae3b62fe610e0fdd0191d74203bc8a762"
+    },
+    {
+      "title": "Euclidean geometry",
+      "oldid": 1382631377,
+      "sha256": "06af7e2032986e4cee0c1e341da97a16352486b709a71e1f2e4426a87a92303e"
+    },
+    {
+      "title": "Euclidean plane",
+      "oldid": 1384203019,
+      "sha256": "056b808e89a84851a8bf276374c73618d01c40aee1d13b8928b394a6e09bc85a"
+    },
+    {
+      "title": "Euclidean vector",
+      "oldid": 1383919829,
+      "sha256": "b6d75b4c0709157a194848cfe8226ed4536ce70b7e4a6828233f3cac553044c8"
+    },
+    {
+      "title": "Euler characteristic",
+      "oldid": 1368656473,
+      "sha256": "6591bb087489e125b8ccf7b3cb79e89ce1c5461d855e50b084ff59a3d6654102"
+    },
+    {
+      "title": "Euler's formula",
+      "oldid": 1382240125,
+      "sha256": "24e5033778da372c71ac41a7be95536edb97b0f1a31a0ea08018669a287003b8"
+    },
+    {
+      "title": "Euler's identity",
+      "oldid": 1388094100,
+      "sha256": "41e6af3def39154a51cc0719d7c92856bf0f6c2e725fd150e6f6568aa57d5ac4"
+    },
+    {
+      "title": "Expected value",
+      "oldid": 1385865607,
+      "sha256": "4ca8c9b634ce8beea7f6ea60d72c1e9c1398af3c6068c1d52fad07fcd91db157"
+    },
+    {
+      "title": "Exponential distribution",
+      "oldid": 1372848585,
+      "sha256": "330e2c15a4adc561cb4a4398716a0ac488cda6c1390359df0e5d57bf85e432e7"
+    },
+    {
+      "title": "Exponential function",
+      "oldid": 1388628185,
+      "sha256": "c50dcb9a6c96d29b4041c73460d8ff5b8392e2a94095f688bf17435a12c66137"
+    },
+    {
+      "title": "Exponentiation",
+      "oldid": 1388280167,
+      "sha256": "393ecb8e49bd3c2637c0ccc7f50d2ec1c3277ab8fff8ea24065f9762838ba64d"
+    },
+    {
+      "title": "Factorial",
+      "oldid": 1384624747,
+      "sha256": "85a3a1e53268faa033ecc941fa145062c1366acaf04f24ea6e33ecafd92eedaf"
+    },
+    {
+      "title": "Fermat's Last Theorem",
+      "oldid": 1387368917,
+      "sha256": "6f005a334f9af9b79831c66b8632afaebbd63470e50785457fc5c888997a40d9"
+    },
+    {
+      "title": "Fibonacci sequence",
+      "oldid": 1387731748,
+      "sha256": "7630077e5d4c993bd787a4c218146a13aa114f0416b4d434f1f7fb392a309f84"
+    },
+    {
+      "title": "Field (mathematics)",
+      "oldid": 1388289311,
+      "sha256": "9d8cbd50e924b5094cc338b79647632f2f2cd2e7c975dabf45d60a644739e7c3"
+    },
+    {
+      "title": "First-order logic",
+      "oldid": 1388700845,
+      "sha256": "ce71be4b9602c6e902d0d89a8e38214674de79f191ffbbd3a11c6918f682bf07"
+    },
+    {
+      "title": "Formal language",
+      "oldid": 1388546878,
+      "sha256": "99159fc1f38d60db0ffbac4e6859cce12a5cd52f7f1de8997afb17a2e6b938cc"
+    },
+    {
+      "title": "Formula",
+      "oldid": 1372126225,
+      "sha256": "08760d18b6ccb4e37ebd5f2964ef51de4ddff42dd003bb24776946cf3ee893fb"
+    },
+    {
+      "title": "Fourier analysis",
+      "oldid": 1387414352,
+      "sha256": "dd34785fcc97fa5cb554d720c4db0187e306fcfe6806a44b6872ee343d4dfbf1"
+    },
+    {
+      "title": "Fourier series",
+      "oldid": 1383129536,
+      "sha256": "7b7f6a4ee1e002444cbc483718a81618381bd70ad19d3fa5e0a9742e8cb36587"
+    },
+    {
+      "title": "Fourier transform",
+      "oldid": 1387638169,
+      "sha256": "b1d0c914d3ac39cb57d5d35d6ef78c57f8dc573e81732b8a90269edb5f91a987"
+    },
+    {
+      "title": "Fraction",
+      "oldid": 1386815123,
+      "sha256": "f20e178a43581a94effff9a97be8b1af7100ae58564d0e958c980b7443843b70"
+    },
+    {
+      "title": "Function (mathematics)",
+      "oldid": 1387403429,
+      "sha256": "bdadb1da852dabfbef71d47b59f030fee97d7874f50178cc5704f8d217c155fd"
+    },
+    {
+      "title": "Function composition",
+      "oldid": 1376796701,
+      "sha256": "8071ffde05af0d3a9dfa160c292555f337ff94f76af743d2bd1bbc228704d68d"
+    },
+    {
+      "title": "Functional analysis",
+      "oldid": 1378392587,
+      "sha256": "1f3f4c83d4a53558a177a470cab97f434eb2bd3ae0a8c6f756e5d8816d66c0e0"
+    },
+    {
+      "title": "Fundamental group",
+      "oldid": 1377919388,
+      "sha256": "fc9b15de0ff454e2e9ae26c38493a707256f58f8e12dadc74f5aaa3f7319e5cc"
+    },
+    {
+      "title": "Fundamental theorem of algebra",
+      "oldid": 1385429001,
+      "sha256": "47e6e11673707494f30f18cf653114a2f7c06376e773de21ff52223d05302b24"
+    },
+    {
+      "title": "Fundamental theorem of arithmetic",
+      "oldid": 1384579623,
+      "sha256": "a77dcbdfa8448de14133df37d0a320e2146381686939da56d45cf61db2f0427f"
+    },
+    {
+      "title": "Fundamental theorem of calculus",
+      "oldid": 1385288979,
+      "sha256": "f2f6b4b3cf98f9ca3e3bd162ed823bfa8749e343b641712fd3268a91257b020e"
+    },
+    {
+      "title": "Galois theory",
+      "oldid": 1382295020,
+      "sha256": "5ad622401dbd495db3e5b47065ffd884b858494cda4432a86c35023745ac920d"
+    },
+    {
+      "title": "Game theory",
+      "oldid": 1387354817,
+      "sha256": "210f783a5cb1fc4effc41119271e82760f98e381eca83d9d429fab3f080bde85"
+    },
+    {
+      "title": "Gamma function",
+      "oldid": 1386800503,
+      "sha256": "f3d92b488ba87b12253a5833611e20d0589da254a0a942fa40bdfc3b3a84b2c1"
+    },
+    {
+      "title": "Gaussian elimination",
+      "oldid": 1380056789,
+      "sha256": "4e22ef4e2094152c88c3a3ce48487e0cb9ca848144c21ac58b908e3fe5724db1"
+    },
+    {
+      "title": "General topology",
+      "oldid": 1377315909,
+      "sha256": "9a472c486406aced801990c82edf6f8e5d26f3a1fda6d01c1b08430f4a6cf3cc"
+    },
+    {
+      "title": "Geometry",
+      "oldid": 1385977996,
+      "sha256": "cb47398281fbcf1e0c851a636ea6039d08fa4f29ce78e3614f757a756dca3e48"
+    },
+    {
+      "title": "Golden ratio",
+      "oldid": 1387363294,
+      "sha256": "0a9a9e148a987ace3cdde0b7d6367e8f7d5246a480b9c758b199818aaf9e6e51"
+    },
+    {
+      "title": "Graph (discrete mathematics)",
+      "oldid": 1382577559,
+      "sha256": "d0e981038ff5b935eef56c21bf83dfdac26cf29e98cc62252ac6ec61b20d5806"
+    },
+    {
+      "title": "Graph of a function",
+      "oldid": 1371539897,
+      "sha256": "a2bd79507470cf7a1626c8f26181d66520b12489957812a7f7cfb9e3321cfb83"
+    },
+    {
+      "title": "Graph theory",
+      "oldid": 1383702052,
+      "sha256": "8ce31c55611bea7724f02a1084b6e73a7ad461af71382581079983866236de47"
+    },
+    {
+      "title": "Group (mathematics)",
+      "oldid": 1386809699,
+      "sha256": "90729571feef6c470b98240f91cdefded30c6241d72b89a62f8344ed10081d5c"
+    },
+    {
+      "title": "Group representation",
+      "oldid": 1383575866,
+      "sha256": "e1e437306e49769012a3e418927fa4d35a08c81dacfd4e97b4b4bf4f4a40a31e"
+    },
+    {
+      "title": "Group theory",
+      "oldid": 1384674955,
+      "sha256": "90982af402b33f2fd276c22e67178d2d7350cccaab04bbc546b49095ac4ce742"
+    },
+    {
+      "title": "Gödel's incompleteness theorems",
+      "oldid": 1386557566,
+      "sha256": "d9f110d287041d11e13eba76fe778b5c55e5536c03c446b51902b12392a6c27f"
+    },
+    {
+      "title": "Harmonic analysis",
+      "oldid": 1383325286,
+      "sha256": "84cac9e07151c89024b2e7df6598cb186f289ccb1465733acd03397869e6ac18"
+    },
+    {
+      "title": "Hilbert space",
+      "oldid": 1386659988,
+      "sha256": "95a7ec0433a6c2e3a275c21d9d76f2a8e29d340b5f76be31089090aa8d17a95d"
+    },
+    {
+      "title": "Hilbert's problems",
+      "oldid": 1387640788,
+      "sha256": "8f7c47c5ca3b6d37075ddc7f884446b57f4e9d70b0ab4861fc965d67b6a7c40f"
+    },
+    {
+      "title": "Holomorphic function",
+      "oldid": 1381399869,
+      "sha256": "94d2f6d9b2029498f704d7820331118e675779648dade7421e203e4197b616eb"
+    },
+    {
+      "title": "Homological algebra",
+      "oldid": 1371073569,
+      "sha256": "bb73b82c6753f17dfd08dd6f7a7b36b738b6775d6a3bbca3842fa019d312b080"
+    },
+    {
+      "title": "Homology (mathematics)",
+      "oldid": 1383111498,
+      "sha256": "7115f0b7c16c6c9f82576eb0fd8ba636d02895af4cbfcaf3f2ba9b707c95bbed"
+    },
+    {
+      "title": "Homotopy",
+      "oldid": 1386281048,
+      "sha256": "9a99437c672c4e1e744f94bd5c84d53d62aaa4c0db3143977d57573dfcc758d7"
+    },
+    {
+      "title": "Hyperbola",
+      "oldid": 1382033782,
+      "sha256": "10c6ddbba0f616d06af9d32dc43238d96e4cd0c54db6b93a591679d53a9216cb"
+    },
+    {
+      "title": "Hyperbolic functions",
+      "oldid": 1377637478,
+      "sha256": "bac155a686a37b7660867187a1d8a5152c2edd8e01ff50ba8b6af256827e5979"
+    },
+    {
+      "title": "Imaginary number",
+      "oldid": 1377723890,
+      "sha256": "0cc9b850ef2307fa3c4c43707c491fd8bc08d7d96996e3e1fba0bd730cc13199"
+    },
+    {
+      "title": "Imaginary unit",
+      "oldid": 1382043200,
+      "sha256": "4ca0e186cecc74b612eed4579926cb0bbca77691e8568cd73bda3c8573cabd51"
+    },
+    {
+      "title": "Inequality (mathematics)",
+      "oldid": 1384000125,
+      "sha256": "ed713295a09324d35f8a964152c3dfd304122c08fa736cf52cbd52e666da6932"
+    },
+    {
+      "title": "Infinity",
+      "oldid": 1386680981,
+      "sha256": "783331b3709bd93bb260390d8590e35bec051748fafc0b713ebb6ea563e03e26"
+    },
+    {
+      "title": "Information theory",
+      "oldid": 1388400655,
+      "sha256": "98eb5fd8c031f761f12d4e7312633777ee295b4365acf69aee50abcb60dcb33f"
+    },
+    {
+      "title": "Integer",
+      "oldid": 1387035520,
+      "sha256": "a41608bc4880d627560d7ac5643cf4fb7d32d604ddc821a192a7b264de547757"
+    },
+    {
+      "title": "Integral",
+      "oldid": 1386375510,
+      "sha256": "07890e36e6fe570f3adb0cbbb1bd2aa7559ce17e335fefd1ebaa798ad1e01a95"
+    },
+    {
+      "title": "Intersection (set theory)",
+      "oldid": 1382975070,
+      "sha256": "57ad6fcb2bdbe08522665ea2d7cb7cd53feeeba46f282b52b78228cb35fefb72"
+    },
+    {
+      "title": "Inverse function",
+      "oldid": 1384883495,
+      "sha256": "8efb9a5f817dd09db0ef6cc1372a78ec0290ef165423866442bb8035c60fcebc"
+    },
+    {
+      "title": "Irrational number",
+      "oldid": 1386583660,
+      "sha256": "741731d42482d52e1d8d69421002d07103932d920b1a9d431ac72b007f8cd512"
+    },
+    {
+      "title": "Isomorphism",
+      "oldid": 1386672382,
+      "sha256": "d3c0b83446691ee534fc59fc241bdb8d3111ca7758e4c9be2a3f1e8b1a0c1cdd"
+    },
+    {
+      "title": "Knot theory",
+      "oldid": 1388421575,
+      "sha256": "1f33e01d7ded66736193bab01aef1969edf1b2bca749774630144d0866ab5ba2"
+    },
+    {
+      "title": "Laplace transform",
+      "oldid": 1382299862,
+      "sha256": "77b532cacf530fcc45970ab0c56cd7f811613a91dce32bedbb400b29a4ecaaad"
+    },
+    {
+      "title": "Laplace's equation",
+      "oldid": 1352932591,
+      "sha256": "0845b03cc5585be2df4b46600bf555e2de00742c07291ebfad6142be96920f4e"
+    },
+    {
+      "title": "Law of large numbers",
+      "oldid": 1381282046,
+      "sha256": "0378b62d1ffc593650a21ed764eeec114218135236011787d67dfce0a281454c"
+    },
+    {
+      "title": "Length",
+      "oldid": 1379869769,
+      "sha256": "100f0e5b3a81a5ed3844dd32bb99c0392cc4dee3848984cb8244f468d02146fb"
+    },
+    {
+      "title": "Limit (mathematics)",
+      "oldid": 1388272268,
+      "sha256": "d93ddc401acfe0f6716ed6835276a054cbe970455a0479c2059c7d46b757c577"
+    },
+    {
+      "title": "Limit of a function",
+      "oldid": 1385536962,
+      "sha256": "6c912d0249569f997657f616b6eef28ddb1c5b91e21bbdc1517d8237011bbc67"
+    },
+    {
+      "title": "Limit of a sequence",
+      "oldid": 1386414887,
+      "sha256": "dc82edd8155bff5e6fe04e2a25eba6445935fb3ca71b07262030a9bc2c27df27"
+    },
+    {
+      "title": "Line (geometry)",
+      "oldid": 1376009825,
+      "sha256": "545ba77fcc970115f47866b5fc8bd81034da44f3896d5311547a52d246fff573"
+    },
+    {
+      "title": "Linear algebra",
+      "oldid": 1381075036,
+      "sha256": "8f210e0fb9b925e07ec27eac88ec0aa7ea72f45aa03e9ca8ab3f5dd2f4f5f536"
+    },
+    {
+      "title": "Linear equation",
+      "oldid": 1380831370,
+      "sha256": "a32617780d6115e51d470e0e0ec4a8fab658a55a32402db1ebc2bfc222515b31"
+    },
+    {
+      "title": "Linear programming",
+      "oldid": 1388683510,
+      "sha256": "5f3a7c4157b2bf0b8f4947067d8aca83f960bc843afa0acb9bb2de3267bcdedb"
+    },
+    {
+      "title": "Logarithm",
+      "oldid": 1384076849,
+      "sha256": "647324aefbc3d26a7c34c70f70f2bef7386ec3db2c0d590a696d4b08fbabaae3"
+    },
+    {
+      "title": "Manifold",
+      "oldid": 1369450001,
+      "sha256": "626047285c39b86ef88c89c82678be4c4bb3eb4c8476b67ddc180156958d41ee"
+    },
+    {
+      "title": "Markov chain",
+      "oldid": 1388468028,
+      "sha256": "cf40a7d1885b0f13442ad274ed25fe4e234bd9ba2439716072ccb926db97285c"
+    },
+    {
+      "title": "Mathematical analysis",
+      "oldid": 1388716385,
+      "sha256": "add724a771ca80f6d135bae894b7aabee25a140d95a33bd7bba88e483eccde4d"
+    },
+    {
+      "title": "Mathematical constant",
+      "oldid": 1379138562,
+      "sha256": "b69d24a56d2f694650b38024d9f18bb9afd4ca35b3075a5fd46c7616e0a921c5"
+    },
+    {
+      "title": "Mathematical induction",
+      "oldid": 1384842042,
+      "sha256": "332297ffeea84dd1e4727a12f26fb2d3febd1c601d48e029cd67536760994f3a"
+    },
+    {
+      "title": "Mathematical logic",
+      "oldid": 1388666575,
+      "sha256": "c4db3cc29f9e81913160cf3c236cd9de79f76de75bb71cb228dc64e0d39bb649"
+    },
+    {
+      "title": "Mathematical optimization",
+      "oldid": 1388470972,
+      "sha256": "19fcfab7a8ad4e772a62c2b07a565042fccc9e0ffdba9604e19c6eefbb399240"
+    },
+    {
+      "title": "Mathematical proof",
+      "oldid": 1384450908,
+      "sha256": "aefbcd82e4056f83a049a0e1a08b3e8a809171e28c2d91870a7c744bb925f495"
+    },
+    {
+      "title": "Mathematics",
+      "oldid": 1385774090,
+      "sha256": "8d1526062f4dee7d4ccf80323901d9dcdb8f26a8eeaa88e46b5feb012f82cad6"
+    },
+    {
+      "title": "Matrix (mathematics)",
+      "oldid": 1384916056,
+      "sha256": "ebd4ce1dc610b9f8f63e99354f839fa142ed025155c87ae0f68ae838da21c6e3"
+    },
+    {
+      "title": "Median",
+      "oldid": 1387369803,
+      "sha256": "dc49e107563b1d7c1b00086b65baca42adc5107585d2881b24b283ee6fe87ae3"
+    },
+    {
+      "title": "Meta-analysis",
+      "oldid": 1382052440,
+      "sha256": "74c1384e52cdf80e2a3885319359ad0763556babb609dda04ba926fff8aaff40"
+    },
+    {
+      "title": "Metric space",
+      "oldid": 1382363198,
+      "sha256": "b7b5feddbf9813798d8048ae52935f58f542234ec66ec949d65f199768509a0b"
+    },
+    {
+      "title": "Mode (statistics)",
+      "oldid": 1380329032,
+      "sha256": "1e90914d8f24c8028f493bd0e75fa2d3a8a45da27b5f8a73d526236fae7458a4"
+    },
+    {
+      "title": "Modular arithmetic",
+      "oldid": 1382702311,
+      "sha256": "8f0abffdb600fcdea17b5f57b07cea33f0122d715c6e1cd1d0f34030290c0364"
+    },
+    {
+      "title": "Module (mathematics)",
+      "oldid": 1381585891,
+      "sha256": "d2231e04aa14b4d440b3bb100c5abc9a48d0627fa4f4a9593e265e1a277fe88d"
+    },
+    {
+      "title": "Multiple integral",
+      "oldid": 1372548736,
+      "sha256": "527221a178098b26c582638e18600952e2c1e9e211a006cf711e23310913e312"
+    },
+    {
+      "title": "Multiplication",
+      "oldid": 1383960723,
+      "sha256": "97e2e95a4fb657ebcad8d3017ba77b3a01305397cf38dc497d34976727f69640"
+    },
+    {
+      "title": "Multivariable calculus",
+      "oldid": 1372169504,
+      "sha256": "fc90610df46705f3266db0dbf7da87f559268048a48a254bcf63b302b4143953"
+    },
+    {
+      "title": "Naive set theory",
+      "oldid": 1386680928,
+      "sha256": "67137d6e485eb2ebd90d16a308b1e79556ac515f6d74343d5d526da2e9c77e04"
+    },
+    {
+      "title": "Natural number",
+      "oldid": 1388446538,
+      "sha256": "337b5a88a0b89d09e3f2191f80553d8c607ae17bc69aff6e9e46adb8b7e9be46"
+    },
+    {
+      "title": "Negative number",
+      "oldid": 1385645638,
+      "sha256": "3dc20e975724f1e8732a91d2eb35becbf7d56fe612bfc494edcb3cb461732147"
+    },
+    {
+      "title": "Non-Euclidean geometry",
+      "oldid": 1360873892,
+      "sha256": "fac9fadb4aa6ccedb45ca6a166633dbf0b2aada0d7005141392d6dfdbe546245"
+    },
+    {
+      "title": "Nonlinear programming",
+      "oldid": 1348815621,
+      "sha256": "8dcc34dca5fed854d9b5ff105bda34ca83683d5433b2d4383ba5fedef1f9ae22"
+    },
+    {
+      "title": "Normal distribution",
+      "oldid": 1388504993,
+      "sha256": "b10edc65be60f1091a68b2171559fdbd0a273296745ef599b47a7e547bc30e0f"
+    },
+    {
+      "title": "Nth root",
+      "oldid": 1377014799,
+      "sha256": "4db02a7563838829906d9652193001407cf1a940ee41f7dd69c36cea0ec8d509"
+    },
+    {
+      "title": "Number",
+      "oldid": 1387886440,
+      "sha256": "b45b9be0a78e0b4c872935cb338ac28278218bd633e950e70cfdfc0658054e76"
+    },
+    {
+      "title": "Number theory",
+      "oldid": 1388580223,
+      "sha256": "f69d448badd7fbaee7fced7d861e55f239be76ea1f4ff4887a9889a65b68624a"
+    },
+    {
+      "title": "Numeral system",
+      "oldid": 1385552805,
+      "sha256": "c7a61bc8d100a0d9cd066bc4c0e1161ae27e162a9ba4eb3e472eafcfab3ada16"
+    },
+    {
+      "title": "Numerical analysis",
+      "oldid": 1385875771,
+      "sha256": "11249aab117be49163920c685868f5e15e434e930db3e4dd6ebd2b5063d147a7"
+    },
+    {
+      "title": "Numerical digit",
+      "oldid": 1383247137,
+      "sha256": "4cd8c25183981751070aab3fc67bed938d71d7ebb36f7bddf6b0118c9bae9cf8"
+    },
+    {
+      "title": "Numerical integration",
+      "oldid": 1388403696,
+      "sha256": "f57d7d6aede2661cc695ad3e9d6bebc3ad694e37b41cb88737244f40ae88b8c4"
+    },
+    {
+      "title": "Open set",
+      "oldid": 1384055775,
+      "sha256": "71ff72ed3ab48ab8fff4e5d39c261d87c5e0bc0d67d0aa9ef75459392a8e7b31"
+    },
+    {
+      "title": "Order of operations",
+      "oldid": 1384530576,
+      "sha256": "815d09c25398cc342792b336f1df5773b20de59f1ebcd5a5126b53bb8a5bc55c"
+    },
+    {
+      "title": "Ordinary differential equation",
+      "oldid": 1380071756,
+      "sha256": "36e44995e7af121fcda71cd54b459374f51ed1be8cd74a049fa8a5e01cae4769"
+    },
+    {
+      "title": "Ordinary least squares",
+      "oldid": 1377507472,
+      "sha256": "ac09412eed497ca8d5a3ea09884c1efd0c51c2a14948954db4d3fc18970a200d"
+    },
+    {
+      "title": "P versus NP problem",
+      "oldid": 1387826436,
+      "sha256": "fbd3c3750e58b1598ce38bdee6268b86440dbc1167dcd72ef052acb5a8865e3e"
+    },
+    {
+      "title": "P-value",
+      "oldid": 1387591828,
+      "sha256": "2fdda553f903c9c20363bf93ed03fbfcb5ea3d7ac349989a47f0da4b2c41c0f9"
+    },
+    {
+      "title": "Parabola",
+      "oldid": 1382653137,
+      "sha256": "efd288c277c2c1b86ce8104ee1c46a967ee7b43664744ebc6abfb1d827c7f491"
+    },
+    {
+      "title": "Parametric equation",
+      "oldid": 1360518345,
+      "sha256": "03e6f645b52026c6c69f374d6c32f2b048992712d8ebd7aab4e7959b9827b321"
+    },
+    {
+      "title": "Parity (mathematics)",
+      "oldid": 1386643480,
+      "sha256": "bd389e3150835997c3685f1ad8b626ed3445e5b02c8df5ceea4c92af1f7078b9"
+    },
+    {
+      "title": "Partial derivative",
+      "oldid": 1385537394,
+      "sha256": "fb4a1ab5ab4d71249b3f2df455b43778ec2ab23899cbc1fbd583aaaeb79b9dea"
+    },
+    {
+      "title": "Partial differential equation",
+      "oldid": 1387217356,
+      "sha256": "cdf4382c4b89ca56a37ef2a19e5473d8107dabcda4106a5909bb145af3fbbf5c"
+    },
+    {
+      "title": "Percentage",
+      "oldid": 1359144253,
+      "sha256": "d7565b97593164cf189c7e2103d52e0cf83e553d1b1d2e4df015ead93887bb0d"
+    },
+    {
+      "title": "Permutation",
+      "oldid": 1384190504,
+      "sha256": "b9952675945a9a791672990585bb34850f7e72e1e00a43b746a3bcbbdc654ca1"
+    },
+    {
+      "title": "Pi",
+      "oldid": 1388340227,
+      "sha256": "94144a120c325775bb9df8e4f3265b9b4d26465ae7433b59fb24f3be43f95fc5"
+    },
+    {
+      "title": "Poincaré conjecture",
+      "oldid": 1388704927,
+      "sha256": "28ae27941269e1b10b93ce226986ddf34f472c390d77b6c3fb698d5a57b75d90"
+    },
+    {
+      "title": "Point (geometry)",
+      "oldid": 1387353439,
+      "sha256": "f4681462246d5730abad885672ce0b8ae5bf93b8b2f3acd7d9dff7a82288ba43"
+    },
+    {
+      "title": "Poisson distribution",
+      "oldid": 1383735536,
+      "sha256": "da862c1201b6c1dc8d9049f25584368257ac991357f7014957d54c488711a4b2"
+    },
+    {
+      "title": "Polar coordinate system",
+      "oldid": 1382008000,
+      "sha256": "70d876257e4114c98ade1cd8ca2694cb01f2aac16f14aec7131c989634be69c6"
+    },
+    {
+      "title": "Polygon",
+      "oldid": 1384288302,
+      "sha256": "d2f636ccd0e6d7ccfde03c7599491ead889d0b7d8379310a37badf3070903fad"
+    },
+    {
+      "title": "Polyhedron",
+      "oldid": 1386024153,
+      "sha256": "989ef899e8ed031f982bf28a4f68c4f7bc3819a31bc50e32f3ff2c2b6c96608f"
+    },
+    {
+      "title": "Polynomial",
+      "oldid": 1384733644,
+      "sha256": "e0262f85b437fb6c90074b445869af993833763ac2cff047c764a50f8bd1bf13"
+    },
+    {
+      "title": "Positional notation",
+      "oldid": 1384096201,
+      "sha256": "01a20162b22ce75a7bc30ccef5ab0cfb05f63be3cfa860e66ee9ccac7976f00f"
+    },
+    {
+      "title": "Prime number",
+      "oldid": 1388709087,
+      "sha256": "344e770a0b7e3e36856f39a998af577c00a736d3238474cd6c0731e2263bd79c"
+    },
+    {
+      "title": "Prime number theorem",
+      "oldid": 1387808907,
+      "sha256": "d1cc0ffeec1ee9acf26f74cc40f710e57842d8ff97b53efd4caf1140f14bde43"
+    },
+    {
+      "title": "Probability",
+      "oldid": 1381440308,
+      "sha256": "e82f3b5f603ba4d08f1cd5954f66a6f1965cabed52ac4a8a6848403dbc13f28d"
+    },
+    {
+      "title": "Probability density function",
+      "oldid": 1362592168,
+      "sha256": "9b7bc2d73ceb00387c19ae53b36f5b9561fdb849a2d500b945faf28c1051da52"
+    },
+    {
+      "title": "Probability distribution",
+      "oldid": 1388199451,
+      "sha256": "50f6b9d31f8f74a8e2588e51c8b393ad7562bbde3ecce5b14eff3f38db83252f"
+    },
+    {
+      "title": "Probability theory",
+      "oldid": 1381003021,
+      "sha256": "3a6f8aece2c805724104a896d52b2cddbf377a26121c7aba6c33e229e1853817"
+    },
+    {
+      "title": "Propositional logic",
+      "oldid": 1386418672,
+      "sha256": "27e16181501f8f1924ff38f7f3744436f905f853e0d3459320c3980893da217c"
+    },
+    {
+      "title": "Pythagorean theorem",
+      "oldid": 1386629982,
+      "sha256": "3500b1c81afdc4bd627350d823bc964a33b9f8c471d908e43b2ea993c6014c55"
+    },
+    {
+      "title": "Quadratic equation",
+      "oldid": 1386689252,
+      "sha256": "018056303ceb010b23eac9490736ab87edcabc08359dc30249cba83749587d9d"
+    },
+    {
+      "title": "Quadrilateral",
+      "oldid": 1380807964,
+      "sha256": "81d56a018b576818707167dd3855c030d78a1c6d16058d4b3c1eb2aaf4ceec93"
+    },
+    {
+      "title": "Random variable",
+      "oldid": 1377239815,
+      "sha256": "750f5abe2fe8474597fdfd910f3ca9a40a7d709e331f3f1041e11e73d0af5a01"
+    },
+    {
+      "title": "Rational number",
+      "oldid": 1387035872,
+      "sha256": "53b9520748b0a33cd044bded8a207c7bec501aab59329665bbc5383e0c140068"
+    },
+    {
+      "title": "Real analysis",
+      "oldid": 1384358909,
+      "sha256": "c3eaad42313cae98bcdb51e51284fcba3d5b0c8b9bd5924f9dddb24407157a1b"
+    },
+    {
+      "title": "Real number",
+      "oldid": 1387554501,
+      "sha256": "be1a8580630db8a27e3b16ed66ba1acb6a59f4db66f4cbf5f01e6f30631011ec"
+    },
+    {
+      "title": "Regression analysis",
+      "oldid": 1378914971,
+      "sha256": "77e0b6ea9b3ce8ad9218c2a64eb51d8903d4e1756474a1a9d119e3dbe16c133c"
+    },
+    {
+      "title": "Representation theory",
+      "oldid": 1379030536,
+      "sha256": "56705baa43bf5769b8dce929eaaed3dbb6f1116c62e5db613e7e306e70bcb36a"
+    },
+    {
+      "title": "Riemann hypothesis",
+      "oldid": 1388718342,
+      "sha256": "f550403bb047e4feae3bdce6b25c95f43c93be7ca4d89d997c0dc2a79e53acd2"
+    },
+    {
+      "title": "Riemann surface",
+      "oldid": 1377403987,
+      "sha256": "855f2d7fea4ee61d7e9eab9fc134ba52abc7dc2822134c66383a2417866e4ea3"
+    },
+    {
+      "title": "Riemannian manifold",
+      "oldid": 1388083988,
+      "sha256": "360665b6cbe342b81eca52fdc06483c9d13606acd7ed91ff541d2b14826c8462"
+    },
+    {
+      "title": "Right angle",
+      "oldid": 1384381264,
+      "sha256": "008dac15062aefcbf10bb6be291990e158a0de705cb0c614230fa067284cc805"
+    },
+    {
+      "title": "Ring (mathematics)",
+      "oldid": 1384719788,
+      "sha256": "5894ae226aa0262f1ed7dcf8009d4744a9f79ca8edcd4bcf3552cd0e71f34fbc"
+    },
+    {
+      "title": "Ring theory",
+      "oldid": 1386671090,
+      "sha256": "f3e0a5b57ec9e6e89e2235e1d02046134c09a0104472e8f68b2ab238235f403a"
+    },
+    {
+      "title": "Russell's paradox",
+      "oldid": 1387964081,
+      "sha256": "aec93d2059f82dc58d15ec5272a9e5f6606cd7a7d02fc1f3248f92075bb851c2"
+    },
+    {
+      "title": "Scientific notation",
+      "oldid": 1380821351,
+      "sha256": "5e313abee57b6b2d5e246019fac04afd4358a61671b0aa2c74da2eb0222f3ec3"
+    },
+    {
+      "title": "Sequence",
+      "oldid": 1387180895,
+      "sha256": "755b12f770457a731692cf08d4a8aae7c556317e410634ff63eaa0158fe349f6"
+    },
+    {
+      "title": "Series (mathematics)",
+      "oldid": 1384659798,
+      "sha256": "d73ac1e6cf25a890ed16e33fd32f69839dd4e35795498ceaffcc95c4047cb957"
+    },
+    {
+      "title": "Set (mathematics)",
+      "oldid": 1387029837,
+      "sha256": "5c769865d2864821b9aa80ea54d2d165a2a9733c3e3eac92a9d7b59d9c62c9fd"
+    },
+    {
+      "title": "Set theory",
+      "oldid": 1382385362,
+      "sha256": "45deb601afee32c120b2fd032487063a18da0bb9054540e3642fd42eb0bcb29e"
+    },
+    {
+      "title": "Shape",
+      "oldid": 1383437343,
+      "sha256": "eec41c92730da38d126d274a1a04c861faf836a7be1b81e97686150237d4ddec"
+    },
+    {
+      "title": "Sheaf (mathematics)",
+      "oldid": 1382064717,
+      "sha256": "2679aee93a22a0cc209b717d9cae9c2f1bb4eaa1900fadfa00b068e610a52e62"
+    },
+    {
+      "title": "Solid angle",
+      "oldid": 1386661309,
+      "sha256": "5adeabe02eec7a70bc2b3993297efbb6568c76c09407af7b27f731a2bef13e9b"
+    },
+    {
+      "title": "Sphere",
+      "oldid": 1381410929,
+      "sha256": "e1e876ad828f331a7f1637738a50a01ca65cba4d08cee9694f888650c358aab1"
+    },
+    {
+      "title": "Square",
+      "oldid": 1386807056,
+      "sha256": "6c23e9230e28e69c56549eed1e9eeabc495d5771df859ca633c9c3ceb8a0d671"
+    },
+    {
+      "title": "Square root",
+      "oldid": 1380705882,
+      "sha256": "5d0298b4d05414b08991cac73f1e8c37077d8162f0b3adf796ff3cfa64b6ec80"
+    },
+    {
+      "title": "Standard deviation",
+      "oldid": 1387785399,
+      "sha256": "c1697e84997b27449b4a8752ea10a9ba563b42ff58a50b27269f707320484386"
+    },
+    {
+      "title": "Standard error",
+      "oldid": 1374592103,
+      "sha256": "35a164984699a74549ef72062219804eebb99a0679838c87fd5cfb3aba5e4bbf"
+    },
+    {
+      "title": "Statistical hypothesis test",
+      "oldid": 1388377671,
+      "sha256": "e5b41d6afba11315d32b2d37dc3b305b324821a8d0fd329313dd86261e5635e6"
+    },
+    {
+      "title": "Statistics",
+      "oldid": 1387485424,
+      "sha256": "753989cdbbb69000ce427345808a25043716132bf97678118d39465c1126cfd5"
+    },
+    {
+      "title": "Stochastic process",
+      "oldid": 1388626588,
+      "sha256": "1585178dc52e0ccc68087b41d93e8d5234a191227e529fc455a3df0c4013170f"
+    },
+    {
+      "title": "Student's t-test",
+      "oldid": 1386968439,
+      "sha256": "e37a48629c27716fcf43989f5272e9fb743b4ed1cbdab38bdffd04522b978bb2"
+    },
+    {
+      "title": "Subset",
+      "oldid": 1388474937,
+      "sha256": "6bee1357835d1b4563bcf9ff0913ea4d6bb1fc94e0039ba9dc6ce7697e156f39"
+    },
+    {
+      "title": "Subtraction",
+      "oldid": 1383560024,
+      "sha256": "d6abfa623334fe0edded178970a94e74a9369f8570d90a6cb033b46cc72b1fcc"
+    },
+    {
+      "title": "Symmetry in mathematics",
+      "oldid": 1387803713,
+      "sha256": "5ec9690761335989b895dc16c9b3ed2434ea8a202d373d744de537b6b4ae580a"
+    },
+    {
+      "title": "Taylor series",
+      "oldid": 1386578228,
+      "sha256": "0bd0087144bc6611a05373d7d3b2f60f29c9b019cf83a6d5a3ef23c9e8c9bbce"
+    },
+    {
+      "title": "Tensor",
+      "oldid": 1387315445,
+      "sha256": "b9c9139355f5897cd0b50d9e945b23371a3d795909fd7d5df418f9da32a54c74"
+    },
+    {
+      "title": "Theorem",
+      "oldid": 1387501927,
+      "sha256": "bf50c0ccaac2a3772ebadd1e47bf634839a98ea79026ce0515218a5d26988b35"
+    },
+    {
+      "title": "Theoretical computer science",
+      "oldid": 1384430420,
+      "sha256": "df0244142f04a46daed3c11248be967ba5e3e3b04f58b748e2bafee9e7e6ffc4"
+    },
+    {
+      "title": "Theory of computation",
+      "oldid": 1382241925,
+      "sha256": "8d68a076bdaea0222599b1fd945f34184faa9af61adcf70dcd58e14e734d11cd"
+    },
+    {
+      "title": "Three-dimensional space",
+      "oldid": 1387044822,
+      "sha256": "4dd24ea0000925ee5095faebfbeea533fcf357aa0408c1da8d60d0ec2ea7e033"
+    },
+    {
+      "title": "Topological space",
+      "oldid": 1388506750,
+      "sha256": "f8130d7cf4d70fe3b67db67b03a3ab45ad4ed071fc14698ac38cbdb8acdd7e30"
+    },
+    {
+      "title": "Triangle",
+      "oldid": 1387683921,
+      "sha256": "1f793ee662ca2602bc80d97ce29e9327265a63280619a6280cfa947f21b041b8"
+    },
+    {
+      "title": "Trigonometric functions",
+      "oldid": 1386178558,
+      "sha256": "40e34851d9d141107a06241c7aa922a3b354c6c4389d596269822b93cda275df"
+    },
+    {
+      "title": "Trigonometry",
+      "oldid": 1385398260,
+      "sha256": "36b353d95a0c8f6a473111399553305bbd1b12a3fd1a208b7bb29a2540b07d1f"
+    },
+    {
+      "title": "Union (set theory)",
+      "oldid": 1372773246,
+      "sha256": "b38664ca52d5bb1ba412522328c5d776d35f3fd71233f896c7865b009238bd6b"
+    },
+    {
+      "title": "Variable (mathematics)",
+      "oldid": 1387564262,
+      "sha256": "e12b4c917ceb99da3d788d6bfd0d2993158fc52bd502ef3e54f9c7b1ef0b5c81"
+    },
+    {
+      "title": "Variance",
+      "oldid": 1368633150,
+      "sha256": "d5fe2357739c3c8f7a6ca6e30d4e57f9f033e0666bf789f8fdb0dde6f33fe185"
+    },
+    {
+      "title": "Vector calculus",
+      "oldid": 1386488479,
+      "sha256": "a9e639dd73ab3dbc424b95ffb653bdafe14ede0918f591b3dbbb5b05dea49a0f"
+    },
+    {
+      "title": "Vector space",
+      "oldid": 1386235292,
+      "sha256": "f93504d13cabb781de1094a9a5e7da56df99dce7682763edc1f774df6eca9512"
+    },
+    {
+      "title": "Venn diagram",
+      "oldid": 1388144380,
+      "sha256": "486f7fd0259bdc15a8ef1275dfff20886db7b5f8e86affad52f9add375195c71"
+    },
+    {
+      "title": "Volume",
+      "oldid": 1384370040,
+      "sha256": "5d91a45f3617bf38256b20fdf50596d790f1302654644987aa5d5de509192ead"
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"os"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strings"
+	"time"
+)
+
+// Wsad „wikipedia”: wzory pisane ręcznie, czyli zawartość znaczników <math> w artykułach angielskiej
+// Wikipedii. Artykuły wyznacza lista „Vital articles, Level 4, Mathematics”; manifest przypina wersję
+// listy i wersję każdego artykułu (oldid) razem z sumą SHA-256 jego tekstu źródłowego.
+
+const (
+	wikiManifestPath = "testdata/public/wikipedia.json"
+	wikiSite         = "https://en.wikipedia.org"
+	wikiListTitle    = "Wikipedia:Vital articles/Level 4/Mathematics"
+	wikiAgent        = "gomathgo-coverage/0.1 (formula corpus measurement)"
+)
+
+type wikiManifest struct {
+	Note  string     `json:"note"`
+	Site  string     `json:"site"`
+	List  wikiPage   `json:"list"`
+	Pages []wikiPage `json:"pages"`
+}
+
+type wikiPage struct {
+	Title  string `json:"title"`
+	RevID  int64  `json:"oldid"`
+	SHA256 string `json:"sha256"`
+}
+
+func wikiGet(client *http.Client, address string) ([]byte, error) {
+	req, err := http.NewRequest(http.MethodGet, address, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("User-Agent", wikiAgent)
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("%s: %s", address, resp.Status)
+	}
+	// Uprzejmość wobec serwera: jedno żądanie naraz, z przerwą.
+	defer time.Sleep(100 * time.Millisecond)
+	return io.ReadAll(io.LimitReader(resp.Body, 1<<26))
+}
+
+func wikiRaw(client *http.Client, rev int64) ([]byte, error) {
+	return wikiGet(client, fmt.Sprintf("%s/w/index.php?oldid=%d&action=raw", wikiSite, rev))
+}
+
+// wikiRevisions pyta o bieżącą wersję każdego tytułu; przekierowania są rozwiązywane.
+func wikiRevisions(client *http.Client, titles []string) (map[string]int64, error) {
+	revs := map[string]int64{}
+	for len(titles) > 0 {
+		n := min(len(titles), 50)
+		q := url.Values{
+			"action": {"query"}, "format": {"json"}, "prop": {"revisions"}, "rvprop": {"ids"},
+			"redirects": {"1"}, "titles": {strings.Join(titles[:n], "|")},
+		}
+		titles = titles[n:]
+		data, err := wikiGet(client, wikiSite+"/w/api.php?"+q.Encode())
+		if err != nil {
+			return nil, err
+		}
+		var reply struct {
+			Query struct {
+				Pages map[string]struct {
+					NS        int    `json:"ns"`
+					Title     string `json:"title"`
+					Revisions []struct {
+						RevID int64 `json:"revid"`
+					} `json:"revisions"`
+				} `json:"pages"`
+			} `json:"query"`
+		}
+		if err := json.Unmarshal(data, &reply); err != nil {
+			return nil, err
+		}
+		for _, p := range reply.Query.Pages {
+			if p.NS == 0 && len(p.Revisions) == 1 {
+				revs[p.Title] = p.Revisions[0].RevID
+			}
+		}
+	}
+	return revs, nil
+}
+
+var (
+	listItem    = regexp.MustCompile(`(?m)^[#*]+[^\n\[]*(?:'+)?\[\[([^\]|#:]+)[\]|]`)
+	htmlComment = regexp.MustCompile(`(?s)<!--.*?-->`)
+	mathTag     = regexp.MustCompile(`(?s)<math((?:\s[^>]*)?)>(.*?)</math>`)
+)
+
+// listTitles wybiera z listy pierwszy odsyłacz każdego punktu (odsyłacze do innych przestrzeni nazw odpadają).
+func listTitles(list []byte) []string {
+	seen := map[string]bool{}
+	var titles []string
+	for _, m := range listItem.FindAllSubmatch(list, -1) {
+		t := strings.TrimSpace(string(m[1]))
+		if t != "" && !seen[t] {
+			seen[t] = true
+			titles = append(titles, t)
+		}
+	}
+	return titles
+}
+
+func wikiLocal(p wikiPage) string {
+	return filepath.Join(fetchedDir, "wikipedia", fmt.Sprintf("%d.wiki", p.RevID))
+}
+
+func readWikiManifest() (wikiManifest, error) {
+	var m wikiManifest
+	data, err := os.ReadFile(wikiManifestPath)
+	if err != nil {
+		return m, fmt.Errorf("%w; run pin", err)
+	}
+	return m, json.Unmarshal(data, &m)
+}
+
+func saveWiki(p wikiPage, data []byte) error {
+	path := wikiLocal(p)
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(path, data, 0o644)
+}
+
+// pinWikipedia buduje manifest od nowa: bieżąca wersja listy i bieżące wersje artykułów z listy,
+// które zawierają znacznik <math>. To zmienia korpus, więc po nim pomiar trzeba powtórzyć.
+func pinWikipedia() error {
+	client := &http.Client{Timeout: 2 * time.Minute}
+	listRev, err := wikiRevisionOf(client, wikiListTitle)
+	if err != nil {
+		return err
+	}
+	list, err := wikiRaw(client, listRev)
+	if err != nil {
+		return err
+	}
+	titles := listTitles(list)
+	revs, err := wikiRevisions(client, titles)
+	if err != nil {
+		return err
+	}
+	m := wikiManifest{
+		Note: "Articles of the English Wikipedia named by the list (first link of every list item), at the pinned revisions, kept when their source contains a <math> tag. Text: CC BY-SA 4.0, not stored in this repository. See docs/coverage.md.",
+		Site: wikiSite,
+		List: wikiPage{Title: wikiListTitle, RevID: listRev, SHA256: sum(list)},
+	}
+	names := make([]string, 0, len(revs))
+	for t := range revs {
+		names = append(names, t)
+	}
+	sort.Strings(names)
+	for i, t := range names {
+		data, err := wikiRaw(client, revs[t])
+		if err != nil {
+			return err
+		}
+		if !bytes.Contains(data, []byte("<math")) {
+			continue
+		}
+		p := wikiPage{Title: t, RevID: revs[t], SHA256: sum(data)}
+		if err := saveWiki(p, data); err != nil {
+			return err
+		}
+		m.Pages = append(m.Pages, p)
+		if i%25 == 0 {
+			fmt.Fprintf(os.Stderr, "%d of %d\n", i, len(names))
+		}
+	}
+	out, err := json.MarshalIndent(m, "", "  ")
+	if err != nil {
+		return err
+	}
+	fmt.Printf("%s: list revision %d, %d titles, %d articles, %d with formulas\n", wikiManifestPath, listRev, len(titles), len(names), len(m.Pages))
+	return os.WriteFile(wikiManifestPath, append(out, '\n'), 0o644)
+}
+
+func wikiRevisionOf(client *http.Client, title string) (int64, error) {
+	q := url.Values{"action": {"query"}, "format": {"json"}, "prop": {"revisions"}, "rvprop": {"ids"}, "titles": {title}}
+	data, err := wikiGet(client, wikiSite+"/w/api.php?"+q.Encode())
+	if err != nil {
+		return 0, err
+	}
+	var reply struct {
+		Query struct {
+			Pages map[string]struct {
+				Revisions []struct {
+					RevID int64 `json:"revid"`
+				} `json:"revisions"`
+			} `json:"pages"`
+		} `json:"query"`
+	}
+	if err := json.Unmarshal(data, &reply); err != nil {
+		return 0, err
+	}
+	for _, p := range reply.Query.Pages {
+		if len(p.Revisions) == 1 {
+			return p.Revisions[0].RevID, nil
+		}
+	}
+	return 0, fmt.Errorf("%s: no revision", title)
+}
+
+func fetchWikipedia() error {
+	m, err := readWikiManifest()
+	if err != nil {
+		return err
+	}
+	client := &http.Client{Timeout: 2 * time.Minute}
+	fetched, kept := 0, 0
+	for _, p := range m.Pages {
+		if present(wikiLocal(p), p.SHA256) {
+			kept++
+			continue
+		}
+		data, err := wikiRaw(client, p.RevID)
+		if err != nil {
+			return err
+		}
+		if got := sum(data); got != p.SHA256 {
+			return fmt.Errorf("%s (oldid %d): sha256 %s, want %s", p.Title, p.RevID, got, p.SHA256)
+		}
+		if err := saveWiki(p, data); err != nil {
+			return err
+		}
+		fetched++
+	}
+	fmt.Printf("fetched %d, already present %d\n", fetched, kept)
+	return nil
+}
+
+// wikiFormulas wycina wzory z tekstu źródłowego artykułu. Wzór chemiczny (<math chem>) to inny zapis
+// i odpada, komentarze HTML są usuwane przed szukaniem wzorów. Wzór jest wystawiony, gdy ma display="block" albo stoi sam w wierszu wciętym dwukropkiem.
+func wikiFormulas(text string, fn func(display bool, tex string)) {
+	// Komentarz HTML nie jest treścią artykułu; bywa w nim sam napis „<math>”.
+	text = htmlComment.ReplaceAllString(text, "")
+	for _, loc := range mathTag.FindAllStringSubmatchIndex(text, -1) {
+		attrs := text[loc[2]:loc[3]]
+		tex := text[loc[4]:loc[5]]
+		if strings.Contains(attrs, "chem") {
+			continue
+		}
+		display := strings.Contains(attrs, "block")
+		if !display {
+			line := text[strings.LastIndexByte(text[:loc[0]], '\n')+1 : loc[0]]
+			display = strings.HasPrefix(line, ":") && strings.Trim(line, ": \t") == ""
+		}
+		fn(display, tex)
+	}
+}
+
+func extractWikipedia() error {
+	m, err := readWikiManifest()
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(formulasPath), 0o755); err != nil {
+		return err
+	}
+	var out bytes.Buffer
+	enc := json.NewEncoder(&out)
+	enc.SetEscapeHTML(false)
+	total, empty := 0, 0
+	for _, p := range m.Pages {
+		path := wikiLocal(p)
+		if !present(path, p.SHA256) {
+			return fmt.Errorf("%s: missing or changed; run fetch", path)
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		index := 0
+		wikiFormulas(string(data), func(display bool, tex string) {
+			if strings.TrimSpace(tex) == "" {
+				empty++
+				return
+			}
+			index++
+			total++
+			enc.Encode(entry{Set: "wikipedia", File: p.Title, Index: index, Display: display, TeX: tex})
+		})
+	}
+	if err := os.WriteFile(formulasPath, out.Bytes(), 0o644); err != nil {
+		return err
+	}
+	fmt.Printf("%s: %d formulas (%d empty skipped) from %d articles\n", formulasPath, total, empty, len(m.Pages))
+	info := fmt.Sprintf("none: the content of <math> tags as written (list revision %d, %d articles)\n", m.List.RevID, len(m.Pages))
+	return os.WriteFile(converterPath(), []byte(info), 0o644)
+}

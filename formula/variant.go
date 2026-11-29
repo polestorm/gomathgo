@@ -25,7 +25,7 @@ var mathVariants = map[string]variant{
 }
 
 var textVariants = map[string]variant{
-	"text": vNone, "textrm": vNone, "textnormal": vNone, "mbox": vNone,
+	"text": vNone, "textrm": vNone, "textnormal": vNone, "mbox": vNone, "hbox": vNone,
 	"textbf": vBold, "textit": vItalic, "textsf": vSans, "texttt": vMono,
 }
 

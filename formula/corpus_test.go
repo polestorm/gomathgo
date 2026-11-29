@@ -95,6 +95,8 @@ var structuralCommands = []string{
 	"frac", "dfrac", "tfrac", "binom", "dbinom", "tbinom", "sqrt", "left", "middle", "right",
 	"begin", "end", `\`, "operatorname", "overset", "underset", "stackrel", "prescript",
 	"phantom", "hphantom", "vphantom", "boxed", "bmod", "pmod", "limits", "nolimits",
+	"cfrac", "over", "atop", "choose", "not", "mod", "xrightarrow", "xleftarrow",
+	"mathord", "mathop", "mathbin", "mathrel",
 }
 
 type commandGroup struct {
@@ -145,12 +147,13 @@ func commandGroups() []commandGroup {
 		commandGroup{"akcenty i nakrycia", keys(accents)},
 		commandGroup{"ograniczniki stałej wielkości", big},
 		commandGroup{"przełączniki stylu", keys(styles)},
+		commandGroup{"przełączniki kroju", keys(fontSwitches)},
 		commandGroup{"budowa wzoru", structuralCommands},
 	)
 }
 
 var commandInSource = regexp.MustCompile(`\\([A-Za-z]+|.)`)
-var environmentInSource = regexp.MustCompile(`\\begin\{([A-Za-z]+)\}`)
+var environmentInSource = regexp.MustCompile(`\\begin\{([A-Za-z]+\*?)\}`)
 
 // REQ: CMD-001
 // Każde polecenie i środowisko z zamkniętej listy występuje w korpusie (M1).

@@ -1,0 +1,49 @@
+formulas converted without error: 28108 of 28848 (97.4%)
+distinct formulas:                17647 of 18189 (97.0%)
+source of the LaTeX text:         none: the content of <math> tags as written (list revision 1387065919, 276 articles)
+
+by set:
+  wikipedia              28108 of 28848 (97.4%)
+
+errors (formulas, all occurrences):
+    323  unknown-command \R
+     95  unknown-command \Z
+     76  unknown-command \N
+     56  unknown-command \color
+     32  unknown-command \C
+     24  unknown-command \Q
+     20  unknown-command \bold
+     14  invalid-argument \begin{array}
+     14  unknown-command \sgn
+     11  unknown-command \Complex
+     10  unknown-command \Reals
+      9  unknown-command \Beta
+      6  unknown-command \lang
+      6  unknown-command \varinjlim
+      4  unknown-command \and
+      4  unknown-command \bull
+      3  unknown-command \isin
+      3  unknown-command \varLambda
+      3  unknown-command \varprojlim
+      2  unbalanced-braces }
+      2  unknown-command \hline
+      2  unknown-command \rarr
+      2  unknown-command \sdot
+      2  unsupported-character "
+      1  invalid-argument \\
+      1  misplaced-alignment &
+      1  unknown-command \Chi
+      1  unknown-command \Diamond
+      1  unknown-command \Kappa
+      1  unknown-command \arccot
+      1  unknown-command \arccsc
+      1  unknown-command \arcsec
+      1  unknown-command \cancel
+      1  unknown-command \empty
+      1  unknown-command \exist
+      1  unknown-command \lrarr
+      1  unknown-command \or
+      1  unknown-command \reals
+      1  unknown-command \sube
+      1  unsupported-character #
+      1  unsupported-character −

@@ -20,6 +20,8 @@ const (
 	nTable                   // środowisko; rows
 	nPhantom                 // text: "", "h" albo "v"
 	nBoxed
+	nClass // \mathrel, \mathbin, \mathop, \mathord i złożona nazwa operatora: kids[0] z klasą wymuszoną
+	nArrow // \xrightarrow, \xleftarrow: text to strzałka, kids[0] napis nad nią, sub napis pod nią
 )
 
 // node to węzeł wewnętrznego drzewa wzoru. Jedna struktura dla wszystkich rodzajów: pola poza

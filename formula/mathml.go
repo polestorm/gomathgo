@@ -4,8 +4,9 @@ import "unicode/utf8"
 
 // Odstępy TeX-a w em (3, 4 i 5 mu).
 const (
-	thinSpace  = "0.1667em"
-	thickSpace = "0.2778em"
+	thinSpace   = "0.1667em"
+	mediumSpace = "0.2222em"
+	thickSpace  = "0.2778em"
 )
 
 // Stała lista wartości atrybutu style. MathML Core nie ma atrybutów wyrównania kolumn, ramki ani
@@ -82,7 +83,7 @@ func isFunc(n *node) bool {
 	for n.kind == nScript || n.kind == nStack || n.kind == nRow && !n.fenced && len(n.kids) == 1 {
 		n = n.kids[0]
 	}
-	return n.kind == nFunc
+	return n.kind == nFunc || n.kind == nClass && n.class == cOp
 }
 
 // nextClass: klasa następnego atomu w liście; odstępy nie są atomami.
@@ -381,8 +382,69 @@ func (w *writer) node(n *node, tight bool) {
 		w.solo(n.kids[0])
 		w.str("</mrow>")
 	case nTable:
+		if n.env.small {
+			w.str("<mstyle" + scriptAttrs + ">")
+			w.table(n)
+			w.str("</mstyle>")
+			return
+		}
 		w.table(n)
+	case nClass:
+		w.classed(n, tight)
+	case nArrow:
+		tag := "mover"
+		if n.sub != nil {
+			tag = "munderover"
+		}
+		w.str("<" + tag + `><mo stretchy="true">`)
+		w.text(n.text)
+		w.str("</mo>")
+		if n.sub != nil {
+			w.padded(n.sub)
+		}
+		w.padded(n.kids[0])
+		w.str("</" + tag + ">")
 	}
+}
+
+// padded zapisuje napis nad albo pod strzałką z odstępem po bokach, żeby strzałka była od niego dłuższa.
+func (w *writer) padded(n *node) {
+	w.str("<mrow>")
+	w.space(thickSpace)
+	w.solo(n)
+	w.space(thickSpace)
+	w.str("</mrow>")
+}
+
+// classed zapisuje argument \mathrel, \mathbin, \mathop albo \mathord. Sam operator dostaje odstępy
+// swojej nowej klasy atrybutami; inna zawartość dostaje je jako <mspace> po obu stronach.
+func (w *writer) classed(n *node, tight bool) {
+	gap := ""
+	switch n.class {
+	case cRel:
+		gap = thickSpace
+	case cBin:
+		gap = mediumSpace
+	}
+	if tight || gap == "" {
+		w.solo(n.kids[0])
+		return
+	}
+	inner := n.kids[0]
+	for inner.kind == nRow && !inner.fenced && len(inner.kids) == 1 {
+		inner = inner.kids[0]
+	}
+	if inner.kind == nOper {
+		o := *inner
+		o.class, o.lspace, o.rspace = n.class, gap, gap
+		w.oper(&o, false, "")
+		return
+	}
+	w.str("<mrow>")
+	w.space(gap)
+	w.solo(n.kids[0])
+	w.space(gap)
+	w.str("</mrow>")
 }
 
 func (w *writer) accentMark(n *node) {

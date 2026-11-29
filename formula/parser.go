@@ -3,6 +3,7 @@ package formula
 import (
 	"strings"
 	"unicode"
+	"unicode/utf8"
 )
 
 type parser struct {
@@ -91,6 +92,17 @@ var styles = map[string]bool{
 // parseList czyta elementy do znaku, który kończy listę: końca źródła, „}”, „&”, \\, \right,
 // \middle, \end, a w argumencie opcjonalnym także „]”. Znaku końca nie zjada.
 func (p *parser) parseList(optional bool) []*node {
+	return p.parseItems(optional, true)
+}
+
+// infixFractions: ułamki z plain TeX pisane między licznikiem a mianownikiem; dzielą całą grupę.
+var infixFractions = map[string]bool{"over": true, "atop": true, "choose": true}
+
+// parseItems to parseList z jedną różnicą: mianownik ułamka pisanego przez \over nie może
+// zawierać następnego takiego polecenia (TeX uznaje to za dwuznaczne).
+func (p *parser) parseItems(optional, infix bool) []*node {
+	// przełącznik kroju (\rm, \bf…) działa do końca tej listy
+	defer func(v variant) { p.variant = v }(p.variant)
 	var l list
 	for {
 		t := p.peek()
@@ -105,12 +117,31 @@ func (p *parser) parseList(optional bool) []*node {
 			if isTerminator(t) {
 				return l.done()
 			}
+			if v, ok := fontSwitches[t.name]; ok {
+				p.next()
+				p.variant = v
+				continue
+			}
+			if infixFractions[t.name] {
+				if !infix {
+					fail(ErrInvalidArgument, t.pos, `\`+t.name, "ambiguous: a second fraction in one group; use braces")
+				}
+				p.next()
+				p.enter(t.pos)
+				n := &node{kind: nFrac, class: cOrd, noLine: t.name != "over"}
+				n.kids = []*node{row(l.done()), row(p.parseItems(optional, false))}
+				p.leave()
+				if t.name == "choose" {
+					n = parenthesized(n)
+				}
+				return []*node{n}
+			}
 			if styles[t.name] {
 				// przełącznik stylu obejmuje resztę listy; liczymy go do głębokości, bo
 				// każdy kolejny zagnieżdża drzewo
 				p.next()
 				p.enter(t.pos)
-				n := &node{kind: nStyle, class: cOrd, text: t.name, kids: p.parseList(optional)}
+				n := &node{kind: nStyle, class: cOrd, text: t.name, kids: p.parseItems(optional, infix)}
 				p.leave()
 				l.add(n)
 				return l.done()
@@ -217,7 +248,7 @@ func (p *parser) scripts(base *node) *node {
 			}
 			continue
 		case t.kind == tCmd && (t.name == "limits" || t.name == "nolimits"):
-			isOp := base.kind == nFunc || base.kind == nOper && base.class == cOp
+			isOp := base.kind == nFunc || (base.kind == nOper || base.kind == nClass) && base.class == cOp
 			if !isOp || sub != nil || sup != nil {
 				fail(ErrMisplacedLimits, t.pos, `\`+t.name, "must directly follow an operator")
 			}
@@ -238,7 +269,7 @@ func (p *parser) scripts(base *node) *node {
 	case limits != 0:
 		n.under = limits > 0
 		n.fixed = limits > 0
-	case base.kind == nOper || base.kind == nFunc:
+	case base.kind == nOper || base.kind == nFunc || base.kind == nClass:
 		n.under = base.limits
 	case base.kind == nAccent:
 		n.under = base.accent.brace
@@ -526,31 +557,118 @@ loop:
 	return &node{kind: nText, class: cOrd, text: b.String()}
 }
 
+// plainName czyta nazwę operatora z liter, cyfr, „-” i \, zapisaną w klamrach od pozycji i
+// (tuż za „{”). Gdy w klamrach jest coś innego, zwraca ok == false i niczego nie zmienia.
+func plainName(src string, i int) (name string, end int, ok bool) {
+	var b strings.Builder
+	for ; i < len(src); i++ {
+		c := src[i]
+		switch {
+		case isLetter(c), isDigit(c), c == '-':
+			b.WriteByte(c)
+		case c == ' ', c == '\t':
+		case c == '\\' && i+1 < len(src) && src[i+1] == ',':
+			b.WriteString("\u2009") // wąska spacja w nazwie, np. arg max
+			i++
+		case c == '}':
+			return b.String(), i + 1, b.Len() > 0
+		default:
+			return "", 0, false
+		}
+	}
+	return "", 0, false
+}
+
+// operatorName: nazwa prosta daje jeden <mi>, jak nazwy wbudowane. Każdy inny argument
+// (\operatorname{\mathbb E}, \operatorname{p.v.}) jest wzorem pisanym prosto i dostaje klasę operatora.
 func (p *parser) operatorName(cmd token) *node {
 	limits := false
 	if p.lx.pos < len(p.lx.src) && p.lx.src[p.lx.pos] == '*' {
 		p.lx.pos++
 		limits = true
 	}
-	raw, pos := p.rawGroup(cmd, true)
-	var b strings.Builder
-	for i := 0; i < len(raw); i++ {
-		c := raw[i]
-		switch {
-		case isLetter(c), isDigit(c), c == '-':
-			b.WriteByte(c)
-		case c == ' ', c == '\t':
-		case c == '\\' && i+1 < len(raw) && raw[i+1] == ',':
-			b.WriteString("\u2009") // wąska spacja w nazwie, np. arg max
-			i++
-		default:
-			fail(ErrInvalidArgument, pos+i, `\operatorname`, `letters, digits, - and \, expected`)
+	i := p.lx.pos
+	for i < len(p.lx.src) && (p.lx.src[i] == ' ' || p.lx.src[i] == '\t' || p.lx.src[i] == '\n') {
+		i++
+	}
+	if i < len(p.lx.src) && p.lx.src[i] == '{' {
+		if name, end, ok := plainName(p.lx.src, i+1); ok {
+			p.lx.pos = end
+			return &node{kind: nFunc, class: cOp, text: name, limits: limits}
 		}
 	}
-	if b.Len() == 0 {
-		fail(ErrInvalidArgument, pos, `\operatorname`, "empty name")
+	at := p.peek().pos
+	arg := p.withVariant(cmd, vRoman)
+	inner := arg
+	for inner.kind == nRow && !inner.fenced && len(inner.kids) == 1 {
+		inner = inner.kids[0]
 	}
-	return &node{kind: nFunc, class: cOp, text: b.String(), limits: limits}
+	switch {
+	case inner.kind == nRow && len(inner.kids) == 0:
+		fail(ErrInvalidArgument, at, `\operatorname`, "empty name")
+	case inner.kind == nIdent && inner.word:
+		return &node{kind: nFunc, class: cOp, text: inner.text, limits: limits}
+	}
+	return &node{kind: nClass, class: cOp, kids: []*node{arg}, limits: limits}
+}
+
+// parenthesized: symbol Newtona to ułamek bez kreski w nawiasach.
+func parenthesized(n *node) *node {
+	return &node{kind: nRow, class: cOrd, fenced: true, kids: []*node{
+		{kind: nOper, class: cOpen, text: "(", form: "prefix"},
+		n,
+		{kind: nOper, class: cClose, text: ")", form: "postfix"},
+	}}
+}
+
+// optionalArg czyta argument w nawiasach kwadratowych, jeśli stoi tuż za poleceniem.
+func (p *parser) optionalArg(cmd token) *node {
+	t := p.peek()
+	if t.kind != tChar || t.r != '[' {
+		return nil
+	}
+	p.next()
+	p.enter(t.pos)
+	n := row(p.parseList(true))
+	c := p.next()
+	if c.kind == tEOF {
+		fail(ErrMissingArgument, t.pos, `\`+cmd.name, "no matching ]")
+	}
+	if c.kind != tChar {
+		unexpected(c)
+	}
+	p.leave()
+	return n
+}
+
+// rowGap czyta argument opcjonalny po \\ (dodatkowy odstęp między wierszami) i go pomija: MathML
+// Core nie ma odpowiednika, a treść wzoru się nie zmienia (ADR 0004). Argument musi być długością.
+func (p *parser) rowGap() {
+	src, start := p.lx.src, p.lx.pos+1
+	end := strings.IndexByte(src[start:], ']')
+	if end < 0 {
+		fail(ErrInvalidArgument, p.lx.pos, `\\`, "no matching ]")
+	}
+	arg := strings.TrimSpace(src[start : start+end])
+	i := 0
+	if i < len(arg) && (arg[i] == '-' || arg[i] == '+') {
+		i++
+	}
+	digits := 0
+	for i < len(arg) && (isDigit(arg[i]) || arg[i] == '.') {
+		if arg[i] != '.' {
+			digits++
+		}
+		i++
+	}
+	switch strings.TrimSpace(arg[i:]) {
+	case "pt", "em", "ex", "mu", "mm", "cm", "in", "bp", "pc", "dd", "cc", "sp":
+		if digits > 0 {
+			p.lx.pos = start + end + 1
+			return
+		}
+	}
+	fail(ErrInvalidArgument, start, `\\`, "the optional argument must be a length")
 }
 
 func (p *parser) frac(cmd token, style string, binom bool) *node {
@@ -559,29 +677,12 @@ func (p *parser) frac(cmd token, style string, binom bool) *node {
 	if !binom {
 		return n
 	}
-	return &node{kind: nRow, class: cOrd, fenced: true, kids: []*node{
-		{kind: nOper, class: cOpen, text: "(", form: "prefix"},
-		n,
-		{kind: nOper, class: cClose, text: ")", form: "postfix"},
-	}}
+	return parenthesized(n)
 }
 
 func (p *parser) sqrt(cmd token) *node {
 	n := &node{kind: nSqrt, class: cOrd}
-	var index *node
-	if t := p.peek(); t.kind == tChar && t.r == '[' {
-		p.next()
-		p.enter(t.pos)
-		index = row(p.parseList(true))
-		c := p.next()
-		if c.kind == tEOF {
-			fail(ErrMissingArgument, t.pos, `\sqrt`, "no matching ]")
-		}
-		if c.kind != tChar {
-			unexpected(c)
-		}
-		p.leave()
-	}
+	index := p.optionalArg(cmd)
 	n.kids = []*node{p.parseArg(cmd)}
 	if index != nil {
 		n.kids = append(n.kids, index)
@@ -598,6 +699,12 @@ func (p *parser) begin(cmd token) *node {
 	n := &node{kind: nTable, class: cOrd, env: env, cols: env.align}
 	if env.open != "" || env.close != "" {
 		n.class = cInner
+	}
+	if env.count {
+		spec, at := p.rawGroup(cmd, false)
+		if strings.Trim(spec, "0123456789 ") != "" || strings.TrimSpace(spec) == "" {
+			fail(ErrInvalidArgument, at, `\begin{`+name+`}`, "the number of column pairs expected")
+		}
 	}
 	if name == "array" {
 		spec, at := p.rawGroup(cmd, false)
@@ -630,7 +737,7 @@ func (p *parser) begin(cmd token) *node {
 			continue
 		case t.kind == tCmd && t.name == `\`:
 			if p.lx.pos < len(p.lx.src) && p.lx.src[p.lx.pos] == '[' {
-				fail(ErrInvalidArgument, p.lx.pos, `\\`, "the optional argument is not supported")
+				p.rowGap()
 			}
 			n.rows = append(n.rows, cells)
 			cells = nil
@@ -703,6 +810,19 @@ func (p *parser) command(t token) *node {
 	if size, side := bigCommand(name); size != "" {
 		return p.big(t, size, side)
 	}
+	if cl, ok := classCommands[name]; ok {
+		return &node{kind: nClass, class: cl, kids: []*node{p.parseArg(t)}}
+	}
+	if arrow, ok := extensibleArrows[name]; ok {
+		below := p.optionalArg(t)
+		return &node{kind: nArrow, class: cRel, text: arrow, kids: []*node{p.parseArg(t)}, sub: below}
+	}
+	if _, ok := fontSwitches[name]; ok {
+		fail(ErrInvalidArgument, t.pos, `\`+name, "a font switch cannot be an argument; put it in a group")
+	}
+	if infixFractions[name] {
+		fail(ErrInvalidArgument, t.pos, `\`+name, "cannot be an argument; put the fraction in a group")
+	}
 	switch name {
 	case "frac":
 		return p.frac(t, "", false)
@@ -710,6 +830,19 @@ func (p *parser) command(t token) *node {
 		return p.frac(t, "d", false)
 	case "tfrac":
 		return p.frac(t, "t", false)
+	case "cfrac":
+		if u := p.peek(); u.kind == tChar && u.r == '[' {
+			fail(ErrInvalidArgument, u.pos, `\cfrac`, "the optional argument is not supported")
+		}
+		return p.frac(t, "d", false)
+	case "not":
+		return p.not(t)
+	case "mod":
+		return row([]*node{
+			{kind: nSpace, text: "1em"},
+			{kind: nIdent, class: cOrd, text: "mod"},
+			{kind: nSpace, text: "0.3333em"},
+		})
 	case "binom":
 		return p.frac(t, "", true)
 	case "dbinom":
@@ -754,6 +887,31 @@ func (p *parser) command(t token) *node {
 	}
 	fail(ErrUnknownCommand, t.pos, `\`+name, "")
 	return nil
+}
+
+// not: zaprzeczenie relacji. Znak z własną postacią zaprzeczoną w Unicode dostaje ją, pozostałe
+// ukośnik łączący U+0338.
+func (p *parser) not(cmd token) *node {
+	t := p.next()
+	var n *node
+	switch t.kind {
+	case tChar:
+		if _, ok := asciiSymbols[t.r]; ok || t.r >= 0x80 {
+			n = p.char(t)
+		}
+	case tCmd:
+		if s, ok := symbols[t.name]; ok {
+			n = p.symbol(s)
+		}
+	}
+	if n == nil || n.kind != nOper || utf8.RuneCountInString(n.text) != 1 {
+		fail(ErrInvalidArgument, t.pos, `\not`, "must be followed by a relation symbol")
+	}
+	text, ok := negated[n.text]
+	if !ok {
+		text = n.text + "\u0338"
+	}
+	return &node{kind: nOper, class: cRel, text: text}
 }
 
 // bigCommand rozpoznaje \big, \Big, \bigg, \Bigg z opcjonalnym l, r albo m.
