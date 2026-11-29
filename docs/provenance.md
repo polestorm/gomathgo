@@ -57,3 +57,8 @@ przyjmują; ich kodu i tabel nadal nie otwierano.
 Skróty Wikipedii (ADR 0005) wpisano z pamięci strony pomocy Wikipedii „Displaying a formula” i z listy błędów
 pomiaru. Nazwy i wartości kolorów (ADR 0006) pochodzą z dokumentacji pakietu xcolor: zestaw podstawowy jako
 rgb, siedem nazw dvipsnames z pamięci definicji cmyk (do sprawdzenia: pytanie otwarte 17).
+
+Porównanie składu (ADR 0007, ta sama sesja): wynik MathML z Temml i KaTeX składano w Chrome obok naszego
+i oglądano zrzuty; dla dwóch wzorów wypisano wynik Temml na ekran (widać w nim m.in. `stretchy="false"` na
+strzałce w `\stackrel`). Znaki i atrybuty akcentów wybrano z własnej macierzy prób w Chrome i WebKit, nie
+z wyniku odniesień; ich kodu i tabel nadal nie otwierano.

@@ -89,41 +89,65 @@ func wikiRaw(client *http.Client, rev int64) ([]byte, error) {
 	return wikiGet(client, fmt.Sprintf("%s/w/index.php?oldid=%d&action=raw", wikiSite, rev))
 }
 
-// wikiRevisions pyta o bieżącą wersję każdego tytułu; przekierowania są rozwiązywane.
-func wikiRevisions(client *http.Client, titles []string) (map[string]int64, error) {
-	revs := map[string]int64{}
+// wikiCurrent pobiera bieżącą wersję każdego tytułu razem z tekstem źródłowym, po 20 tytułów
+// w jednym żądaniu (mniej żądań niż po jednym na artykuł); przekierowania są rozwiązywane. Serwer
+// oddaje ograniczoną ilość tekstu naraz, więc resztę dosyłamy według pola continue.
+func wikiCurrent(client *http.Client, titles []string) (map[string]wikiText, error) {
+	pages := map[string]wikiText{}
 	for len(titles) > 0 {
-		n := min(len(titles), 50)
-		q := url.Values{
-			"action": {"query"}, "format": {"json"}, "prop": {"revisions"}, "rvprop": {"ids"},
-			"redirects": {"1"}, "titles": {strings.Join(titles[:n], "|")},
-		}
+		n := min(len(titles), 20)
+		chunk := titles[:n]
 		titles = titles[n:]
-		data, err := wikiGet(client, wikiSite+"/w/api.php?"+q.Encode())
-		if err != nil {
-			return nil, err
-		}
-		var reply struct {
-			Query struct {
-				Pages map[string]struct {
-					NS        int    `json:"ns"`
-					Title     string `json:"title"`
-					Revisions []struct {
-						RevID int64 `json:"revid"`
-					} `json:"revisions"`
-				} `json:"pages"`
-			} `json:"query"`
-		}
-		if err := json.Unmarshal(data, &reply); err != nil {
-			return nil, err
-		}
-		for _, p := range reply.Query.Pages {
-			if p.NS == 0 && len(p.Revisions) == 1 {
-				revs[p.Title] = p.Revisions[0].RevID
+		cont := map[string]string{}
+		for {
+			q := url.Values{
+				"action": {"query"}, "format": {"json"}, "formatversion": {"2"}, "prop": {"revisions"},
+				"rvprop": {"ids|content"}, "rvslots": {"main"}, "redirects": {"1"}, "titles": {strings.Join(chunk, "|")},
 			}
+			for k, v := range cont {
+				q.Set(k, v)
+			}
+			data, err := wikiGet(client, wikiSite+"/w/api.php?"+q.Encode())
+			if err != nil {
+				return nil, err
+			}
+			var reply struct {
+				Continue map[string]string `json:"continue"`
+				Query    struct {
+					Pages []struct {
+						NS        int    `json:"ns"`
+						Title     string `json:"title"`
+						Revisions []struct {
+							RevID int64 `json:"revid"`
+							Slots struct {
+								Main struct {
+									Content *string `json:"content"`
+								} `json:"main"`
+							} `json:"slots"`
+						} `json:"revisions"`
+					} `json:"pages"`
+				} `json:"query"`
+			}
+			if err := json.Unmarshal(data, &reply); err != nil {
+				return nil, err
+			}
+			for _, p := range reply.Query.Pages {
+				if p.NS == 0 && len(p.Revisions) == 1 && p.Revisions[0].Slots.Main.Content != nil {
+					pages[p.Title] = wikiText{rev: p.Revisions[0].RevID, text: []byte(*p.Revisions[0].Slots.Main.Content)}
+				}
+			}
+			if len(reply.Continue) == 0 {
+				break
+			}
+			cont = reply.Continue
 		}
 	}
-	return revs, nil
+	return pages, nil
+}
+
+type wikiText struct {
+	rev  int64
+	text []byte
 }
 
 var (
@@ -180,7 +204,7 @@ func pinWikipedia() error {
 		return err
 	}
 	titles := listTitles(list)
-	revs, err := wikiRevisions(client, titles)
+	current, err := wikiCurrent(client, titles)
 	if err != nil {
 		return err
 	}
@@ -201,29 +225,23 @@ func pinWikipedia() error {
 			}
 		}
 	}
-	names := make([]string, 0, len(revs))
-	for t := range revs {
+	names := make([]string, 0, len(current))
+	for t := range current {
 		if !skip[t] {
 			names = append(names, t)
 		}
 	}
 	sort.Strings(names)
-	for i, t := range names {
-		data, err := wikiRaw(client, revs[t])
-		if err != nil {
-			return err
-		}
+	for _, t := range names {
+		data := current[t].text
 		if !bytes.Contains(data, []byte("<math")) {
 			continue
 		}
-		p := wikiPage{Title: t, RevID: revs[t], SHA256: sum(data)}
+		p := wikiPage{Title: t, RevID: current[t].rev, SHA256: sum(data)}
 		if err := saveWiki(p, data); err != nil {
 			return err
 		}
 		m.Pages = append(m.Pages, p)
-		if i%25 == 0 {
-			fmt.Fprintf(os.Stderr, "%d of %d\n", i, len(names))
-		}
 	}
 	out, err := json.MarshalIndent(m, "", "  ")
 	if err != nil {
