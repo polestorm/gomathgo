@@ -1,10 +1,12 @@
 # Coverage of a public formula corpus
 
-How many real formulas does `gomathgo` convert without an error? This page describes four
+How many real formulas does `gomathgo` convert without an error? This page describes five
 corpora, the tool and the commands, so that anyone can repeat the measurement.
 
 | Corpus | Formulas | Converted | Result files |
 |---|---|---|---|
+| **Wikipedia, Level 5 lists: held out** | 107 241 | 107 113 (99.88%) | [`coverage-wikipedia-level5.txt`](results/coverage-wikipedia-level5.txt), [`coverage-wikipedia-level5.tsv`](results/coverage-wikipedia-level5.tsv) |
+| the same, strict mode (LaTeX and amsmath only) | 107 241 | 105 173 (98.07%) | [`coverage-wikipedia-level5-strict.txt`](results/coverage-wikipedia-level5-strict.txt), [`coverage-wikipedia-level5-strict.tsv`](results/coverage-wikipedia-level5-strict.tsv) |
 | **Wikipedia, technology: held out** | 1498 | 1498 (100%) | [`coverage-wikipedia-technology.txt`](results/coverage-wikipedia-technology.txt), [`coverage-wikipedia-technology.tsv`](results/coverage-wikipedia-technology.tsv) |
 | the same, strict mode (LaTeX and amsmath only) | 1498 | 1497 (99.93%) | [`coverage-wikipedia-technology-strict.txt`](results/coverage-wikipedia-technology-strict.txt), [`coverage-wikipedia-technology-strict.tsv`](results/coverage-wikipedia-technology-strict.tsv) |
 | Wikipedia, physical sciences (held out until 2026-11-30, then tuned on) | 12 990 | 12 978 (99.91%); 12 962 (99.78%) while held out | [`coverage-wikipedia-physical.txt`](results/coverage-wikipedia-physical.txt), [`coverage-wikipedia-physical.tsv`](results/coverage-wikipedia-physical.tsv) |
@@ -13,14 +15,17 @@ corpora, the tool and the commands, so that anyone can repeat the measurement.
 | the same, strict mode | 28 736 | 28 098 (97.78%) | [`coverage-wikipedia-strict.txt`](results/coverage-wikipedia-strict.txt), [`coverage-wikipedia-strict.tsv`](results/coverage-wikipedia-strict.tsv) |
 | Word documents, converted to LaTeX by pandoc | 1014 | 1004 (99.01%) | [`coverage.txt`](results/coverage.txt), [`coverage.tsv`](results/coverage.tsv) |
 
-Measured on 2026-11-30 at commit `3eaaa9b`. The Word corpus gives the same number in both modes
+Measured on 2026-11-30 at commit `35ed19a`. The Word corpus gives the same number in both modes
 ([`coverage-strict.txt`](results/coverage-strict.txt), [`coverage-strict.tsv`](results/coverage-strict.tsv)).
 Add `-strict` to `measure` for the strict mode (`formula.Options.Strict`).
 
 **Which number to quote.** A held-out corpus is one that had no influence on the library: it is
 pinned, measured once, and nothing is added because of what fails on it. Only such a number says
-something about formulas the library has not seen. There are two of them:
+something about formulas the library has not seen. There are three of them:
 
+- **99.88%** on 107 241 formulas from 2098 articles of the Level 5 lists (mathematics, physical
+  sciences, technology), measured on 2026-11-30 at commit `35ed19a`. This is the largest corpus
+  and the number to quote.
 - **99.78%** on 12 990 formulas from articles on physical sciences, measured on 2026-11-29 at commit
   `0ef86fb`. The commands that failed there were added afterwards, so today's 99.91% on that corpus
   is a result on a corpus the library was tuned on.
@@ -186,7 +191,39 @@ out and a new one is needed.
 
 1498 of 1498 formulas (100%) convert without an error; 1160 distinct formulas. In strict mode:
 1497 (99.93%). The corpus is small and its formulas are simpler than those of corpora 2 and 3;
-a larger held-out corpus would give a sharper number.
+a larger held-out corpus gives a sharper number: corpus 5.
+
+## Corpus 5: held-out formulas from Wikipedia (Level 5 lists)
+
+Built like corpora 2 to 4, from seven lists of the next level of the same three subjects:
+[Mathematics](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_5/Mathematics),
+[Basics and measurement](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_5/Physical_sciences/Basics_and_measurement),
+[Astronomy](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_5/Physical_sciences/Astronomy),
+[Chemistry](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_5/Physical_sciences/Chemistry),
+[Earth science](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_5/Physical_sciences/Earth_science),
+[Physics](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_5/Physical_sciences/Physics) and
+[Technology](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_5/Technology).
+The lists name 7032 articles; 6282 of them are not in corpora 2 to 4, and 2098 of those have a
+`<math>` tag. Manifest (the revision and checksum of every list and article):
+[`testdata/public/wikipedia-level5.json`](../testdata/public/wikipedia-level5.json).
+Commands: the same as for corpus 2 with `-corpus wikipedia-level5`. Fetching takes about an hour,
+because Wikipedia limits the request rate.
+
+The rule is the same as for corpus 4: it is measured, and nothing is added to `gomathgo` because
+of what fails on it.
+
+### Result of 2026-11-30 (first measurement, commit `35ed19a`)
+
+107 113 of 107 241 formulas (99.88%) convert without an error; 66 293 of 66 420 distinct formulas
+(99.81%). In strict mode: 105 173 (98.07%).
+
+The 128 failures, by kind: a row gap that is not a length (40);
+`\not` before something that is not a relation (13); more columns than the environment allows
+(12); a superscript without an argument (12); an `array` column specification outside the
+supported forms (10); commands outside the list (29: `\Dagger`, `\diagdown`, `\shortparallel`,
+`\sideset`, `\definecolor`, `\AA`, `\And`, `\backsimeq`, `\doublebarwedge`, `\eqsim`,
+`\mathopen`, `\varprojlim`); a colour that is not a name from the list (6); unbalanced braces and
+other errors in the source (6). They stay as they are.
 
 ## Result of 2026-11-29 (corpus 1)
 

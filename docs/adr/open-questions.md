@@ -26,8 +26,8 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela. ADR 0002–00
 8. **Dostępność.** Czy SVG niesie źródło LaTeX w `<title>` albo `aria-label`, a MathML element `<annotation>`
    ze źródłem. Rekomendacja: tak, opcjonalnie; ma to znaczenie dla PDF/UA w `gopdfgo`.
 9. **Sprawdzenie wyniku w Firefoksie.** Zrobione 2026-11-30 (Firefox 161, ADR 0008, `docs/testing.md`).
-   Zostaje do poprawienia: w `array` z kreskami treść komórki wyrównanej do prawej dotyka kreski, a wiersze
-   są wyższe niż w Chrome. Poprawka to kolejna stała wartość `style` (odstęp wewnętrzny komórki z kreską).
+   Odstęp treści od kreski w `array` poprawiony (ADR 0009, punkt 2); wiersze w Firefoksie pozostają wyższe
+   niż w Chrome (znane ograniczenie w README).
 10. **Rozszerzenie zakresu.** Zrobione według pomiaru (ADR 0004 i 0006). Zostają z błędem: `\substack`,
     `\varinjlim`, `\varprojlim`, `\cancel`, `\cline`, kreski podwójne, modele koloru, środowiska `equation`,
     `gather`, `multline`. Rekomendacja: dodawać dopiero po pomiarze na innym źródle niż Wikipedia.
@@ -54,7 +54,8 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela. ADR 0002–00
 19. **Braki wskazane przez korpus kontrolny.** Zrobione 2026-11-30 (ADR 0008): dopisane `\textbf x` bez
     klamer, `\cancel`, `\cancelto`, `\lessapprox`; `\definecolor` zostaje błędem. Nowy korpus kontrolny:
     technika.
-20. **Strzałki rozciągane w Chrome, akcenty z inną czcionką.** Chrome 158 z czcionką STIX Two Math nie
+20. **Strzałki rozciągane w Chrome, akcenty z inną czcionką.** Rozstrzygnięte (właściciel, 2026-11-30,
+    ADR 0009, punkt 4): zostaje, jak jest, z opisem w README. Chrome 158 z czcionką STIX Two Math nie
     rozciąga → ani ↔: `\xrightarrow`, `\underrightarrow` i `\overleftrightarrow` mają tam strzałkę stałej
     długości, a napisy `\xrightarrow` stoją daleko od niej (`\overrightarrow` poprawione znakiem U+20D7,
     ADR 0008). `\widetilde` nie rozciąga się w Chrome, `\acute` i `\grave` stoją w WebKit nieco za wysoko.
@@ -65,11 +66,12 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela. ADR 0002–00
 21. **Pomiar czasu na wolnej maszynie.** Zrobione 2026-11-30 (commit `eaed3ab`, obciążenie ok. 1,7): tabele
     czasu w `docs/comparison.md` pochodzą z cichego przebiegu. Na nowym Macu pomiar można powtórzyć, ale da
     inne liczby bezwzględne (inny sprzęt); nie jest to konieczne.
-22. **Większy korpus kontrolny.** Korpus „technika” ma 1498 wzorów i jest prosty; wynik 100% słabo rozróżnia.
+22. **Większy korpus kontrolny.** Zrobione 2026-11-30 (ADR 0009, punkt 5): korpus poziomu 5, 107 241 wzorów,
+    99,88%. Poprzednia treść: korpus „technika” ma 1498 wzorów i jest prosty; wynik 100% słabo rozróżnia.
     Kandydaci: listy „Vital articles” poziomu 5 (matematyka, fizyka, technika; po kilka tysięcy artykułów,
     podzielone na podstrony, więc `pin` musiałby czytać kilka list). Rekomendacja: dodać przed wydaniem
     publicznym jako czwarty korpus Wikipedii, nie zastępując obecnego.
-23. **Odstęp między sąsiednimi relacjami.** TeX nie daje odstępu między dwiema relacjami (`:=`, `\leq =`);
+23. **Odstęp między sąsiednimi relacjami.** Zrobione 2026-11-30 (ADR 0009, punkt 1). Poprzednia treść: TeX nie daje odstępu między dwiema relacjami (`:=`, `\leq =`);
     nasz wynik zostawia każdej jej odstępy, więc `:=` jest za szerokie (wykryte porównaniem składu na
     korpusie „technika”). Poprawka: zerowy `rspace` pierwszej i `lspace` drugiej relacji; zmieni wzorce.
     Rekomendacja: zrobić przed wydaniem.

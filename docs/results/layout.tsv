@@ -8,7 +8,6 @@ wikipedia	wikipedia	Algebraic number field	247	f43711aeae13507f	130.89	28.80	120
 wikipedia	wikipedia	Algebraic number field	249	4a9f02445cb8b0ae	131.33	25.75	121.36	25.75	121.59	25.23	close
 wikipedia	wikipedia	Algebraic number theory	82	83172161a969c14d	59.92	23.00	59.92	26.05	60.59	26.75	suspect
 wikipedia	wikipedia	Algebraic number theory	83	753799c73220f56f	48.78	23.00	48.78	26.05	48.78	26.75	suspect
-wikipedia	wikipedia	Angle	34	77a7aeb0d88018c9	255.92	23.00	231.52	23.00	237.72	23.00	close
 wikipedia	wikipedia	Average	19	8c5b1378fff0946c	191.59	38.23	229.81	27.28	228.77	27.28	suspect
 wikipedia	wikipedia	Average	20	88187500841adde3	180.27	37.09	218.48	26.14	217.66	26.14	suspect
 wikipedia	wikipedia	Average	24	59c3b1373a249fd0	395.77	62.00	471.63	62.00	472.09	61.98	suspect
@@ -24,11 +23,7 @@ wikipedia	wikipedia	Average	52	83534a456fbf6f23	687.38	52.66	760.48	52.66	756.95
 wikipedia	wikipedia	Binomial distribution	108	88afb515ed45bfc9	157.66	48.94	157.66	59.36	155.17	59.36	suspect
 wikipedia	wikipedia	Calculus of variations	48	92361c9511ef938f	327.27	55.05	349.45	55.05	349.06	55.05	close
 wikipedia	wikipedia	Central limit theorem	79	6bbb70d59280f712	60.52	23.00	57.17	23.00	56.61	23.00	close
-wikipedia	wikipedia	Central limit theorem	144	61faa640f6e774c2	97.31	32.73	85.11	32.73	89.55	32.73	close
 wikipedia	wikipedia	Computational complexity theory	140	55da099867611868	106.86	23.00	117.95	23.00	112.66	23.00	close
-wikipedia	wikipedia	Continuous function	195	1586ca6702be9c42	169.86	26.36	157.66	26.36	158.77	26.36	close
-wikipedia	wikipedia	Continuous function	443	104f5c65853d5092	195.63	23.00	181.20	23.00	176.77	23.00	close
-wikipedia	wikipedia	Continuous function	461	f385138ef49ab14b	172.23	23.00	157.81	23.00	153.38	23.00	close
 wikipedia	wikipedia	Covariance	14	1e20732e6616694b	552.02	28.52	540.20	23.70	540.20	23.70	suspect
 wikipedia	wikipedia	Covariance	152	98900d2686a92d81	106.38	23.00	100.22	23.00	96.89	23.00	close
 wikipedia	wikipedia	Derivative	80	7297ea0885ac9ec9	18.45	24.48	20.66	24.48	20.66	24.48	suspect
@@ -49,10 +44,7 @@ wikipedia	wikipedia	Dynamical system	12	0ba51804656df320	290.89	25.78	288.67	29.
 wikipedia	wikipedia	Dynamical system	45	2d7ea456d635ffa4	189.06	24.59	189.06	26.05	184.88	26.75	close
 wikipedia	wikipedia	Dynamical system	46	c487f59f849430f0	241.56	23.00	242.88	26.05	253.97	26.75	suspect
 wikipedia	wikipedia	Dynamical system	49	2e771c0f66a07353	189.88	23.00	187.66	26.05	182.11	26.75	suspect
-wikipedia	wikipedia	Dynamical system	63	a81480aca9f73db7	228.00	23.00	213.58	23.00	212.47	23.00	close
-wikipedia	wikipedia	Elementary algebra	89	18cc3d4bb17968f4	103.63	23.00	91.42	23.00	95.86	23.00	close
 wikipedia	wikipedia	Ellipse	202	a84274cbf448acb1	162.55	47.69	173.64	47.69	173.98	47.69	close
-wikipedia	wikipedia	Equality (mathematics)	25	c771c62f31db0f04	124.70	32.42	112.50	32.42	115.00	32.42	close
 wikipedia	wikipedia	Equality (mathematics)	78	1180f91b1632bf70	269.55	23.00	291.77	23.00	294.61	23.00	close
 wikipedia	wikipedia	Equality (mathematics)	79	1647b44cf3778047	269.55	23.00	291.77	23.00	294.61	23.00	close
 wikipedia	wikipedia	Equality (mathematics)	80	9fcb1857bce2ce6f	283.83	23.00	306.05	23.00	308.89	23.00	close
@@ -64,8 +56,6 @@ wikipedia	wikipedia	Equality (mathematics)	102	fe0c0688d47834e8	191.05	23.00	202
 wikipedia	wikipedia	Equality (mathematics)	122	f1c60392b2021674	137.30	23.00	148.41	23.00	149.83	23.00	close
 wikipedia	wikipedia	Equality (mathematics)	124	59abff27fd089d94	132.38	23.00	143.48	23.00	144.91	23.00	close
 wikipedia	wikipedia	Equality (mathematics)	130	85970effa516b669	188.95	23.00	200.06	23.00	201.48	23.00	close
-wikipedia	wikipedia	Equivalence relation	125	e013d11a9d71fcf9	192.91	23.00	178.48	23.00	177.38	23.00	close
-wikipedia	wikipedia	Equivalence relation	130	e9ea49accab3d177	188.31	23.00	173.89	23.00	172.78	23.00	close
 wikipedia	wikipedia	Euler characteristic	41	02a5458c66a1d93d	212.55	18.91	212.55	21.69	212.55	22.41	suspect
 wikipedia	wikipedia	Euler characteristic	57	bea45bbed2b0b449	105.81	23.00	114.69	23.00	114.69	23.00	close
 wikipedia	wikipedia	Expected value	44	5495806c66b5a56c	109.05	32.31	117.92	32.31	117.92	32.31	close
@@ -128,17 +118,12 @@ wikipedia	wikipedia	Fraction	22	187b91a4fee5c765	103.86	32.45	112.73	32.45	112.7
 wikipedia	wikipedia	Fraction	23	879e7a7f9cef5467	102.80	32.50	111.66	32.50	111.66	32.50	close
 wikipedia	wikipedia	Fraction	24	908a03b91f4cbdc5	98.34	25.42	107.22	25.42	107.22	25.17	close
 wikipedia	wikipedia	Fraction	25	cb46f2fbd6443eab	103.25	25.42	112.13	25.42	112.13	25.17	close
-wikipedia	wikipedia	Gamma function	248	7f693e67134b6e55	196.80	54.58	184.59	54.58	184.88	54.58	close
-wikipedia	wikipedia	General topology	20	3e98cc6c387a0773	114.86	40.34	102.66	40.34	107.09	40.34	close
 wikipedia	wikipedia	Golden ratio	34	cd8cced7bcc57f14	192.02	52.03	214.20	52.03	214.42	52.03	suspect
 wikipedia	wikipedia	Group (mathematics)	35	535338a3207a3674	65.63	23.00	76.72	23.00	78.97	23.00	suspect
 wikipedia	wikipedia	Group (mathematics)	394	c2fb0a1e541ff8f8	59.11	31.08	59.11	34.58	60.61	35.63	suspect
 wikipedia	wikipedia	Group (mathematics)	433	4b096d292992cda4	83.94	23.00	89.17	23.00	89.75	23.00	close
 wikipedia	wikipedia	Harmonic analysis	40	2e4b2e830da25e83	206.44	30.27	206.44	32.47	213.64	32.67	close
 wikipedia	wikipedia	Hilbert space	183	12e422ddded7e052	71.88	23.45	82.97	25.66	81.39	26.00	suspect
-wikipedia	wikipedia	Homology (mathematics)	48	183c50acede1b4d6	315.00	23.00	290.59	23.00	296.14	23.00	close
-wikipedia	wikipedia	Homotopy	17	5a776ba72a7a431d	142.17	24.69	129.97	24.69	134.41	24.69	close
-wikipedia	wikipedia	Homotopy	25	5e949a5e2afab9a7	225.78	24.70	211.36	24.70	212.38	24.70	close
 wikipedia	wikipedia	Hyperbola	69	fa893cc323e3dc4f	157.75	59.97	168.84	59.97	167.52	59.97	close
 wikipedia	wikipedia	Hyperbola	238	b28ed4b19fc47de6	359.14	42.86	379.11	42.86	383.70	42.86	close
 wikipedia	wikipedia	Hyperbola	373	31dda94f688f11e5	145.05	18.88	156.16	18.88	154.25	18.88	close
@@ -152,8 +137,6 @@ wikipedia	wikipedia	Laplace transform	198	8f8f7b929c8f4166	147.25	50.94	158.34	5
 wikipedia	wikipedia	Laplace transform	204	1f57a5c400f1eaf6	206.97	47.98	218.06	47.98	224.41	46.09	close
 wikipedia	wikipedia	Laplace transform	205	f56b4b2c42eb781b	208.19	47.02	219.28	47.02	225.63	45.38	close
 wikipedia	wikipedia	Laplace's equation	57	cc2e267fd743086e	256.75	25.98	261.19	29.50	253.44	30.20	suspect
-wikipedia	wikipedia	Law of large numbers	52	d7109d4e67d85d8c	141.25	23.00	129.05	23.00	133.70	23.00	close
-wikipedia	wikipedia	Law of large numbers	54	71b25fd6450394c5	141.86	23.00	129.66	23.00	134.31	23.00	close
 wikipedia	wikipedia	Limit of a function	5	29867790a25a3e5c	50.91	32.52	47.58	32.52	47.58	32.52	close
 wikipedia	wikipedia	Markov chain	60	291878b8c398d675	103.22	23.00	114.31	23.00	109.88	23.00	close
 wikipedia	wikipedia	Mathematical induction	55	18b1fa96cac2908e	149.20	23.00	160.31	23.00	161.73	23.00	close
@@ -175,7 +158,7 @@ wikipedia	wikipedia	Ordinary least squares	63	e034ce68649a5f84	19.23	28.70	19.23
 wikipedia	wikipedia	Ordinary least squares	74	5b7cb5d29e58d1ac	11.00	23.72	11.00	27.23	11.00	27.94	suspect
 wikipedia	wikipedia	Ordinary least squares	80	7a360f5a930ec563	58.41	23.73	58.41	27.25	57.23	27.94	suspect
 wikipedia	wikipedia	Ordinary least squares	81	17f6adbaec04babb	111.80	23.73	111.80	27.25	106.89	27.94	suspect
-wikipedia	wikipedia	Ordinary least squares	86	7fb45795accd890e	166.73	23.42	154.53	26.94	154.08	27.63	suspect
+wikipedia	wikipedia	Ordinary least squares	86	7fb45795accd890e	155.64	23.42	154.53	26.94	154.08	27.63	suspect
 wikipedia	wikipedia	Ordinary least squares	95	ff9229d48b1bd3d4	265.16	23.05	260.81	26.63	262.34	27.27	suspect
 wikipedia	wikipedia	Ordinary least squares	101	f3b81cfbab898011	150.67	23.05	148.25	26.63	150.72	27.27	suspect
 wikipedia	wikipedia	Ordinary least squares	104	7d2cc7240e7e4453	239.75	23.05	235.05	26.67	236.56	27.27	suspect
@@ -213,10 +196,7 @@ wikipedia	wikipedia	Regression analysis	114	8471aaf7c539ecba	154.13	23.38	154.13
 wikipedia	wikipedia	Riemann hypothesis	163	1ec7f10fd9ee5442	15.14	23.00	15.14	26.05	15.14	26.75	suspect
 wikipedia	wikipedia	Riemann hypothesis	164	fa074ddcc43f4fb5	130.70	22.06	130.70	25.58	130.70	26.28	suspect
 wikipedia	wikipedia	Riemann hypothesis	165	cdc7ff1dcd438678	71.45	23.00	71.45	26.05	71.45	26.75	suspect
-wikipedia	wikipedia	Riemann surface	82	70fc175bf6ef47c4	148.13	23.00	135.92	23.00	137.89	23.00	close
-wikipedia	wikipedia	Riemann surface	100	7fe5dd5488e5869e	123.08	24.08	110.88	26.28	113.75	27.00	close
-wikipedia	wikipedia	Riemann surface	103	2078c7c6c0f73c3a	190.30	23.00	175.88	23.00	173.80	23.00	close
-wikipedia	wikipedia	Riemann surface	104	decee4358e380618	217.94	23.00	203.52	23.00	202.45	23.00	close
+wikipedia	wikipedia	Riemann surface	100	7fe5dd5488e5869e	111.98	24.08	110.88	26.28	113.75	27.00	close
 wikipedia	wikipedia	Riemann surface	124	e016a6ed8a53180a	92.16	19.59	92.16	21.80	90.59	22.52	suspect
 wikipedia	wikipedia	Riemannian manifold	41	0054f6527dd96003	77.91	23.00	89.00	23.00	84.56	23.00	close
 wikipedia	wikipedia	Riemannian manifold	111	8685013b2703a76f	10.06	23.00	11.14	23.00	11.13	23.00	close
@@ -227,11 +207,7 @@ wikipedia	wikipedia	Russell's paradox	4	2b968dfe533c38b5	329.91	23.00	352.13	23.
 wikipedia	wikipedia	Russell's paradox	5	ddcd71a93c174368	186.44	19.41	197.55	19.41	198.97	19.41	close
 wikipedia	wikipedia	Russell's paradox	10	4df8c7dbc83e1f9a	196.70	19.41	207.81	19.41	209.23	19.41	close
 wikipedia	wikipedia	Russell's paradox	12	fd89cb05ed3a9337	143.38	18.23	154.48	18.23	155.91	18.23	close
-wikipedia	wikipedia	Sequence	119	b7fe1f607d1bcc48	117.92	40.34	105.72	40.34	110.45	40.34	close
 wikipedia	wikipedia	Series (mathematics)	188	cf26d79411b95e27	269.69	50.09	284.13	50.09	291.27	50.09	close
-wikipedia	wikipedia	Series (mathematics)	245	edd0423f6b91978f	120.63	26.50	108.42	26.50	112.86	26.50	close
-wikipedia	wikipedia	Series (mathematics)	264	e797bd1a3fca96d8	124.41	23.00	112.20	23.00	116.64	23.00	close
-wikipedia	wikipedia	Series (mathematics)	310	72b763fe39afc4da	141.19	26.50	128.98	26.50	133.42	26.50	close
 wikipedia	wikipedia	Set (mathematics)	49	af13e5d90ee11fef	238.53	18.63	260.75	18.63	263.59	18.63	close
 wikipedia	wikipedia	Student's t-test	7	30bfb81b32c85cea	136.81	52.52	136.81	58.61	136.81	56.45	close
 wikipedia	wikipedia	Student's t-test	16	cbb6594872f37987	190.48	56.75	190.48	63.64	188.41	63.94	suspect
@@ -240,7 +216,6 @@ wikipedia	wikipedia	Tensor	16	c88d9397946140f6	92.55	23.00	92.55	26.05	92.55	26.
 wikipedia	wikipedia	Trigonometric functions	213	56946585ceb102b7	126.05	41.59	122.27	58.67	126.70	58.67	suspect
 wikipedia	wikipedia	Union (set theory)	33	188e53e4366f5ce8	394.98	19.41	417.20	19.41	420.05	19.41	close
 wikipedia	wikipedia	Variable (mathematics)	15	c10e045c2317740f	208.34	23.00	190.64	23.00	194.45	23.00	close
-wikipedia	wikipedia	Vector space	155	b78cde37ff25b02d	137.11	25.28	124.91	25.28	125.86	25.28	close
 wikipedia-physical	wikipedia-physical	Albedo	19	740eff8634ef1c90	438.33	89.95	430.77	102.88	431.67	103.77	suspect
 wikipedia-physical	wikipedia-physical	Angular momentum	63	ad8d66d1af2c4fac	72.86	16.63	72.86	20.09	71.45	20.84	suspect
 wikipedia-physical	wikipedia-physical	Angular momentum	69	7e33bcd49e932a36	301.06	28.52	297.73	38.11	289.75	38.11	suspect
@@ -256,7 +231,6 @@ wikipedia-physical	wikipedia-physical	Dielectric	24	b0646be430160a21	14.80	23.00
 wikipedia-physical	wikipedia-physical	Dipole	3	e499ef0cf544829d	147.09	44.50	147.09	48.02	147.73	48.72	close
 wikipedia-physical	wikipedia-physical	Dipole	4	c20d48ad23bf0582	144.41	39.92	144.41	43.44	142.03	44.14	close
 wikipedia-physical	wikipedia-physical	Dipole	8	78a821aec84b4479	10.28	23.64	10.28	27.16	10.28	27.86	suspect
-wikipedia-physical	wikipedia-physical	Elasticity (physics)	20	46b1f530f69d8975	88.30	23.00	76.09	23.00	79.45	23.00	suspect
 wikipedia-physical	wikipedia-physical	Electric field	51	4f88cf498a7e9b9b	45.45	25.72	45.45	29.92	44.73	28.61	suspect
 wikipedia-physical	wikipedia-physical	Electrical impedance	75	2b9b3f124c78924b	102.09	23.00	102.09	26.05	101.27	26.75	suspect
 wikipedia-physical	wikipedia-physical	Electrical impedance	76	054845b31b11d0cd	91.55	23.00	91.55	26.05	93.44	26.75	suspect
@@ -311,7 +285,6 @@ wikipedia-physical	wikipedia-physical	Orbit	31	ce6726654c0d9622	10.28	23.64	10.2
 wikipedia-physical	wikipedia-physical	Orbit	32	e33502d8de115a31	20.56	23.64	20.56	27.16	20.56	27.86	suspect
 wikipedia-physical	wikipedia-physical	Quantum entanglement	22	0715dd5d9f9c8fea	36.06	23.00	44.94	23.00	45.39	23.00	suspect
 wikipedia-physical	wikipedia-physical	Quantum entanglement	23	ef204d5a84e25f6a	37.92	23.00	46.80	23.00	45.72	23.00	suspect
-wikipedia-physical	wikipedia-physical	Quantum entanglement	34	da07cd14f9c5de8d	136.95	23.00	124.75	23.00	129.19	23.00	close
 wikipedia-physical	wikipedia-physical	Quantum field theory	13	4f29e3e5b2c96e71	19.08	24.19	19.08	27.70	19.08	28.41	suspect
 wikipedia-physical	wikipedia-physical	Quantum field theory	14	90853fe8fecbd79c	102.20	28.52	102.20	38.11	102.20	38.11	suspect
 wikipedia-physical	wikipedia-physical	Quantum field theory	17	30334f75dbc799a1	68.55	19.11	68.55	22.00	68.66	22.22	suspect
@@ -401,7 +374,858 @@ wikipedia-physical	wikipedia-physical	Uncertainty principle	240	54c101c72af248f5
 wikipedia-physical	wikipedia-physical	Uncertainty principle	241	1ec7f10fd9ee5442	15.14	23.00	15.14	26.05	15.14	26.75	suspect
 wikipedia-physical	wikipedia-physical	Uncertainty principle	252	2b1fba9796053a08	33.67	23.00	33.67	26.05	33.67	26.75	suspect
 wikipedia-physical	wikipedia-physical	Uncertainty principle	279	02f17ef4db1ccc02	349.53	29.73	349.53	32.48	361.19	32.67	close
-wikipedia-technology	wikipedia-technology	Inductor	4	3f26638658453940	84.39	38.94	72.19	38.94	75.52	38.94	suspect
 wikipedia-technology	wikipedia-technology	Waveguide	6	c4aa403320837c6b	193.95	23.00	193.95	26.05	193.95	26.75	suspect
 wikipedia-technology	wikipedia-technology	Waveguide	9	fd5cf368c511dd84	58.53	23.00	58.53	26.05	58.53	26.75	suspect
 wikipedia-technology	wikipedia-technology	Waveguide	11	7c5e508f3e22b1ce	66.33	28.08	66.33	31.91	66.33	31.83	suspect
+wikipedia-level5	wikipedia-level5	3-sphere	27	51a2dde129512e65	239.39	66.80	216.67	66.80	224.92	66.80	close
+wikipedia-level5	wikipedia-level5	AM–GM inequality	61	3dfb4301592a1b24	354.48	20.81	376.67	20.81	378.89	20.81	close
+wikipedia-level5	wikipedia-level5	Absolute value	28	eb9d241aa0724e7f	147.05	23.00	158.16	23.00	159.80	23.00	close
+wikipedia-level5	wikipedia-level5	Absolute value	42	36c6b856d348c4b1	181.17	23.00	192.28	23.00	193.92	23.00	close
+wikipedia-level5	wikipedia-level5	Absolute value	47	e705c3afc36728cd	198.27	23.00	218.25	23.00	219.89	23.00	close
+wikipedia-level5	wikipedia-level5	Absolute value	51	ac06e8b08cdae563	172.92	23.00	192.91	23.00	194.33	23.00	suspect
+wikipedia-level5	wikipedia-level5	Absolute value	52	274789373c50c420	149.64	23.00	169.63	23.00	171.05	23.00	suspect
+wikipedia-level5	wikipedia-level5	Absolute value	117	df58c3a9029f87f2	180.84	23.00	191.95	23.00	193.38	23.00	close
+wikipedia-level5	wikipedia-level5	Absolute value	122	b6a633de32e1db47	162.61	23.00	173.72	23.00	173.27	23.00	close
+wikipedia-level5	wikipedia-level5	Absolute value	134	c87a83ee602366cd	153.89	23.00	165.00	23.00	168.27	23.00	close
+wikipedia-level5	wikipedia-level5	Affine space	79	89f310d4a5ed93a8	35.03	23.00	32.69	23.00	32.84	23.00	close
+wikipedia-level5	wikipedia-level5	Angular momentum operator	209	4550dcebd353c0a3	319.97	24.28	319.97	28.52	319.97	28.52	suspect
+wikipedia-level5	wikipedia-level5	Angular momentum operator	210	3a57c00808aebd5a	129.30	23.00	129.28	28.52	129.28	28.52	suspect
+wikipedia-level5	wikipedia-level5	Angular momentum operator	213	89a08453cc77436b	183.36	25.27	183.34	28.52	192.22	28.52	suspect
+wikipedia-level5	wikipedia-level5	Angular momentum operator	217	9b0e5856cd36efd5	346.17	25.27	342.83	28.52	351.70	28.52	suspect
+wikipedia-level5	wikipedia-level5	Angular velocity	18	81b12979768dcfde	422.66	19.05	419.33	22.00	429.55	22.70	suspect
+wikipedia-level5	wikipedia-level5	Autocorrelation	30	cfed89ba974a1a68	365.48	50.39	366.67	45.58	363.34	45.58	close
+wikipedia-level5	wikipedia-level5	Axial precession	12	f3efd6010ac55f20	22.33	23.00	24.53	23.00	24.53	23.00	close
+wikipedia-level5	wikipedia-level5	Axiom of extensionality	11	1bd4214e555b05eb	202.17	23.00	213.28	23.00	213.05	23.00	close
+wikipedia-level5	wikipedia-level5	Axiom of extensionality	28	792df8309195ec71	508.27	18.63	541.59	18.63	541.72	18.63	close
+wikipedia-level5	wikipedia-level5	Axiom of infinity	11	fe0ee8c7b14e25b3	556.05	19.41	587.14	19.41	589.08	19.41	close
+wikipedia-level5	wikipedia-level5	Banach space	333	d950966f0be672fc	17.66	23.83	17.66	26.03	17.66	26.75	close
+wikipedia-level5	wikipedia-level5	Banach space	634	faddf1d7062fab18	19.66	23.36	21.86	23.36	21.86	23.36	suspect
+wikipedia-level5	wikipedia-level5	Banach space	641	f226dadd416a31d0	24.56	23.36	26.77	23.36	26.77	23.36	close
+wikipedia-level5	wikipedia-level5	Banach space	665	e76736d15e30d410	18.09	23.00	20.30	23.00	20.30	23.00	suspect
+wikipedia-level5	wikipedia-level5	Banach space	746	ae3334d2efb7c413	40.14	23.36	42.34	23.36	42.34	23.36	close
+wikipedia-level5	wikipedia-level5	Banach space	748	94efeb93184dc90f	30.58	23.36	32.78	23.36	32.78	23.36	close
+wikipedia-level5	wikipedia-level5	Banach space	824	d9f7393ee3d041c4	18.78	23.36	20.98	23.36	20.98	23.36	suspect
+wikipedia-level5	wikipedia-level5	Banach space	943	ddd52c48d48c50c3	159.45	24.27	181.66	26.47	172.77	27.19	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	167	e9c44656dfdc052d	86.44	23.00	97.53	23.00	93.09	23.00	close
+wikipedia-level5	wikipedia-level5	Beta distribution	268	7882d61feb91e39e	45.22	23.72	45.22	27.23	45.22	27.94	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	279	618ccb363e859fae	66.80	23.72	66.80	27.23	68.11	27.94	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	287	a79fff2c72b4970b	30.94	23.72	30.94	27.23	30.94	27.94	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	288	58915c2351c610d2	386.97	73.22	386.97	92.41	386.97	92.41	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	289	6acd8b506249634a	616.58	57.27	616.58	61.98	616.58	61.98	close
+wikipedia-level5	wikipedia-level5	Beta distribution	293	1a57947c6f78165d	48.20	23.72	48.20	27.23	48.20	27.94	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	294	93a377298e8b53cb	48.20	23.72	48.20	27.23	48.20	27.94	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	301	ddafef07ecbfc6e3	678.94	51.42	678.94	59.36	680.25	59.36	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	306	5b421e8898d7cff8	166.53	23.72	166.53	27.23	167.84	27.94	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	307	3d9df250a2f58928	282.52	47.67	282.52	52.45	283.83	52.45	close
+wikipedia-level5	wikipedia-level5	Beta distribution	328	dced4bdb96766862	30.94	23.72	30.94	27.23	30.94	27.94	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	331	e9d93840948746ab	75.88	23.00	75.88	26.30	72.55	27.00	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	332	ab7631054b2522d2	48.20	23.72	48.20	27.23	48.20	27.94	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	333	5800fa4757638623	96.09	23.00	96.09	26.30	96.09	27.00	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	344	69fcf239e126c4ed	48.20	23.72	48.20	27.23	48.20	27.94	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	347	db0773ad4045c2e6	11.00	23.72	11.00	27.23	11.00	27.94	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	350	2a69e28c143ac3d6	299.09	28.52	299.09	38.11	292.44	38.11	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	351	fb88b059576be5e7	46.41	23.72	46.41	27.23	46.41	27.94	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	352	00e7b50688b33083	204.50	23.72	204.50	27.23	201.17	27.94	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	355	c40a5cfbe58e3f0e	59.08	23.00	59.08	26.30	59.08	27.00	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	356	68791c53e6afd50d	111.61	23.00	108.28	26.30	113.83	27.00	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	363	4c115b32a6176f83	331.56	50.31	331.56	53.83	328.55	54.53	close
+wikipedia-level5	wikipedia-level5	Beta distribution	364	c34fbb381c4b05d1	374.30	50.31	374.30	53.83	374.61	54.53	close
+wikipedia-level5	wikipedia-level5	Beta distribution	376	d56b98c8746b3223	264.00	61.47	264.00	68.31	264.00	68.66	suspect
+wikipedia-level5	wikipedia-level5	Beta distribution	377	dad8edaa6433a67a	285.27	66.55	286.31	73.44	286.19	73.73	close
+wikipedia-level5	wikipedia-level5	Beta distribution	381	9fd0ae6184aafea4	66.34	23.72	66.34	27.23	66.34	27.94	suspect
+wikipedia-level5	wikipedia-level5	Big O notation	27	bc328b30d6132d9a	45.33	28.52	51.98	28.52	51.98	28.52	suspect
+wikipedia-level5	wikipedia-level5	Big O notation	51	dd82909672c6dfb9	191.31	28.52	202.42	28.52	203.84	28.52	close
+wikipedia-level5	wikipedia-level5	Big O notation	464	3e59f1290cf4bc74	209.19	19.41	220.30	19.41	221.72	19.41	close
+wikipedia-level5	wikipedia-level5	Binary relation	493	6c1dc7529f84ebaf	232.81	22.83	247.17	21.03	246.88	22.11	close
+wikipedia-level5	wikipedia-level5	Biot–Savart law	13	45939e3664d56cdb	192.25	53.81	192.25	57.33	190.47	58.03	close
+wikipedia-level5	wikipedia-level5	Biot–Savart law	28	145a86db6a2cb862	216.44	53.73	216.44	57.25	214.05	57.95	close
+wikipedia-level5	wikipedia-level5	Biot–Savart law	37	5e503dee27ac95c9	117.61	53.63	117.61	57.14	116.55	57.33	close
+wikipedia-level5	wikipedia-level5	Bloch's theorem	30	558f9e2074af6157	66.30	25.27	66.30	28.31	66.30	29.02	suspect
+wikipedia-level5	wikipedia-level5	Bloch's theorem	41	1280fef8db249bdd	132.45	44.56	132.45	48.08	132.53	48.75	close
+wikipedia-level5	wikipedia-level5	Bloch's theorem	42	5b16e84c19ec6324	95.58	21.72	95.58	25.23	93.67	25.94	suspect
+wikipedia-level5	wikipedia-level5	Bloch's theorem	43	3adb314a819bc675	144.53	21.86	144.53	25.38	141.86	26.08	suspect
+wikipedia-level5	wikipedia-level5	Bloch's theorem	45	0d572126b8e9e7ba	399.98	24.66	399.98	28.17	388.23	28.88	suspect
+wikipedia-level5	wikipedia-level5	Bloch's theorem	54	a7451e74a7775a3d	300.77	21.86	300.77	25.38	297.78	26.08	suspect
+wikipedia-level5	wikipedia-level5	Bloch's theorem	58	8b45c74f0d359193	86.39	18.36	86.39	21.75	87.08	22.58	suspect
+wikipedia-level5	wikipedia-level5	Bloch's theorem	59	cb3ca7d7342addb7	70.72	18.31	70.72	21.83	71.44	22.50	suspect
+wikipedia-level5	wikipedia-level5	Bloch's theorem	72	b5881313888c93ed	116.41	24.80	116.41	28.31	116.53	28.88	suspect
+wikipedia-level5	wikipedia-level5	Bloch's theorem	83	793086cc0be3576a	170.95	40.06	170.95	42.72	170.95	43.42	close
+wikipedia-level5	wikipedia-level5	Bloch's theorem	84	ebf8ba171f114282	255.36	24.80	255.36	28.31	252.97	28.64	suspect
+wikipedia-level5	wikipedia-level5	Bloch's theorem	100	ffd6bc03b6b17784	48.78	25.27	48.78	28.31	46.97	29.02	suspect
+wikipedia-level5	wikipedia-level5	Boltzmann equation	60	662a2cbe2ea9f9f4	111.44	21.44	111.44	24.95	109.28	25.66	suspect
+wikipedia-level5	wikipedia-level5	Born rule	42	89433c00283bb438	38.56	24.44	38.56	27.81	38.56	27.41	suspect
+wikipedia-level5	wikipedia-level5	Born rule	43	9160b290428ee133	15.14	23.00	15.14	26.05	15.14	26.75	suspect
+wikipedia-level5	wikipedia-level5	Boundary layer	69	155f232949f826c0	31.31	25.02	31.31	23.00	31.31	23.00	close
+wikipedia-level5	wikipedia-level5	Bra–ket notation	18	220b4f9940a9ea54	93.98	23.00	105.08	23.00	101.19	23.00	close
+wikipedia-level5	wikipedia-level5	Bra–ket notation	34	7cd5da2d7ad46168	76.27	26.06	85.14	26.06	84.55	26.06	close
+wikipedia-level5	wikipedia-level5	Bra–ket notation	35	b0c277979da6af5a	76.27	23.00	85.14	23.00	84.55	23.00	close
+wikipedia-level5	wikipedia-level5	Bra–ket notation	46	cd5e574df7eaa6d8	19.09	23.00	19.09	26.05	19.09	26.75	suspect
+wikipedia-level5	wikipedia-level5	Bra–ket notation	65	7321793b8a384a55	89.09	19.11	89.09	22.06	89.22	22.28	suspect
+wikipedia-level5	wikipedia-level5	Bra–ket notation	112	dee32316eddf48df	13.63	23.00	13.63	26.16	13.63	26.86	suspect
+wikipedia-level5	wikipedia-level5	Bra–ket notation	114	5a466f9f66c60c0a	38.39	23.00	38.39	26.16	38.50	26.86	suspect
+wikipedia-level5	wikipedia-level5	Bra–ket notation	151	d17224132d7c37d6	175.39	19.11	175.39	21.77	175.61	22.61	suspect
+wikipedia-level5	wikipedia-level5	Buckingham pi theorem	191	4e87eb929635874a	134.27	28.52	133.16	30.14	137.59	30.84	close
+wikipedia-level5	wikipedia-level5	Buckingham pi theorem	192	ecbf7cf6a95d39bd	92.81	24.69	92.81	30.14	92.81	30.84	suspect
+wikipedia-level5	wikipedia-level5	Calorimetry	70	79682f4b0e37014e	88.98	37.23	100.08	37.23	100.20	36.69	suspect
+wikipedia-level5	wikipedia-level5	Calorimetry	130	20a1d2e85eff3559	518.13	57.28	562.50	57.28	556.66	57.28	close
+wikipedia-level5	wikipedia-level5	Calorimetry	131	3d4b1d50b6f8dae8	279.97	50.94	302.16	50.94	300.06	50.47	close
+wikipedia-level5	wikipedia-level5	Cantor's theorem	177	c092de491b61a702	192.98	17.89	204.09	17.89	205.52	17.89	close
+wikipedia-level5	wikipedia-level5	Cardinal number	9	982ad6b063c6a37b	171.61	18.50	182.72	18.50	184.58	17.98	close
+wikipedia-level5	wikipedia-level5	Cardioid	129	747efe8d7e17ebdf	39.11	23.00	45.77	23.00	45.77	23.00	suspect
+wikipedia-level5	wikipedia-level5	Carnot heat engine	17	263ac55069b427cd	123.44	37.66	143.42	37.66	144.84	37.66	suspect
+wikipedia-level5	wikipedia-level5	Carnot heat engine	18	e459d4c961cffc58	175.41	37.66	186.52	37.66	187.94	37.66	close
+wikipedia-level5	wikipedia-level5	Carnot heat engine	19	a5f3bf245e77f66e	176.20	37.66	187.31	37.66	188.73	37.66	close
+wikipedia-level5	wikipedia-level5	Carnot heat engine	21	a975e75a0bc3a8bc	176.20	37.66	187.31	37.66	188.73	37.66	close
+wikipedia-level5	wikipedia-level5	Cauchy principal value	35	11d0f8f4aca3d583	640.16	53.27	691.19	53.27	704.14	51.66	close
+wikipedia-level5	wikipedia-level5	Cauchy sequence	110	ae431c840f316a8b	21.53	23.36	23.73	23.36	23.73	23.36	close
+wikipedia-level5	wikipedia-level5	Cauchy–Riemann equations	39	3d2961b82764ddd3	115.95	51.50	138.14	51.50	137.70	50.77	suspect
+wikipedia-level5	wikipedia-level5	Cauchy–Riemann equations	51	2308cbc3e108142d	81.72	40.22	92.81	40.22	92.70	39.73	suspect
+wikipedia-level5	wikipedia-level5	Cauchy–Schwarz inequality	17	1df6383570cd429b	120.16	26.50	129.13	26.50	134.86	26.50	close
+wikipedia-level5	wikipedia-level5	Center of mass	23	22e98ebcdd41aa16	91.20	23.52	91.20	27.03	95.98	27.73	suspect
+wikipedia-level5	wikipedia-level5	Center of mass	26	7e97d84317c71ab9	355.27	28.52	355.27	38.11	357.33	38.11	suspect
+wikipedia-level5	wikipedia-level5	Center of mass	28	c1b9a0c416fe6683	129.48	22.42	129.48	25.94	124.28	26.64	suspect
+wikipedia-level5	wikipedia-level5	Centimetre–gram–second system of units	23	bde90399cd8969bb	141.23	39.75	141.23	43.27	140.38	43.97	close
+wikipedia-level5	wikipedia-level5	Central force	1	93ddb49c9304ddbd	103.94	18.63	103.94	21.58	103.50	22.28	suspect
+wikipedia-level5	wikipedia-level5	Chain rule	6	1c696e5dd4489a01	177.22	51.73	210.50	51.73	210.88	51.58	suspect
+wikipedia-level5	wikipedia-level5	Charge density	19	455222e37d0431bd	82.59	44.09	82.59	47.59	80.88	47.78	close
+wikipedia-level5	wikipedia-level5	Charge density	38	231cce23aeb2894d	214.05	21.73	218.48	25.25	217.63	25.95	suspect
+wikipedia-level5	wikipedia-level5	Circular polarization	7	7067327c8a6fcbaa	94.67	24.69	94.67	28.52	92.73	28.52	suspect
+wikipedia-level5	wikipedia-level5	Closure (mathematics)	35	4477b2b851dd2525	191.92	23.00	203.03	23.00	204.45	23.00	close
+wikipedia-level5	wikipedia-level5	Coefficient of determination	12	7bf97ed05e3f195e	102.66	27.59	102.66	29.80	102.66	30.52	close
+wikipedia-level5	wikipedia-level5	Coefficient of determination	14	8822fb437ae3d32d	11.00	25.02	11.00	27.22	11.00	27.94	close
+wikipedia-level5	wikipedia-level5	Coefficient of determination	22	c8f6cb260cd393cc	157.56	64.58	154.23	71.84	154.23	71.45	close
+wikipedia-level5	wikipedia-level5	Coefficient of determination	83	1291b451575e0fa1	165.75	62.59	165.75	67.31	163.16	67.31	close
+wikipedia-level5	wikipedia-level5	Combinatory logic	93	d181fc09db69b7de	155.19	14.06	166.30	14.06	167.72	14.06	close
+wikipedia-level5	wikipedia-level5	Computational fluid dynamics	9	7297ea0885ac9ec9	18.45	24.48	20.66	24.48	20.66	24.48	suspect
+wikipedia-level5	wikipedia-level5	Conformal field theory	99	ef183f42f4859827	63.09	23.00	59.75	23.00	59.72	23.00	close
+wikipedia-level5	wikipedia-level5	Congruence (geometry)	2	514f7c71e834e12e	117.61	22.73	117.61	20.80	117.61	20.80	close
+wikipedia-level5	wikipedia-level5	Continued fraction	29	5536477a3ade5ebd	61.13	33.09	67.78	33.19	68.89	33.19	close
+wikipedia-level5	wikipedia-level5	Continued fraction	35	03bfd7a5ca3913af	105.91	33.09	112.56	33.81	113.67	33.81	close
+wikipedia-level5	wikipedia-level5	Continuous uniform distribution	112	ae14ec4fb8017468	91.91	22.70	91.91	26.22	91.91	26.92	suspect
+wikipedia-level5	wikipedia-level5	Continuous uniform distribution	114	a9d1ca93ca2b1260	81.66	22.70	81.66	26.22	81.66	26.92	suspect
+wikipedia-level5	wikipedia-level5	Continuous uniform distribution	135	74f64bfa42c14320	227.73	28.52	224.41	31.25	224.41	31.95	close
+wikipedia-level5	wikipedia-level5	Continuous uniform distribution	138	b9c8bda61e30c3aa	251.92	28.52	248.59	31.25	248.59	31.95	close
+wikipedia-level5	wikipedia-level5	Continuous uniform distribution	142	58196ef8bb9d55c2	15.19	23.64	15.19	27.16	15.19	27.86	suspect
+wikipedia-level5	wikipedia-level5	Contour integration	80	4f2b9a74701cdc07	255.55	57.67	282.17	57.67	282.17	57.67	close
+wikipedia-level5	wikipedia-level5	Contradiction	23	4d7d356d4c7b64cb	99.39	23.00	110.50	23.00	111.92	23.00	suspect
+wikipedia-level5	wikipedia-level5	Contradiction	24	bcc030d7d3b86a5c	71.36	23.00	82.47	23.00	83.89	23.00	suspect
+wikipedia-level5	wikipedia-level5	Contradiction	25	ffe8235c9162caac	118.47	23.00	129.58	23.00	131.00	23.00	close
+wikipedia-level5	wikipedia-level5	Contradiction	26	e831a3e2b28cd7f2	211.30	23.00	244.63	23.00	248.89	23.00	suspect
+wikipedia-level5	wikipedia-level5	Contradiction	27	828c988ce8d98bf0	159.27	23.00	181.48	23.00	184.33	23.00	suspect
+wikipedia-level5	wikipedia-level5	Contradiction	29	ecd3bee4f2f92753	156.22	23.00	178.44	23.00	181.28	23.00	suspect
+wikipedia-level5	wikipedia-level5	Convergence tests	77	9337f69b3f162423	18.45	24.48	20.66	24.48	20.66	24.48	suspect
+wikipedia-level5	wikipedia-level5	Coplanarity	3	fa3e0a1c1a33bae4	184.19	22.42	184.19	25.94	178.45	26.64	suspect
+wikipedia-level5	wikipedia-level5	Cosmic neutrino background	4	bdd09f789e9df144	83.48	26.14	76.83	26.14	76.83	26.14	close
+wikipedia-level5	wikipedia-level5	Cube root	13	68cddbf830450c21	253.72	46.91	271.47	46.91	271.47	46.91	close
+wikipedia-level5	wikipedia-level5	Current density	13	53210f74081f5d2b	109.02	18.92	109.02	22.30	103.98	23.00	suspect
+wikipedia-level5	wikipedia-level5	Curved spacetime	4	37c33b0c51b6ce99	148.89	23.00	157.77	23.00	157.77	23.00	close
+wikipedia-level5	wikipedia-level5	Cycloid	27	e1f7e9554a426186	135.78	24.11	135.78	26.28	135.78	27.00	close
+wikipedia-level5	wikipedia-level5	Cycloid	28	581f4a2880f4f5e6	135.78	24.11	135.78	26.28	135.78	27.00	close
+wikipedia-level5	wikipedia-level5	Cycloid	31	bc6acea18be198ba	171.75	24.11	171.75	26.28	171.75	27.00	close
+wikipedia-level5	wikipedia-level5	Cycloid	32	d85387aa18049c1a	171.75	24.11	171.75	26.28	171.75	27.00	close
+wikipedia-level5	wikipedia-level5	Cycloid	33	dce44317bb69334a	55.14	24.11	55.14	26.28	55.14	27.00	close
+wikipedia-level5	wikipedia-level5	Cycloid	34	357332bf038abb89	55.14	24.11	55.14	26.28	55.14	27.00	close
+wikipedia-level5	wikipedia-level5	Cycloid	35	ebe31ab9607085ff	135.78	24.11	135.78	26.28	135.78	27.00	close
+wikipedia-level5	wikipedia-level5	Cycloid	36	72a58db546a59f4b	171.75	24.11	171.75	26.28	171.75	27.00	close
+wikipedia-level5	wikipedia-level5	Cycloid	45	9cf062a2eda5f942	55.14	24.11	55.14	26.28	55.14	27.00	close
+wikipedia-level5	wikipedia-level5	Cycloid	46	3a9745635a29e037	55.14	24.11	55.14	26.28	55.14	27.00	close
+wikipedia-level5	wikipedia-level5	Cycloid	47	b2c24408eaf0dd88	119.28	24.11	119.28	26.28	119.28	27.00	close
+wikipedia-level5	wikipedia-level5	Cylindrical coordinate system	18	56dc199a675c4ba9	96.75	33.38	96.75	36.66	96.75	36.25	close
+wikipedia-level5	wikipedia-level5	De Broglie–Bohm theory	7	0343be8006613232	600.47	52.45	590.48	61.98	581.86	61.98	suspect
+wikipedia-level5	wikipedia-level5	De Broglie–Bohm theory	111	f097d3b6b7b31f24	127.95	42.86	121.30	42.86	120.06	42.86	close
+wikipedia-level5	wikipedia-level5	De Broglie–Bohm theory	126	17dae39ffe10a34c	11.55	23.66	11.55	27.17	11.55	27.88	suspect
+wikipedia-level5	wikipedia-level5	De Moivre's formula	32	8cbe0259b7426181	172.34	23.20	172.38	26.72	176.44	27.42	suspect
+wikipedia-level5	wikipedia-level5	De Moivre's formula	36	ab160a8c83cdf24b	181.80	55.83	181.80	59.34	190.67	60.05	close
+wikipedia-level5	wikipedia-level5	De Moivre's formula	38	9d3b39f66b62137e	153.39	23.20	153.42	26.72	157.48	27.42	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	81	0c7ca82e830a7d41	13.63	23.00	13.63	26.16	13.63	26.86	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	82	56ee6d60e02966a9	11.88	23.00	11.88	26.05	11.88	26.75	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	83	0d2edf0f0169fa34	83.11	23.00	83.11	26.16	83.11	26.86	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	86	0990e927ec6431c2	36.64	23.00	36.64	26.05	36.75	26.75	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	89	baf9e308d5f538b5	36.64	23.00	36.64	26.05	36.75	26.75	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	111	0451144aaa3dcb45	13.13	23.00	13.13	26.30	13.13	27.00	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	118	b8c031851f65e950	75.53	17.64	75.53	21.20	75.53	21.86	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	119	446c212e58d08a75	82.63	21.55	82.63	25.06	82.63	25.77	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	121	718c5fd132e9e97d	105.22	18.33	105.22	21.84	105.22	22.55	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	122	551ca0b41b99b904	19.70	23.52	19.70	27.03	19.70	27.73	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	138	4978275103ffd748	19.13	26.95	19.13	30.47	19.13	31.17	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	139	cabe85a69f97b74e	19.09	23.00	19.09	26.05	19.09	26.75	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	140	6fbd518ce9ef7bf7	18.42	27.20	18.42	30.72	18.42	31.42	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	141	8ad7afe61841d8af	18.39	23.00	18.39	26.30	18.39	27.00	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	181	54c72151082f501c	22.88	23.00	22.88	26.05	22.88	26.75	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	182	12daa110ce06a13e	12.81	23.00	12.81	26.05	12.81	26.75	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	183	3f768840698461bf	99.61	21.86	99.61	25.38	99.61	26.08	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	190	f4152a4a82304013	404.73	39.88	404.73	42.53	404.95	43.23	close
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	194	7a2d945b816acedd	408.95	39.88	408.95	42.53	409.28	43.23	close
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	196	546272afea29b8ae	295.17	39.88	295.17	42.53	295.39	43.23	close
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	197	7a41aa9b723255e8	133.61	23.00	133.61	26.05	133.83	26.75	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	226	f4f466f2ba84ed55	167.89	21.86	167.89	25.38	171.19	26.08	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	235	5ed7b6d87677291b	177.88	21.72	177.88	25.23	177.88	25.94	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	236	7337a723890f2b77	188.02	21.86	188.02	25.38	188.02	26.08	suspect
+wikipedia-level5	wikipedia-level5	Degenerate energy levels	239	0acc0f00b8b1a674	21.34	23.00	21.34	26.05	21.34	26.75	suspect
+wikipedia-level5	wikipedia-level5	Density functional theory	2	8bd8ce1a3bed8148	12.20	23.00	12.20	26.05	12.20	26.75	suspect
+wikipedia-level5	wikipedia-level5	Density functional theory	3	d3d49314b9eeb141	12.81	23.00	12.81	26.05	12.81	26.75	suspect
+wikipedia-level5	wikipedia-level5	Density functional theory	8	faa88717a63890c6	224.20	28.52	246.39	30.39	246.61	31.09	close
+wikipedia-level5	wikipedia-level5	Density functional theory	9	9eb762a8c0354cff	343.25	28.52	365.44	30.14	365.66	30.84	close
+wikipedia-level5	wikipedia-level5	Density functional theory	10	1de6a4ffe7932809	145.31	28.52	167.50	30.14	167.72	30.84	suspect
+wikipedia-level5	wikipedia-level5	Density functional theory	18	f2413cbedde802f3	261.81	28.52	284.00	30.14	284.22	30.84	close
+wikipedia-level5	wikipedia-level5	Density functional theory	19	f161ba30e0de660f	12.20	23.00	12.20	26.05	12.20	26.75	suspect
+wikipedia-level5	wikipedia-level5	Density functional theory	20	5cc7c968f795cdcd	19.14	23.00	19.14	26.05	19.14	26.75	suspect
+wikipedia-level5	wikipedia-level5	Differential form	160	4ed1fe98695fc10b	76.34	23.30	69.69	23.30	69.69	23.30	close
+wikipedia-level5	wikipedia-level5	Differentiation of trigonometric functions	12	6cd4c190f3706781	123.25	23.00	116.59	23.00	116.59	23.00	close
+wikipedia-level5	wikipedia-level5	Dirac delta function	166	4b0872b4ba0fd518	10.39	24.92	10.39	27.13	10.39	27.84	close
+wikipedia-level5	wikipedia-level5	Dirac delta function	167	42c7a25b21a8cf26	114.16	24.25	114.16	26.45	114.16	27.17	close
+wikipedia-level5	wikipedia-level5	Dirac delta function	168	ee2e253b2baf907c	50.70	24.92	50.70	27.13	50.70	27.84	close
+wikipedia-level5	wikipedia-level5	Dirac delta function	171	4394027504fb4d77	173.72	23.86	173.72	26.06	173.72	26.78	close
+wikipedia-level5	wikipedia-level5	Dirac delta function	174	6b58eaa32fb40df1	151.92	27.69	151.92	29.89	151.92	30.61	close
+wikipedia-level5	wikipedia-level5	Dirac delta function	208	41254affca76920b	193.53	23.86	202.69	26.06	196.92	26.78	close
+wikipedia-level5	wikipedia-level5	Dirac delta function	209	eaa160aaa53746b6	11.55	24.95	11.55	27.16	11.55	27.88	close
+wikipedia-level5	wikipedia-level5	Dirac equation	57	4aa6277b4da28702	38.11	23.30	38.11	26.81	38.11	27.52	suspect
+wikipedia-level5	wikipedia-level5	Dirac equation	69	f74032888806553e	35.03	23.00	32.69	23.00	32.84	23.00	close
+wikipedia-level5	wikipedia-level5	Directional derivative	18	40cf185d2ddaca6a	166.81	19.00	166.81	23.16	164.86	23.69	suspect
+wikipedia-level5	wikipedia-level5	Directional derivative	76	fd5a9f50d4896165	64.08	23.64	64.08	27.16	64.08	27.86	suspect
+wikipedia-level5	wikipedia-level5	Dirichlet character	8	eed6d0932f01b482	232.08	23.00	246.52	23.00	244.61	23.00	close
+wikipedia-level5	wikipedia-level5	Dirichlet character	21	a799157baadedf62	75.45	28.42	75.45	30.59	73.77	31.31	close
+wikipedia-level5	wikipedia-level5	Dirichlet character	37	97538c9fdeb46180	18.86	24.08	18.86	26.28	18.86	27.00	close
+wikipedia-level5	wikipedia-level5	Dirichlet character	41	45f2ca8f70b6787a	13.95	24.08	13.95	26.28	13.95	27.00	close
+wikipedia-level5	wikipedia-level5	Dirichlet character	43	be1bd0e78ccef151	52.75	23.94	52.75	26.14	52.75	26.86	close
+wikipedia-level5	wikipedia-level5	Dirichlet character	126	2d95ad0b53e9e269	188.56	28.42	188.56	32.94	185.19	31.31	close
+wikipedia-level5	wikipedia-level5	Dirichlet character	259	44f1b30eb9cd0d2f	181.31	28.42	181.31	30.59	177.94	31.31	close
+wikipedia-level5	wikipedia-level5	Dirichlet character	280	4390a0d899df97b5	52.75	23.00	52.75	26.16	52.75	26.86	suspect
+wikipedia-level5	wikipedia-level5	Dirichlet character	381	d65bdabe8afda00c	176.41	28.42	176.41	30.59	173.03	31.31	close
+wikipedia-level5	wikipedia-level5	Dirichlet character	388	b2f519d15e82e9a1	48.00	23.00	56.88	23.00	57.59	23.00	suspect
+wikipedia-level5	wikipedia-level5	Dirichlet character	403	c638f9ed3e1ca328	113.16	23.00	124.25	23.00	119.81	23.00	close
+wikipedia-level5	wikipedia-level5	Dirichlet character	447	55000553a52ec051	114.56	28.42	114.56	30.59	112.88	31.31	close
+wikipedia-level5	wikipedia-level5	Dirichlet character	448	53aa3384b0c647fd	119.19	30.80	119.19	32.97	117.50	33.69	close
+wikipedia-level5	wikipedia-level5	Dispersion (water waves)	41	f8c9aaaddd7f6389	126.70	38.63	120.05	38.63	120.05	38.63	close
+wikipedia-level5	wikipedia-level5	Divergence	32	99cf628beaf95444	16.31	27.36	16.31	30.88	16.31	31.58	suspect
+wikipedia-level5	wikipedia-level5	Divergence	33	2c20344785cbeb8f	343.67	39.89	343.67	43.06	345.09	43.56	close
+wikipedia-level5	wikipedia-level5	Divergence	34	fe58a553727d4ae7	14.70	23.92	14.70	27.44	14.23	28.14	suspect
+wikipedia-level5	wikipedia-level5	Divergence	35	029b71ae40fac339	108.64	33.36	108.64	36.88	108.64	37.58	close
+wikipedia-level5	wikipedia-level5	Divisor	71	d605be43866a73bc	175.20	23.00	186.31	23.00	187.73	23.00	close
+wikipedia-level5	wikipedia-level5	Dynamic programming	17	de4dbb4efcc15906	526.64	33.91	523.31	38.70	520.83	38.70	suspect
+wikipedia-level5	wikipedia-level5	Ehrenfest theorem	47	955fc20d626ef603	321.95	22.75	321.95	25.44	330.83	26.14	suspect
+wikipedia-level5	wikipedia-level5	Ehrenfest theorem	48	02e3068ac79a9305	101.45	23.00	101.45	26.05	101.45	26.75	suspect
+wikipedia-level5	wikipedia-level5	Ehrenfest theorem	50	a777949184731d59	135.63	44.53	135.63	48.05	135.63	48.75	close
+wikipedia-level5	wikipedia-level5	Electric dipole moment	21	b9483f8eb892e5a3	212.03	57.73	212.03	62.52	204.69	62.52	close
+wikipedia-level5	wikipedia-level5	Elliptic curve	111	ac3d3bfa0fa09168	94.17	22.56	94.17	26.08	94.17	26.78	suspect
+wikipedia-level5	wikipedia-level5	Elliptic curve	124	a215441021ebfcf5	89.27	23.66	89.27	27.17	89.27	27.88	suspect
+wikipedia-level5	wikipedia-level5	Elliptic curve	133	a32ae938f0d797d3	45.89	23.00	42.56	23.00	42.56	23.00	close
+wikipedia-level5	wikipedia-level5	Elliptic curve	138	d1e01fe2b57ebf93	94.17	23.66	94.17	27.17	94.17	27.88	suspect
+wikipedia-level5	wikipedia-level5	Elliptic curve	139	bc5edda21bcc45a3	80.64	23.66	80.64	27.17	80.64	27.88	suspect
+wikipedia-level5	wikipedia-level5	Elliptic curve	140	2cc61b18902a72a6	199.03	23.66	199.03	27.17	199.03	27.88	suspect
+wikipedia-level5	wikipedia-level5	Ensemble (mathematical physics)	2	3d98148a76bef270	12.75	23.00	12.75	26.05	12.75	26.75	suspect
+wikipedia-level5	wikipedia-level5	Ensemble (mathematical physics)	4	284ff0096220c78f	113.77	21.86	113.77	25.38	113.77	26.08	suspect
+wikipedia-level5	wikipedia-level5	Ensemble (mathematical physics)	6	91190d55871827c4	20.48	26.95	20.48	30.47	20.48	31.17	suspect
+wikipedia-level5	wikipedia-level5	Ensemble (mathematical physics)	7	6d92b42c5f3c411d	24.89	23.00	24.89	26.05	24.89	26.75	suspect
+wikipedia-level5	wikipedia-level5	Ensemble (mathematical physics)	10	1ec7f10fd9ee5442	15.14	23.00	15.14	26.05	15.14	26.75	suspect
+wikipedia-level5	wikipedia-level5	Ensemble (mathematical physics)	11	c3a86473c001e9c8	14.28	23.00	14.28	26.05	14.28	26.75	suspect
+wikipedia-level5	wikipedia-level5	Equivalence class	108	c2ac20334680b7b7	137.11	23.00	148.22	23.00	149.64	23.00	close
+wikipedia-level5	wikipedia-level5	Ergodic theory	3	80ee6dabe797cc3a	11.55	23.66	11.55	27.17	11.55	27.88	suspect
+wikipedia-level5	wikipedia-level5	Ergodic theory	4	f4fb4ec571131107	90.45	22.98	90.45	26.50	89.63	27.20	suspect
+wikipedia-level5	wikipedia-level5	Ergodic theory	5	77396e8bf6be7a06	11.55	23.66	11.55	27.17	11.55	27.88	suspect
+wikipedia-level5	wikipedia-level5	Ergodic theory	6	26cf20489daf9d97	79.52	18.66	79.52	22.17	78.69	22.88	suspect
+wikipedia-level5	wikipedia-level5	Ergodic theory	9	3c6d01099aac5d26	51.92	18.66	51.92	22.17	51.09	22.88	suspect
+wikipedia-level5	wikipedia-level5	Estimator	2	8b2a9bfa1fd6217e	10.28	24.94	10.28	27.14	10.28	27.86	close
+wikipedia-level5	wikipedia-level5	Estimator	7	7c5eb51c7d6bb9d4	37.31	24.94	37.31	27.14	37.31	27.86	close
+wikipedia-level5	wikipedia-level5	Estimator	10	15b05236d7891972	35.75	24.94	35.75	27.14	35.75	27.86	close
+wikipedia-level5	wikipedia-level5	Estimator	14	b999fd60984785a6	137.00	23.84	137.00	26.05	137.00	26.77	close
+wikipedia-level5	wikipedia-level5	Estimator	20	494879e8f96c2fca	313.98	23.84	314.48	26.05	314.48	26.77	close
+wikipedia-level5	wikipedia-level5	Estimator	21	bb5cb3a484150c3d	63.56	24.94	63.81	27.14	63.81	27.86	close
+wikipedia-level5	wikipedia-level5	Estimator	26	f66369123d3cd378	132.03	24.94	132.28	27.14	132.28	27.86	close
+wikipedia-level5	wikipedia-level5	Estimator	34	0eb7d9f65689fa10	70.09	24.94	70.34	27.14	70.34	27.86	close
+wikipedia-level5	wikipedia-level5	Estimator	35	a93f6d66542163e8	105.50	24.94	105.75	27.14	105.75	27.86	close
+wikipedia-level5	wikipedia-level5	Estimator	37	b996edc2f459e446	105.50	24.94	105.75	27.14	105.75	27.86	close
+wikipedia-level5	wikipedia-level5	Estimator	39	af322626a1b8dbc1	165.69	24.94	166.19	27.14	166.19	27.86	close
+wikipedia-level5	wikipedia-level5	Estimator	42	8d451b8bd77d2da7	71.84	24.94	71.84	27.14	71.84	27.86	close
+wikipedia-level5	wikipedia-level5	Estimator	51	74f8826f2fedf4d1	132.47	24.94	132.47	27.14	132.47	27.86	close
+wikipedia-level5	wikipedia-level5	Estimator	59	c618be676afd04e5	105.50	24.94	105.75	27.14	105.75	27.86	close
+wikipedia-level5	wikipedia-level5	Estimator	62	ee6fc539c5ed2da6	18.02	23.64	18.02	27.16	18.02	27.86	suspect
+wikipedia-level5	wikipedia-level5	Estimator	64	4a53a118f1cf94cc	18.02	23.64	18.02	27.16	18.02	27.86	suspect
+wikipedia-level5	wikipedia-level5	Estimator	83	1183de25cab471b7	278.09	22.97	278.09	26.48	278.09	27.19	suspect
+wikipedia-level5	wikipedia-level5	Estimator	84	7f235500c2d61c2d	108.08	22.55	108.08	26.06	108.08	26.77	suspect
+wikipedia-level5	wikipedia-level5	Estimator	95	635551eeb4a0425a	62.20	25.77	62.20	29.53	62.20	29.98	suspect
+wikipedia-level5	wikipedia-level5	Estimator	98	ac4a970b5551c2ce	90.14	23.64	90.14	27.16	90.14	27.86	suspect
+wikipedia-level5	wikipedia-level5	Estimator	101	66fba5c6bfbb87af	37.31	23.64	37.31	27.16	37.31	27.86	suspect
+wikipedia-level5	wikipedia-level5	Estimator	106	ba3c3d9246db48de	172.27	24.33	172.27	26.53	172.27	27.25	close
+wikipedia-level5	wikipedia-level5	Estimator	110	2119e01e999f39b9	99.11	24.72	99.11	26.73	99.11	27.64	close
+wikipedia-level5	wikipedia-level5	Estimator	127	657ed8fcafca8277	298.20	37.72	298.70	42.53	298.70	42.53	suspect
+wikipedia-level5	wikipedia-level5	Estimator	128	1a47d9a7a43a8988	18.02	24.94	18.02	27.14	18.02	27.86	close
+wikipedia-level5	wikipedia-level5	Estimator	129	b797a98951357553	18.02	24.94	18.02	27.14	18.02	27.86	close
+wikipedia-level5	wikipedia-level5	Euclidean space	26	37efd0314d1b1bd3	206.58	38.13	218.86	39.89	218.98	38.13	close
+wikipedia-level5	wikipedia-level5	Evanescent field	10	1d79ae934de33a73	136.67	21.58	136.67	24.84	133.69	25.69	suspect
+wikipedia-level5	wikipedia-level5	Even and odd functions	30	49c474ccef4c1858	31.27	23.00	27.94	23.00	27.94	23.00	suspect
+wikipedia-level5	wikipedia-level5	Expectation value (quantum mechanics)	52	ca03cb1ce8655e2f	112.78	19.05	122.77	19.05	126.81	19.05	close
+wikipedia-level5	wikipedia-level5	Expectation–maximization algorithm	49	d183638ccd5a9ed2	108.14	28.28	115.16	28.66	114.80	28.28	close
+wikipedia-level5	wikipedia-level5	Exterior algebra	206	2257ecc192b10607	212.19	22.36	223.28	24.56	218.84	25.28	close
+wikipedia-level5	wikipedia-level5	Exterior algebra	287	da69ab4d23514433	353.66	26.19	380.28	26.19	395.44	26.19	close
+wikipedia-level5	wikipedia-level5	Finite element method	5	11b41534cdf61584	18.22	23.00	20.42	23.00	20.42	23.00	suspect
+wikipedia-level5	wikipedia-level5	Finite potential well	49	d5c910e675bf8e6c	179.03	39.03	201.22	39.03	201.47	38.69	suspect
+wikipedia-level5	wikipedia-level5	Finite strain theory	257	27d78fd07a4dee37	85.63	13.64	83.77	14.42	80.67	14.06	close
+wikipedia-level5	wikipedia-level5	Floor and ceiling functions	38	636d1fecc497d762	313.31	41.38	335.53	41.38	338.38	41.38	close
+wikipedia-level5	wikipedia-level5	Floor and ceiling functions	39	b4695041c2f2f265	313.31	41.38	335.53	41.38	338.38	41.38	close
+wikipedia-level5	wikipedia-level5	Floor and ceiling functions	40	3db9295c5867a266	590.14	38.03	645.69	38.03	663.89	38.03	close
+wikipedia-level5	wikipedia-level5	Flow (mathematics)	36	dd078cb829d47135	67.11	23.00	75.98	23.00	75.98	23.00	suspect
+wikipedia-level5	wikipedia-level5	Fluctuation–dissipation theorem	22	50a3b335bf0e2257	171.52	23.00	171.52	24.52	171.52	25.36	close
+wikipedia-level5	wikipedia-level5	Fluctuation–dissipation theorem	34	0e07c04d584549b8	200.13	26.36	200.13	29.88	199.30	30.58	suspect
+wikipedia-level5	wikipedia-level5	Fluctuation–dissipation theorem	59	3e791979a8448084	201.83	21.97	201.83	25.48	207.38	26.19	suspect
+wikipedia-level5	wikipedia-level5	Fluctuation–dissipation theorem	60	d830bc67413d87b0	118.31	21.83	118.31	25.34	118.31	26.05	suspect
+wikipedia-level5	wikipedia-level5	Fluctuation–dissipation theorem	69	d7a264bd470d1025	65.28	24.44	65.28	27.81	65.28	27.41	suspect
+wikipedia-level5	wikipedia-level5	Fluctuation–dissipation theorem	70	8f23aca1fe1180c8	37.69	24.44	37.69	27.81	37.69	27.41	suspect
+wikipedia-level5	wikipedia-level5	Forcing (mathematics)	635	1acf8d7bf4cea24b	19.11	23.36	21.31	23.36	21.31	23.36	suspect
+wikipedia-level5	wikipedia-level5	Forecasting	1	c0cb180ce764f571	250.31	25.67	250.36	28.33	250.38	28.80	close
+wikipedia-level5	wikipedia-level5	Forecasting	3	67857a80dde1ff57	101.17	24.95	101.17	28.33	101.23	28.80	suspect
+wikipedia-level5	wikipedia-level5	Forecasting	7	c665b5614c01504e	194.11	24.95	194.11	28.33	194.17	28.83	suspect
+wikipedia-level5	wikipedia-level5	Four-vector	17	3dd073eabaec1076	148.61	23.70	148.61	28.52	146.47	28.52	suspect
+wikipedia-level5	wikipedia-level5	Four-vector	87	6c108bb1d98899e4	107.41	18.63	107.41	28.52	104.47	28.52	suspect
+wikipedia-level5	wikipedia-level5	Four-vector	89	fe09befe5fc9d649	279.97	23.42	279.97	28.52	280.03	28.52	suspect
+wikipedia-level5	wikipedia-level5	Fourier optics	132	ee268dc270955552	140.30	15.88	140.30	17.89	137.19	18.73	suspect
+wikipedia-level5	wikipedia-level5	Fourier optics	148	8eeabd104bd3c700	181.89	21.58	181.89	24.84	179.69	25.69	suspect
+wikipedia-level5	wikipedia-level5	Free particle	22	177912ecec134d26	46.77	25.95	46.77	29.47	45.33	30.17	suspect
+wikipedia-level5	wikipedia-level5	Free particle	31	1b2bf52bff034922	20.38	25.95	20.38	29.47	20.38	30.17	suspect
+wikipedia-level5	wikipedia-level5	Fresnel equations	36	c4c22760960777ba	133.77	29.08	142.64	29.08	147.64	29.08	close
+wikipedia-level5	wikipedia-level5	Fresnel equations	37	8ee361f6c72991c7	126.86	29.08	135.73	29.08	141.56	29.08	close
+wikipedia-level5	wikipedia-level5	Frozen orbit	46	426118323576bac7	38.36	23.52	38.36	27.03	37.53	27.73	suspect
+wikipedia-level5	wikipedia-level5	Frozen orbit	50	caaf543411f78953	56.38	23.52	56.38	27.03	57.72	27.73	suspect
+wikipedia-level5	wikipedia-level5	Frozen orbit	60	36d50ea0ffaddf16	62.00	23.52	62.00	27.03	61.17	27.73	suspect
+wikipedia-level5	wikipedia-level5	Frozen orbit	62	e17ebe04354136fa	37.75	23.52	37.75	27.03	36.92	27.73	suspect
+wikipedia-level5	wikipedia-level5	Frozen orbit	79	6af23c220bf84774	173.86	23.52	173.86	27.03	166.38	27.73	suspect
+wikipedia-level5	wikipedia-level5	Frozen orbit	86	1cd058e85e5c2408	181.77	17.39	178.45	20.91	170.39	21.61	suspect
+wikipedia-level5	wikipedia-level5	Frozen orbit	89	dae589c9cdd72fe4	10.50	23.52	10.50	27.03	10.50	27.73	suspect
+wikipedia-level5	wikipedia-level5	Frozen orbit	101	331f4d51929a1cf5	37.72	23.52	37.72	27.03	36.89	27.73	suspect
+wikipedia-level5	wikipedia-level5	Frozen orbit	125	d1900dd754275f20	178.81	23.20	178.81	26.72	173.50	27.42	suspect
+wikipedia-level5	wikipedia-level5	Frozen orbit	126	5e50dee0113d21d0	195.13	23.20	191.81	26.72	196.78	27.42	suspect
+wikipedia-level5	wikipedia-level5	Function of several real variables	48	097f2fe85e3ab5dd	613.45	48.09	648.05	48.09	649.67	47.78	close
+wikipedia-level5	wikipedia-level5	Function of several real variables	50	3e7e7ffeb0c0b536	399.20	47.66	432.48	47.66	434.42	47.28	close
+wikipedia-level5	wikipedia-level5	Galilean invariance	5	6dd5449873a5bccb	276.17	23.00	309.45	23.00	296.14	23.00	close
+wikipedia-level5	wikipedia-level5	Galois group	177	16174cc5a825e979	212.28	43.06	212.28	45.66	210.53	46.36	close
+wikipedia-level5	wikipedia-level5	Galvanic cell	1	c3953971725d1f56	150.72	45.72	159.64	45.72	162.86	45.69	close
+wikipedia-level5	wikipedia-level5	Gamma distribution	93	6139b8a1969d741f	10.06	23.00	11.14	23.00	11.13	23.00	close
+wikipedia-level5	wikipedia-level5	Gamma distribution	167	61ded428aa0a0211	44.50	23.64	44.50	27.16	44.50	27.86	suspect
+wikipedia-level5	wikipedia-level5	Gamma distribution	187	641872c0deece2d9	64.42	23.72	64.42	27.23	64.42	27.94	suspect
+wikipedia-level5	wikipedia-level5	Gauss's law	71	170f356e835e0bfc	119.80	44.08	119.80	47.59	118.52	48.30	close
+wikipedia-level5	wikipedia-level5	Generating function	59	1c780ba64280ef35	405.05	20.13	405.05	22.33	420.08	23.05	close
+wikipedia-level5	wikipedia-level5	Geometric distribution	206	3b5dc6c9d0889b93	139.45	26.22	139.45	29.73	136.97	30.44	suspect
+wikipedia-level5	wikipedia-level5	Gradient	61	3dea8827d32ea432	14.70	23.92	14.70	27.44	14.23	28.14	suspect
+wikipedia-level5	wikipedia-level5	Group velocity	13	5f47f8adb7793c9c	127.00	40.22	138.09	40.22	137.98	40.06	close
+wikipedia-level5	wikipedia-level5	Gyromagnetic ratio	26	972ca2823aab95b3	159.53	26.09	159.53	29.61	156.72	30.31	suspect
+wikipedia-level5	wikipedia-level5	Gyromagnetic ratio	27	1ddf1974422a134d	11.53	23.52	11.53	27.03	11.13	27.73	suspect
+wikipedia-level5	wikipedia-level5	Hamiltonian (quantum mechanics)	4	a73539bf1743ecb5	97.17	20.16	97.17	23.67	97.17	24.38	suspect
+wikipedia-level5	wikipedia-level5	Hamiltonian (quantum mechanics)	5	f9b9cb5d21d129c3	135.56	21.44	135.56	24.95	135.20	25.66	suspect
+wikipedia-level5	wikipedia-level5	Hamiltonian (quantum mechanics)	6	1c634b7ad57fa829	228.58	44.53	228.58	48.05	238.42	48.75	close
+wikipedia-level5	wikipedia-level5	Hamiltonian (quantum mechanics)	20	6c1dbf7764f06c0e	202.19	48.31	202.19	51.03	212.03	51.70	close
+wikipedia-level5	wikipedia-level5	Hamiltonian (quantum mechanics)	93	d6abe573d91cbbcf	55.98	22.91	55.98	26.42	56.56	27.13	suspect
+wikipedia-level5	wikipedia-level5	Hamiltonian (quantum mechanics)	110	45ea48cee884bd79	119.05	18.52	119.05	22.03	117.81	22.70	suspect
+wikipedia-level5	wikipedia-level5	Hamiltonian (quantum mechanics)	115	e0936791f95f0826	65.31	21.92	65.31	25.44	65.31	26.14	suspect
+wikipedia-level5	wikipedia-level5	Harmonic function	8	90ab0d2d1a35ed21	120.44	24.69	113.78	24.69	113.78	24.69	close
+wikipedia-level5	wikipedia-level5	Helium atom	59	37b097f506a365b5	91.41	23.00	102.53	23.00	101.67	23.00	suspect
+wikipedia-level5	wikipedia-level5	Hilbert's Nullstellensatz	196	5d28e72ed2552c8a	37.92	23.00	35.39	23.00	34.05	23.00	close
+wikipedia-level5	wikipedia-level5	Histogram	11	d1c93c902b75fd1b	93.14	50.59	93.14	53.92	93.14	54.81	close
+wikipedia-level5	wikipedia-level5	Homomorphism	37	9ff422b8a76723e1	68.91	23.00	80.00	23.00	76.00	23.00	close
+wikipedia-level5	wikipedia-level5	Hubbard model	7	e2add92e8e661a34	91.25	24.42	91.25	27.70	93.88	28.41	suspect
+wikipedia-level5	wikipedia-level5	Hydrogen-like atom	23	defaf3fada7f4c77	196.34	26.27	196.34	29.78	196.34	30.48	suspect
+wikipedia-level5	wikipedia-level5	Hydrogen-like atom	24	a06cd1984ffc6e09	144.28	21.84	144.28	25.36	144.28	26.06	suspect
+wikipedia-level5	wikipedia-level5	Hyperfine structure	13	0b96eac26c60a90c	94.53	25.52	94.53	28.83	94.53	29.53	suspect
+wikipedia-level5	wikipedia-level5	Hyperfine structure	14	9d96676f079d72b7	212.34	52.30	212.34	55.81	218.06	56.52	close
+wikipedia-level5	wikipedia-level5	Hyperfine structure	21	15148e5a555dc8cf	26.17	23.00	26.17	26.05	26.17	26.75	suspect
+wikipedia-level5	wikipedia-level5	Hyperfine structure	23	95dc2c32adc6c8ce	103.58	21.83	103.58	25.34	100.91	26.05	suspect
+wikipedia-level5	wikipedia-level5	Hyperfine structure	41	5f6b0f42916a1305	25.56	23.00	25.56	26.05	25.56	26.75	suspect
+wikipedia-level5	wikipedia-level5	Hyperfine structure	42	a5f13ee940e14980	178.41	44.16	178.41	46.81	185.28	47.52	close
+wikipedia-level5	wikipedia-level5	Hölder's inequality	23	9a5c6fecebe524d7	19.05	23.00	21.25	23.00	21.25	23.00	suspect
+wikipedia-level5	wikipedia-level5	Hölder's inequality	232	a7627bf5987a282e	541.67	37.50	574.95	39.13	576.28	37.50	close
+wikipedia-level5	wikipedia-level5	Hölder's inequality	234	c6d97c1f152e454e	371.64	37.50	393.83	39.13	396.55	37.50	close
+wikipedia-level5	wikipedia-level5	Ideal (ring theory)	299	20686de913f63ba3	85.92	23.00	97.02	23.00	92.58	23.00	close
+wikipedia-level5	wikipedia-level5	Ideal gas	9	65be3b9d9931f7af	94.09	18.34	94.09	21.86	95.41	22.56	suspect
+wikipedia-level5	wikipedia-level5	Ideal gas	19	f725953ccd10f6ad	144.78	48.31	141.59	51.69	138.14	51.28	close
+wikipedia-level5	wikipedia-level5	Ideal gas	23	b698f851a75c6976	131.86	48.16	132.91	51.53	129.45	51.13	close
+wikipedia-level5	wikipedia-level5	Ideal gas	24	4528c62c8132e0ed	244.06	62.00	241.78	71.59	241.31	71.59	suspect
+wikipedia-level5	wikipedia-level5	Ideal gas	26	bc51213531dfc0cf	148.94	52.45	146.66	61.98	146.53	61.98	suspect
+wikipedia-level5	wikipedia-level5	Ideal gas	28	47eb842ed60ddcc8	274.91	52.45	272.63	61.98	273.81	61.98	suspect
+wikipedia-level5	wikipedia-level5	Ideal gas	42	7b47ad657ac9744d	93.78	18.34	93.78	21.86	96.41	22.56	suspect
+wikipedia-level5	wikipedia-level5	Ideal gas	43	000c80bfd6d92b4c	293.94	48.19	294.98	51.48	295.34	51.08	close
+wikipedia-level5	wikipedia-level5	Ideal gas	44	657d3b4f3714c3b8	309.45	52.45	307.17	61.98	308.36	61.98	suspect
+wikipedia-level5	wikipedia-level5	Ideal gas	45	9732a77b95e4b994	288.36	53.00	289.41	56.30	289.77	55.89	close
+wikipedia-level5	wikipedia-level5	Ideal gas	46	3bfc76677919bcef	313.89	52.45	311.61	61.98	312.80	61.98	suspect
+wikipedia-level5	wikipedia-level5	If and only if	16	4a54158041a35b80	43.33	23.00	54.44	23.00	55.86	23.00	suspect
+wikipedia-level5	wikipedia-level5	Inclusion–exclusion principle	67	7b2be86cb89e6551	61.86	23.41	72.95	23.41	70.73	23.41	suspect
+wikipedia-level5	wikipedia-level5	Independence (probability theory)	83	19920ed569d617d8	108.81	23.00	119.91	23.00	121.16	23.00	close
+wikipedia-level5	wikipedia-level5	Infimum and supremum	292	4191f33168d27b8e	23.20	23.00	20.78	23.00	21.55	23.00	close
+wikipedia-level5	wikipedia-level5	Inner product space	86	f460c0413624d5c2	200.98	24.56	200.98	21.56	195.92	21.69	suspect
+wikipedia-level5	wikipedia-level5	Inner product space	186	cfd9ba2294464376	35.63	23.00	44.50	23.00	44.50	23.00	suspect
+wikipedia-level5	wikipedia-level5	Integration by parts	76	12dd237f39c541d9	236.75	46.91	255.61	46.91	255.00	46.91	close
+wikipedia-level5	wikipedia-level5	Integration by parts	78	be9b9cb85b529a91	635.97	46.91	673.69	46.91	672.47	46.91	close
+wikipedia-level5	wikipedia-level5	Interval (mathematics)	170	97ac6185e058066c	114.88	23.00	128.19	23.00	126.03	23.00	close
+wikipedia-level5	wikipedia-level5	Intuitionistic logic	207	e52153e80f95bb06	86.75	23.00	97.86	23.00	95.63	23.00	close
+wikipedia-level5	wikipedia-level5	Intuitionistic logic	208	b498d81da4e7a6ba	86.75	23.00	97.86	23.00	95.63	23.00	close
+wikipedia-level5	wikipedia-level5	Invariant (mathematics)	5	d2b5e4ccd9e95a2b	169.47	23.00	180.58	23.00	182.00	23.00	close
+wikipedia-level5	wikipedia-level5	Inverse trigonometric functions	50	71143040cd88ab41	49.98	23.00	61.09	23.00	60.86	23.00	suspect
+wikipedia-level5	wikipedia-level5	Inverse trigonometric functions	179	c8c55ca5e4317ec1	29.30	23.00	38.17	23.00	36.52	23.00	suspect
+wikipedia-level5	wikipedia-level5	Inverse trigonometric functions	221	f219ef4318e138e7	107.72	23.00	116.59	23.00	114.94	23.00	close
+wikipedia-level5	wikipedia-level5	Inverse trigonometric functions	229	58294122c6bf4f66	52.97	23.00	61.84	23.00	61.02	23.00	suspect
+wikipedia-level5	wikipedia-level5	Inverse trigonometric functions	245	91c856b874d54f4c	30.97	23.00	39.84	23.00	38.19	23.00	suspect
+wikipedia-level5	wikipedia-level5	Inverse trigonometric functions	383	883122cba2b2b601	33.73	23.00	30.41	23.00	30.41	23.00	close
+wikipedia-level5	wikipedia-level5	Isospin	1	025666b28f55e34c	19.94	23.00	19.94	26.05	19.94	26.75	suspect
+wikipedia-level5	wikipedia-level5	Isospin	2	7400aab8500b40da	14.14	23.00	14.14	26.30	14.14	27.00	suspect
+wikipedia-level5	wikipedia-level5	Jensen's inequality	48	d6a1a2f8a5663f38	62.92	23.00	71.84	23.00	69.53	23.00	close
+wikipedia-level5	wikipedia-level5	Join and meet	57	6adfc5e3e6316880	48.88	23.00	59.97	23.00	57.75	23.00	suspect
+wikipedia-level5	wikipedia-level5	Join and meet	97	17e281e6512d8c68	169.88	23.00	205.38	23.00	198.75	23.00	suspect
+wikipedia-level5	wikipedia-level5	Join and meet	101	7adf07de56e069b8	88.33	23.00	106.08	23.00	102.77	23.00	suspect
+wikipedia-level5	wikipedia-level5	Join and meet	115	5b5bc0429fab19c3	24.30	23.00	33.17	23.00	31.52	23.00	suspect
+wikipedia-level5	wikipedia-level5	Join and meet	118	bbc4de9913a479c1	24.30	23.00	33.17	23.00	31.52	23.00	suspect
+wikipedia-level5	wikipedia-level5	Kinetic theory of gases	24	bf83104bb1e837af	272.75	45.63	272.75	43.25	272.75	43.25	close
+wikipedia-level5	wikipedia-level5	Kolmogorov complexity	21	97773bc7126459ce	58.56	25.88	55.23	25.88	55.45	25.88	close
+wikipedia-level5	wikipedia-level5	Kriging	35	434c5dedc30f63bd	45.33	23.00	45.33	26.05	45.33	26.75	suspect
+wikipedia-level5	wikipedia-level5	Kriging	36	abcea0672539b49a	123.78	28.52	123.78	30.14	123.78	30.84	close
+wikipedia-level5	wikipedia-level5	Kriging	76	b9a0ce6b6bf4aaa0	548.48	41.98	626.88	28.52	624.59	28.52	suspect
+wikipedia-level5	wikipedia-level5	Kriging	87	b1c941bce4e46fe1	433.03	28.52	423.05	30.14	423.05	30.84	close
+wikipedia-level5	wikipedia-level5	Kriging	88	aa584fde388f8da7	162.47	23.00	162.47	26.05	162.47	26.75	suspect
+wikipedia-level5	wikipedia-level5	Kriging	89	8dc9ef30f91e8091	109.97	23.00	109.97	26.05	109.97	26.75	suspect
+wikipedia-level5	wikipedia-level5	Kriging	90	fb74e6b63fd38604	37.59	23.00	37.59	26.05	37.59	26.75	suspect
+wikipedia-level5	wikipedia-level5	Lagrange multiplier	111	da31f570deae8541	22.14	23.00	31.02	23.00	31.02	23.00	suspect
+wikipedia-level5	wikipedia-level5	Lambert W function	55	e7aafbe942a1c4cc	118.08	32.44	126.95	32.44	126.95	32.44	close
+wikipedia-level5	wikipedia-level5	Laplace operator	148	0b5e6db71ab59378	166.50	31.00	166.50	33.17	166.16	33.89	close
+wikipedia-level5	wikipedia-level5	Laplace operator	149	5c1612f0b2de075f	188.00	24.53	188.00	26.70	197.09	27.42	close
+wikipedia-level5	wikipedia-level5	Laplace operator	170	2650ec02357dd397	302.16	29.14	302.16	31.25	308.66	31.97	close
+wikipedia-level5	wikipedia-level5	Laplace operator	180	a085044a93cb3bfd	362.36	29.14	362.36	31.25	359.98	31.97	close
+wikipedia-level5	wikipedia-level5	Larmor formula	34	1dae02722d2e9461	303.97	55.81	303.97	65.39	306.73	65.39	suspect
+wikipedia-level5	wikipedia-level5	Lattice (order)	14	863482979e9f782d	67.61	23.00	89.80	23.00	85.36	23.00	suspect
+wikipedia-level5	wikipedia-level5	Lattice (order)	25	2eef5613f1c7a84f	46.64	23.00	57.73	23.00	55.52	23.00	suspect
+wikipedia-level5	wikipedia-level5	Lattice (order)	26	8655934a5c77172c	46.64	23.00	57.73	23.00	55.52	23.00	suspect
+wikipedia-level5	wikipedia-level5	Lattice (order)	30	a09db839c8b5bb86	75.84	23.00	98.03	23.00	93.59	23.00	suspect
+wikipedia-level5	wikipedia-level5	Lattice (order)	45	0d522577b6fe8c38	103.89	23.00	126.08	23.00	121.64	23.00	suspect
+wikipedia-level5	wikipedia-level5	Least common multiple	35	c96534eac6a8d021	210.78	18.63	221.89	18.63	223.31	18.63	close
+wikipedia-level5	wikipedia-level5	Least common multiple	36	01626386bd25d6d9	205.31	19.41	216.42	19.41	217.84	19.41	close
+wikipedia-level5	wikipedia-level5	Least squares	23	596023d73c611d7d	214.03	26.59	214.03	30.11	214.03	30.81	suspect
+wikipedia-level5	wikipedia-level5	Least squares	62	a1eb0426d242053d	58.66	29.52	58.66	33.03	58.66	33.73	suspect
+wikipedia-level5	wikipedia-level5	Lie algebra	458	4dbda7119478f306	137.02	18.63	159.22	18.63	161.77	18.63	suspect
+wikipedia-level5	wikipedia-level5	Lie algebra	459	d52819ef81d08aa6	156.31	18.63	178.50	18.63	169.63	18.63	close
+wikipedia-level5	wikipedia-level5	Lie group	15	282c8caacb92bf23	405.42	57.28	383.81	57.28	382.45	57.28	close
+wikipedia-level5	wikipedia-level5	Lie group	162	1318d23e7b5c00ff	78.20	23.00	78.20	26.05	78.20	26.75	suspect
+wikipedia-level5	wikipedia-level5	Likelihood function	91	c96142b91fcfb847	50.55	23.64	50.55	27.16	50.55	27.86	suspect
+wikipedia-level5	wikipedia-level5	Likelihood function	111	1068019f768f061d	10.28	23.64	10.28	27.16	10.28	27.86	suspect
+wikipedia-level5	wikipedia-level5	Likelihood function	113	0614cde373bd0346	135.66	48.58	133.23	53.00	133.06	52.80	close
+wikipedia-level5	wikipedia-level5	Likelihood function	118	36b13552a7e5bfeb	104.86	25.33	105.14	28.84	104.86	29.55	suspect
+wikipedia-level5	wikipedia-level5	Likelihood function	141	e0852a06d174326b	96.13	23.64	96.13	27.16	94.25	27.86	suspect
+wikipedia-level5	wikipedia-level5	Likelihood function	143	0ec78f5182d05596	43.00	28.53	43.00	38.13	43.00	38.13	suspect
+wikipedia-level5	wikipedia-level5	Likelihood function	144	759877c67abee5c1	87.02	23.64	87.02	27.16	85.14	27.86	suspect
+wikipedia-level5	wikipedia-level5	Line integral	42	11b03055e12eb9e8	39.11	25.02	39.11	23.00	39.11	23.00	close
+wikipedia-level5	wikipedia-level5	Linear differential equation	19	3a4599f3cfc97193	240.98	21.70	254.02	21.70	254.02	21.70	close
+wikipedia-level5	wikipedia-level5	Linear map	168	56e633d6d72316ec	194.98	52.45	175.59	52.45	183.64	52.45	close
+wikipedia-level5	wikipedia-level5	Linear map	171	482eccbe296d8b9c	216.78	52.45	197.39	52.45	205.44	52.45	close
+wikipedia-level5	wikipedia-level5	Linear polarization	2	6ba26da563aa2512	174.55	18.63	174.55	21.28	171.67	22.13	suspect
+wikipedia-level5	wikipedia-level5	Linear regression	74	a71b055864b9c03c	291.59	35.34	292.91	38.86	301.00	39.56	close
+wikipedia-level5	wikipedia-level5	Linear regression	75	e61faa430fba15f1	17.84	34.75	17.84	38.27	17.84	38.97	close
+wikipedia-level5	wikipedia-level5	Linear regression	83	07a8bcf5889adef5	213.30	38.72	214.61	42.23	225.70	42.94	close
+wikipedia-level5	wikipedia-level5	Linear regression	90	a7eab4a727ef2b6e	18.73	31.47	18.73	34.98	18.73	35.69	suspect
+wikipedia-level5	wikipedia-level5	Line–line intersection	27	1b9bc99e49b9f6d9	328.39	28.73	328.39	38.11	327.86	38.11	suspect
+wikipedia-level5	wikipedia-level5	Line–line intersection	28	a09099371987d2d5	298.73	40.91	298.73	45.70	299.03	45.70	suspect
+wikipedia-level5	wikipedia-level5	Line–line intersection	33	dbcfb0e04b39c63c	38.38	22.88	38.38	26.39	36.61	27.09	suspect
+wikipedia-level5	wikipedia-level5	Line–line intersection	34	1b1e1687f87dead3	67.17	23.59	67.17	26.97	64.33	27.81	suspect
+wikipedia-level5	wikipedia-level5	Line–line intersection	39	26750df4d60177b6	297.53	40.91	297.53	45.70	297.83	45.70	suspect
+wikipedia-level5	wikipedia-level5	List of interstellar and circumstellar molecules	4	ca6240117f9c88ff	14.88	23.36	17.08	23.36	17.08	23.36	suspect
+wikipedia-level5	wikipedia-level5	Logical conjunction	73	a7bf516a2e954cf9	40.95	23.00	49.83	23.00	49.83	23.00	suspect
+wikipedia-level5	wikipedia-level5	Logical conjunction	128	9285af28307d0b01	22.14	23.00	31.02	23.00	31.02	23.00	suspect
+wikipedia-level5	wikipedia-level5	Logical connective	112	ef132c4c23bec79c	48.47	23.00	59.56	23.00	57.34	23.00	suspect
+wikipedia-level5	wikipedia-level5	Logical connective	113	056a0d449b9df31b	48.47	23.00	59.56	23.00	57.34	23.00	suspect
+wikipedia-level5	wikipedia-level5	Logical connective	131	803f651a0713f3e7	102.39	23.00	113.52	23.00	111.27	23.00	close
+wikipedia-level5	wikipedia-level5	Logical connective	132	0bdb5fd270bca475	86.75	23.00	97.86	23.00	95.63	23.00	close
+wikipedia-level5	wikipedia-level5	Logical connective	133	f4e3b0cabbfa3503	86.75	23.00	97.86	23.00	95.63	23.00	close
+wikipedia-level5	wikipedia-level5	Logical connective	134	86471fa4742729d0	102.39	23.00	113.52	23.00	111.27	23.00	close
+wikipedia-level5	wikipedia-level5	Logical connective	135	91b42056e3d76fc4	86.75	23.00	97.86	23.00	95.63	23.00	close
+wikipedia-level5	wikipedia-level5	Logistic regression	240	dffc3d1954946339	10.59	23.00	10.59	26.31	10.59	27.02	suspect
+wikipedia-level5	wikipedia-level5	Logistic regression	250	92c99b8741214d1c	290.45	25.02	283.80	28.53	283.09	29.23	suspect
+wikipedia-level5	wikipedia-level5	Logistic regression	254	36ce215651cdbc10	55.98	25.02	55.98	28.53	55.98	29.23	suspect
+wikipedia-level5	wikipedia-level5	Logistic regression	255	9ab216d2a5763a8b	211.52	66.80	208.19	76.39	208.19	76.39	suspect
+wikipedia-level5	wikipedia-level5	Logistic regression	258	021d455a74bb655a	225.06	25.22	225.06	28.53	236.16	29.23	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	34	f94a219b6a45c5fb	162.77	26.75	162.77	30.27	162.77	30.97	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	42	d2508ac11764890c	80.97	25.25	80.97	28.77	81.08	29.47	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	43	247fac7a00825ae4	81.88	22.17	81.88	25.69	81.98	26.33	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	55	2a82781f2f1ce595	68.55	23.00	68.55	26.30	68.55	27.00	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	56	7f359286ed707509	18.73	23.00	18.73	26.30	18.73	27.00	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	82	1a9582cfefb2c82f	14.14	23.00	14.14	26.30	14.14	27.00	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	83	a2db6d8de1e22100	209.92	22.17	209.92	25.69	210.64	26.39	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	84	92cbdc060abe59b1	19.09	28.02	19.09	31.53	19.09	32.23	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	86	bda05b436fcc29af	207.63	27.41	207.63	30.92	208.34	31.63	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	99	3b322a081fc997f0	22.11	27.88	22.11	31.39	22.11	32.09	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	103	786b2a534c0dfcba	22.11	27.88	22.11	31.39	22.11	32.09	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	113	c896d737e26fbf6d	297.81	51.23	297.81	58.33	306.69	55.52	close
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	116	3aa752afbe8ef014	69.06	26.67	69.06	30.19	69.06	30.89	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	197	98db0b4e6de96773	40.61	23.00	40.61	26.05	40.61	26.75	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	198	5d42715b2ed772b2	164.97	25.92	164.97	27.81	164.97	27.41	close
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	203	59688173fcdf67fc	41.59	26.88	41.59	30.39	41.25	31.09	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	208	fbf364247f421476	25.72	23.00	34.59	23.00	34.59	23.00	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	219	d135c4000d945e71	67.20	23.00	67.20	26.05	67.20	26.75	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	223	d59147e3447783a7	17.39	23.00	17.39	26.05	17.39	26.75	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	246	ba677bcd92d0f208	220.02	27.77	218.91	31.28	223.34	31.98	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	247	fe014556fe8654ea	199.58	32.41	199.58	35.92	196.25	36.63	close
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	248	b32c3486068408e7	22.34	27.77	22.34	31.28	22.34	31.98	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	257	7957324e860c898f	244.09	27.14	247.42	30.52	244.09	30.11	close
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	259	9fd5a8daeb18acef	377.97	35.64	374.64	40.30	374.64	40.30	suspect
+wikipedia-level5	wikipedia-level5	Loop quantum gravity	260	9d2efac17e57d9d7	105.25	23.00	105.25	26.05	105.25	26.75	suspect
+wikipedia-level5	wikipedia-level5	Loss function	4	7ae9e45ca6775666	196.17	57.28	195.27	66.81	196.17	66.81	suspect
+wikipedia-level5	wikipedia-level5	Loss function	32	59a4676da69009fb	10.28	23.64	10.28	27.16	10.28	27.86	suspect
+wikipedia-level5	wikipedia-level5	Loss function	37	583a08e7c6bfafeb	165.27	26.23	165.27	29.75	168.75	29.94	suspect
+wikipedia-level5	wikipedia-level5	Loss function	38	9cc148a638bc4ee0	203.88	28.52	204.13	38.11	204.28	38.11	suspect
+wikipedia-level5	wikipedia-level5	Love wave	12	241b2e43598ee80f	484.91	19.41	484.91	22.06	484.08	22.91	suspect
+wikipedia-level5	wikipedia-level5	Love wave	17	4dcdcae9c81e6a0e	306.39	19.11	306.39	21.77	302.23	22.61	suspect
+wikipedia-level5	wikipedia-level5	Lp space	126	62e790005e924bbe	48.44	23.00	61.75	23.00	60.09	23.00	suspect
+wikipedia-level5	wikipedia-level5	Lp space	712	d50af164307fe130	129.94	24.20	141.03	26.41	136.59	27.13	close
+wikipedia-level5	wikipedia-level5	Lp space	713	cde44482c6f4422f	126.58	24.27	137.67	26.47	133.23	27.19	close
+wikipedia-level5	wikipedia-level5	Lyapunov exponent	12	74cf1f7eb71dcbaf	148.67	56.75	159.77	56.75	159.89	53.92	close
+wikipedia-level5	wikipedia-level5	Magnetic dipole	11	fe68bb4230d00aef	366.05	49.45	366.05	52.48	368.84	52.48	close
+wikipedia-level5	wikipedia-level5	Mandelbrot set	179	0deafde81083eacf	264.52	24.69	267.84	26.00	272.28	26.00	close
+wikipedia-level5	wikipedia-level5	Material conditional	49	fbedf177fbf89522	86.75	23.00	97.84	23.00	95.63	23.00	close
+wikipedia-level5	wikipedia-level5	Material conditional	50	db77dc076f113f65	96.30	23.00	107.41	23.00	105.17	23.00	close
+wikipedia-level5	wikipedia-level5	Material conditional	63	686598ef4e7fef01	40.88	71.11	40.88	82.28	40.88	85.05	suspect
+wikipedia-level5	wikipedia-level5	Mathematical notation	5	6e6518d45f6367cc	19.28	28.89	19.28	32.41	19.28	33.11	suspect
+wikipedia-level5	wikipedia-level5	Mathematical notation	9	d105f9e16d6c99f2	133.77	23.00	167.06	23.00	175.14	23.00	suspect
+wikipedia-level5	wikipedia-level5	Mathematics of general relativity	114	a7d31c20e063b9f9	4.91	23.00	3.89	23.00	3.89	23.00	suspect
+wikipedia-level5	wikipedia-level5	Matrix multiplication	52	2b3e6108674e76a9	1074.25	57.28	996.69	57.28	1007.69	57.28	close
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	9	dc983ad8e4f2bee7	130.13	23.64	130.13	27.16	128.94	27.86	suspect
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	45	34161852c0eaba76	61.23	24.09	61.23	26.30	59.58	27.02	close
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	48	fc43d9e70124b332	10.28	23.64	10.28	27.16	10.28	27.86	suspect
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	53	1c4a7db7203fe68c	71.83	23.64	71.83	27.16	71.83	27.86	suspect
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	64	6d9e58f789e3107d	66.22	24.09	63.80	26.30	65.39	27.02	close
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	74	f0575d9d012bac5c	90.05	24.63	90.05	26.83	86.73	27.55	close
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	95	045c5940c3c06d7b	145.69	26.39	145.69	28.59	143.20	29.31	close
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	113	46a2d34483433552	306.08	35.66	320.20	28.52	311.56	28.52	suspect
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	116	78a821aec84b4479	10.28	23.64	10.28	27.16	10.28	27.86	suspect
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	118	27fc47809e0d06f8	22.14	24.84	22.14	27.23	22.14	26.83	close
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	155	eedda077aeeac5d3	19.14	24.72	19.14	26.73	19.14	27.64	close
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	184	529642ef30f55e9e	71.73	24.94	71.73	27.14	70.55	27.86	close
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	186	c39e764f68759675	18.02	24.94	18.02	27.14	18.02	27.86	close
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	187	8154a33141739e01	40.86	33.31	40.86	38.13	40.86	38.13	suspect
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	188	bd3755a607a2144b	176.22	33.30	176.22	38.11	175.81	38.11	suspect
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	189	9c99e789dccdf059	53.70	33.30	53.70	38.11	53.30	38.11	suspect
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	192	48bf17f28bf9b6ae	166.56	33.30	166.56	38.11	164.97	38.11	suspect
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	194	0c5d09977cfc8d15	214.66	33.30	214.66	38.11	220.55	38.11	suspect
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	195	cd1d5952af63036f	39.70	24.94	39.70	27.14	38.88	27.86	close
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	196	0f00819307023101	70.31	33.30	70.31	38.11	68.56	38.11	suspect
+wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	205	34d577db3cf19b41	157.91	33.30	154.58	42.88	150.25	42.88	suspect
+wikipedia-level5	wikipedia-level5	Mean value theorem	140	dd2e7bc79c913aae	368.61	35.97	424.08	35.97	435.83	35.97	suspect
+wikipedia-level5	wikipedia-level5	Mean value theorem	155	34aaa5ded4d169d0	315.14	35.97	370.61	35.97	382.36	35.97	suspect
+wikipedia-level5	wikipedia-level5	Microcanonical ensemble	21	518945813387d278	119.23	25.52	119.23	28.56	119.45	29.27	suspect
+wikipedia-level5	wikipedia-level5	Minimal Supersymmetric Standard Model	25	0d3043995f3cd87a	10.34	23.00	11.14	23.00	11.13	23.00	close
+wikipedia-level5	wikipedia-level5	Minimal Supersymmetric Standard Model	36	68c2d29fef9cf617	10.06	23.00	11.14	23.00	11.13	23.00	close
+wikipedia-level5	wikipedia-level5	Minkowski spacetime	19	706a26805a91ad6f	35.03	23.00	32.69	23.00	32.84	23.00	close
+wikipedia-level5	wikipedia-level5	Minkowski spacetime	50	14763be7db5c6569	109.28	23.00	120.38	23.00	115.94	23.00	close
+wikipedia-level5	wikipedia-level5	Model theory	3	bbe5fe517c76a12a	94.63	23.00	116.83	23.00	112.38	23.00	suspect
+wikipedia-level5	wikipedia-level5	Model theory	19	ff8345a208f0962c	136.06	19.05	147.17	19.05	144.69	19.05	close
+wikipedia-level5	wikipedia-level5	Model theory	20	bb7df2454495c536	136.56	19.05	147.67	19.05	145.19	19.05	close
+wikipedia-level5	wikipedia-level5	Moduli space	59	17af8aef55c0e1c6	41.20	24.03	38.86	24.03	37.83	24.03	close
+wikipedia-level5	wikipedia-level5	Mole fraction	14	af55484decac8ad9	310.19	90.06	327.11	91.11	333.88	90.06	close
+wikipedia-level5	wikipedia-level5	Moment (mathematics)	11	107160fbc2c78af3	46.98	25.52	53.64	25.52	51.98	25.52	close
+wikipedia-level5	wikipedia-level5	Momentum operator	15	632dd4759924fcd9	206.80	23.70	206.80	28.52	207.44	28.52	suspect
+wikipedia-level5	wikipedia-level5	Motion (geometry)	2	ab4e8ec6657bdc6a	123.48	21.94	116.58	21.94	115.72	21.94	close
+wikipedia-level5	wikipedia-level5	Multipole expansion	38	62c595293e59a0e8	12.41	23.00	12.41	26.05	12.41	26.75	suspect
+wikipedia-level5	wikipedia-level5	Multipole expansion	54	6f9e9dc7f344ef2a	480.02	61.84	480.02	65.22	476.36	65.22	close
+wikipedia-level5	wikipedia-level5	Mutually orthogonal Latin squares	5	3ea0074498391845	135.48	32.28	141.66	25.58	140.97	26.00	suspect
+wikipedia-level5	wikipedia-level5	Nash equilibrium	22	a7854776e312cec8	228.41	33.80	248.34	25.00	252.78	25.00	suspect
+wikipedia-level5	wikipedia-level5	Nash equilibrium	81	10252278841882e1	93.98	23.00	105.08	23.00	100.64	23.00	close
+wikipedia-level5	wikipedia-level5	Natural transformation	53	243b34c2b0fafd16	84.89	23.00	78.23	23.00	78.23	23.00	close
+wikipedia-level5	wikipedia-level5	Natural transformation	161	588434f2deeeb89b	204.84	23.98	231.48	23.98	227.36	23.98	close
+wikipedia-level5	wikipedia-level5	Negative resistance	114	8c8f12345367f547	82.45	23.00	91.33	23.00	92.77	23.00	close
+wikipedia-level5	wikipedia-level5	Negative resistance	143	9e5079bd7252874a	103.77	23.00	112.64	23.00	114.08	23.00	close
+wikipedia-level5	wikipedia-level5	Negative resistance	168	3a07807f10359262	104.81	23.00	113.69	23.00	115.13	23.00	close
+wikipedia-level5	wikipedia-level5	Neutrino oscillation	31	62f6ae490d997ef6	199.53	52.45	180.14	52.45	189.55	52.45	close
+wikipedia-level5	wikipedia-level5	New Foundations	274	ceb8be4723c73149	40.97	23.00	52.06	23.00	54.34	23.00	suspect
+wikipedia-level5	wikipedia-level5	New Foundations	282	4a9e9b32ab713867	47.38	25.13	58.47	25.13	58.47	25.13	suspect
+wikipedia-level5	wikipedia-level5	New Foundations	297	1f9204686ba7cc81	41.38	23.00	52.47	23.00	52.47	23.00	suspect
+wikipedia-level5	wikipedia-level5	New Foundations	321	910525fc2a9ebeb2	45.52	23.00	54.39	23.00	56.97	23.00	suspect
+wikipedia-level5	wikipedia-level5	New Foundations	334	a7bb0fc95ca59c53	49.09	25.23	60.19	25.23	60.19	25.23	suspect
+wikipedia-level5	wikipedia-level5	New Foundations	488	8add392739678a4f	55.56	23.00	64.44	23.00	66.64	23.00	suspect
+wikipedia-level5	wikipedia-level5	Non-linear least squares	44	e3efb4bc57ec0806	11.00	23.72	11.00	27.23	11.00	27.94	suspect
+wikipedia-level5	wikipedia-level5	Non-linear least squares	45	49e8aaa903861b02	25.41	23.72	25.41	27.23	25.41	27.94	suspect
+wikipedia-level5	wikipedia-level5	Non-linear least squares	49	c5e61a1f8e75f8f8	68.19	23.72	68.19	27.23	68.19	27.94	suspect
+wikipedia-level5	wikipedia-level5	Nondeterministic Turing machine	1	d97978521505fc16	166.28	23.00	177.38	23.00	175.16	23.00	close
+wikipedia-level5	wikipedia-level5	Nondeterministic Turing machine	5	80e63d74cdb5d299	50.30	23.00	61.39	23.00	59.17	23.00	suspect
+wikipedia-level5	wikipedia-level5	Observable	9	0ca45bfee1fafeac	121.83	25.25	121.83	28.77	122.05	29.47	suspect
+wikipedia-level5	wikipedia-level5	Operator (physics)	59	274267609d70f25b	83.75	21.97	83.75	25.48	83.75	26.19	suspect
+wikipedia-level5	wikipedia-level5	Operator (physics)	69	48c9a5f8d5ba9d0b	94.11	25.47	94.11	28.63	94.11	29.33	suspect
+wikipedia-level5	wikipedia-level5	Operator (physics)	71	a56c7301edf3b253	13.63	23.00	13.63	26.16	13.63	26.86	suspect
+wikipedia-level5	wikipedia-level5	Operator (physics)	72	ece7e8a7f8c99911	11.88	23.00	11.88	26.05	11.88	26.75	suspect
+wikipedia-level5	wikipedia-level5	Operator (physics)	86	81d52c164449d6b0	60.72	22.73	60.72	26.25	60.72	26.95	suspect
+wikipedia-level5	wikipedia-level5	Operator (physics)	92	3bc526afd198e829	118.30	39.88	118.30	42.53	121.23	43.23	close
+wikipedia-level5	wikipedia-level5	Operator (physics)	95	ad5e7d0c54f07bd3	31.45	26.98	31.45	30.50	31.45	31.20	suspect
+wikipedia-level5	wikipedia-level5	Operator (physics)	96	33f245adad435a2d	148.03	21.98	148.03	25.50	150.75	26.20	suspect
+wikipedia-level5	wikipedia-level5	Operator (physics)	110	6123b5e6d4e49c4f	138.36	23.00	138.36	26.05	143.00	26.75	suspect
+wikipedia-level5	wikipedia-level5	Operator (physics)	122	383a4bc5dfeb3c5f	55.98	23.52	55.98	27.03	56.56	27.73	suspect
+wikipedia-level5	wikipedia-level5	Optical aberration	27	235c82a5b425666b	15.98	23.00	17.36	23.00	17.36	23.00	close
+wikipedia-level5	wikipedia-level5	Optical aberration	29	71c1715daf1fff98	15.98	23.00	17.36	23.00	17.36	23.00	close
+wikipedia-level5	wikipedia-level5	Order theory	6	862e3d104ea5e1b8	150.78	23.00	161.89	23.00	163.31	23.00	close
+wikipedia-level5	wikipedia-level5	Ordered pair	41	c692cec135de424f	29.50	23.00	31.70	23.00	31.70	23.00	close
+wikipedia-level5	wikipedia-level5	Ordinal number	50	de59d24a9ff31a5a	145.41	25.22	156.52	25.22	157.94	25.22	close
+wikipedia-level5	wikipedia-level5	Parity (physics)	4	77c24203d92a2395	71.52	27.77	71.52	31.28	68.84	31.17	suspect
+wikipedia-level5	wikipedia-level5	Parity (physics)	49	a77aa93441fd0afa	183.39	23.34	183.39	26.86	188.77	26.75	suspect
+wikipedia-level5	wikipedia-level5	Parity (physics)	50	9591c59a72617af7	164.38	27.77	164.38	31.28	160.88	31.17	suspect
+wikipedia-level5	wikipedia-level5	Parity (physics)	59	69302e574f676a7f	62.16	33.00	62.16	36.52	59.48	36.41	close
+wikipedia-level5	wikipedia-level5	Parity (physics)	72	5cf55ca7eac2f68a	97.19	23.00	97.19	26.05	97.41	26.75	suspect
+wikipedia-level5	wikipedia-level5	Parity (physics)	73	232cd0fddb4bc9b9	12.75	23.00	12.75	26.05	12.75	26.75	suspect
+wikipedia-level5	wikipedia-level5	Parity (physics)	78	94646446282e0112	96.31	28.52	96.31	30.95	93.64	30.84	close
+wikipedia-level5	wikipedia-level5	Parity (physics)	79	843b3ca913d904d2	96.31	28.52	96.31	30.95	93.64	30.84	close
+wikipedia-level5	wikipedia-level5	Parity (physics)	106	a1d76f78598a56fa	33.72	23.00	42.59	23.00	42.59	23.00	suspect
+wikipedia-level5	wikipedia-level5	Partially ordered set	33	a9bbc29145b7e609	111.69	23.00	141.64	23.00	146.80	23.00	suspect
+wikipedia-level5	wikipedia-level5	Partially ordered set	36	9e6896d5fe87c38f	21.80	23.00	30.67	23.00	32.11	23.00	suspect
+wikipedia-level5	wikipedia-level5	Partition function (statistical mechanics)	72	94ee9b39d048d028	111.73	23.34	115.06	26.72	111.73	26.31	suspect
+wikipedia-level5	wikipedia-level5	Partition function (statistical mechanics)	76	2fcb934b914bcb5d	15.14	23.00	15.14	26.05	15.14	26.75	suspect
+wikipedia-level5	wikipedia-level5	Partition function (statistical mechanics)	77	90be1f8f2b0bb2fe	37.69	24.44	37.69	27.81	37.69	27.41	suspect
+wikipedia-level5	wikipedia-level5	Partition function (statistical mechanics)	86	a8689fe9a44b8c29	111.73	23.34	115.06	26.72	111.73	26.31	suspect
+wikipedia-level5	wikipedia-level5	Pascal's triangle	165	b28eb5f0f9428282	597.81	38.11	582.28	34.28	554.55	32.95	suspect
+wikipedia-level5	wikipedia-level5	Path-integral formulation	79	ec3cb63c28004446	51.94	24.44	51.94	27.81	51.94	27.41	suspect
+wikipedia-level5	wikipedia-level5	Path-integral formulation	80	ed65430cca895344	48.09	24.44	48.09	27.81	48.09	27.41	suspect
+wikipedia-level5	wikipedia-level5	Pauli equation	21	b51e2cee2ac22014	460.47	38.11	460.47	42.88	457.05	42.88	suspect
+wikipedia-level5	wikipedia-level5	Pauli equation	45	bc3d95321a7d2a6e	10.69	23.00	10.69	26.30	10.69	27.00	suspect
+wikipedia-level5	wikipedia-level5	Pauli matrices	188	c2bf0c3e99b1d8c9	20.08	23.52	20.08	27.03	20.08	27.73	suspect
+wikipedia-level5	wikipedia-level5	Pauli matrices	202	c308e0aae13e8434	544.64	106.02	508.61	106.02	508.20	106.02	close
+wikipedia-level5	wikipedia-level5	Pauli matrices	237	0049e18c60629efb	115.00	23.00	123.63	23.00	123.88	23.00	close
+wikipedia-level5	wikipedia-level5	Peano axioms	23	f993f31f801c3b94	126.13	23.00	137.22	23.00	142.09	23.00	close
+wikipedia-level5	wikipedia-level5	Permittivity	35	290a053dd8c1dcdc	73.31	18.63	73.33	21.44	75.02	22.14	suspect
+wikipedia-level5	wikipedia-level5	Permittivity	37	ab221fb75b59f50e	125.23	28.70	125.25	31.52	123.61	32.22	close
+wikipedia-level5	wikipedia-level5	Piezoelectricity	1	12fa9e19f9c966e8	128.67	14.03	139.78	14.03	138.08	14.03	close
+wikipedia-level5	wikipedia-level5	Platonic solid	34	c0d6e6de28449ec5	195.73	52.45	185.75	52.45	184.92	52.45	close
+wikipedia-level5	wikipedia-level5	Poisson bracket	38	fec855b490e39a8c	103.02	23.00	114.11	26.05	114.66	26.75	suspect
+wikipedia-level5	wikipedia-level5	Poisson bracket	93	e490e9046b57fcb0	124.23	44.38	135.33	44.38	135.45	43.50	close
+wikipedia-level5	wikipedia-level5	Poisson bracket	115	6e5c64378979dcf5	125.58	25.47	136.67	25.47	139.50	25.47	close
+wikipedia-level5	wikipedia-level5	Polarization density	56	77d3b7eb78ba90b7	103.53	18.41	103.53	21.92	100.64	22.63	suspect
+wikipedia-level5	wikipedia-level5	Polaron	18	a2b4f7be96f851b2	27.34	23.00	34.00	23.00	34.00	23.00	suspect
+wikipedia-level5	wikipedia-level5	Position operator	32	ddeb2b354554f71c	156.05	23.70	156.05	28.52	156.05	28.52	suspect
+wikipedia-level5	wikipedia-level5	Position operator	44	e016e0baf456e875	72.91	18.48	72.91	22.00	73.53	22.70	suspect
+wikipedia-level5	wikipedia-level5	Position operator	71	327ba95401fe779b	203.44	19.05	203.44	21.70	203.44	22.55	suspect
+wikipedia-level5	wikipedia-level5	Position operator	90	e35f84270e93c769	161.17	27.88	161.17	31.70	161.17	31.70	suspect
+wikipedia-level5	wikipedia-level5	Potts model	40	99c7b58f6049d814	157.11	38.13	168.20	38.13	168.31	39.55	close
+wikipedia-level5	wikipedia-level5	Preorder	126	e1fea7593e893351	83.16	23.00	105.34	23.00	106.56	23.00	suspect
+wikipedia-level5	wikipedia-level5	Principal component analysis	42	76be7fbe64da1c76	12.38	23.00	12.38	26.05	12.28	26.75	suspect
+wikipedia-level5	wikipedia-level5	Principal component analysis	43	706a8847b7406014	78.70	27.02	78.70	30.53	79.42	31.17	suspect
+wikipedia-level5	wikipedia-level5	Prior probability	29	7b7eb34478df9135	21.92	23.00	28.58	23.00	28.58	23.00	suspect
+wikipedia-level5	wikipedia-level5	Probability amplitude	16	d090cf51da1ec485	309.31	19.11	309.31	21.77	307.45	22.55	suspect
+wikipedia-level5	wikipedia-level5	Problem of time	4	fa83e480b657a0cb	109.02	21.92	109.02	25.44	109.13	26.08	suspect
+wikipedia-level5	wikipedia-level5	Projectile motion	11	22bf2ae0b1d4670d	140.97	21.47	140.97	24.84	138.63	25.69	suspect
+wikipedia-level5	wikipedia-level5	Propagator	3	8c2c68c534832cac	252.25	28.52	274.44	28.52	274.66	28.52	close
+wikipedia-level5	wikipedia-level5	Quantum harmonic oscillator	1	969344d7401bfca2	291.17	44.53	291.17	48.05	290.34	48.75	close
+wikipedia-level5	wikipedia-level5	Quantum harmonic oscillator	19	4f29e3e5b2c96e71	19.08	24.19	19.08	27.70	19.08	28.41	suspect
+wikipedia-level5	wikipedia-level5	Quantum harmonic oscillator	27	f93db5782146bd36	19.08	24.19	19.08	27.70	19.08	28.41	suspect
+wikipedia-level5	wikipedia-level5	Quantum harmonic oscillator	31	777ba14f530c6529	391.25	23.09	391.25	26.61	400.13	27.31	suspect
+wikipedia-level5	wikipedia-level5	Quantum harmonic oscillator	37	68cbb6dadbe64d32	14.28	23.00	14.28	26.05	14.28	26.75	suspect
+wikipedia-level5	wikipedia-level5	Quantum harmonic oscillator	38	7706f5a39441025f	106.20	21.92	106.20	25.44	106.42	25.66	suspect
+wikipedia-level5	wikipedia-level5	Quantum harmonic oscillator	44	9960f7794bdcefe8	172.56	21.92	172.56	25.44	172.78	25.66	suspect
+wikipedia-level5	wikipedia-level5	Quantum harmonic oscillator	63	578bf94c45d72648	119.95	55.78	119.95	61.48	120.17	60.00	close
+wikipedia-level5	wikipedia-level5	Quantum harmonic oscillator	90	cb91053201d71f10	229.13	26.42	229.13	29.80	229.45	29.39	suspect
+wikipedia-level5	wikipedia-level5	Quantum nonlocality	67	bd5c1c90dc3665a0	36.44	23.00	45.31	23.00	45.42	23.00	suspect
+wikipedia-level5	wikipedia-level5	Quantum nonlocality	69	b97db4a2fd13274f	36.44	23.00	45.31	23.00	45.42	23.00	suspect
+wikipedia-level5	wikipedia-level5	Quantum superposition	25	37c967cded323005	88.83	25.16	88.83	28.67	88.83	29.38	suspect
+wikipedia-level5	wikipedia-level5	Quantum superposition	38	ca58cd6e8c83a5e0	116.75	21.92	116.75	25.44	116.97	25.94	suspect
+wikipedia-level5	wikipedia-level5	Quantum superposition	41	9e8a6ff6d2fd9a95	270.22	28.52	270.22	30.14	270.66	30.84	close
+wikipedia-level5	wikipedia-level5	Quaternion	42	54f41a2f28e3f0ad	10.34	23.00	11.14	23.00	11.13	23.00	close
+wikipedia-level5	wikipedia-level5	Quaternion	149	c5349683edf81f57	203.92	19.11	203.92	22.00	205.92	22.70	suspect
+wikipedia-level5	wikipedia-level5	Quaternion	150	ac4092a56c5d02e1	111.22	19.11	111.22	22.00	107.89	22.70	suspect
+wikipedia-level5	wikipedia-level5	Qubit	32	59b5751932ce8957	124.42	38.11	117.77	38.11	117.77	38.11	close
+wikipedia-level5	wikipedia-level5	Quotient rule	22	e688135e715d428a	18.30	24.34	20.50	24.34	20.50	24.34	suspect
+wikipedia-level5	wikipedia-level5	Radial velocity	16	a3a8e32cf056f995	159.72	18.63	159.72	21.58	162.41	22.28	suspect
+wikipedia-level5	wikipedia-level5	Radiative transfer	9	7d3b91f07fde7156	276.61	19.00	273.28	21.89	265.80	22.59	suspect
+wikipedia-level5	wikipedia-level5	Raman scattering	6	ace850a1ec893d97	17.66	23.00	18.88	23.00	18.86	23.00	close
+wikipedia-level5	wikipedia-level5	Raman spectroscopy	16	23b54d7bbf316a8a	316.59	48.03	336.56	48.03	335.77	46.03	close
+wikipedia-level5	wikipedia-level5	Raman spectroscopy	35	1569977486a56765	22.78	23.00	24.00	23.00	24.00	23.00	close
+wikipedia-level5	wikipedia-level5	Raman spectroscopy	37	7fda38c8deb0c957	19.09	25.27	20.31	25.27	20.30	25.27	close
+wikipedia-level5	wikipedia-level5	Redlich–Kwong equation of state	19	82a9dac4b41bb0f0	378.13	45.09	400.34	45.09	403.19	45.09	close
+wikipedia-level5	wikipedia-level5	Regular polygon	31	d3f8a19d1fb72237	61.05	33.36	56.39	33.36	56.39	33.36	close
+wikipedia-level5	wikipedia-level5	Regular polygon	32	08325e1a99b2c305	67.72	36.72	63.06	36.72	63.06	36.72	close
+wikipedia-level5	wikipedia-level5	Regular polygon	33	dac53a121efdb359	75.63	36.72	70.97	36.72	70.97	36.72	close
+wikipedia-level5	wikipedia-level5	Regular polygon	35	5013f736b2e8cef0	63.36	33.36	58.70	33.36	58.70	33.36	close
+wikipedia-level5	wikipedia-level5	Relative velocity	5	40ee6a51fadfb2f5	207.48	40.36	207.48	44.23	207.48	44.91	close
+wikipedia-level5	wikipedia-level5	Relativistic quantum mechanics	7	eeaf266e0ca383cc	152.13	40.14	152.13	43.66	152.73	44.33	close
+wikipedia-level5	wikipedia-level5	Relativistic quantum mechanics	11	ddd91d293d0d3d1e	132.22	22.16	132.22	25.67	132.44	26.39	suspect
+wikipedia-level5	wikipedia-level5	Relativistic quantum mechanics	12	855f0b55bd2e1382	224.44	26.34	224.44	29.86	224.58	30.56	suspect
+wikipedia-level5	wikipedia-level5	Relativistic quantum mechanics	13	75d2485ee74f80cb	403.14	28.52	403.14	33.30	403.31	33.30	suspect
+wikipedia-level5	wikipedia-level5	Relativistic quantum mechanics	16	7c57ef32e14ac627	441.39	28.52	441.41	33.30	442.39	33.30	suspect
+wikipedia-level5	wikipedia-level5	Relativistic quantum mechanics	20	7744030bac0362c6	430.39	24.75	430.45	28.27	429.17	28.97	suspect
+wikipedia-level5	wikipedia-level5	Relativistic quantum mechanics	22	3f21d359bc1620eb	717.77	33.44	717.78	39.36	716.89	40.06	suspect
+wikipedia-level5	wikipedia-level5	Relativistic quantum mechanics	31	d8aa6dd85a34fcfc	660.92	52.45	660.94	61.98	657.28	61.98	suspect
+wikipedia-level5	wikipedia-level5	Relativistic quantum mechanics	34	acfaa9e3b5929891	264.72	64.48	264.72	68.00	265.61	68.67	close
+wikipedia-level5	wikipedia-level5	Relativistic quantum mechanics	36	755a1822553ae903	81.78	40.14	81.78	43.66	82.36	44.33	close
+wikipedia-level5	wikipedia-level5	Renormalization	20	116a21263326e720	12.38	23.00	15.78	23.00	15.77	23.00	suspect
+wikipedia-level5	wikipedia-level5	Residue theorem	45	39072ce976feefb8	379.39	50.23	408.78	50.23	404.63	50.23	close
+wikipedia-level5	wikipedia-level5	Residue theorem	55	5c0fb3018dde58b2	366.56	65.28	406.30	65.28	403.69	65.28	close
+wikipedia-level5	wikipedia-level5	Rice's theorem	11	f740a4f22805028e	145.03	23.00	156.14	23.00	157.56	23.00	close
+wikipedia-level5	wikipedia-level5	Riemann sphere	17	b6fe1daf530fd86d	155.13	23.27	155.13	25.47	152.78	26.19	close
+wikipedia-level5	wikipedia-level5	Rigid rotor	21	d920f900c4aba985	81.73	17.53	81.73	21.05	81.73	21.75	suspect
+wikipedia-level5	wikipedia-level5	Rotation operator (quantum mechanics)	2	b75e44913c83bcd8	117.06	23.83	114.84	26.03	109.30	26.75	close
+wikipedia-level5	wikipedia-level5	Rotation operator (quantum mechanics)	4	fd44949bce400e4b	123.38	25.92	123.38	28.13	123.59	28.84	close
+wikipedia-level5	wikipedia-level5	Rotation operator (quantum mechanics)	6	3cda4a2027e72381	220.92	57.27	217.59	61.98	224.03	61.98	close
+wikipedia-level5	wikipedia-level5	Rotation operator (quantum mechanics)	8	c38b6e56b607556e	9.41	23.83	9.41	26.03	9.59	26.75	close
+wikipedia-level5	wikipedia-level5	Rotation operator (quantum mechanics)	66	dc2ba86328773bb7	128.03	33.25	145.78	33.25	146.00	33.25	suspect
+wikipedia-level5	wikipedia-level5	Rotation operator (quantum mechanics)	67	4b0f4835bb525108	122.38	33.25	140.13	33.25	140.34	33.25	suspect
+wikipedia-level5	wikipedia-level5	Rotation operator (quantum mechanics)	68	fa628db54a4b29d0	36.91	23.00	45.78	23.00	45.89	23.00	suspect
+wikipedia-level5	wikipedia-level5	Rotation operator (quantum mechanics)	69	6a1c05efb905f03f	34.81	23.00	43.69	23.00	43.80	23.00	suspect
+wikipedia-level5	wikipedia-level5	Rotation operator (quantum mechanics)	70	0bfe0d5dad5c9ea8	361.91	39.70	386.34	39.70	386.66	39.70	close
+wikipedia-level5	wikipedia-level5	Rotation operator (quantum mechanics)	73	b2d7ea4ba7e642db	168.58	23.00	186.33	23.00	186.55	23.00	close
+wikipedia-level5	wikipedia-level5	Rotational spectroscopy	21	a552a48f6e9f89f2	9.92	23.00	11.14	23.00	11.13	23.00	suspect
+wikipedia-level5	wikipedia-level5	Rule of inference	58	5136fc4246e7d497	21.78	23.00	16.19	23.91	16.19	23.91	suspect
+wikipedia-level5	wikipedia-level5	Rule of inference	61	ca8387bcfb59db4b	33.17	23.00	27.58	23.91	27.58	23.91	suspect
+wikipedia-level5	wikipedia-level5	Rule of inference	64	d54f979df6abbe2a	61.98	23.00	56.39	23.91	56.39	23.91	close
+wikipedia-level5	wikipedia-level5	Rule of inference	78	d69f1a59f75f2a27	64.73	23.00	59.14	23.91	59.14	23.91	close
+wikipedia-level5	wikipedia-level5	Scalar potential	13	96058cd39c5500e5	191.80	19.41	188.47	22.06	194.02	22.91	suspect
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	14	f8e41fcfb31bcd28	201.75	22.17	201.75	25.69	202.08	26.19	suspect
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	15	13558af79cf59e4e	11.75	23.09	11.75	26.61	11.75	27.31	suspect
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	16	110952fe9c070534	78.94	25.31	78.94	28.83	76.00	29.53	suspect
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	21	01f7404093ae156d	21.08	23.00	21.08	26.30	21.08	27.00	suspect
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	22	8f00a33b89219cda	98.97	23.09	98.97	26.61	98.97	27.31	suspect
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	23	0666a0e5fba59871	482.34	62.00	482.34	66.81	477.67	66.81	close
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	24	3138b27038b3ebdd	88.33	41.11	88.33	45.69	87.86	44.70	close
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	27	8e44ac98ea60ecc9	22.14	23.09	22.14	26.61	22.14	27.31	suspect
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	28	942ba2a09807b234	190.61	61.98	190.61	66.80	187.00	66.80	close
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	32	52f7102cf4365e18	58.61	23.39	58.61	26.72	58.61	27.61	suspect
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	33	c841f5fbaf49a62b	13.95	23.00	13.95	26.30	13.95	27.00	suspect
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	38	497059e6d4522b09	109.69	21.69	109.69	25.20	109.69	25.91	suspect
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	39	3d87235a2649bc70	52.42	23.09	52.42	26.61	51.23	27.31	suspect
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	40	8e436dbb0287a763	91.55	23.09	91.55	26.61	90.36	27.31	suspect
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	44	23d4dd71326cfb8a	62.53	23.09	62.53	26.61	62.61	27.31	suspect
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	45	717ef4249ad29c23	251.78	24.61	251.78	26.30	249.56	27.00	close
+wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	73	35430ec69d7022bb	37.22	23.09	37.22	26.61	37.22	27.31	suspect
+wikipedia-level5	wikipedia-level5	Screw axis	14	90895c1a21f0f5a8	162.47	40.09	162.47	43.61	155.58	44.31	close
+wikipedia-level5	wikipedia-level5	Sediment transport	4	481314c29159ba60	28.08	23.00	34.73	23.00	34.73	23.00	suspect
+wikipedia-level5	wikipedia-level5	Sediment transport	5	5cb958b288ed139d	26.61	23.00	33.27	23.00	33.27	23.00	suspect
+wikipedia-level5	wikipedia-level5	Sediment transport	6	0a0f4bc381dab4af	20.02	23.00	26.67	23.00	26.67	23.00	suspect
+wikipedia-level5	wikipedia-level5	Sediment transport	8	abff783589a78cf4	80.19	13.94	93.50	13.94	93.50	13.94	suspect
+wikipedia-level5	wikipedia-level5	Sediment transport	10	00f1c258a844274e	42.08	25.27	48.73	25.27	49.03	25.27	suspect
+wikipedia-level5	wikipedia-level5	Sediment transport	11	32c0219f84fc2fe8	132.52	28.52	145.83	28.52	146.13	28.52	close
+wikipedia-level5	wikipedia-level5	Sediment transport	25	21c7d502068fe07a	103.25	38.84	109.91	38.84	110.20	38.84	close
+wikipedia-level5	wikipedia-level5	Sediment transport	26	834ef0aa1b33f5db	131.05	28.52	144.36	28.52	144.66	28.52	close
+wikipedia-level5	wikipedia-level5	Sediment transport	38	36bc10ab8b96c8c5	22.05	23.00	28.70	23.00	28.70	23.00	suspect
+wikipedia-level5	wikipedia-level5	Sediment transport	45	5cb958b288ed139d	26.61	13.94	33.27	13.94	33.27	13.94	suspect
+wikipedia-level5	wikipedia-level5	Sediment transport	46	6577740ce32cea14	131.05	28.52	144.36	28.52	144.66	28.52	close
+wikipedia-level5	wikipedia-level5	Sediment transport	51	4dd8ae56f21c3933	86.72	17.22	93.38	17.22	93.38	17.22	close
+wikipedia-level5	wikipedia-level5	Sediment transport	52	95c82f497f4aeeaf	86.72	17.19	93.38	17.19	93.38	17.19	close
+wikipedia-level5	wikipedia-level5	Sediment transport	54	7eb3a5a9c9ced0cd	100.64	18.42	107.30	18.42	107.30	18.42	close
+wikipedia-level5	wikipedia-level5	Sediment transport	59	4dd8ae56f21c3933	86.72	23.00	93.38	23.00	93.38	23.00	close
+wikipedia-level5	wikipedia-level5	Sediment transport	61	95c82f497f4aeeaf	86.72	23.00	93.38	23.00	93.38	23.00	close
+wikipedia-level5	wikipedia-level5	Sediment transport	166	739bc8e8eff9a57c	27.28	25.72	33.94	25.72	33.94	25.72	suspect
+wikipedia-level5	wikipedia-level5	Sequence space	41	f7f9dd543b1d810c	141.28	52.80	163.47	52.80	163.69	52.80	suspect
+wikipedia-level5	wikipedia-level5	Sequence space	42	fa1f5eb30f6739dd	167.30	52.80	189.48	52.80	194.02	52.80	suspect
+wikipedia-level5	wikipedia-level5	Shear modulus	19	b03fcb55f61b19da	536.77	66.81	531.22	76.41	545.91	76.41	suspect
+wikipedia-level5	wikipedia-level5	Shear stress	2	9bdf8925a3e4eca4	131.94	51.73	141.92	51.73	146.14	50.97	close
+wikipedia-level5	wikipedia-level5	Signature (logic)	54	f0cee1d5f568c76c	98.08	23.00	109.17	23.00	104.73	23.00	close
+wikipedia-level5	wikipedia-level5	Simplex algorithm	41	415b4b0dac43764f	77.86	24.81	77.86	27.02	75.95	27.73	close
+wikipedia-level5	wikipedia-level5	Simplex algorithm	46	6dec260750cf974b	51.50	22.83	51.50	26.34	50.67	27.05	suspect
+wikipedia-level5	wikipedia-level5	Snake lemma	2	d34e0ea0f4e76ee7	138.67	23.00	124.27	23.00	128.69	23.00	close
+wikipedia-level5	wikipedia-level5	Snake lemma	3	0e630f7c36059467	174.22	23.00	159.81	23.00	164.23	23.00	close
+wikipedia-level5	wikipedia-level5	Sound pressure	3	a4e0a2933df67aa8	106.03	48.14	106.03	54.55	106.03	55.95	suspect
+wikipedia-level5	wikipedia-level5	Sound pressure	5	6b37cc66d89748e8	36.16	23.00	36.16	26.30	36.16	27.00	suspect
+wikipedia-level5	wikipedia-level5	Sound pressure	6	df42bf2dd6e20e2d	101.61	45.08	101.61	50.63	101.61	52.17	suspect
+wikipedia-level5	wikipedia-level5	Spectral density	59	77a8ee0657a1e9e2	278.84	20.92	278.84	23.42	278.84	24.27	suspect
+wikipedia-level5	wikipedia-level5	Spectral density	88	94811e3a7c3edb7a	333.02	25.70	333.02	28.75	332.19	29.45	suspect
+wikipedia-level5	wikipedia-level5	Spherical coordinate system	27	6ec22fa975f82fde	268.77	22.97	268.77	26.48	258.77	27.19	suspect
+wikipedia-level5	wikipedia-level5	Spherical coordinate system	29	64150ccec11b069a	345.84	85.97	326.39	85.97	328.09	85.97	close
+wikipedia-level5	wikipedia-level5	Spherical coordinate system	55	d10027b74c11960b	55.88	14.31	55.88	17.83	56.50	18.53	suspect
+wikipedia-level5	wikipedia-level5	Spherical coordinate system	58	cd8bd6dd9ec4faa6	377.22	28.52	373.89	38.11	374.91	38.11	suspect
+wikipedia-level5	wikipedia-level5	Spherical coordinate system	60	47d9f80d7edef063	324.47	57.27	324.47	61.98	330.89	61.98	close
+wikipedia-level5	wikipedia-level5	Square root of 2	161	99d52900de92160a	200.59	40.73	211.70	40.73	213.13	40.73	close
+wikipedia-level5	wikipedia-level5	Squeeze theorem	20	cc6ca0874d83a23b	85.84	38.11	79.19	38.11	79.19	38.11	close
+wikipedia-level5	wikipedia-level5	Squeeze theorem	21	a51105f2d5f80a86	124.95	38.20	118.30	38.20	114.97	38.20	close
+wikipedia-level5	wikipedia-level5	Standing wave	6	9db4353164c87a29	129.02	38.11	122.36	38.11	122.36	38.11	close
+wikipedia-level5	wikipedia-level5	Stark effect	7	3eaa3ad74a47e80f	138.06	46.19	149.16	46.19	156.36	46.19	close
+wikipedia-level5	wikipedia-level5	Stationary state	1	554c2e0007e14c37	125.11	21.92	125.11	25.44	125.33	25.94	suspect
+wikipedia-level5	wikipedia-level5	Stirling number	69	54b48f1e67bd67c1	149.97	23.23	149.97	25.44	149.97	26.16	close
+wikipedia-level5	wikipedia-level5	Stirling number	70	2dae1d6df11b25a3	188.47	25.77	188.47	27.97	188.47	28.69	close
+wikipedia-level5	wikipedia-level5	Stirling's approximation	126	59ce506c76898491	165.03	33.33	176.14	33.33	177.56	33.33	close
+wikipedia-level5	wikipedia-level5	Stokes parameters	36	c8eba4c1b9c2a0df	29.72	23.52	29.72	27.03	29.72	27.73	suspect
+wikipedia-level5	wikipedia-level5	Stokes parameters	38	f40b5b6b298afb9e	138.64	26.33	138.66	29.84	141.41	30.55	suspect
+wikipedia-level5	wikipedia-level5	Stokes parameters	45	692e6e81e9e7ae25	44.00	23.52	44.00	27.03	44.00	27.73	suspect
+wikipedia-level5	wikipedia-level5	Stokes parameters	77	918cb5452943f8d2	167.69	37.78	176.56	37.78	176.89	37.78	close
+wikipedia-level5	wikipedia-level5	Stokes parameters	78	634ff6bd72dd2502	167.69	37.78	176.56	37.78	176.89	37.78	close
+wikipedia-level5	wikipedia-level5	Stokes' theorem	128	c5b508cdf8153b8e	81.00	23.00	92.09	23.00	89.88	23.00	close
+wikipedia-level5	wikipedia-level5	Stokes' theorem	131	249b7139eb7afead	77.89	23.00	88.98	23.00	86.77	23.00	suspect
+wikipedia-level5	wikipedia-level5	Subcategory	82	09ce8a15dacd3c0c	24.30	23.36	26.50	23.36	26.50	23.36	close
+wikipedia-level5	wikipedia-level5	Supergravity	4	21a25b97d0dc4a20	37.33	23.00	37.33	26.05	37.33	26.75	suspect
+wikipedia-level5	wikipedia-level5	Supergravity	6	d8f8f98e3c7f0a06	21.45	24.84	21.45	28.22	21.45	27.81	suspect
+wikipedia-level5	wikipedia-level5	Supergravity	7	7e35f5cc8e0268f0	44.14	23.00	44.14	26.38	44.14	25.97	suspect
+wikipedia-level5	wikipedia-level5	Supergravity	8	a7c5365819abf441	25.25	24.83	25.25	28.20	25.25	27.80	suspect
+wikipedia-level5	wikipedia-level5	Supergravity	9	1204459fa1df715e	208.17	28.70	208.17	32.08	208.17	31.67	close
+wikipedia-level5	wikipedia-level5	Supergravity	19	ca74c7489bcfd858	64.31	31.92	64.31	38.56	64.31	37.86	suspect
+wikipedia-level5	wikipedia-level5	Supergravity	22	c278aafb34500b1c	64.84	25.69	64.84	32.39	64.84	31.63	suspect
+wikipedia-level5	wikipedia-level5	Supergravity	23	ec0b8d28a018aaf2	63.59	28.63	63.59	35.36	63.59	34.56	suspect
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	1	7e2c7684e4234a44	152.02	23.41	152.02	25.61	151.30	26.33	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	2	8e6718ef4eb83c63	15.55	24.08	15.55	26.28	15.55	27.00	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	3	36bacec073011bf7	82.39	29.17	82.39	31.38	82.39	32.09	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	7	167ba92466b50624	13.63	23.94	13.63	26.14	13.63	26.86	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	9	f0d449d13837bd20	299.95	28.50	299.97	30.70	299.95	31.42	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	10	7d6229377d8c0f42	99.42	23.41	99.42	25.61	99.42	26.33	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	13	57abfc0b9f300bd3	60.72	29.03	60.72	31.23	60.72	31.95	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	21	93ff1aaa8e47d8c0	48.44	23.83	48.44	26.03	48.08	26.75	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	22	4beed64aeb7fe392	12.20	23.83	12.20	26.03	12.20	26.75	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	24	c0c4ed2e8dc85d55	12.28	23.83	12.28	26.03	12.28	26.75	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	26	cdb2b6f59297d787	14.63	23.83	14.63	26.03	14.63	26.75	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	27	ae80b2a537fb72ac	220.23	23.83	220.23	26.03	218.80	26.75	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	28	8ea411ff59632393	218.97	23.83	218.97	26.03	218.25	26.75	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	35	df3dc408d338376c	203.30	28.52	203.30	33.30	202.22	33.30	suspect
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	37	8cbeb7458dbd9917	204.45	28.52	204.45	33.30	204.09	33.30	suspect
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	38	da448e8deffd0269	154.77	28.52	154.77	33.30	154.41	33.30	suspect
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	40	7a1d988f2cea6da7	245.53	23.16	245.53	25.36	244.81	26.08	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	41	56541fb896d8f1aa	157.36	23.83	157.36	26.03	157.36	26.75	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	42	c4bb2d4a6b8e3948	12.41	23.83	12.41	26.03	12.41	26.75	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	43	1a36a01eab0fd87d	200.63	23.16	200.63	25.36	200.45	26.08	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	45	3b383077c2228e8e	125.02	22.73	125.02	24.94	124.02	25.66	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	46	77ecfb0d2494289b	69.11	23.83	69.11	26.03	69.66	26.75	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	56	0428deee6d89df66	410.06	29.20	403.41	31.41	397.30	32.13	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	59	57c8a7f66a0d6210	396.33	23.83	396.33	26.03	395.86	26.75	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	60	728571dbc5683def	417.27	26.30	417.27	28.50	417.81	29.22	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	68	5cf77209a5489047	36.06	23.83	36.06	26.03	35.03	26.75	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	71	4b0e25dabe78b98e	123.17	26.55	123.17	28.75	123.27	29.47	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	78	4f0e8f19bf60ec39	81.75	19.86	81.75	22.06	80.45	22.80	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	84	89a18c7b844e5eeb	77.95	26.30	77.95	28.50	77.95	29.22	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	91	bf615e838f9dea66	131.59	22.73	131.59	24.94	127.56	25.66	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	93	c651e92c3abf14f2	76.36	26.30	76.36	28.50	76.36	29.22	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	100	d2a784836ed2b282	119.58	23.16	119.58	25.36	115.55	26.08	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	128	0bf2312691bed6f7	245.22	57.27	245.22	61.98	251.83	61.98	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	137	8dee1f4bc08618a3	14.63	23.83	14.63	26.03	14.63	26.75	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	138	70728991acb19515	80.55	28.92	80.55	31.13	80.55	31.84	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	139	c7e7f84ef9074848	96.88	28.52	96.88	33.30	96.88	33.30	suspect
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	140	c305b021255f8cc3	14.63	23.83	14.63	26.03	14.63	26.75	close
+wikipedia-level5	wikipedia-level5	Symmetry in quantum mechanics	152	4aca0128d7052a14	100.77	28.52	100.77	33.30	100.77	33.30	suspect
+wikipedia-level5	wikipedia-level5	System of linear equations	27	88c4697bdd4063c1	81.53	23.00	90.41	23.00	88.75	23.00	close
+wikipedia-level5	wikipedia-level5	Tangent	24	0d0392494ea87407	124.25	50.38	133.13	50.38	133.13	50.38	close
+wikipedia-level5	wikipedia-level5	Tangent	28	0699bc193dd9d49f	75.42	50.38	84.30	50.38	84.30	50.38	suspect
+wikipedia-level5	wikipedia-level5	Test particle	1	4c18b2613cfe8b05	94.91	44.50	94.91	48.02	94.23	48.72	close
+wikipedia-level5	wikipedia-level5	Thermal conduction	42	20e1ca9c41132c8b	12.41	23.00	23.50	23.00	23.50	23.00	suspect
+wikipedia-level5	wikipedia-level5	Thermodynamic temperature	4	b3326648a2fa4c8e	10.09	23.00	11.14	23.00	11.13	23.00	close
+wikipedia-level5	wikipedia-level5	Thermodynamic temperature	6	61930abccc5517bc	7.73	23.00	11.14	23.00	11.13	23.00	suspect
+wikipedia-level5	wikipedia-level5	Time derivative	13	66fde76bceaa75d5	211.38	19.41	211.39	22.23	208.09	22.94	suspect
+wikipedia-level5	wikipedia-level5	Time in physics	30	3d3b28653b94055e	91.92	23.00	91.92	26.05	91.92	26.75	suspect
+wikipedia-level5	wikipedia-level5	Torsion (mechanics)	93	2b23da150b06fbef	20.86	23.61	23.06	23.61	23.06	23.61	close
+wikipedia-level5	wikipedia-level5	Transport phenomena	37	f9ef71b27bdc1278	17.25	23.00	19.45	23.00	19.45	23.00	suspect
+wikipedia-level5	wikipedia-level5	Transverse wave	1	7153f51fe7193986	11.13	24.81	11.13	27.02	11.13	27.73	close
+wikipedia-level5	wikipedia-level5	Triangle inequality	42	6660103e751bc8fe	162.50	23.97	184.69	23.97	185.56	23.97	suspect
+wikipedia-level5	wikipedia-level5	Two-body problem	27	576016e04d6540bc	103.58	18.63	103.58	21.58	103.50	22.28	suspect
+wikipedia-level5	wikipedia-level5	Two-body problem	28	5cc3a3454ae6303d	102.83	19.05	101.63	22.00	102.25	22.70	suspect
+wikipedia-level5	wikipedia-level5	Type (model theory)	60	6487a07a27b789c7	215.38	25.11	246.44	25.11	240.17	24.69	suspect
+wikipedia-level5	wikipedia-level5	Type (model theory)	68	f07b4b1547695051	179.52	20.89	190.63	20.89	192.05	20.89	close
+wikipedia-level5	wikipedia-level5	Ultraproduct	38	f93d6519caa03864	72.45	23.00	80.34	23.00	79.84	23.00	close
+wikipedia-level5	wikipedia-level5	Uniform convergence	43	faa3123c5e87d4d1	338.97	23.97	372.27	23.97	373.91	23.97	close
+wikipedia-level5	wikipedia-level5	Uniform convergence	54	e2c81ffd82236e17	210.59	18.91	221.72	18.91	223.13	18.91	close
+wikipedia-level5	wikipedia-level5	Vector potential	15	d995ba7576090426	36.17	23.00	42.83	23.00	42.23	23.00	suspect
+wikipedia-level5	wikipedia-level5	Vector potential	34	31ef6e32615dd5e2	49.25	23.47	53.64	23.47	52.36	23.47	close
+wikipedia-level5	wikipedia-level5	Vector-valued function	9	3a138e15138be247	10.98	23.73	10.98	27.25	11.00	27.94	suspect
+wikipedia-level5	wikipedia-level5	Vector-valued function	10	97586a3a98d4c448	68.86	23.42	68.86	26.94	67.69	27.63	suspect
+wikipedia-level5	wikipedia-level5	Von Neumann universe	43	e2cb161edec1e272	71.23	23.00	82.33	23.00	80.11	23.00	suspect
+wikipedia-level5	wikipedia-level5	Von Neumann universe	44	faa7f3f63a6f9ff2	94.48	23.00	105.58	23.00	103.36	23.00	close
+wikipedia-level5	wikipedia-level5	Von Neumann universe	47	b3edf2a4bc3f9770	65.67	23.00	76.77	23.00	74.55	23.00	suspect
+wikipedia-level5	wikipedia-level5	Von Neumann universe	51	33989fa43ef0de46	63.73	23.00	74.83	23.00	72.61	23.00	suspect
+wikipedia-level5	wikipedia-level5	Von Neumann universe	58	f59fc1c0ec398d45	155.06	23.00	175.05	23.00	176.47	23.00	suspect
+wikipedia-level5	wikipedia-level5	Wave vector	1	cbfcc767811853cc	10.13	23.00	11.14	23.00	11.13	23.00	close
+wikipedia-level5	wikipedia-level5	Wavelet	69	fa5e540fe6ab7503	63.47	23.00	66.88	23.00	66.86	23.00	close
+wikipedia-level5	wikipedia-level5	Wavenumber	6	ac6593f5bfb66e6a	9.92	23.00	11.14	23.00	11.13	23.00	suspect
+wikipedia-level5	wikipedia-level5	Wavenumber	13	9be2b7f5141f3140	9.92	23.00	11.14	23.00	11.13	23.00	suspect
+wikipedia-level5	wikipedia-level5	Weierstrass function (nowhere-differentiable function)	12	b80d2cec285ed096	43.64	23.00	52.52	23.00	52.52	23.00	suspect
+wikipedia-level5	wikipedia-level5	Weierstrass function (nowhere-differentiable function)	28	df4cbd6bee8accdc	32.75	32.31	41.63	32.31	41.63	32.31	suspect
+wikipedia-level5	wikipedia-level5	Well-founded relation	3	bbc3b1fc5b01566a	203.31	23.00	214.42	23.00	215.84	23.00	close
+wikipedia-level5	wikipedia-level5	Wilson's theorem	96	a3aa4349dd26a63a	265.78	19.11	285.75	19.11	285.75	19.11	close
+wikipedia-level5	wikipedia-level5	Work (thermodynamics)	26	bbf177fada605cc0	152.33	38.72	163.44	38.72	164.86	38.72	close
+wikipedia-level5	wikipedia-level5	Yoneda lemma	188	c29a0645260db1f5	100.16	23.00	111.25	23.00	116.05	23.00	close
+wikipedia-level5	wikipedia-level5	Yoneda lemma	190	05c5e9441c260955	137.33	23.00	148.42	23.00	153.22	23.00	close
+wikipedia-level5	wikipedia-level5	Yoneda lemma	191	a6d212e1fd684b98	375.36	19.06	419.73	19.06	421.03	19.05	suspect
+wikipedia-level5	wikipedia-level5	Zero-point energy	49	be1b3c8a04e128f7	196.20	35.28	207.31	35.28	210.23	35.28	close
+wikipedia-level5	wikipedia-level5	Zero-point energy	54	1b7c61651042bbe6	196.20	35.28	207.31	35.28	210.23	35.28	close
+wikipedia-level5	wikipedia-level5	Zorn's lemma	38	74c594dccbf166a3	35.08	23.36	46.17	23.36	43.95	23.36	suspect
+wikipedia-level5	wikipedia-level5	Zorn's lemma	39	d6063de92a02bf25	65.97	25.94	77.06	25.94	74.84	25.94	suspect
+wikipedia-level5	wikipedia-level5	Zorn's lemma	51	120f821e6d8f3cbe	130.06	23.36	141.16	23.36	138.94	23.36	close
+wikipedia-level5	wikipedia-level5	Zorn's lemma	53	69e7944ff7c46244	74.20	23.36	85.30	23.36	83.08	23.36	suspect
+wikipedia-level5	wikipedia-level5	Zorn's lemma	60	81a47950fe736284	79.94	26.14	91.03	26.14	88.81	26.14	close
+wikipedia-level5	wikipedia-level5	Zorn's lemma	74	bd7879ea0c6d16f3	61.02	25.58	72.11	25.58	69.89	25.58	suspect

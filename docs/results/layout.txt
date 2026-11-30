@@ -1,26 +1,32 @@
-date 2026-11-30, commit 3eaaa9b, Google Chrome 158.0.8127.88, font STIX Two Math, 20px
+date 2026-11-30, commit 29620aa, Google Chrome 158.0.8127.88, font STIX Two Math, 20px
 reference agreement: Temml and KaTeX within 5%; suspect: gomathgo more than 10% away from both
 
-corpus "own": 86 distinct formulas, 79 converted by gomathgo, Temml 0.14.0 and KaTeX 0.19.1
-  Temml and KaTeX agree on the size:        40 (50.63%)
+corpus "own": 87 distinct formulas, 80 converted by gomathgo, Temml 0.14.0 and KaTeX 0.19.1
+  Temml and KaTeX agree on the size:        40 (50.00%)
   of those, gomathgo within  5% of them:    37 (92.50%)
   of those, gomathgo within 10% of them:    38 (95.00%)
   of those, gomathgo further away (suspect): 2 (5.00%)
 
 corpus "wikipedia": 18142 distinct formulas, 17914 converted by gomathgo, Temml 0.14.0 and KaTeX 0.19.1
   Temml and KaTeX agree on the size:        14189 (79.21%)
-  of those, gomathgo within  5% of them:    13950 (98.32%)
+  of those, gomathgo within  5% of them:    13975 (98.49%)
   of those, gomathgo within 10% of them:    14105 (99.41%)
   of those, gomathgo further away (suspect): 84 (0.59%)
 
 corpus "wikipedia-physical": 9436 distinct formulas, 9237 converted by gomathgo, Temml 0.14.0 and KaTeX 0.19.1
   Temml and KaTeX agree on the size:        7626 (82.56%)
-  of those, gomathgo within  5% of them:    7466 (97.90%)
-  of those, gomathgo within 10% of them:    7503 (98.39%)
-  of those, gomathgo further away (suspect): 123 (1.61%)
+  of those, gomathgo within  5% of them:    7468 (97.93%)
+  of those, gomathgo within 10% of them:    7504 (98.40%)
+  of those, gomathgo further away (suspect): 122 (1.60%)
 
 corpus "wikipedia-technology": 1174 distinct formulas, 1161 converted by gomathgo, Temml 0.14.0 and KaTeX 0.19.1
   Temml and KaTeX agree on the size:        1057 (91.04%)
-  of those, gomathgo within  5% of them:    1053 (99.62%)
-  of those, gomathgo within 10% of them:    1053 (99.62%)
-  of those, gomathgo further away (suspect): 4 (0.38%)
+  of those, gomathgo within  5% of them:    1054 (99.72%)
+  of those, gomathgo within 10% of them:    1054 (99.72%)
+  of those, gomathgo further away (suspect): 3 (0.28%)
+
+corpus "wikipedia-level5": 66637 distinct formulas, 65619 converted by gomathgo, Temml 0.14.0 and KaTeX 0.19.1
+  Temml and KaTeX agree on the size:        52551 (80.09%)
+  of those, gomathgo within  5% of them:    51699 (98.38%)
+  of those, gomathgo within 10% of them:    52085 (99.11%)
+  of those, gomathgo further away (suspect): 466 (0.89%)

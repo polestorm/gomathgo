@@ -3,7 +3,7 @@
 Mathematical formulas in pure Go: a subset of LaTeX in, MathML Core out (SVG later).
 
 Status: **early, not released**. The parser and the MathML output are implemented and tested
-(stages 1–5 of `docs/roadmap.md`, with a first coverage measurement and a comparison with other
+(stages 1–5 of `docs/roadmap.md`, with coverage measurements and a comparison with other
 converters); the SVG output is not done yet. The API may still change.
 
 ## Goals
@@ -78,10 +78,13 @@ Measured on public corpora ([`docs/coverage.md`](docs/coverage.md) has the corpo
 and the commands). A held-out corpus is one that had no influence on the library: it is pinned,
 measured once, and nothing is added because of what fails on it.
 
+- **Held out**, 107 241 hand-written formulas from 2098 Wikipedia articles (the Level 5 lists
+  of mathematics, physical sciences and technology): 99.88% converted without an error (98.07% in
+  strict mode, which rejects Wikipedia-only shortcuts such as `\R`). This is the largest corpus
+  and the number to quote.
 - **Held out**, 12 990 hand-written formulas from 434 Wikipedia articles on physical sciences:
-  99.78% converted without an error (99.34% in strict mode, which rejects Wikipedia-only shortcuts
-  such as `\R`). The gaps this measurement showed were closed afterwards (99.91% today), so a
-  second held-out corpus followed.
+  99.78% (99.34% strict). The gaps this measurement showed were closed afterwards (99.91% today),
+  so further held-out corpora followed.
 - **Held out**, 1498 hand-written formulas from 102 Wikipedia articles on technology: 100%
   (99.93% strict). This corpus is small and simpler than the others.
 - 28 736 hand-written formulas from 276 Wikipedia articles on mathematics: 99.96% (97.78% strict).
@@ -89,10 +92,9 @@ measured once, and nothing is added because of what fails on it.
   the library was tuned on.
 - 1014 formulas taken from Word documents and converted to LaTeX by pandoc: 99.01%.
 
-On the same corpora `gomathgo` was compared with treeblood, KaTeX, Temml and pandoc. On the
-technology corpus KaTeX and Temml convert 99.07%; on the physical-sciences corpus they convert
-98.48% and 98.55%, and one pass over it takes `gomathgo` 31 ms against 90 ms (treeblood), 131 ms
-(KaTeX) and 157 ms (Temml). The size of the laid-out formulas was compared with Temml and KaTeX in
+On the same corpora `gomathgo` was compared with treeblood, KaTeX, Temml and pandoc. On the large
+held-out corpus they convert 99.86%, 99.00%, 99.11% and 97.27%, and one pass over its 107 241
+formulas takes `gomathgo` 196 ms against 582 ms (treeblood), 925 ms (KaTeX) and 1142 ms (Temml). The size of the laid-out formulas was compared with Temml and KaTeX in
 headless Chrome as well. The full tables, the method, the caveats and the raw result are in
 [`docs/comparison.md`](docs/comparison.md).
 
