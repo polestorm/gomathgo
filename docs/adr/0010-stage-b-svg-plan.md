@@ -70,8 +70,9 @@ w `NOTICE`); z B1 jest odczyt tabel, mapy znaków, metryk i całej tabeli MATH (
 Type 2). Zarysy sprawdzone trzema niezależnymi danymi czcionki: prostokąt opisany na wszystkich 6760 glifach
 równy temu z tabeli `head`; wysokość każdego z 633 wariantów równa mierze z tabeli MATH; wysokości liter
 x i H równe wartościom z tabeli `OS/2`, znak minus na osi wzoru. Do tego zrzut: 20 glifów narysowanych
-naszymi ścieżkami pod tekstem złożonym tą czcionką w Chrome, bez widocznej różnicy. Zostaje z B1:
-podstawienie `ssty` (kształty dla indeksów).
+naszymi ścieżkami pod tekstem złożonym tą czcionką w Chrome, bez widocznej różnicy. Jest też podstawienie
+`ssty` (kształty dla indeksów, `FONT-009`). **B1 zrobione**; następny jest B1b (czytnik MathML i słownik
+operatorów).
 
 ## Budowa
 

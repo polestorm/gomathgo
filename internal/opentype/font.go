@@ -21,7 +21,8 @@ type Font struct {
 	cmap     map[rune]int
 	advances []uint16 // hmtx; ostatnia wartość obowiązuje dla dalszych glifów
 	cff      *cff
-	Math     *Math // nil, gdy czcionka nie ma tabeli MATH
+	scripts  map[int][]int // glif → kształty dla indeksów (cecha ssty)
+	Math     *Math         // nil, gdy czcionka nie ma tabeli MATH
 }
 
 // ErrMalformed zgłasza plik, który nie jest poprawną czcionką OpenType.
@@ -116,6 +117,9 @@ func Parse(data []byte) (f *Font, err error) {
 	f.cmap = readCmap(f.tables["cmap"], f.NumGlyphs)
 	if t := f.tables["CFF "]; t != nil {
 		f.cff = readCFF(t, f.NumGlyphs)
+	}
+	if t := f.tables["GSUB"]; t != nil {
+		f.scripts = readScriptVariants(t, f.NumGlyphs)
 	}
 	if m := f.tables["MATH"]; m != nil {
 		f.Math = readMath(m, f.NumGlyphs)

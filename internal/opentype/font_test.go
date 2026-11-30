@@ -183,7 +183,7 @@ func TestParseMalformed(t *testing.T) {
 	}
 	// uszkodzenie tabel, które czytamy: wynik to błąd albo czcionka, nigdy panika
 	damaged := make([]byte, len(data))
-	for _, name := range []string{"MATH", "cmap", "hhea", "maxp"} {
+	for _, name := range []string{"MATH", "cmap", "hhea", "maxp", "GSUB"} {
 		copy(damaged, data)
 		off := tableOffset(data, name)
 		for i := 0; i < 4000 && off+i < len(damaged); i += 7 {
@@ -214,4 +214,42 @@ func FuzzParse(f *testing.F) {
 			font.Advance(1)
 		}
 	})
+}
+
+// REQ: FONT-009
+// Kształty dla indeksów (cecha ssty): prim ma dwa, coraz większe przed zmniejszeniem; glif bez
+// osobnego kształtu zostaje sobą.
+func TestScriptVariants(t *testing.T) {
+	f := stix(t)
+	if len(f.scripts) < 100 {
+		t.Fatalf("%d glyphs with script variants, want hundreds", len(f.scripts))
+	}
+	prime := f.GlyphID(0x2032)
+	first, second := f.ScriptVariant(prime, 1), f.ScriptVariant(prime, 2)
+	if first == prime || first == 0 {
+		t.Errorf("the prime has no script variant")
+	}
+	if f.ScriptVariant(prime, 0) != prime {
+		t.Error("level 0 changes the glyph")
+	}
+	if f.ScriptVariant(prime, 9) != second {
+		t.Error("levels above the last variant do not give the last variant")
+	}
+	a := f.GlyphID(0x1d44e) // 𝑎
+	sa := f.ScriptVariant(a, 1)
+	if sa == a {
+		t.Skip("italic a has no script variant in this font")
+	}
+	// kształt indeksowy jest po to, żeby po zmniejszeniu nie był za chudy: przed zmniejszeniem
+	// jest szerszy od zwykłego
+	if f.Advance(sa) <= f.Advance(a) {
+		t.Errorf("script variant of italic a is not wider: %d and %d", f.Advance(sa), f.Advance(a))
+	}
+	for g, alts := range f.scripts {
+		for _, v := range alts {
+			if v <= 0 || v >= f.NumGlyphs {
+				t.Fatalf("glyph %d has script variant %d outside the font", g, v)
+			}
+		}
+	}
 }
