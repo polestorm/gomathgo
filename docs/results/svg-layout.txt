@@ -1,4 +1,4 @@
-date 2026-11-30, commit b1a01f8, Google Chrome 158.0.8127.88, font STIX Two Math, 20px
+date 2026-11-30, commit 312c259, Google Chrome 158.0.8127.88, font STIX Two Math, 20px
 the size of a formula laid out by gomathgo (without the two things Chrome does not do: script forms of glyphs and the italic correction at the end of the formula) against the size Chrome gives the <math> element of the same MathML;
 difference: the larger relative difference of width and height (extents below 8px count as 8px)
 
@@ -18,17 +18,17 @@ corpus "own": 87 distinct formulas converted to MathML, 87 typeset as SVG
 
 corpus "wikipedia-level5": 66510 distinct formulas converted to MathML, 66510 typeset as SVG
   formulas without the constructs Chrome lays out differently from the specification: 42478 (63.87%)
-    of those, within  1% of Chrome: 30272 (71.27%)
+    of those, within  1% of Chrome: 30271 (71.26%)
     of those, within  2% of Chrome: 38239 (90.02%)
-    of those, within  5% of Chrome: 42041 (98.97%)
-    of those, within 10% of Chrome: 42446 (99.92%)
-    of those, further away:         32 (0.08%)
+    of those, within  5% of Chrome: 42040 (98.97%)
+    of those, within 10% of Chrome: 42445 (99.92%)
+    of those, further away:         33 (0.08%)
   all formulas:
-    within  1% of Chrome: 39333 (59.14%)
-    within  2% of Chrome: 51043 (76.74%)
-    within  5% of Chrome: 60693 (91.25%)
-    within 10% of Chrome: 64250 (96.60%)
-    further away:         2260 (3.40%)
+    within  1% of Chrome: 39332 (59.14%)
+    within  2% of Chrome: 51041 (76.74%)
+    within  5% of Chrome: 60691 (91.25%)
+    within 10% of Chrome: 64249 (96.60%)
+    further away:         2261 (3.40%)
 
 corpus "wikipedia-technology": 1174 distinct formulas converted to MathML, 1174 typeset as SVG
   formulas without the constructs Chrome lays out differently from the specification: 884 (75.30%)
@@ -62,15 +62,15 @@ corpus "wikipedia": 18130 distinct formulas converted to MathML, 18130 typeset a
   formulas without the constructs Chrome lays out differently from the specification: 11783 (64.99%)
     of those, within  1% of Chrome: 8075 (68.53%)
     of those, within  2% of Chrome: 10463 (88.80%)
-    of those, within  5% of Chrome: 11597 (98.42%)
-    of those, within 10% of Chrome: 11772 (99.91%)
-    of those, further away:         11 (0.09%)
+    of those, within  5% of Chrome: 11594 (98.40%)
+    of those, within 10% of Chrome: 11770 (99.89%)
+    of those, further away:         13 (0.11%)
   all formulas:
-    within  1% of Chrome: 10369 (57.19%)
+    within  1% of Chrome: 10368 (57.19%)
     within  2% of Chrome: 13682 (75.47%)
-    within  5% of Chrome: 16300 (89.91%)
-    within 10% of Chrome: 17384 (95.89%)
-    further away:         746 (4.11%)
+    within  5% of Chrome: 16297 (89.89%)
+    within 10% of Chrome: 17382 (95.87%)
+    further away:         748 (4.13%)
 
 corpus "docx": 375 distinct formulas converted to MathML, 375 typeset as SVG
   formulas without the constructs Chrome lays out differently from the specification: 253 (67.47%)

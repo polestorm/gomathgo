@@ -210,7 +210,7 @@ measurable part of that: the size of the laid-out formula.
 
 The method and its limits are described in [methodology.md](methodology.md#layout-comparison).
 
-**Result of 2026-11-30**, commit `29620aa`, Chrome 158 ([`results/layout.txt`](results/layout.txt),
+**Result of 2026-11-30**, commit `312c259`, Chrome 158 ([`results/layout.txt`](results/layout.txt),
 flagged formulas in [`results/layout.tsv`](results/layout.tsv)):
 
 | Corpus | Formulas judged | gomathgo within 5% | within 10% | suspects |
@@ -247,17 +247,17 @@ the same MathML with the same font; method, commands and caveats are in
 [methodology.md](methodology.md#svg-layout). None of the other four candidates produces SVG, so
 this is not a comparison with them.
 
-**Result of 2026-11-30**, commit `b1a01f8`, Chrome 158 ([`results/svg-layout.txt`](results/svg-layout.txt),
+**Result of 2026-11-30**, commit `312c259`, Chrome 158 ([`results/svg-layout.txt`](results/svg-layout.txt),
 [`results/svg-layout.tsv`](results/svg-layout.tsv)). Every formula that converts to MathML is also
 typeset as SVG, in all six inputs. "Comparable" are the distinct formulas without a construct that
 Chrome lays out differently from the specification:
 
 | Corpus | Distinct formulas | Comparable | of those within 1% | within 2% | within 5% | within 10% |
 |---|---|---|---|---|---|---|
-| Wikipedia, Level 5 lists (held out) | 66 510 | 42 478 | 71.27% | 90.02% | 98.97% | 99.92% |
+| Wikipedia, Level 5 lists (held out) | 66 510 | 42 478 | 71.26% | 90.02% | 98.97% | 99.92% |
 | Wikipedia, technology (held out) | 1174 | 884 | 75.68% | 91.40% | 99.77% | 100% |
 | Wikipedia, physical sciences | 9424 | 6248 | 73.50% | 90.77% | 99.28% | 99.90% |
-| Wikipedia, mathematics | 18 130 | 11 783 | 68.53% | 88.80% | 98.42% | 99.91% |
+| Wikipedia, mathematics | 18 130 | 11 783 | 68.53% | 88.80% | 98.40% | 99.89% |
 | Word documents | 375 | 253 | 74.70% | 91.30% | 99.60% | 100% |
 | test corpus of gomathgo | 87 | 40 | 77.50% | 90.00% | 92.50% | 100% |
 
@@ -274,15 +274,15 @@ MathJax below.
 A second, coarser reference: the size of the SVG of `gomathgo` against the SVG of MathJax 4.1.3 for
 the same LaTeX formulas. Method and caveats: [methodology.md](methodology.md#svg-layout-against-mathjax).
 The fonts differ, so the table gives the share of formulas whose ratio of sizes is close to the median
-ratio of the corpus. Result of 2026-11-30, commit `b1a01f8`
+ratio of the corpus. Result of 2026-11-30, commit `312c259`
 ([`results/svg-mathjax.txt`](results/svg-mathjax.txt), formulas further than 20% away in
 [`results/svg-mathjax.tsv`](results/svg-mathjax.tsv)), held-out Level 5 corpus, 63 631 distinct formulas
 typeset by both; median ratio gomathgo / MathJax: width 0.956, height 1.000:
 
 | Formulas | Count | Width within 10% of the median | within 20% | Height within 10% | within 20% |
 |---|---|---|---|---|---|
-| compared with Chrome too | 41 380 | 88.84% | 98.04% | 78.84% | 90.56% |
-| with the constructs not comparable with Chrome | 22 251 | 87.91% | 98.64% | 62.19% | 85.47% |
+| compared with Chrome too | 41 380 | 88.86% | 98.06% | 78.84% | 90.56% |
+| with the constructs not comparable with Chrome | 22 251 | 87.94% | 98.66% | 62.19% | 85.47% |
 
 Widths agree as well for the formulas that could not be compared with Chrome as for the others.
 Heights agree less, in both groups: STIX Two Math places the numerator and denominator of an inline

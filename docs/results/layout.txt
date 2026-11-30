@@ -1,4 +1,4 @@
-date 2026-11-30, commit 29620aa, Google Chrome 158.0.8127.88, font STIX Two Math, 20px
+date 2026-11-30, commit 312c259, Google Chrome 158.0.8127.88, font STIX Two Math, 20px
 reference agreement: Temml and KaTeX within 5%; suspect: gomathgo more than 10% away from both
 
 corpus "own": 87 distinct formulas, 80 converted by gomathgo, Temml 0.14.0 and KaTeX 0.19.1
