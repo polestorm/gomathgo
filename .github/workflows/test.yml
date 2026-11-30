@@ -7,6 +7,11 @@ on:
 permissions:
   contents: read
 
+# The project uses no cgo. Without this, a test binary that imports net is linked against the system
+# resolver, and the linker of Go 1.22 writes a binary that current macOS refuses to load (no LC_UUID).
+env:
+  CGO_ENABLED: "0"
+
 jobs:
   test:
     strategy:
