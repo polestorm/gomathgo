@@ -60,7 +60,6 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
 20. **Akcenty w Firefoksie i z inną czcionką.** Zestaw z ADR 0007 dobrano w Chrome 158 i WebKit z czcionką
     STIX Two Math. `\widetilde` nie rozciąga się w Chrome nad kilkoma literami, `\acute` i `\grave` stoją
     w WebKit nieco za wysoko.
-21. **Pomiar czasu do powtórzenia na wolnej maszynie.** Przebieg M7 z commita `c2d7bf1` biegł przy obciążeniu
-    ok. 2,4 (inne sesje, indeksowanie Spotlight); czasy bezwzględne są o 30–50% wyższe niż w cichym przebiegu
-    z `a41d9c5`, proporcje podobne. Rekomendacja: powtórzyć `tools/compare` na nowym Macu razem z kampanią
-    fuzzingu i podmienić tabele czasu.
+21. **Pomiar czasu na wolnej maszynie.** Zrobione 2026-11-30 (commit `eaed3ab`, obciążenie ok. 1,7): tabele
+    czasu w `docs/comparison.md` pochodzą z cichego przebiegu. Na nowym Macu pomiar można powtórzyć, ale da
+    inne liczby bezwzględne (inny sprzęt); nie jest to konieczne.

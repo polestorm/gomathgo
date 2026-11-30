@@ -84,7 +84,7 @@ and the commands):
 
 On the same corpora `gomathgo` was compared with treeblood, KaTeX, Temml and pandoc. On the
 held-out corpus it converts more formulas than KaTeX (98.48%) and Temml (98.55%), and one pass
-over the corpus takes it 41 ms against 128 ms (treeblood), 167 ms (KaTeX) and 225 ms (Temml). The
+over the corpus takes it 30 ms against 89 ms (treeblood), 129 ms (KaTeX) and 158 ms (Temml). The
 size of the laid-out formulas was compared with Temml and KaTeX in headless Chrome as well. The full tables, the method, the caveats and the raw result are in
 [`docs/comparison.md`](docs/comparison.md).
 
