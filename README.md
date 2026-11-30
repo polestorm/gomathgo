@@ -53,7 +53,7 @@ with limits; `\left … \middle … \right` and `\big` delimiters; matrices, `ca
 `\prescript`.
 
 The complete, closed list of commands and environments is in
-[`requirements/commands.md`](requirements/commands.md); it is generated from the tables in the
+[`docs/commands.md`](docs/commands.md); it is generated from the tables in the
 code and checked by a test. Every command on the list appears in the test corpus
 (`testdata/corpus/`).
 
@@ -104,6 +104,21 @@ used for column alignment) are recorded in `docs/adr/0002-mathml-mapping.md`.
 
 SVG output, for places without a MathML layout engine (PDF first of all), needs a typesetting
 engine and the metrics of a mathematical font and is planned as a separate stage.
+
+## Known limitations
+
+- **Arrows that should stretch in Chrome.** Chrome (158, with the STIX Two Math font) does not
+  stretch a right or a two-headed arrow, so `\xrightarrow{…}`, `\underrightarrow` and
+  `\overleftrightarrow` have an arrow of fixed length there, and the label of `\xrightarrow` sits
+  far from it. Firefox and Safari stretch them. `\overrightarrow` stretches in all three.
+- **`\widetilde` does not stretch in Chrome**; it does in Firefox and Safari.
+- **Accents were chosen for one font.** The characters behind `\hat`, `\tilde`, `\bar` and the
+  others were checked with STIX Two Math in Chrome, Firefox and Safari; with another mathematical
+  font their height may differ. `\acute` and `\grave` sit slightly high in Safari.
+- **Rows of a ruled `array` are taller in Firefox** than in Chrome and Safari.
+- **`\cancelto` has no arrow**: the value is a superscript of the struck formula.
+- **A row break with a length, `\\[2pt]`, is accepted and the length is ignored.** This is the only
+  place where something from the input does not reach the output.
 
 ## Use with gomdgo (planned)
 

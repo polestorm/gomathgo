@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-var update = flag.Bool("update", false, "przepisz wzorce korpusu (testdata/corpus/*.mathml) i listę poleceń w requirements/commands.md")
+var update = flag.Bool("update", false, "przepisz wzorce korpusu (testdata/corpus/*.mathml) i listę poleceń w requirements/commands.md oraz docs/commands.md")
 
 type corpusCase struct {
 	path    string
@@ -256,6 +256,119 @@ func TestCommandListDocumented(t *testing.T) {
 			return
 		}
 		t.Errorf("%s: the command list is out of date (run go test -update)", path)
+	}
+}
+
+// englishTitles: tytuły grup w docs/commands.md, stronie dla użytkownika (po angielsku, bo
+// odsyła do niej README).
+var englishTitles = map[string]string{
+	"małe litery greckie":                            "lowercase Greek letters",
+	"wielkie litery greckie":                         "uppercase Greek letters",
+	"wielkie litery greckie pisane kursywą":          "italic uppercase Greek letters",
+	"symbole zwykłe":                                 "ordinary symbols",
+	"symbole zwykłe pisane prosto":                   "upright ordinary symbols",
+	"symbole zwykłe zapisywane jako operator":        "ordinary symbols written as operators",
+	"działania dwuargumentowe":                       "binary operations",
+	"relacje":                                        "relations",
+	"strzałki":                                       "arrows",
+	"operatory n-arne z granicami nad i pod znakiem": "large operators with limits above and below",
+	"całki (granice domyślnie z boku)":               "integrals (limits at the side by default)",
+	"znaki przestankowe":                             "punctuation",
+	"ograniczniki otwierające":                       "opening delimiters",
+	"ograniczniki zamykające":                        "closing delimiters",
+	"ograniczniki bez strony":                        "delimiters without a side",
+	"nazwy funkcji":                                  "function names",
+	"odstępy":                                        "spaces",
+	"kroje we wzorze":                                "math alphabets",
+	"tekst":                                          "text",
+	"akcenty i nakrycia":                             "accents and covers",
+	"ograniczniki stałej wielkości":                  "delimiters of fixed size",
+	"przełączniki stylu":                             "style switches",
+	"przełączniki kroju":                             "font switches",
+	"budowa wzoru":                                   "structure",
+	"zbiory liczbowe":                                "number sets",
+	"wielkie litery greckie o kształcie łacińskich":  "uppercase Greek letters shaped like Latin ones",
+	"kwantyfikator":                                  "quantifier",
+	"działania":                                      "operations",
+	"relacje i strzałki":                             "relations and arrows",
+	"ograniczniki":                                   "delimiters",
+	"kroje":                                          "alphabets",
+}
+
+const wikiPrefix = "skróty Wikipedii: "
+
+// commandPage: cała strona docs/commands.md, wypisana z tych samych tabel co lista w wymaganiach.
+func commandPage(t *testing.T) string {
+	var b strings.Builder
+	b.WriteString("# Supported commands\n\n")
+	b.WriteString("<!-- Generated from the tables in the code by `go test ./formula -update`; do not edit. -->\n\n")
+	b.WriteString("The complete, closed list of commands and environments that `gomathgo` accepts. Anything else is\n")
+	b.WriteString("rejected with an error (`unknown-command` or `unknown-environment`). A test keeps this page\n")
+	b.WriteString("identical to the tables in the code, and every entry appears in the test corpus\n")
+	b.WriteString("(`testdata/corpus/`).\n\n")
+	row := func(title string, g commandGroup) {
+		en, ok := englishTitles[title]
+		if !ok {
+			t.Errorf("command group %q has no English title", title)
+		}
+		b.WriteString("| " + en + " |")
+		for _, name := range g.names {
+			text := ""
+			if s, ok := symbols[name]; ok {
+				text = " " + s.text
+			} else if s, ok := wikiSymbols[name]; ok {
+				text = " " + s.text
+			}
+			if name == "|" {
+				name = `\|`
+			}
+			b.WriteString(" `\\" + name + "`" + strings.ReplaceAll(text, "|", `\|`))
+		}
+		b.WriteString(" |\n")
+	}
+	section := func(heading, intro string, wiki bool) {
+		b.WriteString("## " + heading + "\n\n" + intro + "\n\n| Group | Commands |\n|---|---|\n")
+		for _, g := range commandGroups() {
+			title, isWiki := strings.CutPrefix(g.title, wikiPrefix)
+			if isWiki == wiki {
+				row(title, g)
+			}
+		}
+		b.WriteString("\n")
+	}
+	section("LaTeX and amsmath", "Accepted always.", false)
+	section("Wikipedia shortcuts", "Commands of Wikipedia's formula syntax that are not LaTeX. Accepted by default, rejected with\n"+
+		"`formula.Options{Strict: true}`.", true)
+	var envs []string
+	for name := range environments {
+		envs = append(envs, name)
+	}
+	sort.Strings(envs)
+	b.WriteString("## Environments\n\n")
+	for i, name := range envs {
+		if i > 0 {
+			b.WriteString(", ")
+		}
+		b.WriteString("`" + name + "`")
+	}
+	b.WriteString("\n")
+	return b.String()
+}
+
+// REQ: CMD-002
+// Strona dla użytkownika (docs/commands.md) jest wypisana z tabel w kodzie i zgodna z nimi.
+func TestCommandPage(t *testing.T) {
+	const path = "../docs/commands.md"
+	want := commandPage(t)
+	got, _ := os.ReadFile(path)
+	if string(got) != want {
+		if *update {
+			if err := os.WriteFile(path, []byte(want), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			return
+		}
+		t.Errorf("%s is out of date (run go test -update)", path)
 	}
 }
 

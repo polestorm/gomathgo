@@ -16,7 +16,7 @@ type Options struct {
 	Display bool
 	// Strict accepts only LaTeX and amsmath commands. By default the shortcuts of Wikipedia's
 	// formula syntax are accepted as well: \R, \N, \Z, \C and \Q for the number sets, \and, \or,
-	// \isin, \rarr, \bold and the others listed in requirements/commands.md. They are not LaTeX,
+	// \isin, \rarr, \bold and the others listed in docs/commands.md. They are not LaTeX,
 	// and with Strict set they are rejected with [ErrUnknownCommand] like any other unknown command.
 	Strict bool
 }

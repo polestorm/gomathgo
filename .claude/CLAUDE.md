@@ -29,8 +29,8 @@ zrzut ekranu w małej skali nie wystarcza (tak przeoczono błędne akcenty).
 
 Kod: `formula/lexer.go` (skaner), `parser.go` (drzewo, limity, błędy), `symbols.go` i `variant.go` (zamknięte
 tabele), `mathml.go` (zapis). Nowe polecenie to wpis w tabeli, plik korpusu z `% REQ:`, wymaganie
-i `go test ./formula -update` (przepisuje wzorce i listę w `requirements/commands.md`; wzorce po przepisaniu
-trzeba przeczytać). Nowy element, atrybut albo wartość `style` w wyniku wymaga wpisu w `allowedOutput`
+i `go test ./formula -update` (przepisuje wzorce, listę w `requirements/commands.md` i stronę dla użytkownika
+`docs/commands.md`, po angielsku, bo odsyła do niej README; wzorce po przepisaniu trzeba przeczytać). Nowy element, atrybut albo wartość `style` w wyniku wymaga wpisu w `allowedOutput`
 (`formula/safety_test.go`) i w `requirements/safety.md`.
 
 ## Po co i w jakim układzie
