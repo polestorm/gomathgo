@@ -63,6 +63,15 @@ i oglądano zrzuty; dla dwóch wzorów wypisano wynik Temml na ekran (widać w n
 strzałce w `\stackrel`). Znaki i atrybuty akcentów wybrano z własnej macierzy prób w Chrome i WebKit, nie
 z wyniku odniesień; ich kodu i tabel nadal nie otwierano.
 
+Etap B, czytnik czcionki i wejście MathML (2026-11-30): czcionka STIX Two Math 2.13 b171 (OFL 1.1) skopiowana
+bez zmian z wydania wydawcy (`stipub/stixfonts`, tag `v2.13b171`; zgodność sprawdzona skrótem obiektu git).
+Czytnik OpenType pisany ze specyfikacji OpenType (tabele `cmap`, `head`, `hhea`, `hmtx`, `maxp`, `MATH`, `GSUB`)
+oraz z not technicznych Adobe 5176 (CFF) i 5177 (programy Type 2). Słownik operatorów przepisany z dodatku
+B.1 specyfikacji MathML Core (Editor's Draft 2026-10-01). Sprawdzono (dokumentacja i opisy projektów, bez
+kodu), co wydają inne narzędzia: MathJax, KaTeX, Temml, pandoc, treeblood, `d2lang/mathjax-go`,
+`go-tex/math`, `go-latex/latex`. W `gopdfgo` (nasz moduł) obejrzano listę elementów SVG, które rysuje,
+i interfejs jego zależności do czcionek (`go-text/typesetting`: czy czyta tabelę MATH; nie czyta).
+
 Podstawy akcentów (ADR 0007, 2026-11-30): czytano MathML Core (Editor's Draft 2026-10-01), MathML 3 (rozdziały
 3 i 7, dodatek C), MathML 4 (Working Draft 2026-11-29), Unicode UTR #25, specyfikację tabeli OpenType MATH,
 strony MDN `<mover>` i `<mo>`, zgłoszenia W3C `mathml` 247 oraz `mathml-core` 52, 137, 254, 301, 309, 311,

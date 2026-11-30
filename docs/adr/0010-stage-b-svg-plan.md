@@ -71,8 +71,17 @@ Type 2). Zarysy sprawdzone trzema niezależnymi danymi czcionki: prostokąt opis
 równy temu z tabeli `head`; wysokość każdego z 633 wariantów równa mierze z tabeli MATH; wysokości liter
 x i H równe wartościom z tabeli `OS/2`, znak minus na osi wzoru. Do tego zrzut: 20 glifów narysowanych
 naszymi ścieżkami pod tekstem złożonym tą czcionką w Chrome, bez widocznej różnicy. Jest też podstawienie
-`ssty` (kształty dla indeksów, `FONT-009`). **B1 zrobione**; następny jest B1b (czytnik MathML i słownik
-operatorów).
+`ssty` (kształty dla indeksów, `FONT-009`). **B1 zrobione.**
+
+**B1b zrobione** (`internal/mathml`, wymagania `MIN-001`…`MIN-003`): słownik operatorów przepisany ze
+specyfikacji MathML Core (725 wpisów w 13 kategoriach i 246 znaków o osi poziomej; liczby wpisów zgodne
+z podanymi w specyfikacji) oraz czytnik zapisu MathML z błędami o stałym kodzie i położeniu. Czytnik
+przeczytał wynik dla wszystkich 107 113 wzorów korpusu poziomu 5 (1 549 593 elementy, najgłębsze
+zagnieżdżenie 18); fuzzing 45 s, 8,7 mln wykonań, bez awarii. Częstość elementów w tym korpusie wyznacza
+kolejność składu: `mi` 483 646, `mo` 436 891, `mn` 142 390, `mrow` 82 880, `msub` 80 748, `msup` 47 059,
+`mspace` 35 496, `mfrac` 34 981, `mtd` 30 072, `mtext` 19 827, `msubsup` 8929, `mover` 7783, `mtable` 4887,
+`msqrt` 4593, `munder` 3858, `munderover` 3448, `mstyle` 1328, `mroot` 224, `mphantom` 154, `mpadded` 117.
+Następny jest B2: pudełka, zapis SVG i skład tokenów, `mrow`, `mspace` oraz indeksów.
 
 ## Budowa
 

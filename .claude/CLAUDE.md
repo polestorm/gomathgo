@@ -29,7 +29,9 @@ wolnym komputerze (bez fuzzingu w tle). Po zmianie w `formula/mathml.go` powtór
 zrzut ekranu w małej skali nie wystarcza (tak przeoczono błędne akcenty).
 
 Etap B (SVG, ADR 0010) w toku: `fonts/stixtwo` (czcionka STIX Two Math, OFL, tylko dla SVG),
-`internal/opentype` (czytnik czcionki z tabelą MATH); wejściem silnika składu będzie MathML Core.
+`internal/opentype` (czytnik czcionki: metryki, zarysy CFF, tabela MATH, `ssty`), `internal/mathml` (słownik
+operatorów i czytnik zapisu MathML); wejściem silnika składu jest MathML Core. Następny krok: B2 (pudełka,
+zapis SVG, tokeny i indeksy).
 
 Kod: `formula/lexer.go` (skaner), `parser.go` (drzewo, limity, błędy), `symbols.go` i `variant.go` (zamknięte
 tabele), `mathml.go` (zapis). Nowe polecenie to wpis w tabeli, plik korpusu z `% REQ:`, wymaganie
