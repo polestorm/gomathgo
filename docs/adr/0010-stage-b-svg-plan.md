@@ -132,8 +132,35 @@ w Chrome. Przy okazji poprawka czytnika MathML: spacja niełamliwa w tokenie nie
 **Stan pomiaru: skład przyjmuje każdy wzór, który przyjmuje zamiana na MathML**, bez błędu i bez
 przybliżeń: 107 113 z 107 113 (poziom 5), 28 724 z 28 724 (matematyka), 12 978 z 12 978 (nauki fizyczne),
 1498 z 1498 (technika), 1004 z 1004 (Word). To liczba wzorów złożonych, nie ocena jakości składu: tę da
-dopiero pomiar M8 (B6). Następne: publiczna funkcja i tryby polecenia, wzorce SVG dla korpusu własnego,
-fuzzing składu, potem B6.
+dopiero pomiar M8 (B6).
+
+**Publiczne API i polecenie zrobione** (wymagania `SVG-003`…`SVG-005`, `LAY-013`): pakiet `mathsvg`
+(`ParseFont`, `FromMathML`, `FromLaTeX`, `Image` z wymiarami w em, `*Error` z kodem i położeniem), polecenie
+z trzema drogami (`-from latex|mathml`, `-to mathml|svg`, `-font`), wzorzec skrótów i wymiarów SVG dla
+każdego pliku korpusu (`mathsvg/testdata/corpus.tsv`), fuzzing obu wejść (po minucie, bez awarii; znalazł
+ujemną szerokość wzoru złożonego z samego `\!`, poprawione). Doszły indeksy przed podstawą
+(`mmultiscripts`) i reguła osi rozciągania dla znaków, które mają w czcionce tylko konstrukcję poziomą
+(dzięki niej `\widetilde`, zapisane dla własnego składu znakiem U+0303, się rozciąga). Program używający
+tylko MathML nie urósł (sonda rozmiaru: 1 827 058 bajtów wobec 1 827 042); polecenie ma teraz czcionkę
+i 3,1 MB.
+
+**B6, pierwszy pomiar M8** (`tools/svglayout`, `docs/results/svg-layout.*`, metoda w `docs/methodology.md`):
+wymiary naszego składu wobec wymiarów, jakie temu samemu MathML nadaje Chrome 158 tą samą czcionką.
+Narzędzie wyłącza w silniku dwie rzeczy, których Chrome nie robi (kształty `ssty` w indeksach, poprawka
+kursywy na końcu wzoru), i liczy osobno wzory bez konstrukcji, które Chrome składa inaczej niż
+specyfikacja (szerokość znaków rozciąganych, pierwiastków i dużych operatorów; wysokość kursywnego f;
+brak odstępów przy operatorze z indeksem). Wśród takich wzorów korpusu poziomu 5 (42 478 z 66 510
+różnych): w granicach 1% jest 71,27%, 2% 90,02%, 5% 98,97%, 10% 99,92%. Wśród wszystkich: 5% 91,25%, 10%
+96,60%.
+
+Czytanie wzorów odstających dało jedną poprawkę u nas: poprawka kursywy ostatniego glifu była doliczana
+w każdym zagnieżdżonym wierszu (tak, jak dosłownie mówi punkt 3.3.1.2 specyfikacji, który zarazem przekazuje
+ją wyżej); teraz jest przekazywana wyżej i doliczana raz, na końcu wzoru. Pozostałe różnice wśród wzorów
+porównywalnych to, w przeczytanej części, zachowania Chrome (brak poprawki kursywy między literą pochyłą
+a następnym znakiem, postać operatora po odstępie, pudełko wzoru zaczynającego się od indeksu).
+
+Zostaje z B6: porównanie z MathJax, porównanie obrazów (nie tylko wymiarów), przeczytanie większej próbki
+wzorów z konstrukcjami wyłączonymi z porównania. Potem B7 (próba w `gopdfgo`, kampania fuzzingu, wydanie).
 
 ## Budowa
 

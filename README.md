@@ -1,9 +1,10 @@
 # gomathgo
 
-Turns mathematical formulas written in a subset of LaTeX into MathML Core, in pure Go, written from the
-specifications. No cgo, no dependencies outside the Go standard library, no JavaScript runtime. The output is
-safe to place in an HTML page as it is, the same input always gives the same bytes, and a formula the library
-does not understand is an error with a code and a position, never a silently damaged formula.
+Turns mathematical formulas written in a subset of LaTeX into MathML Core, and typesets MathML as SVG with
+its own layout engine, in pure Go, written from the specifications. No cgo, no dependencies outside the Go
+standard library, no JavaScript runtime, no browser. The output is safe to place in an HTML page as it is, the
+same input always gives the same bytes, and a formula the library does not understand is an error with a code
+and a position, never a silently damaged formula.
 
 Compared with four other ways of turning LaTeX math into MathML: [treeblood](https://github.com/wyatt915/treeblood)
 (a Go library), [KaTeX](https://katex.org) and [Temml](https://temml.org) (JavaScript libraries) and
@@ -22,7 +23,7 @@ Compared with four other ways of turning LaTeX math into MathML: [treeblood](htt
 | Runs inside a Go program | yes | yes | no, needs a JavaScript runtime | no, needs a JavaScript runtime | no, a separate program |
 | Added to a Go program[^size] | 169 kB 🥇 | 612 kB | — | — | — |
 | Needed on disk outside a Go program[^disk] | 1.9 MB, the whole command 🥇 | — | 273 kB and Node.js, 114.7 MB | 168 kB and Node.js, 114.7 MB | 291 MB |
-| Output | MathML Core | MathML | MathML here; HTML is its main output | MathML | MathML here; many formats |
+| Output | MathML Core; SVG, typeset by its own engine[^svg] | MathML | MathML here; HTML is its main output | MathML | MathML here; many formats |
 | License | Apache 2.0 | MIT | MIT | MIT | GPL 2.0 or later |
 | GitHub popularity[^pop] | new | 17 stars | 20,559 stars | 364 stars | 47,139 stars |
 
@@ -55,10 +56,15 @@ repeat it: [How the comparison was measured](#how-the-comparison-was-measured), 
     adds `class` and `style` attributes, gomathgo writes the `xmlns` attribute on every formula.
 [^size]: Size of a program that turns standard input into MathML with the library, minus the same program
     without a formula library; `go build -trimpath -ldflags="-s -w"`, macOS arm64.
-[^disk]: The `gomathgo` command built the same way; `katex.min.js` and `temml.min.js` (the whole packages have
+[^disk]: The `gomathgo` command built the same way, at the measured commit, when it converted to MathML only;
+    the current command also bundles the font for the SVG output and is larger (not remeasured yet); `katex.min.js` and `temml.min.js` (the whole packages have
     4.0 MB and 2.2 MB) together with the runtime they were measured with, the `node` executable and the 96
     shared libraries it loads, as installed by Homebrew; the pandoc executable. In a browser, or in a program
     that already runs JavaScript, the runtime is already there and only the script counts.
+[^svg]: Package `mathsvg`, on the main branch and not released yet: glyphs as paths, no font needed where the
+    SVG is shown. None of the other four produces SVG from a formula by itself (their documentation, checked on
+    2026-11-30); the usual way to get it is MathJax under Node.js, which is not measured here. The size of the
+    SVG was compared with Chrome's layout of the same MathML: [docs/comparison.md](docs/comparison.md#svg-layout-against-chrome).
 [^pop]: Stars on 2026-11-30.
 
 ## Why gomathgo
@@ -77,16 +83,23 @@ repeat it: [How the comparison was measured](#how-the-comparison-was-measured), 
 - **A closed, documented command list**: 658 commands and 16 environments
   ([docs/commands.md](docs/commands.md)), generated from the tables in the code and checked by a test; each has
   a numbered requirement and a file in the test corpus.
+- **SVG without a browser**: package `mathsvg` typesets any MathML Core, its own or from another source, by
+  the layout algorithms of the MathML Core specification and the OpenType MATH table of the font. The result
+  is a self-contained picture that a PDF renderer or any SVG viewer can draw, with the baseline offset for
+  placing it in a line of text. Every formula of the five corpora that converts to MathML is typeset.
 - **Independent of any Markdown parser.** The library does not import
   [gomdgo](https://github.com/polestorm/gomdgo); a caller connects the two in a few lines.
 
 Where it is weaker: with LaTeX and amsmath only (strict mode) it converts fewer Wikipedia formulas than KaTeX
 and Temml, 98.07% against 99.00% and 99.11%, and on formulas taken from Word documents it converts the fewest
 of the five. There are no macros, no `\tag` or equation numbering, no `\substack`, no colour models and no
-`equation` or `gather` environment. The output is MathML only: there is no HTML or SVG output yet, so it needs
-a MathML layout engine (current browsers have one; a PDF pipeline does not). treeblood needs slightly less
-memory on the large corpus. The layout was checked in three browsers with one font, and some constructs render worse in
-Chrome (see [Known limitations](#known-limitations)). gomathgo is new, not released, and has no users yet.
+`equation` or `gather` environment. treeblood needs slightly less memory on the large corpus. The MathML
+was checked in three browsers with one font, and some constructs render worse in Chrome (see
+[Known limitations](#known-limitations)). The SVG output is new: its size agrees with Chrome's layout within
+5% for 99% of the formulas that can be compared, but its appearance was checked by eye on a few dozen
+formulas only, with one font, and it was not compared with MathJax. Foreign MathML outside MathML Core
+(`menclose`, `mathvariant` other than `normal`, arbitrary CSS) is an error. gomathgo is new, not released, and
+has no users yet.
 
 ## Contents
 
@@ -118,10 +131,30 @@ amsmath only; by default the shortcuts of Wikipedia's formula syntax (`\R`, `\N`
 without shortcuts gives the same output in both modes. No partial output is returned with an error; the caller
 decides what to show instead, for example the source of the formula.
 
+SVG, from LaTeX or from MathML of any source:
+
+```go
+import (
+	"github.com/polestorm/gomathgo/fonts/stixtwo" // STIX Two Math, 839 kB; only programs that import it carry it
+	"github.com/polestorm/gomathgo/mathsvg"
+)
+
+font, err := mathsvg.ParseFont(stixtwo.Data())
+img, err := mathsvg.FromLaTeX(`\sum_{i=1}^n \frac{1}{i^2}`, font, formula.Options{Display: true})
+img, err = mathsvg.FromMathML(mathml, font) // one <math> element of MathML Core
+// img.SVG is one <svg> element; img.Width, img.Height and img.Depth are in em
+```
+
+The SVG contains only paths and rectangles; its size is in em, so it follows the font size of the text
+around it, and it carries the offset that puts its baseline on the baseline of the text. What the engine
+cannot lay out is a `*mathsvg.Error` with a code and the position of the element.
+
 From the command line:
 
 ```sh
-go run github.com/polestorm/gomathgo/cmd/gomathgo -display '\int_0^\infty e^{-x^2}\,dx'
+go run github.com/polestorm/gomathgo/cmd/gomathgo -display '\int_0^\infty e^{-x^2}\,dx'       # LaTeX to MathML
+go run github.com/polestorm/gomathgo/cmd/gomathgo -to svg -display '\frac{a}{b}'              # LaTeX to SVG
+go run github.com/polestorm/gomathgo/cmd/gomathgo -from mathml -to svg < formula.mml          # MathML to SVG
 ```
 
 **With gomdgo (planned).** `gomdgo` hands formulas (`$…$`, `$$…$$`, a fenced `math` block) to a function
@@ -140,9 +173,10 @@ names); `\cancel`.
 
 The complete, closed list is in [docs/commands.md](docs/commands.md).
 
-The output is MathML Core: browsers lay it out themselves, so no fonts and no layout engine are needed. SVG
-output, for places without a MathML layout engine (PDF first of all), needs a typesetting engine and the
-metrics of a mathematical font and is planned as a separate stage.
+The MathML output is MathML Core: browsers lay it out themselves, so no fonts and no layout engine are
+needed. The SVG output is for places without a MathML layout engine, PDF first of all: `mathsvg` lays the
+formula out itself with a mathematical font (STIX Two Math is bundled in a separate package; any OpenType font
+with a MATH table and CFF outlines can be passed).
 
 ## Known limitations
 
@@ -155,14 +189,18 @@ metrics of a mathematical font and is planned as a separate stage.
   checked with STIX Two Math in Chrome, Firefox and Safari; with another mathematical font their height may
   differ. `\acute` and `\grave` sit slightly high in Safari.
 - **Rows of a ruled `array` are taller in Firefox** than in Chrome and Safari.
+- **In SVG, `\widetilde` and the right arrows stretch**; the limitations of Chrome above concern the MathML
+  output shown by Chrome.
 - **`\cancelto` has no arrow**: the value is a superscript of the struck formula.
 - **A row break with a length, `\\[2pt]`, is accepted and the length is ignored.** This is the only place where
   something from the input does not reach the output.
 
 ## Status
 
-Not released yet: the parser and the MathML output are complete and tested, the first tagged version will
-follow a 24-hour fuzzing campaign. The API may still change before 1.0. Requires Go 1.22 or newer.
+Not released yet: the parser and the MathML output are complete and tested, and the first tagged version
+(MathML) will follow a 24-hour fuzzing campaign. The SVG output is on the main branch, typesets the whole
+supported subset and is planned for the version after. The API may still change before 1.0. Requires Go 1.22
+or newer.
 
 - Requirements: 78 of 78 have a test; every command and environment of the closed list appears in the test
   corpus (87 formulas with expected output).
@@ -171,8 +209,14 @@ follow a 24-hour fuzzing campaign. The API may still change before 1.0. Requires
 - Layout: the size of every formula was compared with Temml and KaTeX in headless Chrome; on the held-out
   corpus gomathgo is within 5% of them for 98.38% of the formulas they agree on, and the flagged formulas of the
   smaller corpora were read ([docs/comparison.md](docs/comparison.md#layout-are-the-formulas-the-same-size)).
-- Fuzzing so far: short runs only (the longest 15 minutes, 106 million executions), without a failure.
-- Not yet done: the 24-hour fuzzing campaign, SVG output.
+- SVG: every formula of the five corpora that converts to MathML is typeset (151,317 formulas). Of the
+  distinct formulas of the held-out corpus that can be compared with Chrome's layout of the same MathML,
+  98.97% are within 5% of its size and 90.02% within 2%
+  ([docs/comparison.md](docs/comparison.md#svg-layout-against-chrome)).
+- Fuzzing so far: short runs only (the longest 15 minutes, 106 million executions, for MathML; one minute
+  each for the font reader, the MathML reader and the SVG output), without a failure left open.
+- Not yet done: the 24-hour fuzzing campaign, a comparison of the SVG with MathJax, a trial of the SVG in a
+  PDF renderer.
 
 ## The test corpus
 
@@ -205,6 +249,7 @@ go run ./tools/coverage -corpus wikipedia-level5 measure   # coverage of gomathg
 cd tools/compare && npm ci --ignore-scripts
 go run . -root ../..                                       # all candidates on all corpora
 go run . -root ../.. -layout                               # sizes of the laid-out formulas, needs Chrome
+cd ../.. && go run ./tools/svglayout                       # size of the SVG output against Chrome
 ```
 
 They write the raw results in [docs/results](docs/results/), from which the tables of
