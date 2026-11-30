@@ -5,7 +5,7 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela. ADR 0002–00
 1. **Nazwa pakietu.** Rozstrzygnięte (właściciel, 2026-11-30): zostaje `formula`.
 2. **Kolejność etapów.** Rekomendacja: najpierw MathML (etap A) i cały łańcuch DOCX → Markdown → HTML,
    SVG (etap B) jako osobny etap. Skutek: do czasu etapu B wzory w PDF nie są składane.
-3. **Czcionka dla SVG.** Skład wymaga dokładnych metryk i tabeli OpenType MATH. Do rozstrzygnięcia:
+3. **Czcionka dla SVG.** Rekomendacja i plan w ADR 0010 (punkty 1–4 listy decyzji); czeka na właściciela. Skład wymaga dokładnych metryk i tabeli OpenType MATH. Do rozstrzygnięcia:
    która czcionka na licencji OFL (kandydatki: STIX Two Math, Latin Modern Math, New Computer Modern Math),
    czy jej plik leży w repozytorium (rozmiar binarki u odbiorcy, wpis w `NOTICE`), czy podaje ją wywołujący,
    oraz czy glify idą do SVG jako ścieżki (większy plik, wszędzie ten sam wygląd, wynik samowystarczalny)
@@ -13,7 +13,7 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela. ADR 0002–00
    czcionka podawana przez wywołującego z jedną domyślną w osobnym pakiecie, żeby odbiorca MathML za nią
    nie płacił. Czytnik OpenType piszemy sami albo korzystamy z tego, co ma `gopdfgo`, bez importu modułu
    (do sprawdzenia: czy da się to wydzielić).
-4. **Kto składa wzór do PDF.** Wariant a: `gomathgo` wydaje SVG, które `gopdfgo` już rysuje (rekomendacja).
+4. **Kto składa wzór do PDF.** Rekomendacja w ADR 0010 (punkt 5 listy decyzji): wariant a. Wariant a: `gomathgo` wydaje SVG, które `gopdfgo` już rysuje (rekomendacja).
    Wariant b: `gopdfgo` uczy się układu MathML. Wariant b to praca w dużym silniku i dwa miejsca z regułami
    składu.
 5. **`\tag`, numeracja równań i wyrównanie wielu wierszy.** Office Math ma tablice równań (`m:eqArr`);

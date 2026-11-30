@@ -15,7 +15,7 @@ commit i push na prośbę właściciela.
 
 Zacznij od `README.md`, potem `docs/adr/` (0001 zakres i kryteria, 0002 postać MathML, 0003 korpus
 i porównania, 0004 zakres według pomiaru, 0005 skróty Wikipedii i tryb ścisły, 0006 kolor i kreski, 0007
-akcenty, 0008 i 0009 korpusy kontrolne i poprawki przed publikacją), `docs/roadmap.md`, `docs/testing.md`,
+akcenty, 0008 i 0009 korpusy kontrolne i poprawki przed publikacją, 0010 plan etapu B: SVG), `docs/roadmap.md`, `docs/testing.md`,
 `docs/coverage.md`, `docs/comparison.md`, `docs/methodology.md`, `docs/provenance.md`,
 `docs/notes-from-gomdgo.md` i `docs/adr/open-questions.md`.
 
