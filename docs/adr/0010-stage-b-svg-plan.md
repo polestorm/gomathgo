@@ -55,9 +55,23 @@ Etapy zmieniają się tak: po B1 dochodzi **B1b** (czytnik MathML i słownik ope
 B2–B5 realizują kolejne rozdziały specyfikacji MathML Core (tokeny i `mrow`; ułamki, pierwiastki, operatory
 rozciągane; indeksy i dopiski; tabele). Łączny nakład bez zmian w granicach szacunku.
 
+4. **Polecenie i widoczność funkcji MathML → SVG** (uwaga właściciela do punktu 9, 2026-11-30). Zamiana
+   MathML → SVG jest wartością samą w sobie, bo MathML powstaje z wielu źródeł (HTML, inne konwertery), nie
+   tylko z naszego LaTeX-a; ma być widoczna jako osobna, publiczna funkcja i jako tryb polecenia. Polecenie
+   `gomathgo` dostaje trzy drogi: LaTeX → MathML (jest), LaTeX → SVG, MathML → SVG; wejście i wyjście
+   wybierają opcje (robocza postać: `-from latex|mathml`, `-to mathml|svg`). README opisze funkcję
+   MathML → SVG osobno, z własnym wierszem w tabeli porównania, gdy powstanie.
+5. **Punkt 8 listy przyjęty** (2026-11-30): `v0.1.0` z MathML wychodzi po kampanii fuzzingu niezależnie od
+   etapu B, SVG jako `v0.2.0`.
+
 **Stan 2026-11-30:** B0 zrobione (czcionka w `fonts/stixtwo`, zgodna co do bajta z plikiem wydawcy, wpis
 w `NOTICE`); z B1 jest odczyt tabel, mapy znaków, metryk i całej tabeli MATH (`internal/opentype`, wymagania
-`FONT-001`…`FONT-007`, fuzzing 40 s bez awarii). Zostaje z B1: zarysy CFF i podstawienie `ssty`.
+`FONT-001`…`FONT-008`, fuzzing 40 s bez awarii) oraz zarysy glifów z tabeli CFF (własny interpreter programów
+Type 2). Zarysy sprawdzone trzema niezależnymi danymi czcionki: prostokąt opisany na wszystkich 6760 glifach
+równy temu z tabeli `head`; wysokość każdego z 633 wariantów równa mierze z tabeli MATH; wysokości liter
+x i H równe wartościom z tabeli `OS/2`, znak minus na osi wzoru. Do tego zrzut: 20 glifów narysowanych
+naszymi ścieżkami pod tekstem złożonym tą czcionką w Chrome, bez widocznej różnicy. Zostaje z B1:
+podstawienie `ssty` (kształty dla indeksów).
 
 ## Budowa
 

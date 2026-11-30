@@ -20,7 +20,8 @@ type Font struct {
 	tables   map[string]reader
 	cmap     map[rune]int
 	advances []uint16 // hmtx; ostatnia wartość obowiązuje dla dalszych glifów
-	Math     *Math    // nil, gdy czcionka nie ma tabeli MATH
+	cff      *cff
+	Math     *Math // nil, gdy czcionka nie ma tabeli MATH
 }
 
 // ErrMalformed zgłasza plik, który nie jest poprawną czcionką OpenType.
@@ -37,6 +38,13 @@ func (r reader) u16(off int) int {
 		panic(malformed{"read outside the table"})
 	}
 	return int(binary.BigEndian.Uint16(r[off:]))
+}
+
+func (r reader) u8(off int) int {
+	if off < 0 || off >= len(r) {
+		panic(malformed{"read outside the table"})
+	}
+	return int(r[off])
 }
 
 func (r reader) s16(off int) int { return int(int16(r.u16(off))) }
@@ -106,6 +114,9 @@ func Parse(data []byte) (f *Font, err error) {
 		f.advances[i] = uint16(hmtx.u16(4 * i))
 	}
 	f.cmap = readCmap(f.tables["cmap"], f.NumGlyphs)
+	if t := f.tables["CFF "]; t != nil {
+		f.cff = readCFF(t, f.NumGlyphs)
+	}
 	if m := f.tables["MATH"]; m != nil {
 		f.Math = readMath(m, f.NumGlyphs)
 	}
@@ -124,6 +135,29 @@ func (f *Font) Advance(gid int) int {
 		gid = len(f.advances) - 1
 	}
 	return int(f.advances[gid])
+}
+
+// ErrNoOutlines zgłasza czcionkę bez zarysów w formacie CFF (zarysów TrueType czytnik nie zna).
+var ErrNoOutlines = errors.New("opentype: font has no CFF outlines")
+
+// Outline zwraca zarys glifu.
+func (f *Font) Outline(gid int) (o *Outline, err error) {
+	if f.cff == nil {
+		return nil, ErrNoOutlines
+	}
+	if gid < 0 || gid >= f.NumGlyphs {
+		return nil, fmt.Errorf("%w: glyph %d outside the font", ErrMalformed, gid)
+	}
+	defer func() {
+		if p := recover(); p != nil {
+			m, ok := p.(malformed)
+			if !ok {
+				panic(p)
+			}
+			o, err = nil, fmt.Errorf("%w: glyph %d: %s", ErrMalformed, gid, m.what)
+		}
+	}()
+	return f.cff.outline(gid), nil
 }
 
 // readCmap czyta mapę znaków Unicode: podtabelę formatu 12 (pełny zakres), a gdy jej nie ma,
