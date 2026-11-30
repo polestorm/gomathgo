@@ -21,8 +21,9 @@ i `../gomdgo/docs/testing.md`. Wszystkie testy uruchamia `go test ./...`.
 | `FuzzMathML` | M2, M3 | dowolne wejście: bez paniki; błąd ma znany kod i pozycję w wejściu; wynik przechodzi sprawdzian, mieści się w granicy rozmiaru i jest powtarzalny |
 | `TestRun` (`cmd/gomathgo`) | — | polecenie: argumenty, wejście standardowe, kody wyjścia |
 
-Fuzzing według reguły globalnej: kampanie na Synology przez `~/fuzz/queue.sh`, lokalnie tylko krótkie
-przebiegi (≤ 2 min, `-parallel 2`). Wyniki zapisujemy tutaj z hostem i sprzętem.
+Fuzzing według reguły globalnej: kampanie na stacji M5 Pro przez `~/fuzz/queue.sh` (skrypt zadania:
+`tools/fuzz/run.sh`), lokalnie tylko krótkie przebiegi (≤ 2 min, `-parallel 2`). Wyniki zapisujemy tutaj
+z hostem i sprzętem.
 
 ## Korpus
 
@@ -77,7 +78,11 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 | 2026-11-30 | etap B1 | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./internal/opentype -run '^$' -fuzz FuzzParse -fuzztime 40s -parallel 2` (czytnik czcionki) | 6 077 693 wykonania, bez awarii |
 | 2026-11-30 | `29620aa` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 100s -parallel 2` (krótki przebieg kontrolny po zmianie odstępów relacji i komórek `array`) | 7 155 153 wykonań, bez awarii |
 
-Kampania 24 h na Synology (kryterium M3) należy do etapu 6.
+Kampania 24 h (kryterium M3, etap 6) została zlecona 2026-11-30 na stacji M5 Pro (Mac mini, Apple M5 Pro,
+15 rdzeni, darwin/arm64) dla commita `bacd0c5`: sześć fuzzerów jednocześnie przez 1440 minut, razem 10
+workerów (`FuzzMathML` 2, `FuzzFromLaTeX` 3, `FuzzFromMathML` 2, `FuzzParse` w `internal/mathml` 1, `FuzzParse`
+i `FuzzOutline` w `internal/opentype` po 1), binarki zbudowane z `-fuzz`. Zadanie czeka w kolejce za kampaniami
+`gozipgo` i `gobarcodego`; wynik dopiszemy do tabeli wyżej po zakończeniu.
 
 ## Skład w przeglądarce
 

@@ -42,7 +42,8 @@ kampania fuzzingu, tag.
    `CLAUDE.md` projektu: `tools/coverage` i `tools/mathtable` w module głównym.
 8. **Kolejność wydania:** repozytorium staje się publiczne bez tagu (wtedy rusza CI); kampania fuzzingu 24 h
    biegnie na nowych komputerach właściciela (Mac Mini M6 i M5 Pro) na ostatecznym kodzie; tag `v0.1.0`,
-   podpisany, powstaje po niej.
+   podpisany, powstaje po niej. Uzupełnienie z 2026-11-30: kampanię zleca sesja po zgodzie właściciela, na
+   stacji M5 Pro przez wspólną kolejkę (`tools/fuzz/run.sh`); Mac Mini M6 nie jest jeszcze podłączony.
 
 ## Skutki
 
