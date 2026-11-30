@@ -58,7 +58,6 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 | Data | Commit | Host i sprzęt | Przebieg | Wynik |
 |---|---|---|---|---|
 | 2026-11-29 | przed `e6ec3fe` (ten sam kod) | Mac, Apple M4, darwin/arm64 | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 90s -parallel 2` (krótki przebieg kontrolny) | 6 566 746 wykonań, 446 nowych wejść, bez awarii |
-
 | 2026-11-29 | `e6ec3fe` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 20m -parallel 2` (za zgodą właściciela) | 76 980 841 wykonań, 182 nowe wejścia (razem 727), bez awarii |
 | 2026-11-29 | `08ea633` (kod parsera po rozszerzeniu) | Mac, Apple M4, darwin/arm64 | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 100s -parallel 2` (krótki przebieg kontrolny) | 6 588 026 wykonań, 48 nowych wejść (razem 790), bez awarii |
 | 2026-11-29 | `104f8c9` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 15m -parallel 2` (za zgodą właściciela, po rozszerzeniu parsera) | 72 519 039 wykonań, 68 nowych wejść (razem 858), bez awarii |
