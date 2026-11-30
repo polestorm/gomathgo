@@ -260,10 +260,11 @@ func attrNames(s string) []string {
 // Element, którego skład jeszcze nie umie, daje błąd z kodem i położeniem, nie wynik przybliżony.
 func TestUnsupported(t *testing.T) {
 	font := stix(t)
-	_, _, err := render(t, font, `\begin{matrix} a \end{matrix}`, false)
+	root0, _ := mathml.Parse(`<math><mi>x</mi><menclose notation="box"><mi>y</mi></menclose></math>`)
+	_, err := Layout(root0, font)
 	e, ok := err.(*Error)
-	if !ok || e.Code != ErrUnsupportedElement || e.Line != 1 || e.Column < 2 {
-		t.Errorf("table: %v", err)
+	if !ok || e.Code != ErrUnsupportedElement || e.Line != 1 || e.Column != 17 {
+		t.Errorf("menclose: %v", err)
 	}
 	root, _ := mathml.Parse(`<math><mi mathvariant="bold">x</mi></math>`)
 	if _, err := Layout(root, font); err == nil || err.(*Error).Code != ErrUnsupportedAttribute {
@@ -682,5 +683,87 @@ func TestDecorations(t *testing.T) {
 	_, vp, _ := render(t, font, `\vphantom{\mathrm{AB}}`, false)
 	if !near(hp.Width, plain.Width) || hp.Height != 0 || vp.Width != 0 || !near(vp.Height, plain.Height) {
 		t.Errorf("hphantom %.3f × %.3f, vphantom %.3f × %.3f", hp.Width, hp.Height, vp.Width, vp.Height)
+	}
+}
+
+// REQ: LAY-012
+// Tabela: kolumny o szerokości najszerszej komórki, wiersze na wspólnej linii bazowej, środek
+// tabeli na osi wzoru, wyrównanie i kreski ze stałych wartości style.
+func TestTables(t *testing.T) {
+	font := stix(t)
+	axis := float64(font.Math.Constant(opentype.AxisHeight)) / 1000
+	_, r, err := render(t, font, `\begin{matrix} 1 & 222 \\ 33 & 4 \end{matrix}`, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if d := (r.Height - axis) - (r.Depth + axis); d > 1e-9 || d < -1e-9 {
+		t.Errorf("the table is not centred on the axis: %.4f above, %.4f below", r.Height-axis, r.Depth+axis)
+	}
+	if len(r.Items) != 7 {
+		t.Fatalf("%d glyphs, want 7", len(r.Items))
+	}
+	// wiersze: 1 i 222 na jednej linii bazowej, 33 i 4 na drugiej, niżej
+	if !near(r.Items[0].Y, r.Items[1].Y) || !near(r.Items[4].Y, r.Items[6].Y) || !(r.Items[4].Y < r.Items[0].Y-0.5) {
+		t.Errorf("baselines: %.3f %.3f %.3f %.3f", r.Items[0].Y, r.Items[1].Y, r.Items[4].Y, r.Items[6].Y)
+	}
+	// kolumny: środek „1” nad środkiem „33”, środek „222” nad środkiem „4”
+	w := func(it Item) float64 { return float64(font.Advance(it.Glyph)) / 1000 }
+	if c1, c33 := r.Items[0].X+w(r.Items[0])/2, r.Items[4].X+w(r.Items[4]); !near(c1, c33) {
+		t.Errorf("first column: centres %.4f and %.4f", c1, c33)
+	}
+	if c222, c4 := r.Items[2].X+w(r.Items[2])/2, r.Items[6].X+w(r.Items[6])/2; !near(c222, c4) {
+		t.Errorf("second column: centres %.4f and %.4f", c222, c4)
+	}
+	// wyrównanie do lewej w cases, do prawej i lewej w aligned
+	_, r, _ = render(t, font, `\begin{cases} 1 \\ 222 \end{cases}`, true)
+	var glyphs []Item
+	for _, it := range r.Items {
+		if it.Scale == 1 && it.Glyph == font.GlyphID('1') || it.Glyph == font.GlyphID('2') {
+			glyphs = append(glyphs, it)
+		}
+	}
+	if len(glyphs) != 4 || !near(glyphs[0].X, glyphs[1].X) {
+		t.Errorf("cases: cells are not left-aligned: %+v", glyphs)
+	}
+	_, r, _ = render(t, font, `\begin{aligned} 1 &= 2 \\ 333 &= 4 \end{aligned}`, true)
+	eq := font.GlyphID('=')
+	var signs []Item
+	for _, it := range r.Items {
+		if it.Glyph == eq {
+			signs = append(signs, it)
+		}
+	}
+	if len(signs) != 2 || !near(signs[0].X, signs[1].X) {
+		t.Errorf("aligned: the equals signs are not aligned: %+v", signs)
+	}
+	// kreski w array: pionowa i pozioma
+	_, r, err = render(t, font, `\begin{array}{r|l} a & b \\ \hline c & d \end{array}`, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	vertical, horizontal := 0, 0
+	for _, it := range r.Items {
+		if it.Rect && it.H > it.W {
+			vertical++
+		} else if it.Rect {
+			horizontal++
+		}
+	}
+	if vertical != 2 || horizontal != 2 {
+		t.Errorf("array: %d vertical and %d horizontal rule pieces, want 2 and 2", vertical, horizontal)
+	}
+	// nawiasy macierzy obejmują tabelę
+	_, p, _ := render(t, font, `\begin{pmatrix} a \\ b \\ c \end{pmatrix}`, true)
+	_, m, _ := render(t, font, `\begin{matrix} a \\ b \\ c \end{matrix}`, true)
+	if p.Height < m.Height-1e-9 || p.Depth < m.Depth-1e-9 {
+		t.Errorf("parentheses %.3f+%.3f do not cover the matrix %.3f+%.3f", p.Height, p.Depth, m.Height, m.Depth)
+	}
+	root, _ := mathml.Parse(`<math><mtable><mtd><mi>x</mi></mtd></mtable></math>`)
+	if _, err := Layout(root, font); err == nil || err.(*Error).Code != ErrInvalidStructure {
+		t.Errorf("mtd directly in mtable: %v", err)
+	}
+	root, _ = mathml.Parse(`<math><mtable><mtr><mtd style="color:red"><mi>x</mi></mtd></mtr></mtable></math>`)
+	if _, err := Layout(root, font); err == nil || err.(*Error).Code != ErrUnsupportedAttribute {
+		t.Errorf("unknown style on mtd: %v", err)
 	}
 }

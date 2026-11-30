@@ -122,8 +122,18 @@ i wystawionych: układ jak w Chrome. Dwa ustalenia:
   takie złożenie z zakładką, na jaką pozwalają łączniki (tu zerową), więc `\xrightarrow`,
   `\underrightarrow` i `\overleftrightarrow` rozciągają się w SVG poprawnie (`LAY-010`).
 
-Stan pomiaru: **103 229 z 107 113 wzorów korpusu poziomu 5 (96,4%)** bez przybliżeń; pozostałe 3884 to
-tabele (`mtable`), czyli etap B5.
+Stan pomiaru po B4: 103 229 z 107 113 wzorów korpusu poziomu 5 (96,4%); pozostałe 3884 to tabele.
+
+**B5 zrobione** (wymaganie `LAY-012`): tabele jak tabela CSS bez scalania komórek, ze stałą listą
+deklaracji `style` (wyrównanie, odstępy, kreski). Obejrzane obok Chrome i Firefoksa (macierze z nawiasami,
+`cases`, `aligned`, `array` z kreskami, `smallmatrix`, `gathered`): wysokości wierszy i wyrównanie jak
+w Chrome. Przy okazji poprawka czytnika MathML: spacja niełamliwa w tokenie nie jest odstępem do zwinięcia.
+
+**Stan pomiaru: skład przyjmuje każdy wzór, który przyjmuje zamiana na MathML**, bez błędu i bez
+przybliżeń: 107 113 z 107 113 (poziom 5), 28 724 z 28 724 (matematyka), 12 978 z 12 978 (nauki fizyczne),
+1498 z 1498 (technika), 1004 z 1004 (Word). To liczba wzorów złożonych, nie ocena jakości składu: tę da
+dopiero pomiar M8 (B6). Następne: publiczna funkcja i tryby polecenia, wzorce SVG dla korpusu własnego,
+fuzzing składu, potem B6.
 
 ## Budowa
 

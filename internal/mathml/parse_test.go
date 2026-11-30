@@ -80,7 +80,7 @@ func TestParseOwnCorpus(t *testing.T) {
 func TestParseForms(t *testing.T) {
 	root, err := Parse("\n <!-- c --> <math display='block' xmlns=\"http://www.w3.org/1998/Math/MathML\">\n" +
 		" <mrow> <mi> x </mi><!-- inside --><mo>&lt;</mo><mn>1</mn><mo>&#x2212;</mo><mi>&#945;</mi><mo>&InvisibleTimes;</mo>" +
-		"<mtext> a  b\n c </mtext><mspace width=\"1em\"/><mspace width = '2em' /></mrow>" +
+		"<mtext> a  b\n c&#xA0; </mtext><mspace width=\"1em\"/><mspace width = '2em' /></mrow>" +
 		"<semantics><mi>y</mi><annotation encoding=\"application/x-tex\">x &lt; y</annotation></semantics></math >\n")
 	if err != nil {
 		t.Fatal(err)
@@ -96,7 +96,7 @@ func TestParseForms(t *testing.T) {
 	for _, c := range row.Children {
 		texts = append(texts, c.Name+":"+c.Text)
 	}
-	want := []string{"mi:x", "mo:<", "mn:1", "mo:−", "mi:α", "mo:⁢", "mtext:a b c", "mspace:", "mspace:"}
+	want := []string{"mi:x", "mo:<", "mn:1", "mo:−", "mi:α", "mo:⁢", "mtext:a b c\u00a0", "mspace:", "mspace:"}
 	if !reflect.DeepEqual(texts, want) {
 		t.Errorf("got %q, want %q", texts, want)
 	}

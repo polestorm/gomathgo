@@ -296,7 +296,10 @@ func (p *parser) element(depth int) *Node {
 	}
 	if tokenElements[n.Name] {
 		// MathML Core 2.1.7: odstępy na brzegach są usuwane, ciągi odstępów w środku zwijane
-		n.Text = strings.Join(strings.Fields(text.String()), " ")
+		// (odstępem jest spacja, tabulator i koniec wiersza; spacja niełamliwa jest zwykłym znakiem)
+		n.Text = strings.Join(strings.FieldsFunc(text.String(), func(r rune) bool {
+			return r == ' ' || r == '\t' || r == '\n' || r == '\r'
+		}), " ")
 	}
 	return n
 }

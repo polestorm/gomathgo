@@ -252,6 +252,9 @@ func (e *engine) node(n *mathml.Node, c context) box {
 			b.desc = e.length(n, "depth", v, c)
 		}
 		return b
+	case "mtable":
+		e.attrs(n)
+		return e.table(n, c)
 	case "munder":
 		e.attrs(n, "accentunder")
 		e.children(n, 2)
@@ -1343,3 +1346,186 @@ func (e *engine) decorate(n *mathml.Node, b box, style string, c context) box {
 }
 
 func sqrt(v float64) float64 { return math.Sqrt(v) }
+
+// cellStyle to to, co stała lista wartości style mówi o komórce tabeli: wyrównanie, odstępy
+// wewnętrzne i kreski (w em pisma podstawowego).
+type cellStyle struct {
+	align                      int // -1 do lewej, 0 środek, 1 do prawej
+	padL, padR, padT, padB     float64
+	lineL, lineR, lineT, lineB float64
+}
+
+// cssLength czyta długość z deklaracji style: zero albo liczba z jednostką em lub ex.
+func (e *engine) cssLength(n *mathml.Node, decl, value string, c context) float64 {
+	if num, ok := strings.CutSuffix(value, "ex"); ok {
+		f, err := strconv.ParseFloat(num, 64)
+		if err != nil || f != f || f < 0 || f > 100 {
+			e.fail(n, ErrUnsupportedAttribute, "style: "+decl)
+		}
+		x := float64(e.font.XHeight)
+		if x == 0 {
+			x = float64(e.font.UnitsPerEm) / 2
+		}
+		return f * x / float64(e.font.UnitsPerEm) * e.size(c.level)
+	}
+	if value != "0" && !strings.HasSuffix(value, "em") || strings.HasPrefix(value, "-") {
+		e.fail(n, ErrUnsupportedAttribute, "style: "+decl)
+	}
+	return e.length(n, "style", value, c)
+}
+
+// cell czyta styl komórki. Wartości domyślne pochodzą z arkusza MathML Core: treść na środku,
+// odstęp wewnętrzny 0,5 ex w pionie i 0,4 em w poziomie.
+func (e *engine) cell(n *mathml.Node, c context) cellStyle {
+	e.attrs(n, "style", "columnalign", "columnspan", "rowspan")
+	for _, name := range []string{"columnspan", "rowspan"} {
+		if v, ok := n.Attr(name); ok && v != "1" {
+			e.fail(n, ErrUnsupportedAttribute, name+`="`+v+`"`)
+		}
+	}
+	s := cellStyle{}
+	s.padL = e.cssLength(n, "", "0.4em", c)
+	s.padR, s.padT = s.padL, e.cssLength(n, "", "0.5ex", c)
+	s.padB = s.padT
+	style, _ := n.Attr("style")
+	for _, decl := range strings.Split(style, ";") {
+		if decl == "" {
+			continue
+		}
+		name, value, ok := strings.Cut(decl, ":")
+		if !ok {
+			e.fail(n, ErrUnsupportedAttribute, "style: "+decl)
+		}
+		switch name {
+		case "text-align":
+			switch value {
+			case "left":
+				s.align = -1
+			case "right":
+				s.align = 1
+			case "center":
+				s.align = 0
+			default:
+				e.fail(n, ErrUnsupportedAttribute, "style: "+decl)
+			}
+		case "justify-items":
+			if value != "start" && value != "end" && value != "center" {
+				e.fail(n, ErrUnsupportedAttribute, "style: "+decl)
+			}
+		case "padding-left":
+			s.padL = e.cssLength(n, decl, value, c)
+		case "padding-right":
+			s.padR = e.cssLength(n, decl, value, c)
+		case "padding-top":
+			s.padT = e.cssLength(n, decl, value, c)
+		case "padding-bottom":
+			s.padB = e.cssLength(n, decl, value, c)
+		case "border-left", "border-right", "border-top", "border-bottom":
+			width, solid := strings.CutSuffix(value, " solid")
+			if !solid {
+				e.fail(n, ErrUnsupportedAttribute, "style: "+decl)
+			}
+			w := e.cssLength(n, decl, width, c)
+			switch name {
+			case "border-left":
+				s.lineL = w
+			case "border-right":
+				s.lineR = w
+			case "border-top":
+				s.lineT = w
+			default:
+				s.lineB = w
+			}
+		default:
+			e.fail(n, ErrUnsupportedAttribute, "style: "+decl)
+		}
+	}
+	return s
+}
+
+// maxCells ogranicza rozmiar tabeli.
+const maxCells = 100000
+
+// table składa <mtable> (MathML Core 3.5) jak tabelę CSS bez scalania komórek: kolumna ma szerokość
+// najszerszej komórki, komórki wiersza stoją na wspólnej linii bazowej, a środek tabeli leży na
+// osi wzoru. Treść komórek jest w stylu tekstowym, chyba że tabela ma displaystyle="true".
+func (e *engine) table(n *mathml.Node, c context) box {
+	c.vstretch, c.hstretch = nil, nil
+	c.hasForm = false
+	c.display = false
+	c = e.style(n, c)
+	type placed struct {
+		b     box
+		s     cellStyle
+		color string
+	}
+	rows := make([][]placed, len(n.Children))
+	var widths []float64
+	rowAsc := make([]float64, len(rows))
+	rowDesc := make([]float64, len(rows))
+	cells := 0
+	for r, row := range n.Children {
+		if row.Name != "mtr" {
+			e.fail(row, ErrInvalidStructure, "<"+row.Name+"> directly inside <mtable>")
+		}
+		e.attrs(row)
+		rc := e.style(row, c)
+		for i, cellNode := range row.Children {
+			if cellNode.Name != "mtd" {
+				e.fail(cellNode, ErrInvalidStructure, "<"+cellNode.Name+"> directly inside <mtr>")
+			}
+			if cells++; cells > maxCells {
+				e.fail(n, ErrUnsupportedElement, "a table with more than "+strconv.Itoa(maxCells)+" cells")
+			}
+			cc := e.style(cellNode, rc)
+			s := e.cell(cellNode, cc)
+			b := e.row(cellNode, cellNode.Children, cc, true)
+			rows[r] = append(rows[r], placed{b, s, cc.color})
+			if i == len(widths) {
+				widths = append(widths, 0)
+			}
+			widths[i] = max(widths[i], s.lineL+s.padL+b.w+s.padR+s.lineR)
+			rowAsc[r] = max(rowAsc[r], s.lineT+s.padT+b.asc)
+			rowDesc[r] = max(rowDesc[r], b.desc+s.padB+s.lineB)
+		}
+	}
+	height := 0.0
+	for r := range rows {
+		height += rowAsc[r] + rowDesc[r]
+	}
+	axis := e.constant(opentype.AxisHeight, c)
+	out := box{asc: height/2 + axis, desc: height/2 - axis}
+	for _, w := range widths {
+		out.w += w
+	}
+	top := out.asc
+	for r, row := range rows {
+		x := 0.0
+		baseline := top - rowAsc[r]
+		bottom := baseline - rowDesc[r]
+		for i, cell := range row {
+			s, w := cell.s, widths[i]
+			inner := w - s.lineL - s.padL - s.padR - s.lineR
+			dx := s.lineL + s.padL
+			switch s.align {
+			case 0:
+				dx += (inner - cell.b.w) / 2
+			case 1:
+				dx += inner - cell.b.w
+			}
+			out.items = append(out.items, shift(cell.b.items, x+dx, baseline)...)
+			rule := func(rx, ry, rw, rh float64) {
+				if rw > 0 && rh > 0 {
+					out.items = append(out.items, Item{Rect: true, X: rx, Y: ry, W: rw, H: rh, Color: cell.color})
+				}
+			}
+			rule(x, bottom, s.lineL, top-bottom)
+			rule(x+w-s.lineR, bottom, s.lineR, top-bottom)
+			rule(x, top-s.lineT, w, s.lineT)
+			rule(x, bottom, w, s.lineB)
+			x += w
+		}
+		top = bottom
+	}
+	return out
+}

@@ -15,6 +15,8 @@ type Font struct {
 	UnitsPerEm int
 	Ascent     int // hhea.ascender
 	Descent    int // hhea.descender, zwykle ujemny
+	LineGap    int // hhea.lineGap
+	XHeight    int // OS/2.sxHeight; 0, gdy czcionka jej nie podaje
 	NumGlyphs  int
 
 	tables   map[string]reader
@@ -103,7 +105,10 @@ func Parse(data []byte) (f *Font, err error) {
 		panic(malformed{"unitsPerEm out of range"})
 	}
 	hhea := f.tables["hhea"]
-	f.Ascent, f.Descent = hhea.s16(4), hhea.s16(6)
+	f.Ascent, f.Descent, f.LineGap = hhea.s16(4), hhea.s16(6), hhea.s16(8)
+	if os2 := f.tables["OS/2"]; len(os2) >= 88 && os2.u16(0) >= 2 {
+		f.XHeight = os2.s16(86)
+	}
 	f.NumGlyphs = f.tables["maxp"].u16(4)
 	metrics := hhea.u16(34)
 	if metrics == 0 || metrics > f.NumGlyphs {

@@ -30,8 +30,8 @@ zrzut ekranu w małej skali nie wystarcza (tak przeoczono błędne akcenty).
 
 Etap B (SVG, ADR 0010) w toku: `fonts/stixtwo` (czcionka STIX Two Math, OFL, tylko dla SVG),
 `internal/opentype` (czytnik czcionki: metryki, zarysy CFF, tabela MATH, `ssty`), `internal/mathml` (słownik
-operatorów i czytnik zapisu MathML); `internal/layout` (skład i zapis SVG: wszystko poza tabelami); wejściem silnika składu jest MathML Core.
-Następny krok: B5 (tabele), publiczne API i tryby polecenia. Każdy nowy element składu oglądamy obok MathML w Firefoksie i Chrome (`LAYOUT_DUMP` i
+operatorów i czytnik zapisu MathML); `internal/layout` (skład i zapis SVG: cały zakres MathML, który wydajemy); wejściem silnika składu jest
+MathML Core. Następny krok: publiczne API i tryby polecenia, wzorce SVG korpusu, fuzzing składu, pomiar M8. Każdy nowy element składu oglądamy obok MathML w Firefoksie i Chrome (`LAYOUT_DUMP` i
 `LAYOUT_FORMULAS` w `TestDumpPage`) i mierzymy na korpusie poziomu 5.
 
 Kod: `formula/lexer.go` (skaner), `parser.go` (drzewo, limity, błędy), `symbols.go` i `variant.go` (zamknięte
