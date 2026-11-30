@@ -240,8 +240,37 @@ an arrow. Both are fixed (ADR 0007, in Polish). The share of suspects went *up* 
 because a well-placed accent makes the formula lower than in the references; this is the kind of
 error the size metric cannot tell from a defect, and the reason the suspects were read.
 
+## SVG layout against Chrome
+
+The SVG output is typeset by `gomathgo` itself. Its size was compared with the size Chrome gives
+the same MathML with the same font; method, commands and caveats are in
+[methodology.md](methodology.md#svg-layout). None of the other four candidates produces SVG, so
+this is not a comparison with them.
+
+**Result of 2026-11-30**, commit `fd327b2`, Chrome 158 ([`results/svg-layout.txt`](results/svg-layout.txt),
+[`results/svg-layout.tsv`](results/svg-layout.tsv)). Every formula that converts to MathML is also
+typeset as SVG, in all six inputs. "Comparable" are the distinct formulas without a construct that
+Chrome lays out differently from the specification:
+
+| Corpus | Distinct formulas | Comparable | of those within 1% | within 2% | within 5% | within 10% |
+|---|---|---|---|---|---|---|
+| Wikipedia, Level 5 lists (held out) | 66 510 | 42 478 | 71.27% | 90.02% | 98.97% | 99.92% |
+| Wikipedia, technology (held out) | 1174 | 884 | 75.68% | 91.40% | 99.77% | 100% |
+| Wikipedia, physical sciences | 9424 | 6248 | 73.50% | 90.77% | 99.28% | 99.90% |
+| Wikipedia, mathematics | 18 130 | 11 783 | 68.53% | 88.80% | 98.42% | 99.91% |
+| Word documents | 375 | 253 | 74.70% | 91.30% | 99.60% | 100% |
+| test corpus of gomathgo | 87 | 40 | 77.50% | 90.00% | 92.50% | 100% |
+
+Over all distinct formulas of the Level 5 corpus, with the constructs where Chrome deviates
+included, 91.25% are within 5% and 96.60% within 10%.
+
+What this does not say: that the formulas look right. Size is one measurable part of layout. The
+remaining third of the formulas (stretched delimiters, radicals, large operators, the letter f) was
+compared with Chrome and Firefox by eye on a few dozen examples only.
+
 ## What is not compared
 
 - The appearance of the layout beyond its size (see "Layout" above).
 - Hand-written LaTeX from other sources than Wikipedia (papers, notebooks, Markdown documents).
-- MathJax: it is the reference for the planned SVG output, not for MathML.
+- MathJax, the usual way to get SVG from LaTeX: not measured yet. The SVG output was compared with
+  Chrome's layout of the same MathML only (see above).
