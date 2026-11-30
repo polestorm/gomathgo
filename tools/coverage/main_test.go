@@ -4,7 +4,10 @@ import (
 	"archive/zip"
 	"bytes"
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -81,5 +84,43 @@ func TestWikiFormulas(t *testing.T) {
 	want := []found{{false, "x^2"}, {true, "y"}, {true, "z"}, {false, "w"}}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("wikiFormulas = %v, want %v", got, want)
+	}
+}
+
+// Wsad, którego nie załączamy, ma w repozytorium odsyłacz (ADR 0003, punkt 8): każdy manifest
+// z testdata/public i każdy plik wyniku z docs/results jest podlinkowany ze strony metodologii,
+// a README odsyła do obu stron.
+func TestInputsLinked(t *testing.T) {
+	root := filepath.Join("..", "..")
+	read := func(name string) string {
+		b, err := os.ReadFile(filepath.Join(root, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(b)
+	}
+	pages := read("docs/coverage.md") + read("docs/comparison.md")
+	for _, dir := range []struct{ path, link string }{
+		{"testdata/public", "](../testdata/public/"},
+		{"docs/results", "](results/"},
+	} {
+		entries, err := os.ReadDir(filepath.Join(root, dir.path))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(entries) == 0 {
+			t.Errorf("%s is empty", dir.path)
+		}
+		for _, e := range entries {
+			if !strings.Contains(pages, dir.link+e.Name()+")") {
+				t.Errorf("%s/%s is not linked from docs/coverage.md or docs/comparison.md", dir.path, e.Name())
+			}
+		}
+	}
+	readme := read("README.md")
+	for _, page := range []string{"](docs/coverage.md)", "](docs/comparison.md)"} {
+		if !strings.Contains(readme, page) {
+			t.Errorf("README.md has no link %s", page)
+		}
 	}
 }

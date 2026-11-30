@@ -1,6 +1,6 @@
 # ADR 0004: rozszerzenie zakresu według pomiaru na wzorach pisanych ręcznie
 
-Data: 2026-11-29. Stan: **robocze**, do potwierdzenia przez właściciela. Rozstrzyga roboczo pytania otwarte
+Data: 2026-11-29. Stan: **przyjęte** (właściciel, 2026-11-30), razem z punktem 3 (`\\[długość]`). Rozstrzyga pytania otwarte
 10 i 12; zmienia punkt 7 ADR 0002 (lista konstrukcji poza zakresem).
 
 ## Kontekst

@@ -273,7 +273,8 @@ type accent struct {
 }
 
 // accents: znak i sposób zapisu każdego akcentu dobrane doświadczalnie tak, żeby wyglądał poprawnie
-// w Chrome i w WebKit (docs/adr/0007-accents.md). Oba silniki kładą akcent inaczej: Chrome zakłada,
+// w Chrome i w WebKit (docs/adr/0007-accents.md; tam też uzasadnienie ze specyfikacji i z tabeli MATH
+// czcionki). Oba silniki kładą akcent inaczej: Chrome zakłada,
 // że znak jest narysowany wysoko w swoim polu (jak ˆ, ˜, ˉ), a WebKit kładzie pole znaku nad literą,
 // chyba że znak jest rozciągany. Dlatego akcenty daszkowe są rozciągane, kropki to zwykłe kropki,
 // a strzałka i kółko są zwykłym dopiskiem.
@@ -285,7 +286,7 @@ var accents = map[string]accent{
 	"vec":       {mark: "→", plain: true}, "dot": {mark: "."}, "ddot": {mark: ".."}, "dddot": {mark: "..."},
 	"check": {mark: "ˇ", stretchy: true}, "breve": {mark: "˘", stretchy: true}, "acute": {mark: "´"}, "grave": {mark: "`"},
 	"mathring": {mark: "∘", plain: true},
-	// U+20D7: jedyna strzałka w prawo, którą Chrome rozciąga czcionką STIX Two Math (ADR 0007)
+	// U+20D7: jedyna strzałka w prawo, którą Chrome rozciąga czcionką STIX Two Math (ADR 0008)
 	"overrightarrow":     {mark: "\u20d7", stretchy: true},
 	"overleftarrow":      {mark: "←", stretchy: true},
 	"overleftrightarrow": {mark: "↔", stretchy: true},

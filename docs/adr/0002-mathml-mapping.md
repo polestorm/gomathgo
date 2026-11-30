@@ -2,8 +2,7 @@
 
 Uwaga (2026-11-29): listę konstrukcji poza zakresem z punktu 7 zmienia ADR 0004.
 
-Data: 2026-11-29. Stan: **robocze**, przyjęte przy realizacji etapów 1–3; do potwierdzenia przez właściciela
-razem z ADR 0001.
+Data: 2026-11-29. Stan: **przyjęte** (właściciel, 2026-11-30); powstało przy realizacji etapów 1–3.
 
 ## Kontekst
 

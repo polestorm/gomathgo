@@ -1,6 +1,6 @@
 # Pytania otwarte
 
-Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
+Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela. ADR 0002–0004 i 0007 przyjęte 2026-11-30.
 
 1. **Nazwa pakietu.** Rozstrzygnięte (właściciel, 2026-11-30): zostaje `formula`.
 2. **Kolejność etapów.** Rekomendacja: najpierw MathML (etap A) i cały łańcuch DOCX → Markdown → HTML,
@@ -31,21 +31,22 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
 10. **Rozszerzenie zakresu.** Zrobione według pomiaru (ADR 0004 i 0006). Zostają z błędem: `\substack`,
     `\varinjlim`, `\varprojlim`, `\cancel`, `\cline`, kreski podwójne, modele koloru, środowiska `equation`,
     `gather`, `multline`. Rekomendacja: dodawać dopiero po pomiarze na innym źródle niż Wikipedia.
-11. **Atrybut `style` w wyniku.** ADR 0002 przyjmuje stałą listę wartości `style` (wyrównanie, ramka, odstęp
-    ujemny). Jeśli właściciel woli wynik bez `style`, tracimy wyrównanie w Chrome albo trzeba dostarczać
-    arkusz CSS obok wyniku. Rekomendacja: zostawić `style`.
+11. **Atrybut `style` w wyniku.** Rozstrzygnięte (właściciel, 2026-11-30, ADR 0002): stała lista wartości
+    `style` zostaje.
 12. **Korpus wzorów pisanych ręcznie.** Zrobione: korpus, według którego rozszerzano zakres (matematyka,
     99,95%), i korpus kontrolny (nauki fizyczne, 99,78%, `docs/coverage.md`). Otwarte zostaje źródło spoza
     Wikipedii (artykuły naukowe, notatniki). Rekomendacja: nie przed pierwszym wydaniem.
 13. **Treść wzorów korpusu publicznego w repozytorium.** ADR 0003 trzyma tylko manifest i skróty. Gdyby wzory
     z zestawów na licencjach MIT, Apache 2.0 i z materiałów urzędowych wolno było zapisać (bez normy Ecma),
-    pokrycie mogłoby biec w `go test` bez pandoc. Rekomendacja: zostawić, jak jest, do decyzji właściciela.
+    pokrycie mogłoby biec w `go test` bez pandoc. Rozstrzygnięte (właściciel, 2026-11-30, ADR 0003): zostaje
+    manifest; każdy wsad, którego nie załączamy, ma w repozytorium odsyłacz (punkt 8 ADR 0003,
+    `TestInputsLinked`).
 14. **GitHub Actions nie startuje** w repozytorium prywatnym (płatność albo limit wydatków). Decyzja
     właściciela z 2026-11-30: CI ruszy po upublicznieniu repozytorium (dla publicznych jest bezpłatne).
 15. **Skróty Wikipedii.** Rozstrzygnięte (decyzja właściciela z 2026-11-29, ADR 0005): przyjmowane domyślnie,
     `Options.Strict` je wyłącza.
-16. **`\\[długość]` przyjmowane i pomijane** (ADR 0004, punkt 3). Jedyny wyjątek od zasady, że nic z wejścia
-    nie znika. Rekomendacja: zostawić.
+16. **`\\[długość]` przyjmowane i pomijane.** Rozstrzygnięte (właściciel, 2026-11-30, ADR 0004, punkt 3):
+    zostaje; jedyny wyjątek od zasady, że nic z wejścia nie znika.
 17. **Wartości kolorów dvipsnames.** Siedem wartości (`Orange`, `Purple`, `Brown`, `Violet`, `RoyalBlue`,
     `RedOrange`, `OliveGreen`) wpisano z pamięci definicji cmyk (ADR 0006, punkt 2). Do sprawdzenia z tabelą
     w dokumentacji xcolor przed wydaniem.
@@ -59,6 +60,9 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
     długości, a napisy `\xrightarrow` stoją daleko od niej (`\overrightarrow` poprawione znakiem U+20D7,
     ADR 0008). `\widetilde` nie rozciąga się w Chrome, `\acute` i `\grave` stoją w WebKit nieco za wysoko.
     Zestaw dobrano jedną czcionką; inne (Latin Modern Math, Cambria Math) nie były sprawdzane.
+    Uzasadnienie w dokumentach i danych czcionki: ADR 0007, sekcja „Podstawy w dokumentach”. Czcionka ma
+    złożenie dla →, więc brak rozciągania to usterka Chrome; U+0303 dla `\widetilde` czeka na zgłoszenie
+    `mathml-core` 311.
 21. **Pomiar czasu na wolnej maszynie.** Zrobione 2026-11-30 (commit `eaed3ab`, obciążenie ok. 1,7): tabele
     czasu w `docs/comparison.md` pochodzą z cichego przebiegu. Na nowym Macu pomiar można powtórzyć, ale da
     inne liczby bezwzględne (inny sprzęt); nie jest to konieczne.

@@ -19,7 +19,9 @@ Zacznij od `README.md`, potem `docs/adr/0001-scope-and-acceptance.md`, `docs/adr
 `docs/comparison.md`, `docs/provenance.md`, `docs/notes-from-gomdgo.md` i `docs/adr/open-questions.md`.
 
 Pomiary: `go run ./tools/coverage [-corpus wikipedia|wikipedia-physical|wikipedia-technology] fetch|extract|measure` (M6; wsad domyślny wymaga pandoc) i `go run . -root ../..`
-w `tools/compare` (M7; osobny moduł, wymaga Node.js, `npm ci --ignore-scripts` i pandoc). Wyniki lądują
+w `tools/compare` (M7; osobny moduł, wymaga Node.js, `npm ci --ignore-scripts` i pandoc); `go run ./tools/mathtable czcionka.otf`
+wypisuje, co tabela MATH czcionki mówi o znakach akcentów (ADR 0007). Wsad, którego nie załączamy, ma odsyłacz
+w repozytorium (ADR 0003, punkt 8; pilnuje `TestInputsLinked`). Wyniki lądują
 w `docs/results/`; liczby w dokumentach bierzemy stamtąd, nie poprawiamy ręcznie. Pomiar czasu tylko na
 wolnym komputerze (bez fuzzingu w tle). Po zmianie w `formula/mathml.go` powtórz porównanie składu
 (`go run . -root ../.. -layout -show 40` w `tools/compare`, wymaga Chrome) i przeczytaj oznaczone wzory; sam

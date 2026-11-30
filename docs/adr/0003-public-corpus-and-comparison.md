@@ -1,6 +1,7 @@
 # ADR 0003: korpus publiczny, pomiar pokrycia (M6) i porównania (M7)
 
-Data: 2026-11-29. Stan: **robocze**, przyjęte przy realizacji etapów 4–5; do potwierdzenia przez właściciela.
+Data: 2026-11-29. Stan: **przyjęte** (właściciel, 2026-11-30), z zasadą dopisaną
+w punkcie „Odsyłacze do wsadów”; powstało przy realizacji etapów 4–5.
 
 ## Kontekst
 
@@ -43,6 +44,12 @@ w repozytorium, opisanej metody i zapisanego surowego wyniku.
    `\precneqq`, `\succneqq`. Pozostałe dziesięć błędów to znaki spoza listy (`½`, `²`, `〖`, `⟦`, akcent
    kropki jako znak odstępowy, klamra w postaci prezentacyjnej): to ślady zapisu liniowego Worda, które
    powinna rozwiązać zamiana po stronie `godocxgo`, a nie lista znaków tutaj. Zostają błędem.
+8. **Odsyłacze do wsadów** (decyzja właściciela z 2026-11-30). Wsad, którego nie załączamy, ma w repozytorium
+   odsyłacz: manifest w `testdata/public/` z adresem, przypiętą wersją i skrótem SHA-256 każdego pliku albo
+   artykułu, a w dokumentacji po angielsku link do manifestu, do strony źródłowej i polecenia, które wsad
+   pobierają. Odbiorca ma móc sam powtórzyć porównywalny pomiar bez pytania nas o dane. Pilnuje tego
+   `TestInputsLinked` w `tools/coverage`: każdy manifest i każdy plik wyniku z `docs/results/` jest
+   podlinkowany z `docs/coverage.md` albo `docs/comparison.md`, a README odsyła do obu stron.
 
 ## Skutki
 

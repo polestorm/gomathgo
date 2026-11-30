@@ -62,3 +62,10 @@ Porównanie składu (ADR 0007, ta sama sesja): wynik MathML z Temml i KaTeX skł
 i oglądano zrzuty; dla dwóch wzorów wypisano wynik Temml na ekran (widać w nim m.in. `stretchy="false"` na
 strzałce w `\stackrel`). Znaki i atrybuty akcentów wybrano z własnej macierzy prób w Chrome i WebKit, nie
 z wyniku odniesień; ich kodu i tabel nadal nie otwierano.
+
+Podstawy akcentów (ADR 0007, 2026-11-30): czytano MathML Core (Editor's Draft 2026-10-01), MathML 3 (rozdziały
+3 i 7, dodatek C), MathML 4 (Working Draft 2026-11-29), Unicode UTR #25, specyfikację tabeli OpenType MATH,
+strony MDN `<mover>` i `<mo>`, zgłoszenia W3C `mathml` 247 oraz `mathml-core` 52, 137, 254, 301, 309, 311,
+tytuły kilku zgłoszeń WebKit i Mozilli oraz nagłówki testów web-platform-tests dla `mover`. Tabelę MATH
+czcionki STIX Two Math (plik systemowy macOS) odczytano własnym narzędziem `tools/mathtable`, napisanym ze
+specyfikacji OpenType. Kodu ani tabel żadnego silnika wzorów nie otwierano.

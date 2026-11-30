@@ -118,5 +118,3 @@ próbkę złożono obok siebie w Chrome i WebKit. Znalezione i poprawione błęd
 miejsca, gdzie trzymamy się reguł TeX-a (odstępy wokół operatora bez argumentu, `\bigl|`, `\underset`).
 Wniosek: wcześniejsze „obejrzenie” zrzutów w małej skali tych błędów nie wychwyciło; od teraz zmiana
 w `mathml.go` wymaga powtórzenia `-layout` i obejrzenia oznaczonych wzorów.
-
-Firefoksa na tym komputerze nie ma; ta część pytania otwartego 9 zostaje.

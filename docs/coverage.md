@@ -13,7 +13,8 @@ corpora, the tool and the commands, so that anyone can repeat the measurement.
 | the same, strict mode | 28 736 | 28 098 (97.78%) | [`coverage-wikipedia-strict.txt`](results/coverage-wikipedia-strict.txt), [`coverage-wikipedia-strict.tsv`](results/coverage-wikipedia-strict.tsv) |
 | Word documents, converted to LaTeX by pandoc | 1014 | 1004 (99.01%) | [`coverage.txt`](results/coverage.txt), [`coverage.tsv`](results/coverage.tsv) |
 
-Measured on 2026-11-30 at commit `3eaaa9b`. The Word corpus gives the same number in both modes.
+Measured on 2026-11-30 at commit `3eaaa9b`. The Word corpus gives the same number in both modes
+([`coverage-strict.txt`](results/coverage-strict.txt), [`coverage-strict.tsv`](results/coverage-strict.tsv)).
 Add `-strict` to `measure` for the strict mode (`formula.Options.Strict`).
 
 **Which number to quote.** A held-out corpus is one that had no influence on the library: it is
