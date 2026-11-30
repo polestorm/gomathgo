@@ -127,6 +127,13 @@ func itoa(v int) string {
 // FromMathML typesets one <math> element of MathML Core. The input may come from any source: it
 // is read by a strict reader of its own and nothing of it reaches the output except glyph shapes
 // and a colour of the form #rrggbb.
+//
+// Beyond what gomathgo writes itself, it accepts what other converters commonly write: a
+// semantics element (the annotations are not drawn), the attributes class, id, nonce, tabindex
+// and data-* (ignored, as in a browser without the author's stylesheet), mathvariant with the
+// values of MathML 3 (characters are replaced by their mathematical alphanumeric forms), CSS
+// colour names, and an accent attribute on the operator of an mover. Anything else it cannot lay
+// out exactly (menclose, arbitrary CSS, lengths in px or pt) is an error.
 func FromMathML(src []byte, font *Font) (*Image, error) {
 	if font == nil {
 		return nil, &Error{Code: ErrInvalidFont, Detail: "no font"}

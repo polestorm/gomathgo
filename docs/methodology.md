@@ -196,6 +196,28 @@ formula of the right size can still be laid out badly inside; the pictures compa
 development (Chrome and Firefox next to the SVG) cover a few dozen formulas, not the corpus. Firefox
 is not measured, because it cannot print the page geometry in headless mode.
 
+## Foreign MathML
+
+`mathsvg.FromMathML` is meant to typeset MathML from any source, so `tools/compare -foreign` measures
+how much of the MathML written by the other converters it accepts:
+
+    cd tools/compare
+    go run . -root ../.. -foreign
+
+For the mathematics corpus and the held-out Level 5 corpus, every distinct formula is converted to
+MathML by gomathgo, Temml, KaTeX (`output: "mathml"`), treeblood and pandoc (`--mathml`), with the
+versions and settings of the main comparison. Each `<math>` element a producer returned is given to
+`mathsvg.FromMathML` with the bundled font. The report
+([`results/foreign-mathml.txt`](results/foreign-mathml.txt)) gives, per producer, the number of formulas
+converted, the number typeset and the reasons for the rest, by error code and detail; the full list of
+reasons is [`results/foreign-mathml.tsv`](results/foreign-mathml.tsv). Details that would quote a formula
+are replaced by a fixed text.
+
+This measures acceptance only. It does not say that the typeset formula looks like the producer meant:
+gomathgo ignores `class`, so MathML that relies on the producer's own stylesheet (Temml) is laid out as
+a browser without that stylesheet would lay it out. The gaps of gomathgo are closed by the mathematics
+corpus only; the Level 5 corpus is the control.
+
 ## Statistics, noise and dates
 
 - Times are medians: of 30 warm passes in one process, and of 7 process runs. Counts and output

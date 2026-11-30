@@ -1,22 +1,22 @@
-date 2026-11-30, commit b8c5bbc, Apple M4, macOS 27.0.1, darwin/arm64, go1.26.6
+date 2026-11-30, commit 996971c, Apple M4, macOS 27.0.1, darwin/arm64, go1.26.6
 medians: warm pass of 30 passes in one process, process time and peak memory of 7 runs
 
 corpus "docx": 1014 formulas; formulas of the public DOCX documents in testdata/public/sources.json, converted to LaTeX by pandoc 3.14
 converted by all: 1002
 
            version   converted    share  warm pass ms    process ms   startup ms    peak MB bytes (common)
-gomathgo                  1004   99.01%          2.35           7.0          3.1       11.5         280609
-treeblood  0.1.16         1011   99.70%          5.85          10.4          3.2       12.6         714259
-katex      0.19.1         1014  100.00%          9.35         115.9         91.5       60.0         444061
-temml      0.14.0         1014  100.00%          9.35         114.7         91.3       58.3         316661
-pandoc     3.14           1014  100.00%             —         100.2         28.7      114.8         423041
+gomathgo                  1004   99.01%          2.26           6.2          2.7       11.5         280609
+treeblood  0.1.16         1011   99.70%          5.20           9.4          2.8       12.4         714259
+katex      0.19.1         1014  100.00%          9.01         107.9         86.6       60.0         444061
+temml      0.14.0         1014  100.00%          9.26         107.8         85.4       58.2         316661
+pandoc     3.14           1014  100.00%             —          90.8         27.9      114.8         423041
 
 advantage of gomathgo, (reference − gomathgo) / reference × 100%:
                warm pass       process   peak mem bytes (common)
-treeblood         +59.7%        +32.9%      +8.3%         +60.7%
-katex             +74.8%        +94.0%     +80.8%         +36.8%
-temml             +74.8%        +93.9%     +80.2%         +11.4%
-pandoc                 —        +93.1%     +90.0%         +33.7%
+treeblood         +56.5%        +34.5%      +7.2%         +60.7%
+katex             +74.9%        +94.3%     +80.8%         +36.8%
+temml             +75.6%        +94.3%     +80.2%         +11.4%
+pandoc                 —        +93.2%     +90.0%         +33.7%
 
 formulas not converted, by candidate and message:
     4  gomathgo: unsupported-character ½
@@ -31,18 +31,18 @@ corpus "wikipedia": 28736 formulas; hand-written formulas: <math> tags of the Wi
 converted by all: 27847
 
            version   converted    share  warm pass ms    process ms   startup ms    peak MB bytes (common)
-gomathgo                 28724   99.96%         47.14          82.0          3.5       23.8        7532542
-treeblood  0.1.16        28713   99.92%        142.74         178.6          3.6       23.8       18196862
-katex      0.19.1        28486   99.13%        229.85         393.3         92.2       97.2       11555519
-temml      0.14.0        28514   99.23%        271.79         450.3         91.0      103.9        8623706
-pandoc     3.14          27989   97.40%             —        1579.8         28.7      211.9       11232196
+gomathgo                 28724   99.96%         44.87          77.1          3.3       24.0        7532542
+treeblood  0.1.16        28713   99.92%        138.20         171.5          3.4       23.8       18196862
+katex      0.19.1        28486   99.13%        225.46         385.2         89.5       96.5       11555519
+temml      0.14.0        28514   99.23%        270.27         449.2         90.5      103.8        8623706
+pandoc     3.14          27989   97.40%             —        1589.3         28.7      211.9       11232196
 
 advantage of gomathgo, (reference − gomathgo) / reference × 100%:
                warm pass       process   peak mem bytes (common)
-treeblood         +67.0%        +54.1%      +0.2%         +58.6%
-katex             +79.5%        +79.2%     +75.5%         +34.8%
-temml             +82.7%        +81.8%     +77.1%         +12.7%
-pandoc                 —        +94.8%     +88.8%         +32.9%
+treeblood         +67.5%        +55.0%      -0.8%         +58.6%
+katex             +80.1%        +80.0%     +75.1%         +34.8%
+temml             +83.4%        +82.8%     +76.9%         +12.7%
+pandoc                 —        +95.1%     +88.7%         +32.9%
 
 formulas not converted, by candidate and message:
   747  pandoc: not converted (TeX left in the output)
@@ -105,18 +105,18 @@ corpus "wikipedia-physical": 12990 formulas; hand-written formulas: <math> tags 
 converted by all: 12591
 
            version   converted    share  warm pass ms    process ms   startup ms    peak MB bytes (common)
-gomathgo                 12978   99.91%         30.59          50.1          3.4       17.1        4063116
-treeblood  0.1.16        12879   99.15%         90.76         111.6          3.4       17.3       10289057
-katex      0.19.1        12792   98.48%        129.64         270.2         90.9       83.5        6315988
-temml      0.14.0        12801   98.55%        158.12         309.0         91.1       89.7        4877226
-pandoc     3.14          12679   97.61%             —         989.5         28.6      167.9        6120392
+gomathgo                 12978   99.91%         30.30          49.0          3.3       16.6        4063116
+treeblood  0.1.16        12879   99.15%         89.50         110.4          3.4       17.4       10289057
+katex      0.19.1        12792   98.48%        130.28         269.6         91.6       83.4        6315988
+temml      0.14.0        12801   98.55%        157.92         307.0         89.5       89.6        4877226
+pandoc     3.14          12679   97.61%             —         993.9         28.3      167.9        6120392
 
 advantage of gomathgo, (reference − gomathgo) / reference × 100%:
                warm pass       process   peak mem bytes (common)
-treeblood         +66.3%        +55.1%      +1.1%         +60.5%
-katex             +76.4%        +81.5%     +79.6%         +35.7%
-temml             +80.7%        +83.8%     +81.0%         +16.7%
-pandoc                 —        +94.9%     +89.8%         +33.6%
+treeblood         +66.1%        +55.6%      +4.6%         +60.5%
+katex             +76.7%        +81.8%     +80.1%         +35.7%
+temml             +80.8%        +84.0%     +81.5%         +16.7%
+pandoc                 —        +95.1%     +90.1%         +33.6%
 
 formulas not converted, by candidate and message:
   311  pandoc: not converted (TeX left in the output)
@@ -167,18 +167,18 @@ corpus "wikipedia-technology": 1498 formulas; held-out hand-written formulas: <m
 converted by all: 1462
 
            version   converted    share  warm pass ms    process ms   startup ms    peak MB bytes (common)
-gomathgo                  1498  100.00%          2.46           7.3          2.9       11.6         353861
-treeblood  0.1.16         1498  100.00%          7.59          13.0          3.0       12.6         928773
-katex      0.19.1         1484   99.07%         11.13         118.7         91.7       59.6         565772
-temml      0.14.0         1484   99.07%         13.99         123.1         91.7       62.6         379217
-pandoc     3.14           1476   98.53%             —         113.7         27.8      114.9         562957
+gomathgo                  1498  100.00%          2.44           7.0          2.7       11.7         353861
+treeblood  0.1.16         1498  100.00%          7.45          12.3          2.9       12.8         928773
+katex      0.19.1         1484   99.07%         11.89         115.4         89.3       59.6         565772
+temml      0.14.0         1484   99.07%         14.11         119.7         89.4       62.5         379217
+pandoc     3.14           1476   98.53%             —         114.3         28.3      114.9         562957
 
 advantage of gomathgo, (reference − gomathgo) / reference × 100%:
                warm pass       process   peak mem bytes (common)
-treeblood         +67.6%        +43.9%      +8.1%         +61.9%
-katex             +77.9%        +93.9%     +80.6%         +37.5%
-temml             +82.4%        +94.1%     +81.5%          +6.7%
-pandoc                 —        +93.6%     +89.9%         +37.1%
+treeblood         +67.2%        +42.9%      +8.9%         +61.9%
+katex             +79.5%        +93.9%     +80.4%         +37.5%
+temml             +82.7%        +94.1%     +81.3%          +6.7%
+pandoc                 —        +93.9%     +89.8%         +37.1%
 
 formulas not converted, by candidate and message:
    22  pandoc: not converted (TeX left in the output)
@@ -191,18 +191,18 @@ corpus "wikipedia-level5": 107241 formulas; held-out hand-written formulas: <mat
 converted by all: 103716
 
            version   converted    share  warm pass ms    process ms   startup ms    peak MB bytes (common)
-gomathgo                107113   99.88%        195.53         319.4          3.7       60.8       29856583
-treeblood  0.1.16       107086   99.86%        571.61         697.0          3.8       62.7       73048534
-katex      0.19.1       106165   99.00%        919.68        1190.4         91.8      208.2       45855133
-temml      0.14.0       106291   99.11%       1111.81        1429.7         91.1      235.7       34481318
-pandoc     3.14         104316   97.27%             —        6561.6         31.9      530.9       44626388
+gomathgo                107113   99.88%        194.15         316.7          3.7       62.3       29856583
+treeblood  0.1.16       107086   99.86%        569.28         700.9          3.8       61.6       73048534
+katex      0.19.1       106165   99.00%        920.24        1197.0         93.6      208.2       45855133
+temml      0.14.0       106291   99.11%       1098.20        1407.2         90.8      235.8       34481318
+pandoc     3.14         104316   97.27%             —        6720.8         29.2      530.9       44626388
 
 advantage of gomathgo, (reference − gomathgo) / reference × 100%:
                warm pass       process   peak mem bytes (common)
-treeblood         +65.8%        +54.2%      +3.0%         +59.1%
-katex             +78.7%        +73.2%     +70.8%         +34.9%
-temml             +82.4%        +77.7%     +74.2%         +13.4%
-pandoc                 —        +95.1%     +88.5%         +33.1%
+treeblood         +65.9%        +54.8%      -1.1%         +59.1%
+katex             +78.9%        +73.5%     +70.1%         +34.9%
+temml             +82.3%        +77.5%     +73.6%         +13.4%
+pandoc                 —        +95.3%     +88.3%         +33.1%
 
 formulas not converted, by candidate and message:
  2925  pandoc: not converted (TeX left in the output)
@@ -343,18 +343,18 @@ corpus "own": 87 formulas; testdata/corpus/*.tex, the test corpus of gomathgo (w
 converted by all: 69
 
            version   converted    share  warm pass ms    process ms   startup ms    peak MB bytes (common)
-gomathgo                    87  100.00%          0.37           3.4          2.8        7.8          46089
-treeblood  0.1.16           87  100.00%          1.01           4.4          2.8       10.4          83165
-katex      0.19.1           80   91.95%          2.23         101.6         91.7       55.6          59131
-temml      0.14.0           83   95.40%          2.72         103.1         90.3       54.7          56969
-pandoc     3.14             70   80.46%             —          42.5         31.1       64.1          55149
+gomathgo                    87  100.00%          0.37           3.7          3.0        7.6          46089
+treeblood  0.1.16           87  100.00%          1.05           4.5          2.9       10.3          83165
+katex      0.19.1           80   91.95%          2.09         102.3         92.5       55.6          59131
+temml      0.14.0           83   95.40%          2.79         102.7         91.1       54.7          56969
+pandoc     3.14             70   80.46%             —          41.6         28.4       64.1          55149
 
 advantage of gomathgo, (reference − gomathgo) / reference × 100%:
                warm pass       process   peak mem bytes (common)
-treeblood         +63.3%        +23.2%     +25.4%         +44.6%
-katex             +83.4%        +96.7%     +86.0%         +22.1%
-temml             +86.4%        +96.7%     +85.8%         +19.1%
-pandoc                 —        +92.1%     +87.9%         +16.4%
+treeblood         +64.9%        +18.2%     +26.1%         +44.6%
+katex             +82.4%        +96.4%     +86.3%         +22.1%
+temml             +86.8%        +96.4%     +86.1%         +19.1%
+pandoc                 —        +91.2%     +88.2%         +16.4%
 
 formulas not converted, by candidate and message:
    17  pandoc: not converted (TeX left in the output)
@@ -384,9 +384,9 @@ x^2^3                      error      accepted   error      error      accepted
 
 sizes in bytes:
    114715728  Node.js: the node executable with the 96 shared libraries it loads (outside the system)
-      169120  added to a Go program by gomathgo (sizeprobe/gomathgo minus sizeprobe/base)
+      169136  added to a Go program by gomathgo (sizeprobe/gomathgo minus sizeprobe/base)
       611792  added to a Go program by treeblood (sizeprobe/treeblood minus sizeprobe/base)
-     1911650  gomathgo command (go build -trimpath -ldflags="-s -w")
+     3073298  gomathgo command (go build -trimpath -ldflags="-s -w")
      4045207  node_modules/katex (whole package)
       273081  node_modules/katex/dist/katex.min.js
      2165141  node_modules/temml (whole package)

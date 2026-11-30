@@ -144,6 +144,7 @@ func LayoutWith(root *mathml.Node, font *opentype.Font, opt Options) (res *Resul
 		}
 	}
 	display := c.display
+	e.semantics(root)
 	c = e.style(root, c)
 	b := e.row(root, root.Children, c, true)
 	if !opt.LikeChrome {
@@ -153,6 +154,21 @@ func LayoutWith(root *mathml.Node, font *opentype.Font, opt Options) (res *Resul
 	// Pudełko całego wzoru zawsze obejmuje linię bazową (znak wiszący nad nią, np. kropka mnożenia,
 	// nie daje ujemnej głębokości).
 	return &Result{Width: max(b.w, 0), Height: max(b.asc, 0), Depth: max(b.desc, 0), Items: b.items, Display: display}, nil
+}
+
+// semantics sprowadza <semantics> do wiersza z pierwszym dzieckiem: arkusz MathML Core (dodatek A)
+// ukrywa pozostałe dzieci (adnotacje), a element jest składany jak <mrow> (3.6). Drzewo jest
+// zmieniane w miejscu; należy do wywołania.
+func (e *engine) semantics(n *mathml.Node) {
+	if n.Name == "semantics" {
+		if len(n.Children) == 0 {
+			e.fail(n, ErrInvalidStructure, "<semantics> has no children")
+		}
+		n.Name, n.Children = "mrow", n.Children[:1]
+	}
+	for _, k := range n.Children {
+		e.semantics(k)
+	}
 }
 
 func (e *engine) fail(n *mathml.Node, code ErrorCode, detail string) {
@@ -194,16 +210,21 @@ func (e *engine) style(n *mathml.Node, c context) context {
 				e.fail(n, ErrUnsupportedAttribute, `displaystyle="`+a.Value+`"`)
 			}
 		case "scriptlevel":
+			// MathML Core 3.1.6: liczba ze znakiem zmienia poziom względem bieżącego
 			v, err := strconv.Atoi(a.Value)
-			if err != nil || v < 0 || v > 100 || strings.HasPrefix(a.Value, "+") {
+			if err != nil || v < -100 || v > 100 {
 				e.fail(n, ErrUnsupportedAttribute, `scriptlevel="`+a.Value+`"`)
 			}
-			c.level = v
+			if strings.HasPrefix(a.Value, "+") || strings.HasPrefix(a.Value, "-") {
+				v += c.level
+			}
+			c.level = max(v, 0)
 		case "mathcolor":
-			if !isHexColor(a.Value) {
+			v, ok := color(a.Value)
+			if !ok {
 				e.fail(n, ErrUnsupportedAttribute, `mathcolor="`+a.Value+`"`)
 			}
-			c.color = a.Value
+			c.color = v
 		}
 	}
 	return c
@@ -224,10 +245,14 @@ func isHexColor(s string) bool {
 // allowed: atrybuty, które element może mieć; inne dają błąd, żeby nic nie było pomijane po cichu.
 var common = map[string]bool{"displaystyle": true, "scriptlevel": true, "mathcolor": true}
 
+// inert: atrybuty wspólne MathML Core (2.1.3), które bez arkusza stylów i skryptów autora nie
+// zmieniają składu; pomijamy je, bo tak samo składa je przeglądarka bez arkusza autora.
+var inert = map[string]bool{"class": true, "id": true, "nonce": true, "tabindex": true}
+
 func (e *engine) attrs(n *mathml.Node, own ...string) {
 next:
 	for _, a := range n.Attrs {
-		if common[a.Name] {
+		if common[a.Name] || inert[a.Name] || strings.HasPrefix(a.Name, "data-") {
 			continue
 		}
 		for _, o := range own {
@@ -261,8 +286,21 @@ func (e *engine) node(n *mathml.Node, c context) box {
 		b.items = nil
 		return b
 	case "mpadded":
-		e.attrs(n, "width", "height", "depth")
+		e.attrs(n, "width", "height", "depth", "lspace", "voffset")
 		b := e.row(n, n.Children, e.style(n, c), false)
+		// MathML Core 3.3.6.1: treść przesunięta o lspace w prawo i voffset w górę; własne
+		// wymiary pudełka zostają, chyba że podano width, height albo depth
+		var dx, dy float64
+		if v, ok := n.Attr("lspace"); ok {
+			dx = max(e.length(n, "lspace", v, c), 0)
+		}
+		if v, ok := n.Attr("voffset"); ok {
+			dy = e.length(n, "voffset", v, c)
+		}
+		if dx != 0 || dy != 0 {
+			b.items = shift(b.items, dx, -dy)
+			b.italic, b.hasAttach = 0, false
+		}
 		if v, ok := n.Attr("width"); ok {
 			b.w, b.italic = e.length(n, "width", v, c), 0
 		}
@@ -296,8 +334,8 @@ func (e *engine) node(n *mathml.Node, c context) box {
 		c.vstretch = nil
 		return e.identifier(n, e.style(n, c))
 	case "mn", "mtext":
-		e.attrs(n)
-		return e.text(n, n.Text, e.style(n, c))
+		e.attrs(n, "mathvariant")
+		return e.text(n, e.styled(n, n.Text), e.style(n, c))
 	case "mo":
 		return e.operator(n, c)
 	case "mspace":
@@ -399,15 +437,24 @@ func (e *engine) run(n *mathml.Node, text string, c context) box {
 
 func (e *engine) text(n *mathml.Node, text string, c context) box { return e.run(n, text, c) }
 
+// styled stosuje mathvariant elementu tokenu do jego tekstu (MathML 3, 3.2.2; variant.go).
+func (e *engine) styled(n *mathml.Node, text string) string {
+	v, ok := n.Attr("mathvariant")
+	if !ok || v == "normal" {
+		return text
+	}
+	if !knownVariant(v) {
+		e.fail(n, ErrUnsupportedAttribute, `mathvariant="`+v+`"`)
+	}
+	return strings.Map(func(r rune) rune { return variant(r, v) }, text)
+}
+
 // identifier składa <mi>: pojedyncza litera jest zamieniana na kursywę matematyczną (MathML Core,
-// dodatek C.1), chyba że element ma mathvariant="normal".
+// dodatek C.1), chyba że element ma mathvariant: wtedy decyduje jego wartość (styled).
 func (e *engine) identifier(n *mathml.Node, c context) box {
 	text := n.Text
-	if v, ok := n.Attr("mathvariant"); ok {
-		if v != "normal" {
-			e.fail(n, ErrUnsupportedAttribute, `mathvariant="`+v+`"`)
-		}
-		return e.run(n, text, c)
+	if _, ok := n.Attr("mathvariant"); ok {
+		return e.run(n, e.styled(n, text), c)
 	}
 	if r := []rune(text); len(r) == 1 {
 		text = string(italic(r[0]))
@@ -415,52 +462,31 @@ func (e *engine) identifier(n *mathml.Node, c context) box {
 	return e.run(n, text, c)
 }
 
-// italic to odwzorowanie liter na kursywę matematyczną z dodatku C.1 specyfikacji MathML Core.
-func italic(r rune) rune {
-	switch {
-	case r == 'h':
-		return 0x210e
-	case r >= 'A' && r <= 'Z':
-		return r - 'A' + 0x1d434
-	case r >= 'a' && r <= 'z':
-		return r - 'a' + 0x1d44e
-	case r == 0x131:
-		return 0x1d6a4
-	case r == 0x237:
-		return 0x1d6a5
-	case r >= 0x391 && r <= 0x3a1:
-		return r - 0x391 + 0x1d6e2
-	case r == 0x3f4:
-		return 0x1d6f3
-	case r >= 0x3a3 && r <= 0x3a9:
-		return r - 0x3a3 + 0x1d6f4
-	case r == 0x2207:
-		return 0x1d6fb
-	case r >= 0x3b1 && r <= 0x3c9:
-		return r - 0x3b1 + 0x1d6fc
-	case r == 0x2202:
-		return 0x1d715
-	case r == 0x3f5:
-		return 0x1d716
-	case r == 0x3d1:
-		return 0x1d717
-	case r == 0x3f0:
-		return 0x1d718
-	case r == 0x3d5:
-		return 0x1d719
-	case r == 0x3f1:
-		return 0x1d71a
-	case r == 0x3d6:
-		return 0x1d71b
-	}
-	return r
-}
-
 // length czyta długość atrybutu: liczba z jednostką em albo zero bez jednostki.
 func (e *engine) length(n *mathml.Node, name, value string, c context) float64 {
 	v := strings.TrimSpace(value)
 	if v == "0" {
 		return 0
+	}
+	// Zero ma tę samą długość w każdej jednostce. Długość niezerowa w jednostkach bezwzględnych
+	// (px, pt, cm…) wymagałaby rozmiaru pisma, którego rysunek w em nie zna: zostaje błędem.
+	for _, unit := range zeroUnits {
+		if num, ok := strings.CutSuffix(v, unit); ok {
+			if f, err := strconv.ParseFloat(num, 64); err == nil && f == 0 {
+				return 0
+			}
+		}
+	}
+	if num, ok := strings.CutSuffix(v, "ex"); ok {
+		f, err := strconv.ParseFloat(num, 64)
+		if err != nil || f != f || f > 1000 || f < -1000 {
+			e.fail(n, ErrUnsupportedAttribute, name+`="`+value+`"`)
+		}
+		x := float64(e.font.XHeight)
+		if x == 0 {
+			x = float64(e.font.UnitsPerEm) / 2
+		}
+		return f * x / float64(e.font.UnitsPerEm) * e.size(c.level)
 	}
 	num, ok := strings.CutSuffix(v, "em")
 	f, err := strconv.ParseFloat(num, 64)
@@ -470,10 +496,13 @@ func (e *engine) length(n *mathml.Node, name, value string, c context) float64 {
 	return f * e.size(c.level)
 }
 
+var zeroUnits = []string{"px", "pt", "pc", "cm", "mm", "in", "Q", "ch", "rem", "%"}
+
 // operator składa <mo> (MathML Core 3.2.4): własności ze słownika według postaci, nadpisane
 // atrybutami. Rozciąganie i duże operatory dochodzą w etapie B3.
 func (e *engine) operator(n *mathml.Node, c context) box {
-	e.attrs(n, "form", "lspace", "rspace", "stretchy", "symmetric", "largeop", "movablelimits", "minsize", "maxsize", "fence", "separator")
+	e.attrs(n, "form", "lspace", "rspace", "stretchy", "symmetric", "largeop", "movablelimits", "minsize", "maxsize", "fence", "separator", "accent", "mathvariant")
+	e.flag(n, "accent", false)
 	form, explicit := c.form, false
 	if !c.hasForm {
 		form = mathml.Infix
@@ -499,7 +528,7 @@ func (e *engine) operator(n *mathml.Node, c context) box {
 		text = "−"
 	}
 	dict := mathml.Lookup(n.Text, form, explicit)
-	b := e.run(n, text, c)
+	b := e.run(n, e.styled(n, text), c)
 	op := &operator{
 		lspace:  float64(dict.LSpace) / 18 * e.size(c.level),
 		rspace:  float64(dict.RSpace) / 18 * e.size(c.level),
@@ -1210,16 +1239,29 @@ func (e *engine) inkBox(n *mathml.Node, b box, g int, c context) box {
 
 // underOver składa dopisek pod, nad albo oba (MathML Core 3.4.2). We wzorze w wierszu operator
 // z własnością movablelimits dostaje dopiski jako indeksy.
+// operatorAccent: wartość atrybutu accent operatora, którym jest dopisek (także owiniętego w wiersz).
+func (e *engine) operatorAccent(n *mathml.Node) bool {
+	for n.Name != "mo" {
+		if (n.Name != "mrow" && n.Name != "mstyle") || len(n.Children) != 1 {
+			return false
+		}
+		n = n.Children[0]
+	}
+	return e.flag(n, "accent", false)
+}
+
 func (e *engine) underOver(n, baseNode, underNode, overNode *mathml.Node, c context) box {
 	incomingV, incomingH := c.vstretch, c.hstretch
 	c.vstretch, c.hstretch = nil, nil
 	c.hasForm = false
 	accent, accentUnder := false, false
+	// MathML 3 (3.4.4): bez atrybutu accent na <mover> decyduje atrybut accent operatora
+	// w dopisku; tak zapisuje akcenty pandoc. MathML Core tego domyślnego nie ma.
 	if overNode != nil {
-		accent = e.flag(n, "accent", false)
+		accent = e.flag(n, "accent", e.operatorAccent(overNode))
 	}
 	if underNode != nil {
-		accentUnder = e.flag(n, "accentunder", false)
+		accentUnder = e.flag(n, "accentunder", e.operatorAccent(underNode))
 	}
 	bc := c
 	bc.vstretch, bc.hstretch = incomingV, incomingH
@@ -1432,10 +1474,14 @@ func (e *engine) cell(n *mathml.Node, c context) cellStyle {
 		if decl == "" {
 			continue
 		}
+		if strings.TrimSpace(decl) == "" {
+			continue
+		}
 		name, value, ok := strings.Cut(decl, ":")
 		if !ok {
 			e.fail(n, ErrUnsupportedAttribute, "style: "+decl)
 		}
+		name, value = strings.TrimSpace(name), strings.TrimSpace(value)
 		switch name {
 		case "text-align":
 			switch value {

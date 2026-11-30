@@ -67,10 +67,9 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela. ADR 0002–00
     Uzasadnienie w dokumentach i danych czcionki: ADR 0007, sekcja „Podstawy w dokumentach”. Czcionka ma
     złożenie dla →, więc brak rozciągania to usterka Chrome; U+0303 dla `\widetilde` czeka na zgłoszenie
     `mathml-core` 311.
-24. **Powtórzenie pomiaru `tools/compare` po dodaniu SVG.** Polecenie `gomathgo` zawiera teraz czcionkę (ok.
-    3,1 MB zamiast 1,9 MB), więc wiersz rozmiaru w README pochodzi sprzed tej zmiany (zaznaczone w przypisie).
-    Przebieg z 2026-11-30 odrzucono, bo komputer był zajęty fuzzingiem innej sesji (czasy o ok. 70% wyższe).
-    Do powtórzenia na wolnej maszynie.
+24. **Powtórzenie pomiaru `tools/compare` po dodaniu SVG.** Zrobione 2026-11-30 (commit `996971c`, obciążenie
+    ok. 2, bez fuzzingu w tle): polecenie z czcionką ma 3 073 298 B; czasy i pamięć w granicach rozrzutu
+    poprzedniego cichego przebiegu. README i `docs/comparison.md` podają liczby z tego przebiegu.
 21. **Pomiar czasu na wolnej maszynie.** Zrobione 2026-11-30 (commit `eaed3ab`, obciążenie ok. 1,7): tabele
     czasu w `docs/comparison.md` pochodzą z cichego przebiegu. Na nowym Macu pomiar można powtórzyć, ale da
     inne liczby bezwzględne (inny sprzęt); nie jest to konieczne.

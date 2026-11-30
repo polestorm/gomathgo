@@ -16,13 +16,13 @@ Compared with four other ways of turning LaTeX math into MathML: [treeblood](htt
 | The same with LaTeX and amsmath only[^strict] | 105,173 (98.07%) | — | — | — | — |
 | Formulas from Word documents converted, of 1,014[^docx] | 1,004 | 1,011 | 1,014 🥇 | 1,014 🥇 | 1,014 🥇 |
 | Invalid formulas reported as an error, of 8[^probe] | 8 🥇 | 3 | 8 🥇 | 8 🥇 | 6 |
-| Time, one pass over the 107,241 formulas[^time] | 196 ms 🥇 | 572 ms | 920 ms | 1,112 ms | — |
-| Time of a whole process for the same | 319 ms 🥇 | 697 ms | 1,190 ms | 1,430 ms | 6,562 ms |
-| Peak memory of that process | 60.8 MB | 60.5 MB 🥇 | 208.2 MB | 235.7 MB | 530.9 MB |
+| Time, one pass over the 107,241 formulas[^time] | 194 ms 🥇 | 569 ms | 920 ms | 1,098 ms | — |
+| Time of a whole process for the same | 317 ms 🥇 | 701 ms | 1,197 ms | 1,407 ms | 6,721 ms |
+| Peak memory of that process | 60.8 MB | 60.5 MB 🥇 | 208.2 MB | 235.8 MB | 530.9 MB |
 | Size of the output, 103,716 formulas all convert[^bytes] | 29.9 MB 🥇 | 73.0 MB | 45.9 MB | 34.5 MB | 44.6 MB |
 | Runs inside a Go program | yes | yes | no, needs a JavaScript runtime | no, needs a JavaScript runtime | no, a separate program |
 | Added to a Go program[^size] | 169 kB 🥇 | 612 kB | — | — | — |
-| Needed on disk outside a Go program[^disk] | 1.9 MB, the whole command 🥇 | — | 273 kB and Node.js, 114.7 MB | 168 kB and Node.js, 114.7 MB | 291 MB |
+| Needed on disk outside a Go program[^disk] | 3.1 MB, the whole command with its font 🥇 | — | 273 kB and Node.js, 114.7 MB | 168 kB and Node.js, 114.7 MB | 291 MB |
 | Output | MathML Core; SVG, typeset by its own engine[^svg] | MathML | MathML here; HTML is its main output | MathML | MathML here; many formats |
 | License | Apache 2.0 | MIT | MIT | MIT | GPL 2.0 or later |
 | GitHub popularity[^pop] | new | 17 stars | 20,559 stars | 364 stars | 47,139 stars |
@@ -56,8 +56,8 @@ repeat it: [How the comparison was measured](#how-the-comparison-was-measured), 
     adds `class` and `style` attributes, gomathgo writes the `xmlns` attribute on every formula.
 [^size]: Size of a program that turns standard input into MathML with the library, minus the same program
     without a formula library; `go build -trimpath -ldflags="-s -w"`, macOS arm64.
-[^disk]: The `gomathgo` command built the same way, at the measured commit, when it converted to MathML only;
-    the current command also bundles the font for the SVG output and is larger (not remeasured yet); `katex.min.js` and `temml.min.js` (the whole packages have
+[^disk]: The `gomathgo` command built the same way; 0.8 MB of it is the font for the SVG output, which a
+    program that only writes MathML does not carry (see the row above); `katex.min.js` and `temml.min.js` (the whole packages have
     4.0 MB and 2.2 MB) together with the runtime they were measured with, the `node` executable and the 96
     shared libraries it loads, as installed by Homebrew; the pandoc executable. In a browser, or in a program
     that already runs JavaScript, the runtime is already there and only the script counts.
@@ -97,8 +97,10 @@ of the five. There are no macros, no `\tag` or equation numbering, no `\substack
 was checked in three browsers with one font, and some constructs render worse in Chrome (see
 [Known limitations](#known-limitations)). The SVG output is new: its size agrees with Chrome's layout within
 5% for 99% of the formulas that can be compared, but its appearance was checked by eye on a few dozen
-formulas only, with one font, and it was not compared with MathJax. Foreign MathML outside MathML Core
-(`menclose`, `mathvariant` other than `normal`, arbitrary CSS) is an error. gomathgo is new, not released, and
+formulas only, with one font, and it was not compared with MathJax. Of the MathML written by other converters it
+typesets 99.9% (pandoc), 93.9% (KaTeX), 88.1% (Temml) and 73.1% (treeblood) of the held-out formulas
+([docs/comparison.md](docs/comparison.md#mathml-from-other-converters-typeset-as-svg)); the rest is an error:
+`menclose`, the table attributes of MathML 3, arbitrary CSS, lengths in `px` or `pt`. gomathgo is new, not released, and
 has no users yet.
 
 ## Contents
@@ -264,7 +266,7 @@ and known sources of noise are in [docs/methodology.md](docs/methodology.md). In
   process starts, converts the list once and exits, median of 7 runs. One machine, quiet during the run.
 - Output size is counted on the formulas every candidate converts.
 - A held-out corpus is pinned and measured once; nothing is added to the library because of it.
-- The measurements are dated and name the commit (2026-11-30, `b8c5bbc`); they are repeated with the same
+- The measurements are dated and name the commit (2026-11-30, `996971c`); they are repeated with the same
   tools when the code, a corpus or a candidate changes, never edited by hand.
 
 What the numbers do not show: whether the MathML is laid out well (only its size was compared, in one browser

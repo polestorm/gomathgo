@@ -84,3 +84,8 @@ specyfikacji OpenType. Kodu ani tabel żadnego silnika wzorów nie otwierano.
 Kolory (2026-11-30): definicje cmyk nazw dvipsnames porównano z plikiem `drivers.dtx` pakietu LaTeX graphics
 (CTAN i repozytorium `latex3/latex2e`), a wzór przeliczenia cmyk na rgb z plikiem `xcolor.dtx` 3.02 (CTAN).
 To źródła pakietów LaTeX, nie silników wzorów.
+
+Obcy MathML (2026-11-30, ADR 0011): KaTeX, Temml, treeblood i pandoc uruchomiono jako czarne skrzynki
+i przeczytano ich wynik (zapis MathML kilku wzorów oraz klasy błędów naszego czytnika), nie kod. Tabelę
+`mathvariant` napisano z układu bloku Mathematical Alphanumeric Symbols standardu Unicode i z opisu atrybutu
+w MathML 3 (3.2.2); nazwy kolorów z CSS Color Module Level 4 (6.1); domyślny akcent `mover` z MathML 3 (3.4.4).

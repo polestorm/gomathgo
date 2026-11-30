@@ -157,7 +157,7 @@ func TestErrors(t *testing.T) {
 		{`<mi>x</mi>`, mathsvg.ErrNotMath, 1, 1},
 		{`<math><mi>&foo;</mi></math>`, mathsvg.ErrUnknownEntity, 1, 11},
 		{"<math>\n<menclose><mi>x</mi></menclose></math>", mathsvg.ErrUnsupportedElement, 2, 1},
-		{`<math><mi mathvariant="bold">x</mi></math>`, mathsvg.ErrUnsupportedAttribute, 1, 7},
+		{`<math><mi mathvariant="looped">x</mi></math>`, mathsvg.ErrUnsupportedAttribute, 1, 7},
 		{`<math><mfrac><mi>x</mi></mfrac></math>`, mathsvg.ErrInvalidStructure, 1, 7},
 		{`<math><mi>中</mi></math>`, mathsvg.ErrMissingGlyph, 1, 7},
 		{`<math><mi a="1" a="2">x</mi></math>`, mathsvg.ErrDuplicateAttribute, 1, 17},

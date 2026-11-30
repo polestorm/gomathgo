@@ -1,0 +1,147 @@
+date 2026-11-30, commit 996971c, font STIX Two Math
+each distinct formula is converted to MathML by the producer; mathsvg.FromMathML then reads that MathML
+
+corpus "wikipedia": 18142 distinct formulas
+
+  gomathgo this commit: converted 18130, typeset by mathsvg 18130 (100.00%)
+
+  temml 0.14.0: converted 17952, typeset by mathsvg 15947 (88.83%)
+       563  malformed-markup an element inside <mtext>
+       560  unsupported-attribute style on <mo>
+       208  unsupported-element <menclose>
+       171  unsupported-attribute style: padding-right:5.9776pt
+       146  unsupported-attribute style="margin-left:-0.1667em;"
+        84  unsupported-attribute style on <mn>
+        79  unsupported-attribute style on <mi>
+        38  unsupported-attribute style: padding-left:0pt
+        32  unsupported-attribute style="math-depth:2;"
+        23  missing-glyph U+FE0E
+        21  invalid-structure <munder> has a wrong number of children
+        14  unsupported-attribute width="0.1px"
+        11  malformed-markup an element inside <mo>
+        10  unsupported-attribute style on <msup>
+         8  unsupported-attribute height="14.944pt"
+         7  unsupported-attribute mathsize on <mo>
+         6  unsupported-attribute style on <msub>
+         5  unsupported-attribute style on <mstyle>
+         4  invalid-structure <msubsup> has a wrong number of children
+         3  invalid-structure <msup> has a wrong number of children
+         2  unsupported-attribute style on <mover>
+         2  unsupported-attribute style="color:#0000FF;"
+         2  unsupported-attribute style="color:#ff0000;"
+         1  invalid-structure <mover> has a wrong number of children
+         1  unsupported-attribute accent on <munder>
+    … 4 more reasons in foreign-mathml.tsv
+
+  katex 0.19.1: converted 17925, typeset by mathsvg 16845 (93.97%)
+       928  unsupported-attribute rowspacing on <mtable>
+        93  malformed-markup an element inside <mo>
+        45  malformed-markup an element inside <mi>
+         6  invalid-structure <msup> has a wrong number of children
+         3  invalid-structure <msub> has a wrong number of children
+         3  unsupported-element <menclose>
+         1  unsupported-attribute mathbackground on <mspace>
+         1  unsupported-attribute mathcolor="OliveGreen"
+
+  treeblood 0.1.16: converted 18120, typeset by mathsvg 13203 (72.86%)
+      1486  unsupported-attribute lspace on <mi>
+      1298  misplaced-text text directly inside <merror>
+       777  malformed-markup a & that does not start a character reference
+       635  unsupported-attribute style on <mi>
+       336  missing-glyph U+FE00
+       105  unsupported-attribute strechy on <mo>
+        62  unsupported-attribute movablelimits on <mi>
+        48  unsupported-element <none>
+        37  unsupported-attribute stretchy on <mi>
+        33  unknown-entity &UnderBrace;
+        31  unknown-entity (not a name)
+        27  missing-glyph U+1F785
+        14  unsupported-attribute columnalign on <mtable>
+         9  unsupported-attribute accent on <munder>
+         6  unsupported-attribute mathvariant on <mstyle>
+         4  misplaced-text text directly inside <mtable>
+         3  unknown-entity &OverBrace;
+         2  invalid-structure <mover> has a wrong number of children
+         1  invalid-structure <mfrac> has a wrong number of children
+         1  unsupported-attribute mathcolor="OliveGreen"
+         1  unsupported-attribute rowalign on <mtable>
+         1  unsupported-element <menclose>
+
+  pandoc 3.14: converted 17588, typeset by mathsvg 17579 (99.95%)
+         8  unsupported-attribute minsize on <mi>
+         1  unsupported-element <menclose>
+
+corpus "wikipedia-level5": 66637 distinct formulas
+
+  gomathgo this commit: converted 66510, typeset by mathsvg 66510 (100.00%)
+
+  temml 0.14.0: converted 65833, typeset by mathsvg 57993 (88.09%)
+      2857  unsupported-attribute style on <mo>
+      2151  malformed-markup an element inside <mtext>
+       664  unsupported-attribute style="margin-left:-0.1667em;"
+       587  unsupported-attribute style: padding-right:5.9776pt
+       475  unsupported-element <menclose>
+       280  unsupported-attribute style on <mn>
+       191  unsupported-attribute style="math-depth:2;"
+       190  unsupported-attribute style: padding-left:0pt
+       114  unsupported-attribute style on <mi>
+        82  missing-glyph U+FE0E
+        48  malformed-markup an element inside <mo>
+        35  unsupported-attribute height="14.944pt"
+        32  unsupported-attribute style on <msup>
+        31  unsupported-attribute width="0.1px"
+        26  unsupported-attribute style on <msub>
+        24  unsupported-attribute style on <mstyle>
+        21  unsupported-attribute mathsize on <mo>
+         9  invalid-structure <munder> has a wrong number of children
+         6  invalid-structure <msup> has a wrong number of children
+         3  unsupported-attribute style on <msqrt>
+         3  unsupported-attribute style: level:0
+         3  unsupported-attribute style="font-weight:bold;"
+         2  unsupported-attribute style on <mfrac>
+         2  unsupported-attribute style on <mtext>
+         1  invalid-structure <mover> has a wrong number of children
+    … 3 more reasons in foreign-mathml.tsv
+
+  katex 0.19.1: converted 65719, typeset by mathsvg 61684 (93.86%)
+      3566  unsupported-attribute rowspacing on <mtable>
+       267  malformed-markup an element inside <mo>
+        91  malformed-markup an element inside <mi>
+        38  unsupported-element <menclose>
+        36  invalid-structure <msub> has a wrong number of children
+        19  invalid-structure <mfrac> has a wrong number of children
+        12  invalid-structure <msup> has a wrong number of children
+         4  invalid-structure <mover> has a wrong number of children
+         2  unsupported-attribute mathbackground on <mspace>
+
+  treeblood 0.1.16: converted 66504, typeset by mathsvg 48633 (73.13%)
+      5033  unsupported-attribute lspace on <mi>
+      3615  misplaced-text text directly inside <merror>
+      2967  unsupported-attribute style on <mi>
+      2895  malformed-markup a & that does not start a character reference
+      1200  missing-glyph U+FE00
+       630  unsupported-attribute strechy on <mo>
+       489  unsupported-attribute mathvariant on <mstyle>
+       359  unsupported-element <none>
+       134  unsupported-attribute movablelimits on <mi>
+       129  unknown-entity (not a name)
+        92  unsupported-attribute columnalign on <mtable>
+        69  unsupported-attribute stretchy on <mi>
+        61  unknown-entity &UnderBrace;
+        52  unsupported-attribute accent on <munder>
+        42  missing-glyph U+1F785
+        35  misplaced-text text directly inside <mtable>
+        14  unsupported-attribute mathvariant on <mfrac>
+        14  unsupported-attribute rowalign on <mtable>
+        12  unsupported-element <menclose>
+         7  invalid-structure <mfrac> has a wrong number of children
+         6  malformed-markup an element inside <mo>
+         6  unsupported-attribute mathvariant on <mover>
+         5  unknown-entity &OverBrace;
+         2  unsupported-element <annotation>
+         1  invalid-structure <mover> has a wrong number of children
+    … 2 more reasons in foreign-mathml.tsv
+
+  pandoc 3.14: converted 64360, typeset by mathsvg 64320 (99.94%)
+        26  unsupported-attribute minsize on <mi>
+        14  unsupported-element <menclose>

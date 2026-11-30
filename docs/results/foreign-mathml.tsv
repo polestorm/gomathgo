@@ -1,0 +1,128 @@
+corpus	producer	reason	formulas
+wikipedia	temml	malformed-markup an element inside <mtext>	563
+wikipedia	temml	unsupported-attribute style on <mo>	560
+wikipedia	temml	unsupported-element <menclose>	208
+wikipedia	temml	unsupported-attribute style: padding-right:5.9776pt	171
+wikipedia	temml	unsupported-attribute style="margin-left:-0.1667em;"	146
+wikipedia	temml	unsupported-attribute style on <mn>	84
+wikipedia	temml	unsupported-attribute style on <mi>	79
+wikipedia	temml	unsupported-attribute style: padding-left:0pt	38
+wikipedia	temml	unsupported-attribute style="math-depth:2;"	32
+wikipedia	temml	missing-glyph U+FE0E	23
+wikipedia	temml	invalid-structure <munder> has a wrong number of children	21
+wikipedia	temml	unsupported-attribute width="0.1px"	14
+wikipedia	temml	malformed-markup an element inside <mo>	11
+wikipedia	temml	unsupported-attribute style on <msup>	10
+wikipedia	temml	unsupported-attribute height="14.944pt"	8
+wikipedia	temml	unsupported-attribute mathsize on <mo>	7
+wikipedia	temml	unsupported-attribute style on <msub>	6
+wikipedia	temml	unsupported-attribute style on <mstyle>	5
+wikipedia	temml	invalid-structure <msubsup> has a wrong number of children	4
+wikipedia	temml	invalid-structure <msup> has a wrong number of children	3
+wikipedia	temml	unsupported-attribute style on <mover>	2
+wikipedia	temml	unsupported-attribute style="color:#0000FF;"	2
+wikipedia	temml	unsupported-attribute style="color:#ff0000;"	2
+wikipedia	temml	invalid-structure <mover> has a wrong number of children	1
+wikipedia	temml	unsupported-attribute accent on <munder>	1
+wikipedia	temml	unsupported-attribute style on <msubsup>	1
+wikipedia	temml	unsupported-attribute style: level:0	1
+wikipedia	temml	unsupported-attribute style="color:#00FF00;"	1
+wikipedia	temml	unsupported-attribute style="color:#FF00FF;"	1
+wikipedia	katex	unsupported-attribute rowspacing on <mtable>	928
+wikipedia	katex	malformed-markup an element inside <mo>	93
+wikipedia	katex	malformed-markup an element inside <mi>	45
+wikipedia	katex	invalid-structure <msup> has a wrong number of children	6
+wikipedia	katex	invalid-structure <msub> has a wrong number of children	3
+wikipedia	katex	unsupported-element <menclose>	3
+wikipedia	katex	unsupported-attribute mathbackground on <mspace>	1
+wikipedia	katex	unsupported-attribute mathcolor="OliveGreen"	1
+wikipedia	treeblood	unsupported-attribute lspace on <mi>	1486
+wikipedia	treeblood	misplaced-text text directly inside <merror>	1298
+wikipedia	treeblood	malformed-markup a & that does not start a character reference	777
+wikipedia	treeblood	unsupported-attribute style on <mi>	635
+wikipedia	treeblood	missing-glyph U+FE00	336
+wikipedia	treeblood	unsupported-attribute strechy on <mo>	105
+wikipedia	treeblood	unsupported-attribute movablelimits on <mi>	62
+wikipedia	treeblood	unsupported-element <none>	48
+wikipedia	treeblood	unsupported-attribute stretchy on <mi>	37
+wikipedia	treeblood	unknown-entity &UnderBrace;	33
+wikipedia	treeblood	unknown-entity (not a name)	31
+wikipedia	treeblood	missing-glyph U+1F785	27
+wikipedia	treeblood	unsupported-attribute columnalign on <mtable>	14
+wikipedia	treeblood	unsupported-attribute accent on <munder>	9
+wikipedia	treeblood	unsupported-attribute mathvariant on <mstyle>	6
+wikipedia	treeblood	misplaced-text text directly inside <mtable>	4
+wikipedia	treeblood	unknown-entity &OverBrace;	3
+wikipedia	treeblood	invalid-structure <mover> has a wrong number of children	2
+wikipedia	treeblood	invalid-structure <mfrac> has a wrong number of children	1
+wikipedia	treeblood	unsupported-attribute mathcolor="OliveGreen"	1
+wikipedia	treeblood	unsupported-attribute rowalign on <mtable>	1
+wikipedia	treeblood	unsupported-element <menclose>	1
+wikipedia	pandoc	unsupported-attribute minsize on <mi>	8
+wikipedia	pandoc	unsupported-element <menclose>	1
+wikipedia-level5	temml	unsupported-attribute style on <mo>	2857
+wikipedia-level5	temml	malformed-markup an element inside <mtext>	2151
+wikipedia-level5	temml	unsupported-attribute style="margin-left:-0.1667em;"	664
+wikipedia-level5	temml	unsupported-attribute style: padding-right:5.9776pt	587
+wikipedia-level5	temml	unsupported-element <menclose>	475
+wikipedia-level5	temml	unsupported-attribute style on <mn>	280
+wikipedia-level5	temml	unsupported-attribute style="math-depth:2;"	191
+wikipedia-level5	temml	unsupported-attribute style: padding-left:0pt	190
+wikipedia-level5	temml	unsupported-attribute style on <mi>	114
+wikipedia-level5	temml	missing-glyph U+FE0E	82
+wikipedia-level5	temml	malformed-markup an element inside <mo>	48
+wikipedia-level5	temml	unsupported-attribute height="14.944pt"	35
+wikipedia-level5	temml	unsupported-attribute style on <msup>	32
+wikipedia-level5	temml	unsupported-attribute width="0.1px"	31
+wikipedia-level5	temml	unsupported-attribute style on <msub>	26
+wikipedia-level5	temml	unsupported-attribute style on <mstyle>	24
+wikipedia-level5	temml	unsupported-attribute mathsize on <mo>	21
+wikipedia-level5	temml	invalid-structure <munder> has a wrong number of children	9
+wikipedia-level5	temml	invalid-structure <msup> has a wrong number of children	6
+wikipedia-level5	temml	unsupported-attribute style on <msqrt>	3
+wikipedia-level5	temml	unsupported-attribute style: level:0	3
+wikipedia-level5	temml	unsupported-attribute style="font-weight:bold;"	3
+wikipedia-level5	temml	unsupported-attribute style on <mfrac>	2
+wikipedia-level5	temml	unsupported-attribute style on <mtext>	2
+wikipedia-level5	temml	invalid-structure <mover> has a wrong number of children	1
+wikipedia-level5	temml	unsupported-attribute style="color:#0000FF;"	1
+wikipedia-level5	temml	unsupported-attribute style="color:#f01c24;"	1
+wikipedia-level5	temml	unsupported-attribute style="color:#ff0000;"	1
+wikipedia-level5	katex	unsupported-attribute rowspacing on <mtable>	3566
+wikipedia-level5	katex	malformed-markup an element inside <mo>	267
+wikipedia-level5	katex	malformed-markup an element inside <mi>	91
+wikipedia-level5	katex	unsupported-element <menclose>	38
+wikipedia-level5	katex	invalid-structure <msub> has a wrong number of children	36
+wikipedia-level5	katex	invalid-structure <mfrac> has a wrong number of children	19
+wikipedia-level5	katex	invalid-structure <msup> has a wrong number of children	12
+wikipedia-level5	katex	invalid-structure <mover> has a wrong number of children	4
+wikipedia-level5	katex	unsupported-attribute mathbackground on <mspace>	2
+wikipedia-level5	treeblood	unsupported-attribute lspace on <mi>	5033
+wikipedia-level5	treeblood	misplaced-text text directly inside <merror>	3615
+wikipedia-level5	treeblood	unsupported-attribute style on <mi>	2967
+wikipedia-level5	treeblood	malformed-markup a & that does not start a character reference	2895
+wikipedia-level5	treeblood	missing-glyph U+FE00	1200
+wikipedia-level5	treeblood	unsupported-attribute strechy on <mo>	630
+wikipedia-level5	treeblood	unsupported-attribute mathvariant on <mstyle>	489
+wikipedia-level5	treeblood	unsupported-element <none>	359
+wikipedia-level5	treeblood	unsupported-attribute movablelimits on <mi>	134
+wikipedia-level5	treeblood	unknown-entity (not a name)	129
+wikipedia-level5	treeblood	unsupported-attribute columnalign on <mtable>	92
+wikipedia-level5	treeblood	unsupported-attribute stretchy on <mi>	69
+wikipedia-level5	treeblood	unknown-entity &UnderBrace;	61
+wikipedia-level5	treeblood	unsupported-attribute accent on <munder>	52
+wikipedia-level5	treeblood	missing-glyph U+1F785	42
+wikipedia-level5	treeblood	misplaced-text text directly inside <mtable>	35
+wikipedia-level5	treeblood	unsupported-attribute mathvariant on <mfrac>	14
+wikipedia-level5	treeblood	unsupported-attribute rowalign on <mtable>	14
+wikipedia-level5	treeblood	unsupported-element <menclose>	12
+wikipedia-level5	treeblood	invalid-structure <mfrac> has a wrong number of children	7
+wikipedia-level5	treeblood	malformed-markup an element inside <mo>	6
+wikipedia-level5	treeblood	unsupported-attribute mathvariant on <mover>	6
+wikipedia-level5	treeblood	unknown-entity &OverBrace;	5
+wikipedia-level5	treeblood	unsupported-element <annotation>	2
+wikipedia-level5	treeblood	invalid-structure <mover> has a wrong number of children	1
+wikipedia-level5	treeblood	unsupported-attribute form on <mi>	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing on <mtable>	1
+wikipedia-level5	pandoc	unsupported-attribute minsize on <mi>	26
+wikipedia-level5	pandoc	unsupported-element <menclose>	14

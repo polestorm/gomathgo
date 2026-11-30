@@ -254,3 +254,7 @@ reguły TeX-a i dane czcionki OpenType rozchodzą się najbardziej.
   je w obu wyjściach.
 - Wspólny czytnik czcionek dla rodziny (`gomermaidgo`, `gomathgo`) rozważamy dopiero po B1, gdy będzie
   wiadomo, ile kodu jest naprawdę wspólne (rozmowa z 2026-11-30 o `gosvggo`).
+
+**Pomiar czasu powtórzony i obcy MathML** (2026-11-30): `tools/compare` na wolnej maszynie (polecenie z czcionką
+3 073 298 B, pytanie otwarte 24 zamknięte). Czytnik i skład przyjmują MathML innych narzędzi (`semantics`,
+`class`, `mathvariant`, kolory nazwane; wymagania `LAY-014`…`LAY-017`, decyzje i wynik w ADR 0011).

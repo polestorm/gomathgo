@@ -266,9 +266,9 @@ func TestUnsupported(t *testing.T) {
 	if !ok || e.Code != ErrUnsupportedElement || e.Line != 1 || e.Column != 17 {
 		t.Errorf("menclose: %v", err)
 	}
-	root, _ := mathml.Parse(`<math><mi mathvariant="bold">x</mi></math>`)
+	root, _ := mathml.Parse(`<math><mi mathvariant="looped">x</mi></math>`)
 	if _, err := Layout(root, font); err == nil || err.(*Error).Code != ErrUnsupportedAttribute {
-		t.Errorf("mathvariant bold: %v", err)
+		t.Errorf("mathvariant looped: %v", err)
 	}
 	root, _ = mathml.Parse(`<math><msup><mi>x</mi></msup></math>`)
 	if _, err := Layout(root, font); err == nil || err.(*Error).Code != ErrInvalidStructure {
@@ -799,5 +799,165 @@ func TestPrescripts(t *testing.T) {
 	root, _ := mathml.Parse(`<math><mmultiscripts><mi>x</mi><mi>a</mi></mmultiscripts></math>`)
 	if _, err := Layout(root, font); err == nil || err.(*Error).Code != ErrInvalidStructure {
 		t.Errorf("odd number of scripts: %v", err)
+	}
+}
+
+func layoutSource(t testing.TB, font *opentype.Font, src string) *Result {
+	t.Helper()
+	root, err := mathml.Parse(src)
+	if err != nil {
+		t.Fatalf("%s: %v", src, err)
+	}
+	r, err := Layout(root, font)
+	if err != nil {
+		t.Fatalf("%s: %v", src, err)
+	}
+	return r
+}
+
+func sameLayout(a, b *Result) bool {
+	if !near(a.Width, b.Width) || !near(a.Height, b.Height) || !near(a.Depth, b.Depth) || len(a.Items) != len(b.Items) {
+		return false
+	}
+	for i := range a.Items {
+		x, y := a.Items[i], b.Items[i]
+		if x.Glyph != y.Glyph || !near(x.X, y.X) || !near(x.Y, y.Y) || !near(x.Scale, y.Scale) || x.Color != y.Color {
+			return false
+		}
+	}
+	return true
+}
+
+// REQ: LAY-014
+// <semantics> jest składany jak wiersz z pierwszym dzieckiem; adnotacje nie są rysowane, a atrybuty
+// bez wpływu na skład (class, id, data-*) są pomijane.
+func TestSemanticsAndInertAttributes(t *testing.T) {
+	font := stix(t)
+	plain := layoutSource(t, font, `<math><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>`)
+	for _, src := range []string{
+		`<math><semantics><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x+1 &amp; y</annotation></semantics></math>`,
+		`<math><semantics><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation-xml encoding="MathML-Content"><apply><plus/></apply></annotation-xml></semantics></math>`,
+		`<math class="a b" id="f1"><mrow data-x="1"><mi class="v">x</mi><mo tabindex="0">+</mo><mn nonce="n">1</mn></mrow></math>`,
+	} {
+		if got := layoutSource(t, font, src); !sameLayout(plain, got) {
+			t.Errorf("%s: layout differs from the plain formula", src)
+		}
+	}
+	// operator w <semantics> zachowuje odstępy operatora ozdobionego
+	a := layoutSource(t, font, `<math><mi>a</mi><semantics><mo>=</mo><annotation>=</annotation></semantics><mi>b</mi></math>`)
+	b := layoutSource(t, font, `<math><mi>a</mi><mo>=</mo><mi>b</mi></math>`)
+	if !sameLayout(a, b) {
+		t.Errorf("an operator inside <semantics> lost its spacing: %.3f, want %.3f", a.Width, b.Width)
+	}
+	for _, src := range []string{`<math><semantics></semantics></math>`, `<math><mi href="x">x</mi></math>`, `<math><mi onclick="x">x</mi></math>`} {
+		root, _ := mathml.Parse(src)
+		if _, err := Layout(root, font); err == nil {
+			t.Errorf("%s: no error", src)
+		}
+	}
+}
+
+// REQ: LAY-015
+// mathvariant na elementach tokenów zamienia znaki na ich postać w bloku matematycznym Unicode.
+func TestMathVariant(t *testing.T) {
+	font := stix(t)
+	for _, c := range []struct {
+		variant, in string
+		want        rune
+	}{
+		{"bold", "A", 0x1d400}, {"bold", "z", 0x1d433}, {"bold", "7", 0x1d7d5}, {"bold", "α", 0x1d6c2}, {"bold", "Ω", 0x1d6c0},
+		{"italic", "h", 0x210e}, {"italic", "x", 0x1d465}, {"bold-italic", "x", 0x1d499}, {"bold-italic", "π", 0x1d745},
+		{"double-struck", "R", 0x211d}, {"double-struck", "A", 0x1d538}, {"double-struck", "1", 0x1d7d9},
+		{"script", "L", 0x2112}, {"script", "A", 0x1d49c}, {"script", "e", 0x212f}, {"bold-script", "L", 0x1d4db},
+		{"fraktur", "g", 0x1d524}, {"fraktur", "H", 0x210c}, {"bold-fraktur", "H", 0x1d573},
+		{"sans-serif", "A", 0x1d5a0}, {"bold-sans-serif", "Σ", 0x1d768}, {"sans-serif-italic", "a", 0x1d622},
+		{"sans-serif-bold-italic", "α", 0x1d7aa}, {"sans-serif-bold-italic", "ω", 0x1d7c2}, {"monospace", "0", 0x1d7f6}, {"normal", "x", 'x'},
+		{"double-struck", "+", '+'},
+	} {
+		if got := variant([]rune(c.in)[0], c.variant); got != c.want && c.variant != "normal" {
+			t.Errorf("variant(%s, %s) = U+%X, want U+%X", c.in, c.variant, got, c.want)
+		}
+		r := layoutSource(t, font, `<math><mi mathvariant="`+c.variant+`">`+c.in+`</mi></math>`)
+		if len(r.Items) != 1 || r.Items[0].Glyph != font.GlyphID(c.want) {
+			t.Errorf("<mi mathvariant=%q>%s</mi>: glyph %d, want the glyph of U+%X", c.variant, c.in, r.Items[0].Glyph, c.want)
+		}
+	}
+	// każdy znak tokenu, także w mn, mtext i mo
+	r := layoutSource(t, font, `<math><mn mathvariant="bold">12</mn><mtext mathvariant="double-struck">R</mtext><mo mathvariant="bold">+</mo></math>`)
+	want := []rune{0x1d7cf, 0x1d7d0, 0x211d, '+'}
+	if len(r.Items) != len(want) {
+		t.Fatalf("items: %+v", r.Items)
+	}
+	for i, w := range want {
+		if r.Items[i].Glyph != font.GlyphID(w) {
+			t.Errorf("item %d: glyph %d, want the glyph of U+%X", i, r.Items[i].Glyph, w)
+		}
+	}
+}
+
+// REQ: LAY-016
+// Kolory nazwane CSS i #rgb, względny scriptlevel, zero w dowolnej jednostce, długości w ex.
+func TestForeignValues(t *testing.T) {
+	font := stix(t)
+	for src, want := range map[string]string{
+		`<math><mi mathcolor="red">x</mi></math>`:       "#ff0000",
+		`<math><mi mathcolor="RoyalBlue">x</mi></math>`: "#4169e1",
+		`<math><mi mathcolor="#f80">x</mi></math>`:      "#ff8800",
+		`<math><mi mathcolor="#0000FF">x</mi></math>`:   "#0000FF",
+	} {
+		if r := layoutSource(t, font, src); r.Items[0].Color != want {
+			t.Errorf("%s: colour %q, want %q", src, r.Items[0].Color, want)
+		}
+	}
+	for _, src := range []string{`<math><mi mathcolor="OliveGreen">x</mi></math>`, `<math><mi mathcolor="rgb(1,2,3)">x</mi></math>`,
+		`<math><mspace width="3px"/></math>`, `<math><mspace width="1pt"/></math>`} {
+		root, _ := mathml.Parse(src)
+		if _, err := Layout(root, font); err == nil || err.(*Error).Code != ErrUnsupportedAttribute {
+			t.Errorf("%s: %v", src, err)
+		}
+	}
+	up := layoutSource(t, font, `<math><msup><mi>x</mi><mstyle scriptlevel="-1"><mi>y</mi></mstyle></msup></math>`)
+	down := layoutSource(t, font, `<math><mstyle scriptlevel="+1"><mi>y</mi></mstyle></math>`)
+	sup := layoutSource(t, font, `<math><msup><mi>x</mi><mi>y</mi></msup></math>`)
+	if !near(up.Items[1].Scale, 1) || !near(down.Items[0].Scale, sup.Items[1].Scale) {
+		t.Errorf("relative scriptlevel: scales %.3f and %.3f", up.Items[1].Scale, down.Items[0].Scale)
+	}
+	if r := layoutSource(t, font, `<math><mstyle scriptlevel="-5"><mi>y</mi></mstyle></math>`); !near(r.Items[0].Scale, 1) {
+		t.Errorf("scriptlevel below zero: scale %.3f", r.Items[0].Scale)
+	}
+	for _, zero := range []string{"0pt", "0px", "0.0cm", "0%"} {
+		if r := layoutSource(t, font, `<math><mspace width="`+zero+`"/></math>`); r.Width != 0 {
+			t.Errorf("width=%q: %.3f", zero, r.Width)
+		}
+	}
+	ex := layoutSource(t, font, `<math><mspace width="2ex"/></math>`)
+	if want := 2 * float64(font.XHeight) / float64(font.UnitsPerEm); !near(ex.Width, want) {
+		t.Errorf("2ex: %.4f, want %.4f", ex.Width, want)
+	}
+}
+
+// REQ: LAY-017
+// mpadded przesuwa treść o lspace i voffset bez zmiany własnych wymiarów; <mover> bez atrybutu
+// accent bierze go z operatora w dopisku (zapis pandoc).
+func TestPaddedOffsetsAndOperatorAccent(t *testing.T) {
+	font := stix(t)
+	plain := layoutSource(t, font, `<math><mpadded><mi>x</mi></mpadded></math>`)
+	moved := layoutSource(t, font, `<math><mpadded lspace="0.5em" voffset="0.25em"><mi>x</mi></mpadded></math>`)
+	if !near(moved.Items[0].X, plain.Items[0].X+0.5) || !near(moved.Items[0].Y, plain.Items[0].Y-0.25) {
+		t.Errorf("content at %.3f, %.3f; without offsets at %.3f, %.3f", moved.Items[0].X, moved.Items[0].Y, plain.Items[0].X, plain.Items[0].Y)
+	}
+	if !near(moved.Height, plain.Height) || !near(moved.Depth, plain.Depth) {
+		t.Errorf("box changed: %.3f+%.3f, want %.3f+%.3f", moved.Height, moved.Depth, plain.Height, plain.Depth)
+	}
+	onMover := layoutSource(t, font, `<math><mover accent="true"><mi>x</mi><mo>^</mo></mover></math>`)
+	onOperator := layoutSource(t, font, `<math><mover><mi>x</mi><mo accent="true">^</mo></mover></math>`)
+	wrapped := layoutSource(t, font, `<math><mover><mi>x</mi><mrow><mo accent="true">^</mo></mrow></mover></math>`)
+	none := layoutSource(t, font, `<math><mover><mi>x</mi><mo>^</mo></mover></math>`)
+	overridden := layoutSource(t, font, `<math><mover accent="false"><mi>x</mi><mo accent="true">^</mo></mover></math>`)
+	if !sameLayout(onMover, onOperator) || !sameLayout(onMover, wrapped) {
+		t.Errorf("accent on the operator is not the default of <mover>")
+	}
+	if sameLayout(onMover, none) || !sameLayout(none, overridden) {
+		t.Errorf("accent on <mover> does not override the operator")
 	}
 }

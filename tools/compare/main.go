@@ -110,7 +110,21 @@ func main() {
 	root := flag.String("root", "../..", "repository root")
 	self := flag.String("self", "", "internal: convert the list with the named Go library and print the result")
 	layoutMode := flag.Bool("layout", false, "compare the size of the laid-out formulas in headless Chrome instead of time and coverage")
+	foreignMode := flag.Bool("foreign", false, "measure how much of the MathML written by the other converters mathsvg.FromMathML accepts")
 	flag.Parse()
+	if *foreignMode {
+		dir, err := os.Getwd()
+		if err != nil {
+			fatal(err)
+		}
+		if err := os.Chdir(*root); err != nil {
+			fatal(err)
+		}
+		if err := foreign(dir); err != nil {
+			fatal(err)
+		}
+		return
+	}
 	if *layoutMode {
 		dir, err := os.Getwd()
 		if err != nil {
@@ -616,6 +630,24 @@ func advantage(ref, own float64) string {
 	return fmt.Sprintf("%+.1f%%", (ref-own)/ref*100)
 }
 
+// pandocProbe pyta pandoc o wersję API drzewa dokumentu i o wersję programu.
+func (r *runner) pandocProbe() error {
+	var probe struct {
+		API json.RawMessage `json:"pandoc-api-version"`
+	}
+	out, _, _, err := child(r.dir, []byte("\n"), "pandoc", "-f", "markdown", "-t", "json")
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(out, &probe); err != nil {
+		return err
+	}
+	r.api = string(probe.API)
+	r.pdver, _, _ = strings.Cut(output("pandoc", "--version"), "\n")
+	r.pdver = strings.TrimPrefix(r.pdver, "pandoc ")
+	return nil
+}
+
 func run(dir string) error {
 	r := &runner{dir: dir}
 	tmp, err := os.MkdirTemp("", "gomathgo-compare")
@@ -652,19 +684,9 @@ func run(dir string) error {
 	nodeSize, nodeFiles := runtimeSize(output("which", "node"))
 	pandocSize, pandocFiles := runtimeSize(output("which", "pandoc"))
 
-	var probe struct {
-		API json.RawMessage `json:"pandoc-api-version"`
-	}
-	out, _, _, err := child(dir, []byte("\n"), "pandoc", "-f", "markdown", "-t", "json")
-	if err != nil {
+	if err := r.pandocProbe(); err != nil {
 		return err
 	}
-	if err := json.Unmarshal(out, &probe); err != nil {
-		return err
-	}
-	r.api = string(probe.API)
-	r.pdver, _, _ = strings.Cut(output("pandoc", "--version"), "\n")
-	r.pdver = strings.TrimPrefix(r.pdver, "pandoc ")
 
 	rep := report{
 		Date:   time.Now().UTC().Format("2006-01-02"),

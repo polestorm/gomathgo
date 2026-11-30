@@ -15,7 +15,7 @@ commit i push na prośbę właściciela.
 
 Zacznij od `README.md`, potem `docs/adr/` (0001 zakres i kryteria, 0002 postać MathML, 0003 korpus
 i porównania, 0004 zakres według pomiaru, 0005 skróty Wikipedii i tryb ścisły, 0006 kolor i kreski, 0007
-akcenty, 0008 i 0009 korpusy kontrolne i poprawki przed publikacją, 0010 plan etapu B: SVG), `docs/roadmap.md`, `docs/testing.md`,
+akcenty, 0008 i 0009 korpusy kontrolne i poprawki przed publikacją, 0010 plan etapu B: SVG, 0011 obcy MathML), `docs/roadmap.md`, `docs/testing.md`,
 `docs/coverage.md`, `docs/comparison.md`, `docs/methodology.md`, `docs/provenance.md`,
 `docs/notes-from-gomdgo.md` i `docs/adr/open-questions.md`.
 
@@ -34,7 +34,8 @@ operatorów i czytnik zapisu MathML); `internal/layout` (skład i zapis SVG: ca�
 MathML Core. Publiczny pakiet: `mathsvg` (`FromMathML`, `FromLaTeX`); polecenie ma `-from` i `-to`.
 Po zmianie składu: `go test ./mathsvg -update` (wzorzec skrótów SVG; zmienione wzory obejrzeć obok MathML
 w Chrome i Firefoksie przez `LAYOUT_DUMP`/`LAYOUT_FORMULAS` w `internal/layout`) i `go run ./tools/svglayout`
-(M8: wymiary wobec Chrome). Zostaje: MathJax jako drugie odniesienie, próba w `gopdfgo`, kampania fuzzingu. Każdy nowy element składu oglądamy obok MathML w Firefoksie i Chrome (`LAYOUT_DUMP` i
+(M8: wymiary wobec Chrome). Obcy MathML (ADR 0011): po zmianie czytnika albo składu powtórz `go run . -root ../.. -foreign`
+w `tools/compare`; braki zamykamy według korpusu matematyki, korpus poziomu 5 jest kontrolny. Zostaje: MathJax jako drugie odniesienie, atrybuty tabel MathML 3, kampania fuzzingu. Każdy nowy element składu oglądamy obok MathML w Firefoksie i Chrome (`LAYOUT_DUMP` i
 `LAYOUT_FORMULAS` w `TestDumpPage`) i mierzymy na korpusie poziomu 5.
 
 Kod: `formula/lexer.go` (skaner), `parser.go` (drzewo, limity, błędy), `symbols.go` i `variant.go` (zamknięte
