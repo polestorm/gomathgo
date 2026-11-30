@@ -79,7 +79,7 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 | 2026-11-30 | `29620aa` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 100s -parallel 2` (krótki przebieg kontrolny po zmianie odstępów relacji i komórek `array`) | 7 155 153 wykonań, bez awarii |
 
 Kampania 24 h (kryterium M3, etap 6) została zlecona 2026-11-30 na stacji M5 Pro (Mac mini, Apple M5 Pro,
-15 rdzeni, darwin/arm64) dla commita `bacd0c5`: sześć fuzzerów jednocześnie przez 1440 minut, razem 10
+15 rdzeni, darwin/arm64) dla commita `ef86aa5` (w kolejce pod nazwą zadania `bacd0c5`, przestawione po poprawce koloru SVG): sześć fuzzerów jednocześnie przez 1440 minut, razem 10
 workerów (`FuzzMathML` 2, `FuzzFromLaTeX` 3, `FuzzFromMathML` 2, `FuzzParse` w `internal/mathml` 1, `FuzzParse`
 i `FuzzOutline` w `internal/opentype` po 1), binarki zbudowane z `-fuzz`. Zadanie czeka w kolejce za kampaniami
 `gozipgo` i `gobarcodego`; wynik dopiszemy do tabeli wyżej po zakończeniu.

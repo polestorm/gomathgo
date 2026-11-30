@@ -89,7 +89,7 @@ Odstępstwa od reguł wspólnych:
 - **`tools/coverage` i `tools/mathtable` leżą w module głównym**, nie w osobnych: korzystają tylko z biblioteki
   standardowej, więc moduł nadal nie ma zależności (ADR 0003, punkt 3). Osobnym modułem jest `tools/compare`;
 - **kampania fuzzingu 24 h przed `v0.1.0` biegnie na stacji M5 Pro** przez wspólną kolejkę (ADR 0009, punkt 8;
-  skrypt zadania `tools/fuzz/run.sh`); zleca ją sesja po zgodzie właściciela (zgoda z 2026-11-30 dla `bacd0c5`,
+  skrypt zadania `tools/fuzz/run.sh`); zleca ją sesja po zgodzie właściciela (zgoda z 2026-11-30, zadanie dla `ef86aa5`,
   stan w `docs/testing.md`);
 - **metodologia jest w trzech stronach**: `docs/methodology.md` (jak mierzono), `docs/coverage.md` (korpusy
   i pokrycie), `docs/comparison.md` (wszystkie tabele).

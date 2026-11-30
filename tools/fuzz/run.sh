@@ -1,14 +1,14 @@
 #!/bin/sh
-# Kampania fuzzingu gomathgo na stacji M5 Pro (darwin/arm64). Commit: bacd0c5
+# Kampania fuzzingu gomathgo na stacji M5 Pro (darwin/arm64). Commit: ef86aa5
 # Sześć fuzzerów biegnie jednocześnie przez 24 h zegarowe (1440 min), razem 10 workerów.
 # Binarki są budowane na miejscu z -fuzz (instrumentacja pokrycia).
 #
 # Kopia skryptu zadania leży w repozytorium jako tools/fuzz/run.sh; na stacji kod jest w src/ (git archive).
-# Użycie przez kolejkę: ~/fuzz/queue.sh ~/fuzz/gomathgo/bacd0c5     (./run.sh [MINUTY_NA_FUZZER])
+# Użycie przez kolejkę: ~/fuzz/queue.sh ~/fuzz/gomathgo/ef86aa5     (./run.sh [MINUTY_NA_FUZZER])
 # Dziennik: work/journal.tsv (data, commit, pakiet, fuzzer, sekundy, wykonania, wynik),
 # pełne wyjście fuzzerów: work/logs/. Wejście łamiące niezmiennik Go zapisuje w src/<pakiet>/testdata/fuzz/<Fuzzer>/.
 set -u
-COMMIT=bacd0c5
+COMMIT=ef86aa5
 BASE=$(cd "$(dirname "$0")" && pwd)
 WORK=$BASE/work
 PER=${1:-1440}
