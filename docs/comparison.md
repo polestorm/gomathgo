@@ -26,18 +26,21 @@ records their versions. All four are used as black boxes through their documente
    at pinned revisions. Wikipedia formulas are written for its own converter, which defines a few
    shortcuts that are not LaTeX (`\R`, `\N`, `\Z` and others); candidates differ in whether they
    accept them.
-2. **`wikipedia-physical`**: a held-out corpus built the same way from 434 articles on physical
-   sciences. Nothing in `gomathgo` was changed because of it, so it is the fairest of the inputs.
-3. **`docx`**: the public formula corpus described in [`coverage.md`](coverage.md): formulas of 79
+2. **`wikipedia-physical`**: built the same way from 434 articles on physical sciences. It was
+   held out until 2026-11-30; its first, held-out result is quoted next to today's.
+3. **`wikipedia-technology`**: the current held-out corpus, built the same way from 102 articles
+   on technology (1498 formulas). Nothing in `gomathgo` was changed because of it, so it is the
+   fairest of the inputs, and also the smallest of the Wikipedia ones.
+4. **`docx`**: the public formula corpus described in [`coverage.md`](coverage.md): formulas of 79
    public DOCX documents, converted to LaTeX by pandoc. Because pandoc wrote these formulas, pandoc
    reads all of them by construction, and the vocabulary is small. The corpus favours no one among
    the other candidates, but it is an easy corpus.
-4. **`own`**: `testdata/corpus/*.tex`, the test corpus of `gomathgo`, one file per formula with the
+5. **`own`**: `testdata/corpus/*.tex`, the test corpus of `gomathgo`, one file per formula with the
    leading `%` lines removed. It was written for the command list of `gomathgo`, so **the 100% of
    `gomathgo` on it means nothing**. It is here for two reasons: to show which of these constructs
    the others reject, and to measure time and output size on richer formulas than the DOCX corpus
    has.
-5. **`probe`**: eight invalid formulas (an unknown command, a missing argument, a double
+6. **`probe`**: eight invalid formulas (an unknown command, a missing argument, a double
    superscript, unbalanced delimiters and environments). It shows whether a candidate reports an
    error at all; see "Reading the coverage numbers" below.
 
@@ -97,6 +100,8 @@ go run ./tools/coverage -corpus wikipedia fetch
 go run ./tools/coverage -corpus wikipedia extract
 go run ./tools/coverage -corpus wikipedia-physical fetch
 go run ./tools/coverage -corpus wikipedia-physical extract
+go run ./tools/coverage -corpus wikipedia-technology fetch
+go run ./tools/coverage -corpus wikipedia-technology extract
 cd tools/compare
 npm ci --ignore-scripts
 go run . -root ../..          # options: -passes 30 -runs 7
@@ -109,68 +114,94 @@ position and a hash, as in `coverage.md`.
 
 ## Result
 
-Run of 2026-11-30, commit `eaed3ab`, Apple M4, macOS 27.0.1, Go 1.26.6, Node.js 26.11.1. Every
+Run of 2026-11-30, commit `3eaaa9b`, Apple M4, macOS 27.0.1, Go 1.26.6, Node.js 26.11.1. Every
 number below is taken from [`results/compare.txt`](results/compare.txt).
 
-**Load.** The run was made on a quiet machine (load average about 1.7, no other measurement or
-fuzzing in the background). An earlier run at commit `c2d7bf1` on a busy machine gave times 30–50%
-higher for every candidate with similar ratios; counts and sizes were identical.
+**Load.** The run was made on a quiet machine (load average about 2, no fuzzing or other
+measurement in the background). A run on a busy machine gave times 30–50% higher for every
+candidate with similar ratios; counts and sizes do not depend on load.
 
-### Held-out hand-written formulas (Wikipedia, physical sciences, 12 990 formulas)
+### Held-out hand-written formulas (Wikipedia, technology, 1498 formulas)
 
-Nothing in `gomathgo` was changed because of this corpus.
+Nothing in `gomathgo` was changed because of this corpus. It is small: one formula is 0.07 points.
 
-| | Converted | Warm pass | Process | Peak memory | Output, 12 576 common formulas |
+| | Converted | Warm pass | Process | Peak memory | Output, 1462 common formulas |
 |---|---|---|---|---|---|
-| gomathgo | 12 962 (99.78%) | 29.7 ms | 48.6 ms | 16.9 MB | 4 051 579 B |
-| treeblood 0.1.16 | 12 879 (99.15%) | 89.0 ms | 109.9 ms | 17.3 MB | 10 259 216 B |
-| KaTeX 0.19.1 | 12 792 (98.48%) | 129.5 ms | 267.2 ms | 83.5 MB | 6 300 480 B |
-| Temml 0.14.0 | 12 801 (98.55%) | 157.7 ms | 307.7 ms | 89.2 MB | 4 861 935 B |
-| pandoc 3.14 | 12 679 (97.61%) | — | 989.4 ms | 167.9 MB | 6 105 774 B |
+| gomathgo | 1498 (100%) | 2.46 ms | 7.4 ms | 11.6 MB | 353 839 B |
+| treeblood 0.1.16 | 1498 (100%) | 7.59 ms | 12.8 ms | 13.0 MB | 928 773 B |
+| KaTeX 0.19.1 | 1484 (99.07%) | 11.40 ms | 118.0 ms | 59.3 MB | 565 772 B |
+| Temml 0.14.0 | 1484 (99.07%) | 13.95 ms | 122.6 ms | 62.6 MB | 379 217 B |
+| pandoc 3.14 | 1476 (98.53%) | — | 115.8 ms | 114.9 MB | 562 957 B |
 
 Advantage of `gomathgo`:
 
 | against | Converted formulas | Warm pass | Process | Peak memory | Output size |
 |---|---|---|---|---|---|
-| treeblood | +0.63 points | +66.6% | +55.8% | +2.3% | +60.5% |
-| KaTeX | +1.30 points | +77.0% | +81.8% | +79.8% | +35.7% |
-| Temml | +1.23 points | +81.2% | +84.2% | +81.1% | +16.7% |
-| pandoc | +2.17 points | — | +95.1% | +89.9% | +33.6% |
+| treeblood | +0.00 points | +67.6% | +41.9% | +10.5% | +61.9% |
+| KaTeX | +0.93 points | +78.4% | +93.7% | +80.4% | +37.5% |
+| Temml | +0.93 points | +82.4% | +93.9% | +81.5% | +6.7% |
+| pandoc | +1.47 points | — | +93.6% | +89.9% | +37.1% |
 
-With `Options.Strict` `gomathgo` converts 12 904 formulas (99.34%), still above the others. Part
-of the lead comes from the Wikipedia shortcuts and from `align` outside display mode, as described
-below; treeblood's number includes formulas it accepts without understanding (see "Invalid
-formulas").
+With `Options.Strict` `gomathgo` converts 1497 formulas (99.93%). treeblood's number includes
+formulas it accepts without understanding (see "Invalid formulas").
+
+### Hand-written formulas (Wikipedia, physical sciences, 12 990 formulas)
+
+This corpus was held out until 2026-11-30. Measured as a held-out corpus on 2026-11-29 (commit
+`c2d7bf1`), `gomathgo` converted 12 962 formulas (99.78%; 12 904 or 99.34% in strict mode), against
+the same numbers for the other candidates as below. Four gaps it showed were then closed
+(`coverage.md`), so the row of `gomathgo` below is a result on a corpus it was tuned on.
+
+| | Converted | Warm pass | Process | Peak memory | Output, 12 591 common formulas |
+|---|---|---|---|---|---|
+| gomathgo | 12 978 (99.91%) | 30.8 ms | 49.8 ms | 17.0 MB | 4 062 860 B |
+| treeblood 0.1.16 | 12 879 (99.15%) | 90.5 ms | 111.2 ms | 17.2 MB | 10 289 057 B |
+| KaTeX 0.19.1 | 12 792 (98.48%) | 131.1 ms | 268.1 ms | 83.5 MB | 6 315 988 B |
+| Temml 0.14.0 | 12 801 (98.55%) | 156.6 ms | 306.9 ms | 89.5 MB | 4 877 226 B |
+| pandoc 3.14 | 12 679 (97.61%) | — | 985.7 ms | 167.9 MB | 6 120 392 B |
+
+Advantage of `gomathgo`:
+
+| against | Converted formulas | Warm pass | Process | Peak memory | Output size |
+|---|---|---|---|---|---|
+| treeblood | +0.76 points | +66.0% | +55.2% | +0.6% | +60.5% |
+| KaTeX | +1.43 points | +76.5% | +81.4% | +79.6% | +35.7% |
+| Temml | +1.36 points | +80.3% | +83.8% | +80.9% | +16.7% |
+| pandoc | +2.30 points | — | +94.9% | +89.8% | +33.6% |
+
+Part of the lead comes from the Wikipedia shortcuts and from `align` outside display mode, as
+described below.
 
 ### Hand-written formulas the library was tuned on (Wikipedia, mathematics, 28 736 formulas)
 
-| | Converted | Warm pass | Process | Peak memory | Output, 27 846 common formulas |
+| | Converted | Warm pass | Process | Peak memory | Output, 27 847 common formulas |
 |---|---|---|---|---|---|
-| gomathgo | 28 722 (99.95%) | 44.7 ms | 77.1 ms | 23.6 MB | 7 522 275 B |
-| treeblood 0.1.16 | 28 713 (99.92%) | 138.3 ms | 171.1 ms | 24.2 MB | 18 190 973 B |
-| KaTeX 0.19.1 | 28 486 (99.13%) | 226.3 ms | 385.7 ms | 96.4 MB | 11 550 990 B |
-| Temml 0.14.0 | 28 514 (99.23%) | 273.8 ms | 446.6 ms | 103.3 MB | 8 618 112 B |
-| pandoc 3.14 | 27 989 (97.40%) | — | 1577.8 ms | 211.9 MB | 11 228 308 B |
+| gomathgo | 28 724 (99.96%) | 45.2 ms | 79.7 ms | 23.8 MB | 7 527 262 B |
+| treeblood 0.1.16 | 28 713 (99.92%) | 140.3 ms | 176.0 ms | 24.5 MB | 18 196 862 B |
+| KaTeX 0.19.1 | 28 486 (99.13%) | 227.5 ms | 391.2 ms | 97.0 MB | 11 555 519 B |
+| Temml 0.14.0 | 28 514 (99.23%) | 271.6 ms | 448.5 ms | 102.7 MB | 8 623 706 B |
+| pandoc 3.14 | 27 989 (97.40%) | — | 1566.2 ms | 211.9 MB | 11 232 196 B |
 
 Advantage of `gomathgo`:
 
 | against | Converted formulas | Warm pass | Process | Peak memory | Output size |
 |---|---|---|---|---|---|
-| treeblood | +0.03 points | +67.6% | +55.0% | +2.7% | +58.6% |
-| KaTeX | +0.82 points | +80.2% | +80.0% | +75.6% | +34.9% |
-| Temml | +0.72 points | +83.7% | +82.7% | +77.2% | +12.7% |
-| pandoc | +2.55 points | — | +95.1% | +88.9% | +33.0% |
+| treeblood | +0.04 points | +67.8% | +54.7% | +2.8% | +58.6% |
+| KaTeX | +0.83 points | +80.1% | +79.6% | +75.4% | +34.9% |
+| Temml | +0.73 points | +83.4% | +82.2% | +76.8% | +12.7% |
+| pandoc | +2.56 points | — | +94.9% | +88.7% | +33.0% |
 
-Read the coverage numbers of both Wikipedia corpora with three things in mind:
+Read the coverage numbers of the Wikipedia corpora with three things in mind:
 
-- **The mathematics corpus guided the development of `gomathgo`.** Its command list was extended
-  according to what failed there (see `coverage.md`), so 99.95% is a result on a corpus the library
-  was tuned on. The held-out corpus above is the one to quote.
+- **The mathematics corpus guided the development of `gomathgo`**, and since 2026-11-30 so did
+  the physical-sciences corpus. Their command gaps were closed (see `coverage.md`), so 99.96% and
+  99.91% are results on corpora the library was tuned on. The held-out results are the ones to
+  quote.
 - **Wikipedia shortcuts.** `\R`, `\Z`, `\N`, `\C`, `\Q`, `\bold`, `\sgn` and similar commands are
   not LaTeX. `gomathgo` accepts them by default; with `Options.Strict` it rejects them and converts
-  28 096 formulas of the mathematics corpus (97.77%), which is below KaTeX and Temml, and 12 904 of
-  the held-out corpus (99.34%), which is above them. KaTeX and Temml accept some of the shortcuts
-  (`\R`, `\N`, `\Z`) and reject others (`\C`, `\Q`).
+  28 098 formulas of the mathematics corpus (97.78%), which is below KaTeX and Temml, and 12 920 of
+  the physical-sciences corpus (99.46%), which is above them. KaTeX and Temml accept some of the
+  shortcuts (`\R`, `\N`, `\Z`) and reject others (`\C`, `\Q`).
 - **Display mode.** KaTeX and Temml reject `align` in a formula that is not in display mode;
   whether a Wikipedia formula is a display formula is decided here by a heuristic (see
   `coverage.md`).
@@ -181,34 +212,34 @@ The list of rejected formulas per candidate is at the end of `results/compare.tx
 
 | | Converted | Warm pass | Process | Startup | Peak memory | Output, 1002 common formulas |
 |---|---|---|---|---|---|---|
-| gomathgo | 1004 (99.01%) | 2.26 ms | 6.1 ms | 2.7 ms | 11.4 MB | 280 239 B |
-| treeblood 0.1.16 | 1011 (99.70%) | 5.07 ms | 9.4 ms | 2.7 ms | 12.4 MB | 714 259 B |
-| KaTeX 0.19.1 | 1014 (100%) | 9.12 ms | 109.6 ms | 86.0 ms | 59.7 MB | 444 061 B |
-| Temml 0.14.0 | 1014 (100%) | 9.49 ms | 106.7 ms | 86.7 ms | 58.2 MB | 316 661 B |
-| pandoc 3.14 | 1014 (100%) | — | 90.4 ms | 27.6 ms | 114.8 MB | 423 041 B |
+| gomathgo | 1004 (99.01%) | 2.35 ms | 6.0 ms | 2.6 ms | 11.5 MB | 280 239 B |
+| treeblood 0.1.16 | 1011 (99.70%) | 5.09 ms | 9.3 ms | 2.7 ms | 12.2 MB | 714 259 B |
+| KaTeX 0.19.1 | 1014 (100%) | 9.15 ms | 112.0 ms | 90.2 ms | 59.8 MB | 444 061 B |
+| Temml 0.14.0 | 1014 (100%) | 9.28 ms | 112.5 ms | 89.2 ms | 58.2 MB | 316 661 B |
+| pandoc 3.14 | 1014 (100%) | — | 91.3 ms | 28.0 ms | 114.8 MB | 423 041 B |
 
 Advantage of `gomathgo`:
 
 | against | Converted formulas | Warm pass | Process | Peak memory | Output size |
 |---|---|---|---|---|---|
-| treeblood | −0.69 points | +55.4% | +34.8% | +7.6% | +60.8% |
-| KaTeX | −0.99 points | +75.2% | +94.4% | +80.8% | +36.9% |
-| Temml | −0.99 points | +76.2% | +94.3% | +80.4% | +11.5% |
-| pandoc | −0.99 points | — | +93.2% | +90.0% | +33.8% |
+| treeblood | −0.69 points | +53.9% | +35.2% | +5.1% | +60.8% |
+| KaTeX | −0.99 points | +74.3% | +94.6% | +80.7% | +36.9% |
+| Temml | −0.99 points | +74.7% | +94.6% | +80.2% | +11.5% |
+| pandoc | −0.99 points | — | +93.4% | +90.0% | +33.8% |
 
 `gomathgo` converts the fewest formulas of the five on this corpus: it rejects ten that contain
 characters outside its list (`½`, `²`, `〖`, `⟦` and two others), where the others pass the
 character through.
 
-### Test corpus of gomathgo (84 formulas, written for its command list)
+### Test corpus of gomathgo (86 formulas, written for its command list)
 
-| | Converted | Warm pass | Process | Peak memory | Output, 67 common formulas |
+| | Converted | Warm pass | Process | Peak memory | Output, 68 common formulas |
 |---|---|---|---|---|---|
-| gomathgo | 84 (100%, by construction) | 0.33 ms | 3.2 ms | 7.5 MB | 40 954 B |
-| treeblood 0.1.16 | 84 (100%) | 0.98 ms | 4.2 ms | 10.2 MB | 82 122 B |
-| KaTeX 0.19.1 | 78 (92.86%) | 2.06 ms | 101.5 ms | 55.9 MB | 58 444 B |
-| Temml 0.14.0 | 80 (95.24%) | 2.61 ms | 101.8 ms | 54.5 MB | 56 309 B |
-| pandoc 3.14 | 68 (80.95%) | — | 40.3 ms | 64.1 MB | 54 446 B |
+| gomathgo | 86 (100%, by construction) | 0.33 ms | 3.3 ms | 7.5 MB | 41 124 B |
+| treeblood 0.1.16 | 86 (100%) | 1.02 ms | 4.3 ms | 10.4 MB | 82 643 B |
+| KaTeX 0.19.1 | 79 (91.86%) | 2.14 ms | 102.7 ms | 55.7 MB | 58 795 B |
+| Temml 0.14.0 | 82 (95.35%) | 2.69 ms | 102.3 ms | 54.7 MB | 56 669 B |
+| pandoc 3.14 | 69 (80.23%) | — | 41.3 ms | 64.1 MB | 54 832 B |
 
 On an input this small the process time is mostly process start, and differences of a few
 milliseconds are within the noise.
@@ -262,14 +293,15 @@ its HTML output and is not tuned for display on its own, so the pair of referenc
 about 80% of the formulas. Pages are rendered without the references' own style sheets. One
 engine, one font.
 
-**Result of 2026-11-29**, commit `0ef86fb`, Chrome 158 ([`results/layout.txt`](results/layout.txt),
+**Result of 2026-11-30**, commit `3eaaa9b`, Chrome 158 ([`results/layout.txt`](results/layout.txt),
 flagged formulas in [`results/layout.tsv`](results/layout.tsv)):
 
 | Corpus | Formulas judged | gomathgo within 5% | within 10% | suspects |
 |---|---|---|---|---|
-| Wikipedia, mathematics | 14 188 | 98.32% | 99.41% | 84 (0.59%) |
-| Wikipedia, physical sciences (held out) | 7 615 | 97.90% | 98.38% | 123 (1.62%) |
-| test corpus of gomathgo | 39 | 92.31% | 94.87% | 2 |
+| Wikipedia, technology (held out) | 1057 | 99.62% | 99.62% | 4 (0.38%) |
+| Wikipedia, physical sciences | 7626 | 97.90% | 98.39% | 123 (1.61%) |
+| Wikipedia, mathematics | 14 189 | 98.32% | 99.41% | 84 (0.59%) |
+| test corpus of gomathgo | 40 | 92.50% | 95.00% | 2 |
 
 **What the suspects are.** About a hundred of them were read, with the three results rendered
 side by side for a sample. They fall into these groups:

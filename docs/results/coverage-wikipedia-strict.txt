@@ -1,10 +1,10 @@
-formulas converted without error: 28096 of 28736 (97.77%)
-distinct formulas:                17655 of 18110 (97.49%)
+formulas converted without error: 28098 of 28736 (97.78%)
+distinct formulas:                17657 of 18110 (97.50%)
 mode:                             strict (LaTeX and amsmath only)
 source of the LaTeX text:         none: the content of <math> tags as written (list revision 1387065919, 276 articles)
 
 by set:
-  wikipedia              28096 of 28736 (97.77%)
+  wikipedia              28098 of 28736 (97.78%)
 
 errors (formulas, all occurrences):
     310  unknown-command \R
@@ -23,7 +23,6 @@ errors (formulas, all occurrences):
       3  unknown-command \bull
       3  unknown-command \isin
       3  unknown-command \varprojlim
-      2  unknown-command \cancel
       2  unknown-command \rarr
       2  unknown-command \sdot
       1  invalid-argument \\

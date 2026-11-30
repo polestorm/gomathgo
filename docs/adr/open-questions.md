@@ -2,8 +2,7 @@
 
 Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
 
-1. **Nazwa pakietu.** Roboczo `formula` (`github.com/polestorm/gomathgo/formula`). `math` odpada, bo zderza
-   się z pakietem biblioteki standardowej u każdego odbiorcy. Inne kandydatury: `latexmath`, `mathtex`.
+1. **Nazwa pakietu.** Rozstrzygnięte (właściciel, 2026-11-30): zostaje `formula`.
 2. **Kolejność etapów.** Rekomendacja: najpierw MathML (etap A) i cały łańcuch DOCX → Markdown → HTML,
    SVG (etap B) jako osobny etap. Skutek: do czasu etapu B wzory w PDF nie są składane.
 3. **Czcionka dla SVG.** Skład wymaga dokładnych metryk i tabeli OpenType MATH. Do rozstrzygnięcia:
@@ -19,18 +18,16 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
    składu.
 5. **`\tag`, numeracja równań i wyrównanie wielu wierszy.** Office Math ma tablice równań (`m:eqArr`);
    numer równania w dokumentach Worda bywa zwykłym tekstem obok wzoru. Czy pierwszy zakres obejmuje `\tag`?
-6. **Próg M6.** Jaki odsetek wzorów korpusu ma przechodzić bez błędu przed pierwszym wydaniem. Ustalimy po
-   pierwszym pomiarze, gdy `godocxgo` zacznie wydawać LaTeX.
+6. **Próg M6.** Rozstrzygnięte (właściciel, 2026-11-30): 99% na korpusie kontrolnym. Spełnione (99,78% na
+   naukach fizycznych jako kontrolnych, 100% na technice).
 7. **Zachowanie zastępcze u odbiorcy.** Co adapter pokazuje, gdy wzór daje błąd: źródło w `<code>` z klasą
    (rekomendacja), czy błąd całego dokumentu. To decyzja po stronie odbiorcy, ale przykład w README powinien
    pokazywać jedną drogę.
 8. **Dostępność.** Czy SVG niesie źródło LaTeX w `<title>` albo `aria-label`, a MathML element `<annotation>`
    ze źródłem. Rekomendacja: tak, opcjonalnie; ma to znaczenie dla PDF/UA w `gopdfgo`.
-9. **Sprawdzenie wyniku w Firefoksie.** Chrome i WebKit sprawdzone (2026-11-29, `docs/testing.md`, „Skład
-   w przeglądarce”): w obu wyrównanie, odstęp ujemny, ramka i rozmiary `\big…` działają. Został Firefox oraz Chrome dla koloru i kresek w `array` (ADR 0006). Do sprawdzenia: wyrównanie komórek (`justify-items`, `text-align`,
-   `columnalign`), odstęp ujemny przez `margin-left`, ramka `\boxed`, `minsize`/`maxsize` w `\big…`.
-   Rekomendacja: zrobić to przed etapem 6 i zapisać wynik w `docs/testing.md`; ewentualne różnice rozstrzygać
-   dopisaniem wartości do stałej listy `style`, nie warunkami na przeglądarkę.
+9. **Sprawdzenie wyniku w Firefoksie.** Zrobione 2026-11-30 (Firefox 161, ADR 0008, `docs/testing.md`).
+   Zostaje do poprawienia: w `array` z kreskami treść komórki wyrównanej do prawej dotyka kreski, a wiersze
+   są wyższe niż w Chrome. Poprawka to kolejna stała wartość `style` (odstęp wewnętrzny komórki z kreską).
 10. **Rozszerzenie zakresu.** Zrobione według pomiaru (ADR 0004 i 0006). Zostają z błędem: `\substack`,
     `\varinjlim`, `\varprojlim`, `\cancel`, `\cline`, kreski podwójne, modele koloru, środowiska `equation`,
     `gather`, `multline`. Rekomendacja: dodawać dopiero po pomiarze na innym źródle niż Wikipedia.
@@ -43,8 +40,8 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
 13. **Treść wzorów korpusu publicznego w repozytorium.** ADR 0003 trzyma tylko manifest i skróty. Gdyby wzory
     z zestawów na licencjach MIT, Apache 2.0 i z materiałów urzędowych wolno było zapisać (bez normy Ecma),
     pokrycie mogłoby biec w `go test` bez pandoc. Rekomendacja: zostawić, jak jest, do decyzji właściciela.
-14. **GitHub Actions nie startuje.** Po pierwszym wypchnięciu (2026-11-29) zadania nie ruszyły: konto zgłasza
-    nieudaną płatność albo wyczerpany limit wydatków. Go 1.22 sprawdzone lokalnie (`GOTOOLCHAIN=go1.22.12`).
+14. **GitHub Actions nie startuje** w repozytorium prywatnym (płatność albo limit wydatków). Decyzja
+    właściciela z 2026-11-30: CI ruszy po upublicznieniu repozytorium (dla publicznych jest bezpłatne).
 15. **Skróty Wikipedii.** Rozstrzygnięte (decyzja właściciela z 2026-11-29, ADR 0005): przyjmowane domyślnie,
     `Options.Strict` je wyłącza.
 16. **`\\[długość]` przyjmowane i pomijane** (ADR 0004, punkt 3). Jedyny wyjątek od zasady, że nic z wejścia
@@ -54,12 +51,22 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela.
     w dokumentacji xcolor przed wydaniem.
 18. **Odstęp między parami kolumn w `align`.** W WebKit wynosi ok. 0,8 em, w amsmath jest wyraźnie szerszy.
     Poprawka wymaga kolejnej stałej wartości `style` (odstęp przed trzecią, piątą… kolumną).
-19. **Braki wskazane przez korpus kontrolny.** `\textbf x` i `\textrm x` bez klamer (13 wzorów), `\cancel`,
-    `\cancelto`, `\lessapprox`, `\definecolor`. Nie dopisano ich celowo: korpus kontrolny ma zostać
-    kontrolnym. Do decyzji, czy i kiedy je dodać; po dodaniu potrzebny jest nowy korpus kontrolny.
-20. **Akcenty w Firefoksie i z inną czcionką.** Zestaw z ADR 0007 dobrano w Chrome 158 i WebKit z czcionką
-    STIX Two Math. `\widetilde` nie rozciąga się w Chrome nad kilkoma literami, `\acute` i `\grave` stoją
-    w WebKit nieco za wysoko.
+19. **Braki wskazane przez korpus kontrolny.** Zrobione 2026-11-30 (ADR 0008): dopisane `\textbf x` bez
+    klamer, `\cancel`, `\cancelto`, `\lessapprox`; `\definecolor` zostaje błędem. Nowy korpus kontrolny:
+    technika.
+20. **Strzałki rozciągane w Chrome, akcenty z inną czcionką.** Chrome 158 z czcionką STIX Two Math nie
+    rozciąga → ani ↔: `\xrightarrow`, `\underrightarrow` i `\overleftrightarrow` mają tam strzałkę stałej
+    długości, a napisy `\xrightarrow` stoją daleko od niej (`\overrightarrow` poprawione znakiem U+20D7,
+    ADR 0008). `\widetilde` nie rozciąga się w Chrome, `\acute` i `\grave` stoją w WebKit nieco za wysoko.
+    Zestaw dobrano jedną czcionką; inne (Latin Modern Math, Cambria Math) nie były sprawdzane.
 21. **Pomiar czasu na wolnej maszynie.** Zrobione 2026-11-30 (commit `eaed3ab`, obciążenie ok. 1,7): tabele
     czasu w `docs/comparison.md` pochodzą z cichego przebiegu. Na nowym Macu pomiar można powtórzyć, ale da
     inne liczby bezwzględne (inny sprzęt); nie jest to konieczne.
+22. **Większy korpus kontrolny.** Korpus „technika” ma 1498 wzorów i jest prosty; wynik 100% słabo rozróżnia.
+    Kandydaci: listy „Vital articles” poziomu 5 (matematyka, fizyka, technika; po kilka tysięcy artykułów,
+    podzielone na podstrony, więc `pin` musiałby czytać kilka list). Rekomendacja: dodać przed wydaniem
+    publicznym jako czwarty korpus Wikipedii, nie zastępując obecnego.
+23. **Odstęp między sąsiednimi relacjami.** TeX nie daje odstępu między dwiema relacjami (`:=`, `\leq =`);
+    nasz wynik zostawia każdej jej odstępy, więc `:=` jest za szerokie (wykryte porównaniem składu na
+    korpusie „technika”). Poprawka: zerowy `rspace` pierwszej i `lspace` drugiej relacji; zmieni wzorce.
+    Rekomendacja: zrobić przed wydaniem.

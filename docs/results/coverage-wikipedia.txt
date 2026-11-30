@@ -1,14 +1,13 @@
-formulas converted without error: 28722 of 28736 (99.95%)
-distinct formulas:                18096 of 18110 (99.92%)
+formulas converted without error: 28724 of 28736 (99.96%)
+distinct formulas:                18098 of 18110 (99.93%)
 mode:                             default (Wikipedia shortcuts accepted)
 source of the LaTeX text:         none: the content of <math> tags as written (list revision 1387065919, 276 articles)
 
 by set:
-  wikipedia              28722 of 28736 (99.95%)
+  wikipedia              28724 of 28736 (99.96%)
 
 errors (formulas, all occurrences):
       6  unknown-command \varinjlim
       3  unknown-command \varprojlim
       2  invalid-argument \\
-      2  unknown-command \cancel
       1  misplaced-alignment &

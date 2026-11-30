@@ -1,0 +1,10 @@
+formulas converted without error: 1497 of 1498 (99.93%)
+distinct formulas:                1159 of 1160 (99.91%)
+mode:                             strict (LaTeX and amsmath only)
+source of the LaTeX text:         none: the content of <math> tags as written (list revision 1388462328, 102 articles)
+
+by set:
+  wikipedia-technology   1497 of 1498 (99.93%)
+
+errors (formulas, all occurrences):
+      1  unknown-command \plusmn

@@ -1,22 +1,20 @@
-formulas converted without error: 12904 of 12990 (99.34%)
-distinct formulas:                9308 of 9390 (99.13%)
+formulas converted without error: 12920 of 12990 (99.46%)
+distinct formulas:                9323 of 9390 (99.29%)
 mode:                             strict (LaTeX and amsmath only)
 source of the LaTeX text:         none: the content of <math> tags as written (list revision 1387796667, 434 articles)
 
 by set:
-  wikipedia-physical     12904 of 12990 (99.34%)
+  wikipedia-physical     12920 of 12990 (99.46%)
 
 errors (formulas, all occurrences):
      13  unknown-command \lang
      13  unknown-command \rang
-     10  missing-argument \textbf
       8  unknown-command \R
       8  unknown-command \rarr
       5  unknown-command \sgn
       4  invalid-argument \\
       4  misplaced-alignment &
       4  unknown-command \Tau
-      3  missing-argument \textrm
       3  unknown-command \Reals
       2  unknown-command \C
       2  unknown-command \definecolor
@@ -24,6 +22,3 @@ errors (formulas, all occurrences):
       1  unbalanced-braces }
       1  unknown-command \Complex
       1  unknown-command \bold
-      1  unknown-command \cancel
-      1  unknown-command \cancelto
-      1  unknown-command \lessapprox

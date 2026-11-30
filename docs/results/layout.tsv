@@ -401,3 +401,7 @@ wikipedia-physical	wikipedia-physical	Uncertainty principle	240	54c101c72af248f5
 wikipedia-physical	wikipedia-physical	Uncertainty principle	241	1ec7f10fd9ee5442	15.14	23.00	15.14	26.05	15.14	26.75	suspect
 wikipedia-physical	wikipedia-physical	Uncertainty principle	252	2b1fba9796053a08	33.67	23.00	33.67	26.05	33.67	26.75	suspect
 wikipedia-physical	wikipedia-physical	Uncertainty principle	279	02f17ef4db1ccc02	349.53	29.73	349.53	32.48	361.19	32.67	close
+wikipedia-technology	wikipedia-technology	Inductor	4	3f26638658453940	84.39	38.94	72.19	38.94	75.52	38.94	suspect
+wikipedia-technology	wikipedia-technology	Waveguide	6	c4aa403320837c6b	193.95	23.00	193.95	26.05	193.95	26.75	suspect
+wikipedia-technology	wikipedia-technology	Waveguide	9	fd5cf368c511dd84	58.53	23.00	58.53	26.05	58.53	26.75	suspect
+wikipedia-technology	wikipedia-technology	Waveguide	11	7c5e508f3e22b1ce	66.33	28.08	66.33	31.91	66.33	31.83	suspect

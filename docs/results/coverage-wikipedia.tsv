@@ -1,7 +1,5 @@
 set	file	index	kind	sha256	result	command
-wikipedia	Combination	30	display	65024fcdd649f79c	unknown-command	\cancel
 wikipedia	Continuous function	576	display	5377e38ecd8a6d75	unknown-command	\varprojlim
-wikipedia	Fraction	58	display	c5d10a76357e8d0f	unknown-command	\cancel
 wikipedia	Hyperbolic functions	32	display	7e0634662a51cdc0	invalid-argument	\\
 wikipedia	Law of large numbers	24	display	4aca24028b08a4b6	misplaced-alignment	&
 wikipedia	Mathematical constant	9	display	612080cc6152998b	invalid-argument	\\

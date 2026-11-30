@@ -60,6 +60,9 @@ code and checked by a test. Every command on the list appears in the test corpus
 Colour by name (`\color{red}`, `\textcolor{blue}{…}`, 35 xcolor names) and rules in `array` (`|`
 and `\hline`) are supported.
 
+`\cancel` draws a diagonal stroke; `\cancelto{value}{formula}` writes the value as a superscript of
+the struck formula, without the arrow.
+
 Not supported, and reported as an error: macros, `\tag` and equation numbering, `\substack`,
 colour models and hexadecimal colours, the `equation` and `gather` environments.
 
@@ -71,21 +74,26 @@ output in both modes.
 
 ## How much it covers, and how it compares
 
-Measured on two public corpora ([`docs/coverage.md`](docs/coverage.md) has the corpora, the method
-and the commands):
+Measured on public corpora ([`docs/coverage.md`](docs/coverage.md) has the corpora, the method
+and the commands). A held-out corpus is one that had no influence on the library: it is pinned,
+measured once, and nothing is added because of what fails on it.
 
-- **Held-out corpus**, 12 990 hand-written formulas from 434 Wikipedia articles on physical
-  sciences: 99.78% convert without an error (99.34% in strict mode, which rejects Wikipedia-only
-  shortcuts such as `\R`). Nothing in the library was changed because of this corpus.
-- 28 736 hand-written formulas from 276 Wikipedia articles on mathematics: 99.95% (97.77% strict).
+- **Held out**, 12 990 hand-written formulas from 434 Wikipedia articles on physical sciences:
+  99.78% converted without an error (99.34% in strict mode, which rejects Wikipedia-only shortcuts
+  such as `\R`). The gaps this measurement showed were closed afterwards (99.91% today), so a
+  second held-out corpus followed.
+- **Held out**, 1498 hand-written formulas from 102 Wikipedia articles on technology: 100%
+  (99.93% strict). This corpus is small and simpler than the others.
+- 28 736 hand-written formulas from 276 Wikipedia articles on mathematics: 99.96% (97.78% strict).
   The command list was extended according to what failed here, so this number describes a corpus
   the library was tuned on.
 - 1014 formulas taken from Word documents and converted to LaTeX by pandoc: 99.01%.
 
 On the same corpora `gomathgo` was compared with treeblood, KaTeX, Temml and pandoc. On the
-held-out corpus it converts more formulas than KaTeX (98.48%) and Temml (98.55%), and one pass
-over the corpus takes it 30 ms against 89 ms (treeblood), 129 ms (KaTeX) and 158 ms (Temml). The
-size of the laid-out formulas was compared with Temml and KaTeX in headless Chrome as well. The full tables, the method, the caveats and the raw result are in
+technology corpus KaTeX and Temml convert 99.07%; on the physical-sciences corpus they convert
+98.48% and 98.55%, and one pass over it takes `gomathgo` 31 ms against 90 ms (treeblood), 131 ms
+(KaTeX) and 157 ms (Temml). The size of the laid-out formulas was compared with Temml and KaTeX in
+headless Chrome as well. The full tables, the method, the caveats and the raw result are in
 [`docs/comparison.md`](docs/comparison.md).
 
 ## Output

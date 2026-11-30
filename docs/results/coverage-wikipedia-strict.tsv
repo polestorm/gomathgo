@@ -39,7 +39,6 @@ wikipedia	Central limit theorem	180	inline	7e4c33bb4a0b000c	unknown-command	\R
 wikipedia	Class field theory	4	inline	3f115f6cb4125cf9	unknown-command	\Q
 wikipedia	Class field theory	6	inline	3f115f6cb4125cf9	unknown-command	\Q
 wikipedia	Class field theory	7	inline	3f115f6cb4125cf9	unknown-command	\Q
-wikipedia	Combination	30	display	65024fcdd649f79c	unknown-command	\cancel
 wikipedia	Complex analysis	27	inline	e2d723f1866aa54a	unknown-command	\R
 wikipedia	Complex number	65	inline	d0dfd045dd8e0d5d	unknown-command	\R
 wikipedia	Complex number	66	inline	d0dfd045dd8e0d5d	unknown-command	\R
@@ -168,7 +167,6 @@ wikipedia	Fourier transform	479	inline	576fc3560c8ca53f	unknown-command	\sgn
 wikipedia	Fourier transform	480	inline	06733cc59f0aceb6	unknown-command	\sgn
 wikipedia	Fourier transform	481	inline	7b62a05556493f2b	unknown-command	\sgn
 wikipedia	Fourier transform	491	inline	f046ff90bf22b938	unknown-command	\sgn
-wikipedia	Fraction	58	display	c5d10a76357e8d0f	unknown-command	\cancel
 wikipedia	Function (mathematics)	10	inline	dc094bab6d8e9318	unknown-command	\R
 wikipedia	Function (mathematics)	35	inline	b53f9683364fb5fd	unknown-command	\R
 wikipedia	Function (mathematics)	38	inline	7e6fae2df6ff875f	unknown-command	\Complex

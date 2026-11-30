@@ -1,0 +1,9 @@
+formulas converted without error: 1498 of 1498 (100.00%)
+distinct formulas:                1160 of 1160 (100.00%)
+mode:                             default (Wikipedia shortcuts accepted)
+source of the LaTeX text:         none: the content of <math> tags as written (list revision 1388462328, 102 articles)
+
+by set:
+  wikipedia-technology   1498 of 1498 (100.00%)
+
+errors (formulas, all occurrences):

@@ -32,6 +32,8 @@ Zestaw wybrany z macierzy prób (każdy kandydat złożony w obu silnikach czcio
 | `\overline` | — | `<mrow style="border-top:0.05em solid;padding-top:0.1em">`: żaden znak nie rozciągał się poprawnie w obu silnikach |
 | `\underline`, strzałki i klamry nad i pod | bez zmian | |
 
+Uwaga (2026-11-30): `\overrightarrow` zmienia ADR 0008, punkt 6 (znak U+20D7).
+
 Podstawa `\overset`, `\underset` i `\stackrel`, która jest operatorem, dostaje `stretchy="false"`: strzałka
 jest w słowniku operatorów rozciągana i przeglądarka odsuwała od niej dopisek.
 

@@ -46,12 +46,12 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 |---|---|---|---|---|
 | 2026-11-29 | — | 0 | — | szkielet |
 | 2026-11-29 | `e6ec3fe` | 68 wymagań, 66 plików korpusu, 539 poleceń i 11 środowisk, wszystkie z testem | — (czeka na wzory LaTeX z `godocxgo`) | etapy 1–3; pokrycie instrukcji pakietu `formula` 97,0% (`go test -cover`); Go 1.26.6, darwin/arm64 |
-
 | 2026-11-29 | `eaf2287` | 68 wymagań, 66 plików korpusu, 545 poleceń i 11 środowisk, wszystkie z testem | 1004 z 1014 wzorów (99,0%); różnych: 365 z 372 (98,1%); wzory z 79 publicznych DOCX zamienione przez pandoc 3.14 (`docs/coverage.md`, `docs/results/coverage.*`) | etapy 4–5; pierwszy pomiar przed dodaniem sześciu relacji: 1003 z 1014 (98,9%); M7: `docs/comparison.md`, `docs/results/compare.*`; Go 1.22.12 sprawdzone lokalnie (`go vet`, `go test`) |
 | 2026-11-29 | `08ea633` | 73 wymagania, 81 plików korpusu, 580 poleceń i 16 środowisk, wszystkie z testem | Word: 1004 z 1014 (99,0%); Wikipedia (pisane ręcznie): 28 025 z 28 736 (97,5%), różnych 17 588 z 18 110 (97,1%) (`docs/coverage.md`, `docs/results/coverage*.{txt,tsv}`) | rozszerzenie zakresu według pomiaru (ADR 0004); pierwszy pomiar Wikipedii przed rozszerzeniem: 94,1%; M7 na trzech wsadach: `docs/comparison.md`; pokrycie instrukcji pakietu `formula` 97,3% |
 | 2026-11-29 | `fc58052` | 75 wymagań, 82 pliki korpusu, 651 poleceń (580 LaTeX i amsmath, 71 skrótów Wikipedii) i 16 środowisk, wszystkie z testem | Word: 1004 z 1014 (99,0%) w obu trybach; Wikipedia: 28 651 z 28 736 (99,7%) domyślnie, 28 025 (97,5%) w trybie ścisłym | skróty Wikipedii domyślnie, `Options.Strict` je wyłącza (ADR 0005, `TestStrict`); M7 powtórzone: `docs/comparison.md` |
 | 2026-11-29 | `a41d9c5` | 77 wymagań, 84 pliki korpusu, 654 polecenia (583 LaTeX i amsmath, 71 skrótów Wikipedii) i 16 środowisk, wszystkie z testem | Word: 1004 z 1014 (99,01%) w obu trybach; Wikipedia: 28 722 z 28 736 (99,95%) domyślnie, 28 096 (97,77%) w trybie ścisłym | kolor z listy nazw i kreski w `array` (ADR 0006); granica rozmiaru wyniku 150 zamiast 100; wynik na Wikipedii osiągnięty przez dopasowanie do tego korpusu, nie jest prognozą dla innych źródeł; pokrycie instrukcji 97,3%; M7 powtórzone |
 | 2026-11-29 | `0ef86fb` | 77 wymagań, 84 pliki korpusu, 654 polecenia i 16 środowisk | **korpus kontrolny** (Wikipedia, nauki fizyczne, 434 artykuły, nic według niego nie dopisano): 12 962 z 12 990 (99,78%), w trybie ścisłym 12 904 (99,34%); pozostałe korpusy bez zmian | akcenty i dopiski poprawione po porównaniu składu (ADR 0007); skład: `docs/comparison.md`, rozdział „Layout”, `docs/results/layout.*`; pliki `.tsv` wyników zawierają już tylko wzory z błędem |
+| 2026-11-30 | `3eaaa9b` | 78 wymagań, 86 plików korpusu, 658 poleceń (587 LaTeX i amsmath, 71 skrótów Wikipedii) i 16 środowisk | **nowy korpus kontrolny** (Wikipedia, technika, 102 artykuły): 1498 z 1498 (100%), tryb ścisły 1497 (99,93%); nauki fizyczne po dopisaniu braków: 12 978 z 12 990 (99,91%); matematyka: 28 724 z 28 736 (99,96%); Word bez zmian | `\cancel`, `\cancelto`, `\lessapprox`, `\gtrapprox`, argument tekstowy bez klamer (ADR 0008); korpus nauk fizycznych przestał być kontrolny; nowy korpus jest mały (jeden wzór to 0,07 punktu); Firefox 161 sprawdzony; próg M6: 99% na korpusie kontrolnym (decyzja właściciela) |
 
 ## Fuzzing
 
@@ -100,6 +100,14 @@ wyraźnie szerszy.
 Kolor i kreski w `array` (ADR 0006) obejrzane w WebKit tego samego dnia: kreski pionowe i poziome są ciągłe
 między komórkami, kolory `red`, `blue`, `RoyalBlue`, `RedOrange`, `OliveGreen` zgodne z nazwami, kolor obejmuje
 pierwiastek, kreskę ułamka i operator z granicami. W Chrome tych dwóch konstrukcji nie sprawdzono.
+
+Firefox 161 sprawdzony 2026-11-30 (zrzuty tej samej strony z Chrome 158, Firefoksa 161 i WebKit, czcionka
+STIX Two Math; tabela w ADR 0008): akcenty, nakrycia, dopiski, wyrównanie, kolor, ramka, odstęp ujemny,
+`\big…` i `\cancel` są poprawne. Różnice: w `array` z kreskami wiersze są wyższe niż w Chrome, a treść
+komórki wyrównanej do prawej dotyka kreski. Przy okazji wyszło, że Chrome nie rozciąga strzałki → (U+2192)
+czcionką STIX Two Math: `\overrightarrow` przeszło na U+20D7 (rozciąga się w trzech silnikach),
+`\xrightarrow`, `\underrightarrow` i `\overleftrightarrow` w Chrome się nie rozciągają (znane ograniczenie).
+Kolor i kreski w `array` obejrzane tego dnia także w Chrome: poprawne.
 
 Porównanie składu z odniesieniami (2026-11-29, `tools/compare -layout`, Chrome 158 bez okna): rozmiar wzoru
 z gomathgo, Temml i KaTeX tą samą czcionką. Na wzorach, co do których oba odniesienia się zgadzają, gomathgo
