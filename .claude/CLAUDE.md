@@ -82,6 +82,9 @@ kolumnę „Stan” w `docs/roadmap.md`.
   (≤ 2 min, `-parallel 2`).
 
 Zasady:
+- **reguły wspólne rodziny go*go** są w globalnym `~/.claude/CLAUDE.md` (sekcja „Układ repozytoriów go*go”
+  oraz sekcje o atrybucji commitów, tagach, języku kodu, porównaniach i fuzzingu) i nie są tu powtarzane; ten
+  plik podaje tylko to, co własne dla projektu, oraz odstępstwa, które mają pierwszeństwo;
 - **czysty rodowód** (`docs/provenance.md`): piszemy ze specyfikacji (MathML Core, OpenType MATH, The TeXbook,
   dokumentacja LaTeX i amsmath). Nie czytaj, nie kopiuj i nie przenoś kodu ani tabel symboli z KaTeX, MathJax,
   Temml, texmath/pandoc, go-latex, matplotlib mathtext, Typst ani innych silników wzorów;
@@ -89,17 +92,7 @@ Zasady:
   (pytanie otwarte 3) i wpisu w `NOTICE`;
 - **agnostyczność**: żadnego importu `gomdgo`, `godocxgo`, `gopdfgo`;
 - **brak makr**: żadnego `\def`, `\newcommand`, `\let`, `\csname`; lista poleceń jest stała i zamknięta;
-- **porównania powtarzalne** (reguła globalna z 2026-11-26): wsad publiczny w repozytorium albo pobierany
-  z manifestu z sumą kontrolną, narzędzie pomiaru w repozytorium, metodologia w `docs/comparison.md`
-  po angielsku, surowy wynik przebiegu zapisany w repozytorium, liczba bez odsyłacza nie trafia do README;
-  wyników na danych prywatnych (np. dokumenty QMS) nie używamy w porównaniach;
-- nazwy plików, pakietów i identyfikatorów po angielsku; komentarze wewnętrzne i dokumentacja po polsku;
-  `README.md`, strony, do których odsyła, i komentarze dokumentacyjne publicznego API po angielsku;
-  komunikaty błędów po angielsku, ze stałym kodem;
-- każda decyzja = plik w `docs/adr/`; pytania bez decyzji w `docs/adr/open-questions.md`;
-- liczby są datowane i podpisane commitem oraz sposobem pomiaru; porównania podajemy jako przewagę
-  `gomathgo` w procentach, `(odniesienie − gomathgo) / odniesienie × 100%`; wartość ujemną też zapisujemy;
-- licencja: Apache 2.0; tagi wydań podpisane (`git tag -s`);
-- opisy commitów po angielsku; przed commitem muszą przechodzić `go vet ./...` i `go test ./...`;
-- opis commita kończy się jedną linią `Made with the help of Claude Code` (po pustym wierszu); nie dopisuj
-  `Co-Authored-By` ani `Claude-Session`.
+- **porównania**: metodologia w `docs/comparison.md`; wyników na danych prywatnych (np. dokumenty QMS) nie
+  używamy w porównaniach;
+- porównania podajemy jako przewagę `gomathgo` w procentach,
+  `(odniesienie − gomathgo) / odniesienie × 100%`; wartość ujemną też zapisujemy.
