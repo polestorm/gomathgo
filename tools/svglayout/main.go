@@ -1,8 +1,12 @@
+// Command svglayout measures criterion M8: the size of a formula laid out by the engine of gomathgo
+// (the SVG output) against the size headless Chrome gives the same MathML with the same font.
+// Method and caveats: docs/methodology.md, "SVG layout". It lives in the main module because it
+// uses the layout engine with an option that the public API does not offer (no script forms of
+// glyphs, as in Chrome); it needs only the standard library and a Chrome executable.
+//
+//	go run ./tools/svglayout            # all corpora extracted into out/ by tools/coverage
+//	go run ./tools/svglayout -show 40   # also print the LaTeX of the formulas furthest away
 package main
-
-// Tryb -svg mierzy kryterium M8: wymiary wzoru złożonego naszym silnikiem (pakiet mathsvg)
-// porównane z wymiarami, jakie temu samemu MathML nadaje Chrome z tą samą czcionką. Ta sama
-// czcionka i ten sam MathML po obu stronach, więc różnica mierzy reguły składu.
 
 import (
 	"bytes"
@@ -17,10 +21,113 @@ import (
 	"sort"
 	"strings"
 
+	"bufio"
+	"flag"
+	"math"
+
 	"github.com/polestorm/gomathgo/fonts/stixtwo"
 	"github.com/polestorm/gomathgo/formula"
-	"github.com/polestorm/gomathgo/mathsvg"
+	"github.com/polestorm/gomathgo/internal/layout"
+	"github.com/polestorm/gomathgo/internal/mathml"
+	"github.com/polestorm/gomathgo/internal/opentype"
 )
+
+var (
+	chromePath = flag.String("chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "the Chrome or Chromium executable")
+	showWorst  = flag.Int("show", 0, "print the LaTeX source of this many formulas furthest away per corpus (local inspection only)")
+	root       = flag.String("root", ".", "repository root")
+)
+
+const (
+	layoutChunk = 1000
+	// Wymiary poniżej 8 px porównujemy z 8 px, żeby jeden piksel na małym znaku nie dawał 20%.
+	minExtent = 8.0
+)
+
+const layoutHead = `<!doctype html><meta charset="utf-8"><style>
+body{font-size:20px;width:4000px;margin:0}
+math{font-family:"STIX Two Math"}
+</style>`
+
+type box struct{ W, H float64 }
+
+// differ: największa względna różnica szerokości albo wysokości.
+func differ(a, b box) float64 {
+	d := func(x, y float64) float64 { return math.Abs(x-y) / math.Max(math.Max(x, y), minExtent) }
+	return math.Max(d(a.W, b.W), d(a.H, b.H))
+}
+
+type entry struct {
+	Set     string `json:"set"`
+	File    string `json:"file"`
+	Index   int    `json:"index"`
+	Display bool   `json:"display"`
+	TeX     string `json:"tex"`
+}
+
+func readList(path string) ([]entry, error) {
+	fh, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer fh.Close()
+	var list []entry
+	sc := bufio.NewScanner(fh)
+	sc.Buffer(nil, 1<<24)
+	for sc.Scan() {
+		var e entry
+		if err := json.Unmarshal(sc.Bytes(), &e); err != nil {
+			return nil, err
+		}
+		list = append(list, e)
+	}
+	return list, sc.Err()
+}
+
+func ownCorpus() ([]entry, error) {
+	paths, err := filepath.Glob("testdata/corpus/*.tex")
+	if err != nil {
+		return nil, err
+	}
+	sort.Strings(paths)
+	var list []entry
+	for _, p := range paths {
+		data, err := os.ReadFile(p)
+		if err != nil {
+			return nil, err
+		}
+		lines := strings.Split(string(data), "\n")
+		display := false
+		for len(lines) > 0 && strings.HasPrefix(lines[0], "%") {
+			if strings.TrimSpace(lines[0]) == "% display" {
+				display = true
+			}
+			lines = lines[1:]
+		}
+		list = append(list, entry{Set: "gomathgo", File: filepath.Base(p), Index: 1, Display: display, TeX: strings.Join(lines, "\n")})
+	}
+	return list, nil
+}
+
+func output(name string, args ...string) string {
+	out, err := exec.Command(name, args...).Output()
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(out))
+}
+
+func main() {
+	flag.Parse()
+	if err := os.Chdir(*root); err != nil {
+		fmt.Fprintln(os.Stderr, "svglayout:", err)
+		os.Exit(1)
+	}
+	if err := svgLayout(); err != nil {
+		fmt.Fprintln(os.Stderr, "svglayout:", err)
+		os.Exit(1)
+	}
+}
 
 // svgPixels: rozmiar pisma strony pomiarowej; wymiary SVG w em mnożymy przez tę liczbę.
 const svgPixels = 20.0
@@ -84,10 +191,9 @@ type svgRow struct {
 // (docs/methodology.md, "SVG layout"). Wzory z nimi liczymy osobno, żeby reszta mierzyła nasz skład.
 var chromeQuirks = []string{
 	`stretchy="true"`, `form="prefix"`, `form="postfix"`, "<msqrt>", "<mroot>", // szerokość znaku rozciąganego
-	"<mi>f</mi>",  // wysokość kursywnego f liczona z glifu prostego
-	"′", "″", "‴", // prim bez kształtu ssty
+	"<mi>f</mi>",                             // wysokość kursywnego f liczona z glifu prostego
+	"<msub><mo", "<msup><mo", "<msubsup><mo", // operator z indeksami: bez odstępów operatora
 	"<mo>∑", "<mo>∏", "<mo>∫", "<mo>∮", "<mo>⋃", "<mo>⋂", "<mo>⨁", "<mo>⨂", // duży operator: szerokość jak wyżej
-	"~</mo>", // \widetilde
 }
 
 func svgLayout() error {
@@ -100,14 +206,14 @@ func svgLayout() error {
 	if chromeVersion == "" {
 		return fmt.Errorf("no Chrome at %s; pass -chrome", *chromePath)
 	}
-	font, err := mathsvg.ParseFont(stixtwo.Data())
+	font, err := opentype.Parse(stixtwo.Data())
 	if err != nil {
 		return err
 	}
 	var report, tsv strings.Builder
 	tsv.WriteString("corpus\tset\tfile\tindex\tsha256\tsvg_w\tsvg_h\tchrome_w\tchrome_h\tdifference\n") // tylko wzory bez konstrukcji z listy chromeQuirks
 	fmt.Fprintf(&report, "date %s, commit %s, %s, font STIX Two Math, %.0fpx\n", output("date", "-u", "+%Y-%m-%d"), output("git", "rev-parse", "--short", "HEAD"), chromeVersion, svgPixels)
-	report.WriteString("the size of the SVG of package mathsvg against the size Chrome gives the <math> element of the same MathML;\n")
+	report.WriteString("the size of a formula laid out by gomathgo (without the two things Chrome does not do: script forms of glyphs and the italic correction at the end of the formula) against the size Chrome gives the <math> element of the same MathML;\n")
 	report.WriteString("difference: the larger relative difference of width and height (extents below 8px count as 8px)\n")
 
 	own, err := ownCorpus()
@@ -148,7 +254,13 @@ func svgLayout() error {
 			if err != nil {
 				continue
 			}
-			img, err := mathsvg.FromLaTeX(e.TeX, font, formula.Options{Display: e.Display})
+			// Ten sam MathML, który dostaje Chrome, i zwykłe glify w indeksach, jak w Chrome.
+			tree, err := mathml.Parse(string(out))
+			if err != nil {
+				failed[err.Error()]++
+				continue
+			}
+			img, err := layout.LayoutWith(tree, font, layout.Options{LikeChrome: true})
 			if err != nil {
 				failed[err.Error()]++
 				continue

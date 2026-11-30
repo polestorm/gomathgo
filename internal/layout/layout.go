@@ -97,18 +97,33 @@ type context struct {
 	hstretch *float64
 }
 
+// Options zmienia sposób składu.
+type Options struct {
+	// LikeChrome wyłącza dwie rzeczy, których Chrome nie robi, żeby wymiary dało się z nim porównać
+	// (tools/svglayout): kształty glifów dla indeksów (cecha ssty; w indeksach stoi wtedy zwykły
+	// glif zmniejszony) i doliczenie poprawki kursywy ostatniego glifu do szerokości całego wzoru.
+	// Wynik biblioteki robi jedno i drugie.
+	LikeChrome bool
+}
+
 type engine struct {
+	opt  Options
 	font *opentype.Font
 	math *opentype.Math
 	ink  map[int][2]float64 // glif → wysokość i głębokość rysunku w jednostkach czcionki
 }
 
 // Layout składa element <math>.
-func Layout(root *mathml.Node, font *opentype.Font) (res *Result, err error) {
+func Layout(root *mathml.Node, font *opentype.Font) (*Result, error) {
+	return LayoutWith(root, font, Options{})
+}
+
+// LayoutWith składa element <math> z opcjami.
+func LayoutWith(root *mathml.Node, font *opentype.Font, opt Options) (res *Result, err error) {
 	if font == nil || font.Math == nil {
 		return nil, &Error{Code: ErrFont, Line: 1, Column: 1, Detail: "the font has no MATH table"}
 	}
-	e := &engine{font: font, math: font.Math, ink: map[int][2]float64{}}
+	e := &engine{opt: opt, font: font, math: font.Math, ink: map[int][2]float64{}}
 	defer func() {
 		if r := recover(); r != nil {
 			le, ok := r.(*Error)
@@ -131,6 +146,9 @@ func Layout(root *mathml.Node, font *opentype.Font) (res *Result, err error) {
 	display := c.display
 	c = e.style(root, c)
 	b := e.row(root, root.Children, c, true)
+	if !opt.LikeChrome {
+		b.w += b.italic
+	}
 	// sam odstęp ujemny (np. \!) nie może dać rysunku o ujemnych wymiarach
 	// Pudełko całego wzoru zawsze obejmuje linię bazową (znak wiszący nad nią, np. kropka mnożenia,
 	// nie daje ujemnej głębokości).
@@ -321,6 +339,9 @@ func (e *engine) glyph(n *mathml.Node, r rune, c context) int {
 	g := e.font.GlyphID(r)
 	if g == 0 {
 		e.fail(n, ErrMissingGlyph, "the font has no glyph for U+"+strings.ToUpper(strconv.FormatInt(int64(r), 16)))
+	}
+	if e.opt.LikeChrome {
+		return g
 	}
 	return e.font.ScriptVariant(g, c.level)
 }
@@ -697,7 +718,11 @@ func (e *engine) row(n *mathml.Node, kids []*mathml.Node, c context, isMath bool
 			b.op = kb.op
 		}
 	}
-	b.w = x + prevItalic
+	// Poprawka kursywy ostatniego glifu nie wchodzi do szerokości wiersza: dolicza ją ten, kto
+	// stawia za wierszem coś niepochyłego, a na końcu całego wzoru Layout. Specyfikacja dolicza ją
+	// w każdym wierszu i zarazem przekazuje wyżej, co przy zagnieżdżeniu liczyłoby ją wielokrotnie
+	// (ADR 0010).
+	b.w = x
 	b.italic = prevItalic
 	if !addSpace && b.op == nil {
 		b.op = &operator{}
