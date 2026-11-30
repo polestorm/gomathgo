@@ -84,6 +84,12 @@ SHA-256 `3a5f3f26…518e8c`), do powtórzenia poleceniem
 | U+23DE, U+23DF | 6 wariantów, złożenie z 5 części | brak |
 | U+27F6 | brak | brak |
 
+**Poprawka z 2026-11-30 (etap B, ADR 0010).** Własny skład pokazał, dlaczego Chrome nie rozciąga strzałki
+w prawo: w czcionce grot strzałki → ma w złożeniu łącznik początkowy długości 0 (końcowy 200), odwrotnie
+niż grot ←, a specyfikacja MathML Core (5.3.1) każe takie złożenie odrzucić. Chrome stosuje specyfikację,
+Firefox składa mimo to. Przyczyną jest więc wada danych czcionki STIX Two Math 2.13, nie przeglądarki;
+wiersz tabeli o `\overrightarrow` należy czytać z tą poprawką.
+
 **Co zostaje doświadczalne:** który z równoważnych znaków wygląda najlepiej (kropki, `\bar`, `\vec`,
 `\mathring`, `\acute`, `\grave`), odstępstwa silników od specyfikacji (Chrome: → i U+0303; WebKit: położenie
 akcentu bez `stretchy`) oraz zachowanie z inną czcionką. Testy web-platform-tests dla `mover` używają czcionek

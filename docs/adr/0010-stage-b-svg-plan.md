@@ -104,8 +104,26 @@ zostawia przy nawiasach rozciąganych szerszy odstęp niż szerokość glifu, kt
 Jedno odstępstwo od litery specyfikacji: w punkcie 5.3.1 wyjątki od sprawdzania łączników są opisane
 odwrotnie do geometrii złożenia (dla prawdziwej czcionki dawałyby zakładkę zerową); przyjęto, że
 w złączeniu liczy się koniec każdej części poza ostatnią i początek każdej poza pierwszą.
-Stan pomiaru: **94 750 z 107 113 wzorów korpusu poziomu 5 (88,5%)** bez przybliżeń. Zostaje: `mover` 3959,
-`mtable` 3794, `munder` 2129, `munderover` 1962, `style` na `mrow` 478, `mpadded` 33, `mphantom` 8.
+Stan pomiaru po B3: 94 750 z 107 113 wzorów korpusu poziomu 5 (88,5%) bez przybliżeń.
+
+**B4 zrobione** (wymagania `LAY-009`…`LAY-011`): dopiski nad i pod, akcenty, granice dużych operatorów
+(we wzorze w wierszu jako indeksy), rozciąganie w poziomie (strzałki, klamry, daszek szeroki), kreska nad
+wzorem, ramka, skreślenie, `mphantom`, `mpadded`. Obejrzane obok Chrome i Firefoksa we wzorach w wierszu
+i wystawionych: układ jak w Chrome. Dwa ustalenia:
+
+- **Odstęp dopisku.** Punkty 3.4.2.3 i 3.4.2.4 specyfikacji przesuwają linię bazową dopisku o odstęp
+  liczony od krawędzi podstawy; czytane dosłownie dla dopisku, który nie stoi przy dużym operatorze,
+  nakładałyby go na podstawę. Przyjęto, że odstęp `OverbarVerticalGap` i `UnderbarVerticalGap` (a dla
+  akcentu zero) liczy się do krawędzi dopisku; wynik zgadza się z Chrome.
+- **Strzałka w prawo to wada czcionki, nie Chrome.** W STIX Two Math 2.13 grot strzałki → (ostatnia część
+  złożenia U+2192 i U+2194) ma łącznik początkowy długości 0 i końcowy 200, czyli odwrotnie niż grot
+  strzałki ←. Według punktu 5.3.1 takie złożenie jest nieważne, więc Chrome go nie używa i strzałka się nie
+  rozciąga; Firefox je składa. To poprawia wniosek z ADR 0007 („usterka przeglądarki”). Nasz skład przyjmuje
+  takie złożenie z zakładką, na jaką pozwalają łączniki (tu zerową), więc `\xrightarrow`,
+  `\underrightarrow` i `\overleftrightarrow` rozciągają się w SVG poprawnie (`LAY-010`).
+
+Stan pomiaru: **103 229 z 107 113 wzorów korpusu poziomu 5 (96,4%)** bez przybliżeń; pozostałe 3884 to
+tabele (`mtable`), czyli etap B5.
 
 ## Budowa
 

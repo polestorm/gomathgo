@@ -4,6 +4,7 @@
 package layout
 
 import (
+	"math"
 	"strconv"
 	"strings"
 
@@ -20,6 +21,8 @@ type Item struct {
 	Rect  bool
 	W, H  float64 // wymiary prostokąta
 	Color string  // "" albo #rrggbb
+	// Poly to wielokąt wypełniony (kreska skreślenia); punkty w em względem X, Y.
+	Poly [][2]float64
 }
 
 // Result to złożony wzór.
@@ -63,13 +66,19 @@ type box struct {
 	italic       float64
 	items        []Item
 	op           *operator // różne od nil dla operatora (także ozdobionego indeksami)
+	// attach to pozioma współrzędna punktu zaczepienia akcentu (dla pojedynczego glifu, który ma
+	// ją w czcionce); hasAttach mówi, czy jest podana.
+	attach    float64
+	hasAttach bool
 }
 
 // operator to własności operatora po uwzględnieniu słownika i atrybutów; odstępy w em.
 type operator struct {
 	lspace, rspace float64
 	largeOp        bool
-	stretchy       bool         // rozciągany w pionie (do wysokości wiersza)
+	stretchy       bool // rozciągany w pionie (do wysokości wiersza)
+	stretchyInline bool // rozciągany w poziomie (do szerokości podstawy albo dopisku)
+	movableLimits  bool
 	node           *mathml.Node // element <mo>, do komunikatu błędu
 }
 
@@ -84,6 +93,8 @@ type context struct {
 	// vstretch to wysokość i głębokość, do których ma urosnąć operator rozciągany w pionie
 	// (MathML Core: block stretch size constraint); nil poza drugim przejściem wiersza.
 	vstretch *[2]float64
+	// hstretch to szerokość, do której ma urosnąć operator rozciągany w poziomie.
+	hstretch *float64
 }
 
 type engine struct {
@@ -217,8 +228,42 @@ func (e *engine) children(n *mathml.Node, want int) {
 func (e *engine) node(n *mathml.Node, c context) box {
 	switch n.Name {
 	case "mrow":
+		e.attrs(n, "style")
+		b := e.row(n, n.Children, e.style(n, c), false)
+		if v, ok := n.Attr("style"); ok {
+			b = e.decorate(n, b, v, c)
+		}
+		return b
+	case "mphantom":
 		e.attrs(n)
-		return e.row(n, n.Children, e.style(n, c), false)
+		b := e.row(n, n.Children, e.style(n, c), false)
+		b.items = nil
+		return b
+	case "mpadded":
+		e.attrs(n, "width", "height", "depth")
+		b := e.row(n, n.Children, e.style(n, c), false)
+		if v, ok := n.Attr("width"); ok {
+			b.w, b.italic = e.length(n, "width", v, c), 0
+		}
+		if v, ok := n.Attr("height"); ok {
+			b.asc = e.length(n, "height", v, c)
+		}
+		if v, ok := n.Attr("depth"); ok {
+			b.desc = e.length(n, "depth", v, c)
+		}
+		return b
+	case "munder":
+		e.attrs(n, "accentunder")
+		e.children(n, 2)
+		return e.underOver(n, n.Children[0], n.Children[1], nil, e.style(n, c))
+	case "mover":
+		e.attrs(n, "accent")
+		e.children(n, 2)
+		return e.underOver(n, n.Children[0], nil, n.Children[1], e.style(n, c))
+	case "munderover":
+		e.attrs(n, "accent", "accentunder")
+		e.children(n, 3)
+		return e.underOver(n, n.Children[0], n.Children[1], n.Children[2], e.style(n, c))
 	case "mstyle":
 		e.attrs(n)
 		return e.row(n, n.Children, e.style(n, c), false)
@@ -315,6 +360,9 @@ func (e *engine) run(n *mathml.Node, text string, c context) box {
 	}
 	if count == 1 {
 		b.italic = e.units(e.math.ItalicsCorrection(last), c)
+		if x, ok := e.math.TopAccentAttachment(last); ok {
+			b.attach, b.hasAttach = e.units(x, c), true
+		}
 	}
 	return b
 }
@@ -415,9 +463,7 @@ func (e *engine) operator(n *mathml.Node, c context) box {
 	}
 	c = e.style(n, c)
 	c.hasForm = false
-	if n.Text == "" {
-		c.vstretch = nil
-	}
+	_ = n
 	text := n.Text
 	if text == "-" { // MathML Core 3.2.4.3: łącznik w operatorze to znak minus
 		text = "−"
@@ -443,11 +489,14 @@ func (e *engine) operator(n *mathml.Node, c context) box {
 	op.stretchy, op.node = stretchy && !mathml.InlineAxis(n.Text), n
 	symmetric := e.flag(n, "symmetric", dict.Symmetric)
 	op.largeOp = e.flag(n, "largeop", dict.LargeOp)
-	e.flag(n, "movablelimits", dict.MovableLimits)
+	op.movableLimits = e.flag(n, "movablelimits", dict.MovableLimits)
+	op.stretchyInline = stretchy && mathml.InlineAxis(n.Text)
 	if r := []rune(text); len(r) == 1 {
 		g := e.font.GlyphID(r[0])
 		axis := e.constant(opentype.AxisHeight, c)
 		switch {
+		case g != 0 && op.stretchyInline && c.hstretch != nil && e.math.Horizontal(g) != nil:
+			b = e.shapeHorizontal(n, g, *c.hstretch, c)
 		case g == 0 || e.math.Vertical(g) == nil:
 			// brak konstrukcji w czcionce: zwykły tekst (MathML Core 3.2.4.3)
 		case op.stretchy && c.vstretch != nil:
@@ -551,8 +600,8 @@ func (e *engine) row(n *mathml.Node, kids []*mathml.Node, c context, isMath bool
 	// 3.3.1.1): najpierw składamy wszystko bez rozciągania, potem operatory rozciągane jeszcze raz,
 	// z wysokością i głębokością reszty. Wiersz, który sam jest operatorem ozdobionym, przekazuje
 	// otrzymane wymiary swojemu operatorowi.
-	incoming := c.vstretch
-	c.vstretch = nil
+	incoming, incomingInline := c.vstretch, c.hstretch
+	c.vstretch, c.hstretch = nil, nil
 	boxes := make([]box, len(kids))
 	contexts := make([]context, len(kids))
 	var target [2]float64
@@ -570,8 +619,8 @@ func (e *engine) row(n *mathml.Node, kids []*mathml.Node, c context, isMath bool
 				kc.form = mathml.Infix
 			}
 		}
-		if incoming != nil && embellished(k) {
-			kc.vstretch = incoming
+		if (incoming != nil || incomingInline != nil) && embellished(k) {
+			kc.vstretch, kc.hstretch = incoming, incomingInline
 		}
 		contexts[i] = kc
 		boxes[i] = e.node(k, kc)
@@ -646,7 +695,7 @@ func (e *engine) scripts(n, baseNode, subNode, supNode *mathml.Node, c context) 
 	sc.level++
 	sc.display = false
 	sc.hasForm = false
-	sc.vstretch = nil
+	sc.vstretch, sc.hstretch = nil, nil
 	largeOp := base.op != nil && base.op.largeOp
 	italic := base.italic
 	if largeOp {
@@ -746,7 +795,7 @@ func shift(items []Item, dx, dy float64) []Item {
 func (e *engine) fraction(n *mathml.Node, c context) box {
 	kc := c
 	kc.hasForm = false
-	kc.vstretch = nil
+	kc.vstretch, kc.hstretch = nil, nil
 	if c.display {
 		kc.display = false
 	} else {
@@ -890,11 +939,11 @@ func (e *engine) assemble(n *mathml.Node, a *opentype.Assembly, target float64) 
 	joins := func(i int, p opentype.Part) (start, end bool) {
 		return i > 0 || p.Extender, i < len(a.Parts)-1 || p.Extender
 	}
-	for i, p := range a.Parts {
-		start, end := joins(i, p)
-		if start && float64(p.StartConnector) < omin || end && float64(p.EndConnector) < omin {
-			return assembly{}, false
-		}
+	// Specyfikacja każe odrzucić złożenie, w którym łącznik jest krótszy od najmniejszej zakładki.
+	// W czcionce STIX Two Math 2.13 grot strzałki w prawo (U+2192, U+2194) ma łącznik początkowy
+	// długości 0, więc strzałka by się nie rozciągała (tak jest w Chrome). Takie złożenie składamy
+	// z zakładką, na jaką łączniki pozwalają, także zerową (ADR 0010).
+	for _, p := range a.Parts {
 		if p.Glyph <= 0 || p.Glyph >= e.font.NumGlyphs {
 			e.fail(n, ErrFont, "an assembly part outside the font")
 		}
@@ -1000,7 +1049,7 @@ func (e *engine) stretchOperator(n *mathml.Node, g int, c context, symmetric boo
 // root składa pierwiastek (MathML Core 3.3.3): znak pierwiastka powiększony do wysokości treści,
 // kreska nad treścią, a dla <mroot> stopień przy znaku.
 func (e *engine) root(n, index *mathml.Node, c context) box {
-	c.vstretch = nil
+	c.vstretch, c.hstretch = nil, nil
 	c.hasForm = false
 	bc := c
 	bc.compact = true
@@ -1051,3 +1100,246 @@ func (e *engine) root(n, index *mathml.Node, c context) box {
 	out.items = append(out.items, shift(b.items, before+ib.w+after, 0)...)
 	return out
 }
+
+// shapeHorizontal powiększa glif w poziomie do szerokości target (MathML Core 5.3.2). Glif musi
+// mieć konstrukcję poziomą w czcionce.
+func (e *engine) shapeHorizontal(n *mathml.Node, g int, target float64, c context) box {
+	con := e.math.Horizontal(g)
+	k := e.size(c.level) / float64(e.font.UnitsPerEm)
+	attach := func(b box, g int) box {
+		if x, ok := e.math.TopAccentAttachment(g); ok {
+			b.attach, b.hasAttach = float64(x)*k, true
+		}
+		return b
+	}
+	b := attach(e.glyphBox(n, g, c), g)
+	if b.w >= target {
+		return b
+	}
+	for _, v := range con.Variants {
+		if v.Glyph <= 0 || v.Glyph >= e.font.NumGlyphs {
+			e.fail(n, ErrFont, "a glyph variant outside the font")
+		}
+		b = attach(e.glyphBox(n, v.Glyph, c), v.Glyph)
+		// znak łączący ma w czcionce szerokość zerową; jego rozmiarem jest miara wariantu
+		if b.w == 0 {
+			b = e.inkBox(n, b, v.Glyph, c)
+		}
+		if float64(v.Advance)*k >= target {
+			return b
+		}
+	}
+	if a, ok := e.assemble(n, con.Assembly, target/k); ok {
+		out := box{w: a.size * k, italic: float64(con.Assembly.ItalicsCorrection) * k}
+		first := true
+		for _, p := range a.parts {
+			asc, desc := e.extent(n, p.glyph)
+			if first || asc*k > out.asc {
+				out.asc = asc * k
+			}
+			if first || desc*k > out.desc {
+				out.desc = desc * k
+			}
+			first = false
+			out.items = append(out.items, Item{Glyph: p.glyph, X: p.at * k, Scale: e.size(c.level), Color: c.color})
+		}
+		return out
+	}
+	return b
+}
+
+// inkBox zamienia pudełko glifu o zerowej szerokości (znak łączący rysowany na lewo od swojego
+// początku) na pudełko obejmujące rysunek: początek w lewej krawędzi rysunku.
+func (e *engine) inkBox(n *mathml.Node, b box, g int, c context) box {
+	o, err := e.font.Outline(g)
+	if err != nil {
+		e.fail(n, ErrFont, err.Error())
+	}
+	if o.Empty {
+		return b
+	}
+	k := e.size(c.level) / float64(e.font.UnitsPerEm)
+	b.items = shift(b.items, -o.XMin*k, 0)
+	b.w = (o.XMax - o.XMin) * k
+	b.attach, b.hasAttach = b.w/2, true
+	return b
+}
+
+// underOver składa dopisek pod, nad albo oba (MathML Core 3.4.2). We wzorze w wierszu operator
+// z własnością movablelimits dostaje dopiski jako indeksy.
+func (e *engine) underOver(n, baseNode, underNode, overNode *mathml.Node, c context) box {
+	incomingV, incomingH := c.vstretch, c.hstretch
+	c.vstretch, c.hstretch = nil, nil
+	c.hasForm = false
+	accent, accentUnder := false, false
+	if overNode != nil {
+		accent = e.flag(n, "accent", false)
+	}
+	if underNode != nil {
+		accentUnder = e.flag(n, "accentunder", false)
+	}
+	bc := c
+	bc.vstretch, bc.hstretch = incomingV, incomingH
+	if accent {
+		bc.compact = true
+	}
+	base := e.node(baseNode, bc)
+	if !c.display && base.op != nil && base.op.movableLimits {
+		cc := c
+		cc.vstretch, cc.hstretch = incomingV, incomingH
+		return e.scripts(n, baseNode, underNode, overNode, cc)
+	}
+	scriptContext := func(isAccent, under bool) context {
+		sc := c
+		sc.display = false
+		if !isAccent {
+			sc.level++
+		}
+		if under {
+			sc.compact = true
+		}
+		return sc
+	}
+	var under, over box
+	uc, oc := scriptContext(accentUnder, true), scriptContext(accent, false)
+	if underNode != nil {
+		under = e.node(underNode, uc)
+	}
+	if overNode != nil {
+		over = e.node(overNode, oc)
+	}
+	// rozciąganie w poziomie (3.4.2.2): elementy rozciągane rosną do szerokości pozostałych
+	inline := func(b box) bool { return b.op != nil && b.op.stretchyInline }
+	target, others := 0.0, false
+	note := func(b box, present bool) {
+		if present && !inline(b) {
+			target, others = max(target, b.w), true
+		}
+	}
+	note(base, incomingH == nil)
+	note(under, underNode != nil)
+	note(over, overNode != nil)
+	if !others {
+		target = 0
+	}
+	if inline(base) && incomingH == nil {
+		bc.hstretch = &target
+		base = e.node(baseNode, bc)
+	}
+	if underNode != nil && inline(under) {
+		uc.hstretch = &target
+		under = e.node(underNode, uc)
+	}
+	if overNode != nil && inline(over) {
+		oc.hstretch = &target
+		over = e.node(overNode, oc)
+	}
+
+	largeOp := base.op != nil && base.op.largeOp
+	baseInline := inline(base)
+	loic := 0.0
+	if largeOp {
+		loic = base.italic
+	}
+	// położenia poziome względem środka podstawy
+	hi, lo := base.w/2, -base.w/2
+	attach := over.w / 2
+	if over.hasAttach {
+		attach = over.attach
+	}
+	if underNode != nil {
+		hi, lo = max(hi, under.w/2-loic/2), min(lo, -under.w/2-loic/2)
+	}
+	if overNode != nil {
+		hi, lo = max(hi, over.w-attach+loic/2), min(lo, -attach+loic/2)
+	}
+	b := box{w: hi - lo, asc: base.asc, desc: base.desc, op: base.op}
+	b.items = append(b.items, shift(base.items, -lo-base.w/2, 0)...)
+	if underNode != nil {
+		var shiftDown, extra float64
+		switch {
+		case largeOp:
+			shiftDown = max(e.constant(opentype.LowerLimitBaselineDropMin, c), e.constant(opentype.LowerLimitGapMin, c)+under.asc)
+		case baseInline:
+			shiftDown = max(e.constant(opentype.StretchStackBottomShiftDown, c), e.constant(opentype.StretchStackGapAboveMin, c)+under.asc)
+		default:
+			// odstęp liczony od dołu podstawy do górnej krawędzi dopisku
+			if !accentUnder {
+				shiftDown = e.constant(opentype.UnderbarVerticalGap, c)
+			}
+			shiftDown += under.asc
+			extra = e.constant(opentype.UnderbarExtraDescender, c)
+		}
+		y := -(base.desc + shiftDown)
+		b.items = append(b.items, shift(under.items, -lo-under.w/2-loic/2, y)...)
+		b.asc = max(b.asc, under.asc+y)
+		b.desc = max(b.desc, under.desc-y+extra)
+	}
+	if overNode != nil {
+		var shiftUp, extra float64
+		switch {
+		case largeOp:
+			shiftUp = max(e.constant(opentype.UpperLimitBaselineRiseMin, c), e.constant(opentype.UpperLimitGapMin, c)+over.desc)
+		case baseInline:
+			shiftUp = max(e.constant(opentype.StretchStackTopShiftUp, c), e.constant(opentype.StretchStackGapBelowMin, c)+over.desc)
+		default:
+			// odstęp liczony od góry podstawy do dolnej krawędzi dopisku; akcent zaczyna się nie niżej
+			// niż AccentBaseHeight nad linią bazową
+			if accent {
+				shiftUp = max(0, e.constant(opentype.AccentBaseHeight, c)-base.asc)
+			} else {
+				shiftUp = e.constant(opentype.OverbarVerticalGap, c)
+			}
+			shiftUp += over.desc
+			extra = e.constant(opentype.OverbarExtraAscender, c)
+		}
+		y := base.asc + shiftUp
+		b.items = append(b.items, shift(over.items, -lo-attach+loic/2, y)...)
+		b.asc = max(b.asc, over.asc+y+extra)
+		b.desc = max(b.desc, over.desc-y)
+	}
+	return b
+}
+
+// Stałe wartości style, które sami zapisujemy na <mrow> (MML-009).
+const (
+	styleOverline = "border-top:0.05em solid;padding-top:0.1em"
+	styleBoxed    = "border:0.06em solid;padding:0.2em"
+	styleCancel   = "background:linear-gradient(to top left,transparent calc(50% - 0.03em),currentColor calc(50% - 0.03em),currentColor calc(50% + 0.03em),transparent calc(50% + 0.03em))"
+)
+
+// decorate rysuje to, co w naszym MathML zapisuje stała wartość style: kreskę nad wzorem, ramkę
+// albo skreślenie. Długości są w em pisma elementu.
+func (e *engine) decorate(n *mathml.Node, b box, style string, c context) box {
+	s := e.size(c.level)
+	rect := func(x, y, w, h float64) Item { return Item{Rect: true, X: x, Y: y, W: w, H: h, Color: c.color} }
+	switch style {
+	case styleOverline:
+		line, pad := 0.05*s, 0.1*s
+		b.items = append(b.items, rect(0, b.asc+pad, b.w, line))
+		b.asc += pad + line
+	case styleBoxed:
+		line, pad := 0.06*s, 0.2*s
+		d := line + pad
+		b.items = shift(b.items, d, 0)
+		w, top, bottom := b.w+2*d, b.asc+d, -(b.desc + d)
+		b.items = append(b.items,
+			rect(0, top-line, w, line), rect(0, bottom, w, line),
+			rect(0, bottom, line, top-bottom), rect(w-line, bottom, line, top-bottom))
+		b.w, b.asc, b.desc = w, top, -bottom
+	case styleCancel:
+		// kreska od lewego dolnego do prawego górnego rogu, grubości 0,06 em
+		h := b.asc + b.desc
+		length := max(1e-9, sqrt(b.w*b.w+h*h))
+		// wektor prostopadły do przekątnej o długości połowy grubości
+		px, py := -h/length*0.03*s, b.w/length*0.03*s
+		b.items = append(b.items, Item{X: 0, Y: -b.desc, Color: c.color, Poly: [][2]float64{
+			{px, py}, {b.w + px, h + py}, {b.w - px, h - py}, {-px, -py},
+		}})
+	default:
+		e.fail(n, ErrUnsupportedAttribute, `style="`+style+`"`)
+	}
+	return b
+}
+
+func sqrt(v float64) float64 { return math.Sqrt(v) }

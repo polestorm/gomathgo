@@ -55,12 +55,12 @@ func TestDumpPage(t *testing.T) {
 		if tex == "" {
 			continue
 		}
-		both, _, err := render(t, font, tex, false)
+		both, _, err := render(t, font, tex, os.Getenv("LAYOUT_DISPLAY") != "")
 		mml, svg, _ := strings.Cut(both, "\x00")
 		if err != nil {
 			svg = "<span class=n>" + err.Error() + "</span>"
 		}
-		fmt.Fprintf(&b, "<tr><td>a%sb</td><td>a%sb</td><td class=n>%s</td></tr>\n", mml, svg, strings.ReplaceAll(tex, "<", "&lt;"))
+		fmt.Fprintf(&b, "<tr><td>%s</td><td>%s</td><td class=n>%s</td></tr>\n", mml, svg, strings.ReplaceAll(tex, "<", "&lt;"))
 	}
 	b.WriteString("</table>")
 	os.WriteFile(out, []byte(b.String()), 0o644)
@@ -260,10 +260,10 @@ func attrNames(s string) []string {
 // Element, którego skład jeszcze nie umie, daje błąd z kodem i położeniem, nie wynik przybliżony.
 func TestUnsupported(t *testing.T) {
 	font := stix(t)
-	_, _, err := render(t, font, `\hat{a}`, false)
+	_, _, err := render(t, font, `\begin{matrix} a \end{matrix}`, false)
 	e, ok := err.(*Error)
 	if !ok || e.Code != ErrUnsupportedElement || e.Line != 1 || e.Column < 2 {
-		t.Errorf("accent: %v", err)
+		t.Errorf("table: %v", err)
 	}
 	root, _ := mathml.Parse(`<math><mi mathvariant="bold">x</mi></math>`)
 	if _, err := Layout(root, font); err == nil || err.(*Error).Code != ErrUnsupportedAttribute {
@@ -527,5 +527,160 @@ func TestRoots(t *testing.T) {
 	}
 	if three := r.Items[0]; !near(three.Scale, k(opentype.ScriptScriptPercentScaleDown)*10) || three.Y <= 0 {
 		t.Errorf("index of the root: %+v", three)
+	}
+}
+
+// REQ: LAY-009
+// Dopiski nad i pod: wyśrodkowane, mniejszym pismem, w odstępie od podstawy; we wzorze w wierszu
+// granice operatora przechodzą na bok; akcent stoi tuż nad podstawą i nie jest zmniejszany.
+func TestUnderOver(t *testing.T) {
+	font := stix(t)
+	m := font.Math
+	k := func(c opentype.Constant) float64 { return float64(m.Constant(c)) / 1000 }
+	script := k(opentype.ScriptPercentScaleDown) * 10
+
+	// suma z granicami: we wzorze wystawionym nad i pod znakiem, w wierszu z boku
+	_, display, err := render(t, font, `\sum_{i}^{n}`, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var sum, lower, upper Item
+	for _, it := range display.Items {
+		switch {
+		case it.Scale == 1:
+			sum = it
+		case it.Y < 0:
+			lower = it
+		default:
+			upper = it
+		}
+	}
+	if !near(lower.Scale, script) || !near(upper.Scale, script) {
+		t.Errorf("limits: scales %.3f and %.3f", lower.Scale, upper.Scale)
+	}
+	so, _ := font.Outline(sum.Glyph)
+	lo, _ := font.Outline(lower.Glyph)
+	uo, _ := font.Outline(upper.Glyph)
+	if gap := sum.Y + so.YMin/1000 - (lower.Y + lo.YMax/1000*script); gap < k(opentype.LowerLimitGapMin)-1e-9 {
+		t.Errorf("gap under the sum %.4f, want at least %.4f", gap, k(opentype.LowerLimitGapMin))
+	}
+	if gap := upper.Y + uo.YMin/1000*script - (sum.Y + so.YMax/1000); gap < k(opentype.UpperLimitGapMin)-1e-9 {
+		t.Errorf("gap over the sum %.4f, want at least %.4f", gap, k(opentype.UpperLimitGapMin))
+	}
+	centre := func(it Item, o *opentype.Outline) float64 { return it.X + (o.XMin+o.XMax)/2000*it.Scale }
+	if d := centre(lower, lo) - centre(sum, so); d > 0.08 || d < -0.08 {
+		t.Errorf("lower limit is %.3f off the centre of the sum", d)
+	}
+	_, inline, _ := render(t, font, `\sum_{i}^{n}`, false)
+	if !(inline.Width > display.Width+0.2) || !(inline.Height < display.Height-0.3) {
+		t.Errorf("inline sum %.3f × %.3f, display %.3f × %.3f", inline.Width, inline.Height, display.Width, display.Height)
+	}
+
+	// akcent: ten sam rozmiar pisma, dół akcentu nie niżej niż AccentBaseHeight i nie niżej niż podstawa
+	for _, tex := range []string{`\hat{x}`, `\hat{A}`, `\bar{b}`, `\tilde{n}`} {
+		_, r, err := render(t, font, tex, false)
+		if err != nil {
+			t.Fatalf("%s: %v", tex, err)
+		}
+		base, accent := r.Items[0], r.Items[1]
+		bo, _ := font.Outline(base.Glyph)
+		ao, _ := font.Outline(accent.Glyph)
+		if accent.Scale != 1 {
+			t.Errorf("%s: accent scale %.3f", tex, accent.Scale)
+		}
+		bottom := accent.Y + ao.YMin/1000
+		want := max(bo.YMax/1000, k(opentype.AccentBaseHeight))
+		if !near(bottom, want) {
+			t.Errorf("%s: bottom of the accent at %.4f, want %.4f", tex, bottom, want)
+		}
+	}
+	// dopisek, który nie jest akcentem: mniejsze pismo i odstęp OverbarVerticalGap
+	_, r, _ := render(t, font, `\overset{a}{b}`, false)
+	if a := r.Items[1]; !near(a.Scale, script) {
+		t.Errorf("overset: scale %.3f", a.Scale)
+	}
+}
+
+// REQ: LAY-010
+// Rozciąganie w poziomie: strzałka i klamra rosną do szerokości tego, nad czym albo pod czym stoją.
+func TestInlineStretch(t *testing.T) {
+	font := stix(t)
+	for _, c := range []struct{ wide, narrow string }{
+		{`\xrightarrow{abcdefgh}`, `\xrightarrow{a}`},
+		{`\overbrace{a+b+c+d+e}`, `\overbrace{a}`},
+		{`\underbrace{a+b+c+d+e}`, `\underbrace{a}`},
+		{`\widehat{abcdef}`, `\widehat{a}`},
+		{`\overrightarrow{ABCDEF}`, `\overrightarrow{A}`},
+		{`\overleftrightarrow{ABCDEF}`, `\overleftrightarrow{A}`},
+	} {
+		_, wide, err := render(t, font, c.wide, false)
+		if err != nil {
+			t.Fatalf("%s: %v", c.wide, err)
+		}
+		_, narrow, _ := render(t, font, c.narrow, false)
+		if !(wide.Width > narrow.Width+0.5) {
+			t.Errorf("%s is %.3f wide, %s is %.3f", c.wide, wide.Width, c.narrow, narrow.Width)
+		}
+		// rysunek rozciągniętego znaku sięga co najmniej 80% szerokości całości
+		left, right := 1e9, -1e9
+		for _, it := range wide.Items {
+			o, _ := font.Outline(it.Glyph)
+			if it.Rect || o.Empty {
+				continue
+			}
+			left, right = min(left, it.X+o.XMin/1000*it.Scale), max(right, it.X+o.XMax/1000*it.Scale)
+		}
+		if right-left < 0.8*wide.Width {
+			t.Errorf("%s: ink spans %.3f of %.3f", c.wide, right-left, wide.Width)
+		}
+	}
+}
+
+// REQ: LAY-011
+// Kreska nad wzorem, ramka i skreślenie (stałe wartości style z naszego MathML), element niewidoczny.
+func TestDecorations(t *testing.T) {
+	font := stix(t)
+	_, plain, _ := render(t, font, `\mathrm{\mathrm{AB}}`, false)
+	_, over, err := render(t, font, `\overline{\mathrm{AB}}`, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !near(over.Width, plain.Width) || !near(over.Height, plain.Height+0.15) {
+		t.Errorf("overline: %.3f × %.3f, plain %.3f × %.3f", over.Width, over.Height, plain.Width, plain.Height)
+	}
+	_, boxed, err := render(t, font, `\boxed{\mathrm{AB}}`, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rects := 0
+	for _, it := range boxed.Items {
+		if it.Rect {
+			rects++
+		}
+	}
+	if rects != 4 || !near(boxed.Width, plain.Width+0.52) || !near(boxed.Height, plain.Height+0.26) {
+		t.Errorf("boxed: %d rules, %.3f × %.3f", rects, boxed.Width, boxed.Height)
+	}
+	both, cancel, err := render(t, font, `\cancel{\mathrm{AB}}`, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if last := cancel.Items[len(cancel.Items)-1]; len(last.Poly) != 4 || !near(cancel.Width, plain.Width) {
+		t.Errorf("cancel: %+v", last)
+	}
+	if !strings.Contains(both, `<path d="M`) {
+		t.Error("the stroke of cancel is not in the output")
+	}
+	_, phantom, err := render(t, font, `\phantom{\mathrm{AB}}`, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(phantom.Items) != 0 || !near(phantom.Width, plain.Width) || !near(phantom.Height, plain.Height) {
+		t.Errorf("phantom: %d items, %.3f × %.3f", len(phantom.Items), phantom.Width, phantom.Height)
+	}
+	_, hp, _ := render(t, font, `\hphantom{\mathrm{AB}}`, false)
+	_, vp, _ := render(t, font, `\vphantom{\mathrm{AB}}`, false)
+	if !near(hp.Width, plain.Width) || hp.Height != 0 || vp.Width != 0 || !near(vp.Height, plain.Height) {
+		t.Errorf("hphantom %.3f × %.3f, vphantom %.3f × %.3f", hp.Width, hp.Height, vp.Width, vp.Height)
 	}
 }

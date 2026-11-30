@@ -37,6 +37,22 @@ func SVG(r *Result, font *opentype.Font) ([]byte, error) {
 			b.WriteString("/>")
 			continue
 		}
+		if it.Poly != nil {
+			b.WriteString("<path")
+			if it.Color != "" {
+				b.WriteString(` fill="` + it.Color + `"`)
+			}
+			b.WriteString(` d="`)
+			for i, p := range it.Poly {
+				op := "L"
+				if i == 0 {
+					op = "M"
+				}
+				b.WriteString(op + num((it.X+p[0])*upm, 1) + " " + num(-(it.Y+p[1])*upm, 1))
+			}
+			b.WriteString(`Z"/>`)
+			continue
+		}
 		o, err := font.Outline(it.Glyph)
 		if err != nil {
 			return nil, err
