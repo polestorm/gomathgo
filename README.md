@@ -98,9 +98,9 @@ was checked in three browsers with one font, and some constructs render worse in
 [Known limitations](#known-limitations)). The SVG output is new: its size agrees with Chrome's layout within
 5% for 99% of the formulas that can be compared, but its appearance was checked by eye on a few dozen
 formulas only, with one font, and it was not compared with MathJax. Of the MathML written by other converters it
-typesets 99.9% (pandoc), 93.9% (KaTeX), 88.1% (Temml) and 73.1% (treeblood) of the held-out formulas
+typesets 99.9% (pandoc), 99.0% (KaTeX), 88.1% (Temml) and 73.1% (treeblood) of the held-out formulas
 ([docs/comparison.md](docs/comparison.md#mathml-from-other-converters-typeset-as-svg)); the rest is an error:
-`menclose`, the table attributes of MathML 3, arbitrary CSS, lengths in `px` or `pt`. gomathgo is new, not released, and
+`menclose`, arbitrary CSS, lengths in `px` or `pt`, elements inside token elements. gomathgo is new, not released, and
 has no users yet.
 
 ## Contents

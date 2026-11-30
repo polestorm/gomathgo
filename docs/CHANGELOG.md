@@ -26,8 +26,9 @@ On the main branch, planned for v0.2.0 (`docs/adr/0010-stage-b-svg-plan.md`):
   table of the font. What cannot be laid out is an error with a code and a position.
 - `FromMathML` reads MathML written by other converters: `semantics` with annotations, `class` and other
   attributes without an effect on layout, `mathvariant` with the values of MathML 3, CSS colour names, relative
-  `scriptlevel`, `lspace` and `voffset` on `mpadded`. Measured on the held-out corpus, it typesets 99.9% of the
-  MathML of pandoc, 93.9% of KaTeX, 88.1% of Temml and 73.1% of treeblood (`docs/comparison.md`).
+  `scriptlevel`, `lspace` and `voffset` on `mpadded`, the table attributes of MathML 3 (`rowspacing`,
+  `columnspacing`, `columnalign`, `rowlines`, `columnlines`, `frame`). Measured on the held-out corpus, it typesets
+  99.9% of the MathML of pandoc, 99.0% of KaTeX, 88.1% of Temml and 73.1% of treeblood (`docs/comparison.md`).
 - Package `fonts/stixtwo`: the STIX Two Math typeface (OFL 1.1) for the SVG output. A program that produces
   only MathML does not contain it.
 - The command `gomathgo` converts LaTeX to MathML, LaTeX to SVG and MathML to SVG (`-from`, `-to`, `-font`).

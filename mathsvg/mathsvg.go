@@ -132,7 +132,8 @@ func itoa(v int) string {
 // semantics element (the annotations are not drawn), the attributes class, id, nonce, tabindex
 // and data-* (ignored, as in a browser without the author's stylesheet), mathvariant with the
 // values of MathML 3 (characters are replaced by their mathematical alphanumeric forms), CSS
-// colour names, and an accent attribute on the operator of an mover. Anything else it cannot lay
+// colour names, an accent attribute on the operator of an mover, and the table attributes of
+// MathML 3 (rowspacing, columnspacing, columnalign, rowlines, columnlines, frame). Anything else it cannot lay
 // out exactly (menclose, arbitrary CSS, lengths in px or pt) is an error.
 func FromMathML(src []byte, font *Font) (*Image, error) {
 	if font == nil {

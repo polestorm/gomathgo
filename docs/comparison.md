@@ -279,15 +279,15 @@ Does `mathsvg.FromMathML` accept MathML it did not write? Method:
 |---|---|---|
 | gomathgo | 18 130 of 18 130 (100%) | 66 510 of 66 510 (100%) |
 | pandoc 3.14 | 17 579 of 17 588 (99.95%) | 64 320 of 64 360 (99.94%) |
-| KaTeX 0.19.1 | 16 845 of 17 925 (93.97%) | 61 684 of 65 719 (93.86%) |
+| KaTeX 0.19.1 | 17 716 of 17 925 (98.83%) | 65 048 of 65 719 (98.98%) |
 | Temml 0.14.0 | 15 947 of 17 952 (88.83%) | 57 993 of 65 833 (88.09%) |
 | treeblood 0.1.16 | 13 203 of 18 120 (72.86%) | 48 633 of 66 504 (73.13%) |
 
-The rest is an error with a code, not an approximation. The main reasons: for KaTeX the table attributes
-of MathML 3 (`rowspacing` and others on `mtable`) and elements inside `mo` and `mi`; for Temml arbitrary
+The rest is an error with a code, not an approximation. The main reasons: for KaTeX elements inside `mo` and `mi` and `mathbackground`; for Temml arbitrary
 `style` declarations, elements inside `mtext` and `menclose`; for treeblood `lspace` and `style` on `mi`,
 text directly inside `merror` and annotations that are not well-formed (a bare `&`). Before the reader
-learned `semantics`, the attributes without an effect on layout and `mathvariant`, it accepted none of
+learned `semantics`, the attributes without an effect on layout, `mathvariant` and the table attributes
+of MathML 3, it accepted none of
 the formulas of KaTeX, pandoc and treeblood and 66.59% of Temml's on the Level 5 corpus.
 
 This is acceptance, not appearance: the sizes of foreign MathML were not compared with a browser.

@@ -1,6 +1,6 @@
 # ADR 0011: obcy MathML w składzie SVG
 
-Stan: roboczy (2026-11-30); do potwierdzenia przez właściciela. Dotyczy `mathsvg.FromMathML` i trybu
+Stan: przyjęty (właściciel, 2026-11-30). Dotyczy `mathsvg.FromMathML` i trybu
 `-from mathml` polecenia.
 
 ## Kontekst
@@ -11,7 +11,7 @@ treeblood. Pierwszy pomiar (`tools/compare -foreign`, 2026-11-30, commit `996971
 przyjmował 0% wyniku KaTeX, pandoc i treeblood (każdy wzór jest tam w `<semantics>`) i 67% wyniku Temml
 (atrybut `class`).
 
-## Decyzje robocze
+## Decyzje
 
 1. **Miarą jest przyjęcie cudzego MathML**, mierzone `tools/compare -foreign` na różnych wzorach korpusu
    matematyki (do niego dopasowujemy) i korpusu poziomu 5 (kontrolny: niczego nie dopisujemy z jego powodu).
@@ -31,8 +31,13 @@ przyjmował 0% wyniku KaTeX, pandoc i treeblood (każdy wzór jest tam w `<seman
    w dopisku. Tak zapisuje akcenty pandoc; bez tego akcent byłby składany jak zwykły dopisek.
 6. **Wartości MathML Core, których sami nie piszemy**: kolory nazwane CSS i `#rgb`, `scriptlevel` ze znakiem,
    `lspace` i `voffset` na `mpadded`, długości w `ex`, zero w dowolnej jednostce.
-7. **Zostaje błędem** (zasada „błąd zamiast przybliżenia”): `menclose`, `merror`, `none`, atrybuty tabel
-   MathML 3 (`rowspacing`, `columnspacing`, `columnalign` na `mtable`: tak pisze tabele KaTeX), dowolne
+7. **Atrybuty tabel MathML 3** (3.5.1; tak pisze tabele KaTeX): `rowspacing`, `columnspacing`, `columnalign`
+   (tabela, wiersz, komórka), `rowlines`, `columnlines`, `frame`. Odstęp z atrybutu dzielimy po połowie między
+   sąsiednie komórki, kreska stoi w jego środku; odstęp na brzegach tabeli zostaje taki jak w arkuszu MathML
+   Core (tak widzi tabelę przeglądarka, która atrybutów nie zna). Grubość kresek (specyfikacja jej nie podaje)
+   to 0,04 em, jak w naszych kreskach `array`. `rowalign` inne niż `baseline`, kreski `dashed`, `width`,
+   `equalrows` i reszta pozostają błędem.
+8. **Zostaje błędem** (zasada „błąd zamiast przybliżenia”): `menclose`, `merror`, `none`, dowolne
    deklaracje `style`, niezerowe długości bezwzględne (`px`, `pt`: rysunek w em nie zna rozmiaru pisma),
    `mathsize`, `mathbackground`, elementy wewnątrz tokenów, zapis niebędący poprawnym XML (treeblood pisze
    w adnotacji znak `&` bez odwołania).
@@ -43,18 +48,19 @@ przyjmował 0% wyniku KaTeX, pandoc i treeblood (każdy wzór jest tam w `<seman
 |---|---|---|---|
 | gomathgo | 18 130 z 18 130 (100%) | 66 510 z 66 510 (100%) | 100% |
 | pandoc 3.14 | 17 579 z 17 588 (99,95%) | 64 320 z 64 360 (99,94%) | 0% |
-| KaTeX 0.19.1 | 16 845 z 17 925 (93,97%) | 61 684 z 65 719 (93,86%) | 0% |
+| KaTeX 0.19.1 | 17 716 z 17 925 (98,83%) | 65 048 z 65 719 (98,98%) | 0% |
 | Temml 0.14.0 | 15 947 z 17 952 (88,83%) | 57 993 z 65 833 (88,09%) | 66,59% |
 | treeblood 0.1.16 | 13 203 z 18 120 (72,86%) | 48 633 z 66 504 (73,13%) | 0% |
 
 To pomiar przyjęcia, nie wyglądu: cudzego MathML nie porównano jeszcze wymiarami z przeglądarką; obejrzano
-kilka wzorów KaTeX i pandoc obok Chrome (kroje, akcenty, kolor, suma z ułamkiem).
+kilka wzorów KaTeX i pandoc obok Chrome (kroje, akcenty, kolor, suma z ułamkiem) oraz tabele KaTeX obok
+naszego składu tych samych wzorów z LaTeX-u.
 
-## Pytania do właściciela
+## Rozstrzygnięcia właściciela (2026-11-30)
 
-- Czy `mathvariant` według MathML 3 (punkt 4) zostaje, mimo że odbiega od tego, co pokazuje przeglądarka
-  zgodna z MathML Core? Rekomendacja: tak.
-- Czy dopisać atrybuty tabel MathML 3 (główny brak dla KaTeX, ok. 5% jego wzorów) i `menclose`
-  (Temml: `\overline`, `\cancel`, `\boxed`)? Rekomendacja: tabele tak, `menclose` po pomiarze u odbiorcy.
-- Niezerowe długości bezwzględne wymagałyby opcji z rozmiarem pisma. Rekomendacja: dopiero gdy poprosi o to
-  `gopdfgo`.
+- `mathvariant` według MathML 3 zostaje (punkt 4).
+- Atrybuty tabel MathML 3 dopisane (punkt 7); przyjęcie wyniku KaTeX na korpusie kontrolnym wzrosło z 93,86%
+  do 98,98%.
+- `menclose` czeka na pomiar u odbiorcy.
+- Niezerowe długości bezwzględne (`px`, `pt`) dopiero, gdy poprosi o to `gopdfgo` (wymagają opcji z rozmiarem
+  pisma).
