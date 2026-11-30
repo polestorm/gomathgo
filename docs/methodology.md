@@ -213,6 +213,9 @@ converted, the number typeset and the reasons for the rest, by error code and de
 reasons is [`results/foreign-mathml.tsv`](results/foreign-mathml.tsv). Details that would quote a formula
 are replaced by a fixed text.
 
+treeblood writes the attributes of an element in a varying order, so which of two unsupported
+attributes is reported for a formula differs between runs; the totals do not.
+
 This measures acceptance only. It does not say that the typeset formula looks like the producer meant:
 gomathgo ignores `class`, so MathML that relies on the producer's own stylesheet (Temml) is laid out as
 a browser without that stylesheet would lay it out. The gaps of gomathgo are closed by the mathematics

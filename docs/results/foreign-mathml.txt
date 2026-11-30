@@ -1,4 +1,4 @@
-date 2026-11-30, commit 996971c, font STIX Two Math
+date 2026-11-30, commit 4448b1d, font STIX Two Math
 each distinct formula is converted to MathML by the producer; mathsvg.FromMathML then reads that MathML
 
 corpus "wikipedia": 18142 distinct formulas
@@ -44,27 +44,27 @@ corpus "wikipedia": 18142 distinct formulas
          1  unsupported-attribute mathcolor="OliveGreen"
 
   treeblood 0.1.16: converted 18120, typeset by mathsvg 13203 (72.86%)
-      1486  unsupported-attribute lspace on <mi>
+      1473  unsupported-attribute lspace on <mi>
       1298  misplaced-text text directly inside <merror>
        777  malformed-markup a & that does not start a character reference
        635  unsupported-attribute style on <mi>
        336  missing-glyph U+FE00
        105  unsupported-attribute strechy on <mo>
-        62  unsupported-attribute movablelimits on <mi>
+        75  unsupported-attribute movablelimits on <mi>
         48  unsupported-element <none>
         37  unsupported-attribute stretchy on <mi>
         33  unknown-entity &UnderBrace;
         31  unknown-entity (not a name)
         27  missing-glyph U+1F785
-        14  unsupported-attribute columnalign on <mtable>
+        13  unsupported-attribute columnalign on <mtable>
          9  unsupported-attribute accent on <munder>
          6  unsupported-attribute mathvariant on <mstyle>
          4  misplaced-text text directly inside <mtable>
          3  unknown-entity &OverBrace;
          2  invalid-structure <mover> has a wrong number of children
+         2  unsupported-attribute rowalign on <mtable>
          1  invalid-structure <mfrac> has a wrong number of children
          1  unsupported-attribute mathcolor="OliveGreen"
-         1  unsupported-attribute rowalign on <mtable>
          1  unsupported-element <menclose>
 
   pandoc 3.14: converted 17588, typeset by mathsvg 17579 (99.95%)
@@ -115,7 +115,7 @@ corpus "wikipedia-level5": 66637 distinct formulas
          2  unsupported-attribute mathbackground on <mspace>
 
   treeblood 0.1.16: converted 66504, typeset by mathsvg 48633 (73.13%)
-      5033  unsupported-attribute lspace on <mi>
+      5018  unsupported-attribute lspace on <mi>
       3615  misplaced-text text directly inside <merror>
       2967  unsupported-attribute style on <mi>
       2895  malformed-markup a & that does not start a character reference
@@ -123,16 +123,16 @@ corpus "wikipedia-level5": 66637 distinct formulas
        630  unsupported-attribute strechy on <mo>
        489  unsupported-attribute mathvariant on <mstyle>
        359  unsupported-element <none>
-       134  unsupported-attribute movablelimits on <mi>
+       149  unsupported-attribute movablelimits on <mi>
        129  unknown-entity (not a name)
-        92  unsupported-attribute columnalign on <mtable>
-        69  unsupported-attribute stretchy on <mi>
+        94  unsupported-attribute columnalign on <mtable>
+        70  unsupported-attribute stretchy on <mi>
         61  unknown-entity &UnderBrace;
         52  unsupported-attribute accent on <munder>
         42  missing-glyph U+1F785
         35  misplaced-text text directly inside <mtable>
         14  unsupported-attribute mathvariant on <mfrac>
-        14  unsupported-attribute rowalign on <mtable>
+        13  unsupported-attribute rowalign on <mtable>
         12  unsupported-element <menclose>
          7  invalid-structure <mfrac> has a wrong number of children
          6  malformed-markup an element inside <mo>
@@ -140,7 +140,6 @@ corpus "wikipedia-level5": 66637 distinct formulas
          5  unknown-entity &OverBrace;
          2  unsupported-element <annotation>
          1  invalid-structure <mover> has a wrong number of children
-    … 2 more reasons in foreign-mathml.tsv
 
   pandoc 3.14: converted 64360, typeset by mathsvg 64320 (99.94%)
         26  unsupported-attribute minsize on <mi>
