@@ -1,6 +1,6 @@
-date 2026-11-30, commit a86548d, Google Chrome 158.0.8127.88, font STIX Two Math from fonts/stixtwo, 20px at 2 device pixels per pixel
+date 2026-11-30, commit 330db0e, Google Chrome 158.0.8127.88, font STIX Two Math from fonts/stixtwo, 20px at 2 device pixels per pixel
 score of a formula: the share of the inked pixels of one picture that have an inked pixel of the other within 2 device pixels, the smaller of the two directions;
-gomathgo lays the formula out without the two things Chrome does not do (script forms of glyphs, the italic correction at the end of the formula)
+gomathgo lays the formula out in its comparison mode (as Chrome does: no script forms of glyphs, no italic correction, script sizes shrinking below the second level)
 
 corpus "own": 88 distinct formulas typeset, 10 too large for the cell of 640 by 120 pixels, 78 drawn
   formulas without the constructs Chrome lays out differently from the specification: 34 compared (0 more touch the edge of the cell in one of the pictures)
@@ -28,10 +28,10 @@ corpus "wikipedia-technology": 1174 distinct formulas typeset, 31 too large for 
 
 corpus "wikipedia-level5": 66510 distinct formulas typeset, 3431 too large for the cell of 640 by 120 pixels, 63079 drawn
   formulas without the constructs Chrome lays out differently from the specification: 41820 compared (0 more touch the edge of the cell in one of the pictures)
-    score at least 0.99: 41159 (98.42%)
-    score at least 0.95: 41558 (99.37%)
-    score at least 0.90: 41699 (99.71%)
-    score at least 0.75: 41796 (99.94%)
+    score at least 0.99: 41161 (98.42%)
+    score at least 0.95: 41560 (99.38%)
+    score at least 0.90: 41701 (99.72%)
+    score at least 0.75: 41797 (99.95%)
   formulas with those constructs: 21250 compared (9 more touch the edge of the cell in one of the pictures)
     score at least 0.99: 10135 (47.69%)
     score at least 0.95: 11278 (53.07%)

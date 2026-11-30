@@ -169,11 +169,15 @@ go run ./tools/svglayout            # needs Chrome (-chrome sets the path) and t
 go run ./tools/svglayout -show 40   # also print the LaTeX of the 40 formulas furthest away per corpus
 ```
 
-The tool is in the main module, not in `tools/compare`, because it switches off two things of the
-engine that Chrome does not do, through an option the public API does not have: the script forms of
-glyphs (the `ssty` feature of the font, which Firefox applies and Chrome does not) and the italic
-correction of the last glyph added to the width of the formula. The SVG that `mathsvg` returns has
-both, so its width differs from the measured one by these two amounts.
+The tool is in the main module, not in `tools/compare`, because it uses a comparison mode of the
+engine that the public API does not have. The mode does what Chrome 158 does where the normal output
+differs: no script forms of glyphs (the `ssty` feature of the font, which Firefox applies and Chrome
+does not); no italic correction, neither at the end of the formula nor between a slanted letter and
+what follows nor before a superscript (the specification asks for it; in Chrome the 2 of `V^2`
+touches the V); script sizes that keep shrinking by 0.71 a level below the second level (CSS
+`math-depth`; `gomathgo`, like TeX, stops at the second level); and no tolerance for a stretched
+delimiter (`gomathgo` applies TeX's, see "SVG layout against MathJax"). The SVG that `mathsvg`
+returns differs from the measured one in these points.
 
 **Chrome is a reference, not the truth.** Reading the formulas furthest away showed constructs
 that Chrome 158 lays out differently from the MathML Core specification. The report counts the
@@ -187,14 +191,41 @@ formulas without any of them separately ("comparable"), and that is the number t
 | stretched right arrows (`\xrightarrow`) | not stretched: the font gives the head of the right arrow a zero connector, which makes the assembly invalid by the specification; `gomathgo` uses the assembly anyway |
 
 Differences that remain among the comparable formulas and are not defects of `gomathgo`, as far
-as they were read: Chrome adds no italic correction between a slanted letter and what follows
-(`Y.`), treats an operator after a leading space as infix where the specification says prefix, and
-gives a formula that starts with a subscript (`_i`) a smaller box.
+as they were read: Chrome treats an operator after a leading space as infix where the specification
+says prefix, gives a relation that stands alone in a table cell no spacing, and gives a formula that
+starts with a subscript (`_i`) a smaller box.
 
 **Limits of the method.** It compares sizes, not appearance, in one browser with one font. A
-formula of the right size can still be laid out badly inside; the pictures compared by eye during
-development (Chrome and Firefox next to the SVG) cover a few dozen formulas, not the corpus. Firefox
+formula of the right size can still be laid out badly inside; that is what the comparison of pictures
+below is for. Firefox
 is not measured, because it cannot print the page geometry in headless mode.
+
+## SVG images against Chrome
+
+Sizes can agree while a glyph inside the formula stands in the wrong place, so the pictures are
+compared too:
+
+    go run ./tools/svglayout -images
+
+For the test corpus of gomathgo and the two held-out corpora (technology, Level 5), every distinct
+formula is converted to MathML; Chrome draws that MathML and, next to it on the same page, the SVG
+gomathgo makes of it, both with the font file of `fonts/stixtwo` at 20 px. A script on the page moves
+both so that their left edge and their baseline are at the same place of their cell (640 by 120 px;
+formulas that do not fit are counted and left out). Headless Chrome takes a screenshot at 2 device
+pixels per pixel, 60 formulas a page. In each picture a pixel darker than 160 of 255 is ink. The score
+of a formula is the share of the ink pixels of one picture that have an ink pixel of the other within
+2 device pixels (0.05 em), the smaller of the two directions; 1 means the pictures coincide within
+that tolerance. The report ([`results/svg-images.txt`](results/svg-images.txt)) gives the share of
+formulas with a score of at least 0.99, 0.95, 0.90 and 0.75, separately for the formulas with the
+constructs Chrome lays out differently from the specification; formulas below 0.90 are listed by hash
+in [`results/svg-images.tsv`](results/svg-images.tsv).
+
+As in the size comparison, gomathgo lays the formula out in a comparison mode that mirrors what
+Chrome 158 does and the normal output does not: no script forms of glyphs, no italic correction
+(at the end of the formula, inside a row and before a superscript), and script sizes that keep
+shrinking below the second level. The comparison therefore checks the engine, not these choices; the
+normal output differs from Chrome in exactly these points, and they are listed in
+`docs/adr/0010-stage-b-svg-plan.md`.
 
 ## SVG layout against MathJax
 

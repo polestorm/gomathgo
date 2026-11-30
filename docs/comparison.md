@@ -210,7 +210,7 @@ measurable part of that: the size of the laid-out formula.
 
 The method and its limits are described in [methodology.md](methodology.md#layout-comparison).
 
-**Result of 2026-11-30**, commit `312c259`, Chrome 158 ([`results/layout.txt`](results/layout.txt),
+**Result of 2026-11-30**, commit `4a21a81`, Chrome 158 ([`results/layout.txt`](results/layout.txt),
 flagged formulas in [`results/layout.tsv`](results/layout.tsv)):
 
 | Corpus | Formulas judged | gomathgo within 5% | within 10% | suspects |
@@ -219,7 +219,7 @@ flagged formulas in [`results/layout.tsv`](results/layout.tsv)):
 | Wikipedia, technology (held out) | 1057 | 99.72% | 99.72% | 3 (0.28%) |
 | Wikipedia, physical sciences | 7626 | 97.93% | 98.40% | 122 (1.60%) |
 | Wikipedia, mathematics | 14 189 | 98.49% | 99.41% | 84 (0.59%) |
-| test corpus of gomathgo | 40 | 92.50% | 95.00% | 2 |
+| test corpus of gomathgo | 41 | 92.68% | 95.12% | 2 |
 
 **What the suspects are.** About a hundred of them (from the first four corpora; the suspects of
 the Level 5 corpus were not read one by one) were read, with the three results rendered
@@ -247,27 +247,61 @@ the same MathML with the same font; method, commands and caveats are in
 [methodology.md](methodology.md#svg-layout). None of the other four candidates produces SVG, so
 this is not a comparison with them.
 
-**Result of 2026-11-30**, commit `312c259`, Chrome 158 ([`results/svg-layout.txt`](results/svg-layout.txt),
+**Result of 2026-11-30**, commit `330db0e`, Chrome 158 ([`results/svg-layout.txt`](results/svg-layout.txt),
 [`results/svg-layout.tsv`](results/svg-layout.tsv)). Every formula that converts to MathML is also
 typeset as SVG, in all six inputs. "Comparable" are the distinct formulas without a construct that
 Chrome lays out differently from the specification:
 
 | Corpus | Distinct formulas | Comparable | of those within 1% | within 2% | within 5% | within 10% |
 |---|---|---|---|---|---|---|
-| Wikipedia, Level 5 lists (held out) | 66 510 | 42 478 | 71.26% | 90.02% | 98.97% | 99.92% |
-| Wikipedia, technology (held out) | 1174 | 884 | 75.68% | 91.40% | 99.77% | 100% |
-| Wikipedia, physical sciences | 9424 | 6248 | 73.50% | 90.77% | 99.28% | 99.90% |
-| Wikipedia, mathematics | 18 130 | 11 783 | 68.53% | 88.80% | 98.40% | 99.89% |
-| Word documents | 375 | 253 | 74.70% | 91.30% | 99.60% | 100% |
-| test corpus of gomathgo | 87 | 40 | 77.50% | 90.00% | 92.50% | 100% |
+| Wikipedia, Level 5 lists (held out) | 66 510 | 42 478 | 90.70% | 98.47% | 99.77% | 99.94% |
+| Wikipedia, technology (held out) | 1174 | 884 | 92.65% | 98.30% | 100% | 100% |
+| Wikipedia, physical sciences | 9424 | 6248 | 92.59% | 98.53% | 99.87% | 99.90% |
+| Wikipedia, mathematics | 18 130 | 11 783 | 86.33% | 98.09% | 99.59% | 99.91% |
+| Word documents | 375 | 253 | 84.19% | 95.26% | 100% | 100% |
+| test corpus of gomathgo | 88 | 41 | 85.37% | 95.12% | 97.56% | 100% |
 
 Over all distinct formulas of the Level 5 corpus, with the constructs where Chrome deviates
-included, 91.25% are within 5% and 96.60% within 10%.
+included, 91.26% are within 5% and 96.52% within 10%.
 
-What this does not say: that the formulas look right. Size is one measurable part of layout. The
-remaining third of the formulas (stretched delimiters, radicals, large operators, the letter f) was
-compared with Chrome and Firefox by eye on a few dozen examples only; its size is checked against
-MathJax below.
+The first run (commit `fd327b2`) gave 71.27% within 1% and 98.97% within 5% on the Level 5 corpus.
+The difference is the comparison mode, not the engine: the comparison of pictures below showed that
+Chrome adds no italic correction inside a row or before a superscript, and the mode now mirrors
+that.
+
+## SVG images against Chrome
+
+Size is one measurable part of layout; a glyph can stand in the wrong place inside a formula of the
+right size. `tools/svglayout -images` therefore compares pictures: Chrome draws the MathML and the
+SVG of `gomathgo` side by side with the same font, origin and baseline, and the screenshot is
+compared pixel by pixel. Method: [methodology.md](methodology.md#svg-images-against-chrome). The score
+of a formula is the share of its ink that has ink of the other picture within 0.05 em; the table
+gives the share of formulas at or above a score. Result of 2026-11-30, commit `330db0e`
+([`results/svg-images.txt`](results/svg-images.txt), formulas below 0.90 in
+[`results/svg-images.tsv`](results/svg-images.tsv)):
+
+| Corpus | Formulas | Compared | score ≥ 0.99 | ≥ 0.95 | ≥ 0.90 | ≥ 0.75 |
+|---|---|---|---|---|---|---|
+| Level 5 (held out), comparable formulas | 42 478 | 41 820 | 98.42% | 99.38% | 99.72% | 99.95% |
+| Level 5, formulas with the constructs Chrome lays out differently | 24 032 | 21 250 | 47.69% | 53.07% | 56.64% | 67.89% |
+| technology (held out), comparable formulas | 884 | 874 | 97.60% | 99.43% | 99.77% | 99.89% |
+| technology, formulas with those constructs | 290 | 269 | 46.47% | 53.53% | 60.97% | 75.46% |
+| test corpus of gomathgo, comparable formulas | 41 | 34 | 94.12% | 94.12% | 97.06% | 97.06% |
+
+"Compared" leaves out the formulas that do not fit the cell of 640 by 120 px (5% of the Level 5
+corpus). For the comparable formulas the pictures coincide: 98.4% within the tolerance, 99.7% nearly
+so. For the formulas with stretched delimiters, radicals and large operators they do not, and are not
+expected to: Chrome draws those in a wider box, which moves everything after them. For that third of
+the corpus the references are the size comparison with MathJax below and reading.
+
+Reading the comparable formulas with the lowest scores found a defect of the MathML output, now fixed:
+a binary operator that follows only text or an empty group in its row (`\text{A} + \text{B}`,
+`{} + x`) had no spacing in the SVG. MathML Core ignores `mtext` and an empty `mrow` when it decides
+the form of an operator, so the plus was a prefix operator; Chrome does not apply that rule, which is
+why the defect did not show in a browser. The MathML now carries `form="infix"` there.
+
+What this does not say: that the formulas look like TeX. It says the engine places glyphs where
+Chrome does when both follow the same rules.
 
 ## SVG layout against MathJax
 

@@ -1,11 +1,11 @@
-date 2026-11-30, commit 312c259, Google Chrome 158.0.8127.88, font STIX Two Math, 20px
+date 2026-11-30, commit 4a21a81, Google Chrome 158.0.8127.88, font STIX Two Math, 20px
 reference agreement: Temml and KaTeX within 5%; suspect: gomathgo more than 10% away from both
 
-corpus "own": 87 distinct formulas, 80 converted by gomathgo, Temml 0.14.0 and KaTeX 0.19.1
-  Temml and KaTeX agree on the size:        40 (50.00%)
-  of those, gomathgo within  5% of them:    37 (92.50%)
-  of those, gomathgo within 10% of them:    38 (95.00%)
-  of those, gomathgo further away (suspect): 2 (5.00%)
+corpus "own": 88 distinct formulas, 81 converted by gomathgo, Temml 0.14.0 and KaTeX 0.19.1
+  Temml and KaTeX agree on the size:        41 (50.62%)
+  of those, gomathgo within  5% of them:    38 (92.68%)
+  of those, gomathgo within 10% of them:    39 (95.12%)
+  of those, gomathgo further away (suspect): 2 (4.88%)
 
 corpus "wikipedia": 18142 distinct formulas, 17914 converted by gomathgo, Temml 0.14.0 and KaTeX 0.19.1
   Temml and KaTeX agree on the size:        14189 (79.21%)

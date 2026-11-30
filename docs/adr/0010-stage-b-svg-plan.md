@@ -279,3 +279,21 @@ Czytanie wzorów najdalszych od mediany dało trzy ustalenia:
 Wysokość ułamka w wierszu (u nas ok. 1,5 em, w MathJax ok. 1,1 em) wynika ze stałych czcionki STIX
 (`FractionNumeratorShiftUp` 585) i zgadza się z Chrome.
 
+**Porównanie obrazów** (2026-11-30, `tools/svglayout -images`, `docs/results/svg-images.txt`): ten sam MathML
+rysuje Chrome i nasz skład, obok siebie, z tą samą linią bazową; zrzut strony porównujemy piksel po pikselu
+(miara: udział zaczernionych pikseli, które mają odpowiednik w odległości 2 pikseli urządzenia). Ustalenia:
+
+- **Wada w naszym MathML, poprawiona** (wymaganie `MML-012`): działanie stojące po samym tekście
+  (`\text{A} + \text{B}`) traciło odstępy, bo MathML Core pomija `mtext` przy ustalaniu postaci operatora i plus
+  stawał się przedrostkowy. Chrome tej reguły nie stosuje, więc w przeglądarce wada była niewidoczna; w naszym
+  SVG była. Zapisujemy teraz `form="infix"`.
+- **Chrome nie dolicza poprawki kursywy** także wewnątrz wiersza (kursywne V przed nawiasem) ani przed indeksem
+  górnym (`V^2`: dwójka nachodzi na literę). Nasz zwykły skład ją dolicza, jak każe specyfikacja; tryb
+  porównawczy (`LikeChrome`) jej nie dolicza.
+- **Odstępstwo od specyfikacji: rozmiar indeksów trzeciego i dalszych poziomów.** CSS (`math-depth`) zmniejsza
+  pismo o 0,71 na każdy poziom ponad drugi; my, jak TeX, zatrzymujemy się na rozmiarze drugiego poziomu
+  (`ScriptScriptPercentScaleDown`), żeby wieże wykładników pozostały czytelne. Tryb porównawczy zmniejsza jak
+  Chrome.
+- Znana różnica bez zmiany: samotna relacja w komórce (`&\,=\,&` w `alignat`) dostaje u nas odstępy relacji,
+  a w Chrome nie.
+

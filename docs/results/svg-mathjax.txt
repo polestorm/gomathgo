@@ -1,16 +1,16 @@
-date 2026-11-30, commit 312c259, MathJax 4.1.3 (SVG output, its default font), gomathgo with STIX Two Math
+date 2026-11-30, commit 4a21a81, MathJax 4.1.3 (SVG output, its default font), gomathgo with STIX Two Math
 for each distinct formula: width and total height (height plus depth) of the SVG of gomathgo divided by those of MathJax, in em;
 the fonts differ, so the ratios are compared with their median over the corpus (extents below 0.4 em count as 0.4 em)
 
-corpus "own": 87 distinct formulas, 76 typeset by both (11 only by gomathgo, 0 only by MathJax)
-  median ratio gomathgo / MathJax: width 0.974, height 0.992
-  formulas compared with Chrome too: 35
-    within  5% of the median ratio: width 18 (51.43%), height 19 (54.29%), both 11 (31.43%)
-    within 10% of the median ratio: width 28 (80.00%), height 25 (71.43%), both 23 (65.71%)
-    within 20% of the median ratio: width 32 (91.43%), height 32 (91.43%), both 29 (82.86%)
+corpus "own": 88 distinct formulas, 77 typeset by both (11 only by gomathgo, 0 only by MathJax)
+  median ratio gomathgo / MathJax: width 0.974, height 0.994
+  formulas compared with Chrome too: 36
+    within  5% of the median ratio: width 20 (55.56%), height 20 (55.56%), both 13 (36.11%)
+    within 10% of the median ratio: width 30 (83.33%), height 25 (69.44%), both 24 (66.67%)
+    within 20% of the median ratio: width 33 (91.67%), height 33 (91.67%), both 30 (83.33%)
   formulas with the constructs not comparable with Chrome: 41
     within  5% of the median ratio: width 17 (41.46%), height 17 (41.46%), both 10 (24.39%)
-    within 10% of the median ratio: width 27 (65.85%), height 28 (68.29%), both 20 (48.78%)
+    within 10% of the median ratio: width 26 (63.41%), height 28 (68.29%), both 19 (46.34%)
     within 20% of the median ratio: width 35 (85.37%), height 34 (82.93%), both 30 (73.17%)
 
 corpus "wikipedia": 18142 distinct formulas, 17204 typeset by both (926 only by gomathgo, 9 only by MathJax)
@@ -20,17 +20,17 @@ corpus "wikipedia": 18142 distinct formulas, 17204 typeset by both (926 only by 
     within 10% of the median ratio: width 10020 (88.12%), height 9112 (80.13%), both 8230 (72.38%)
     within 20% of the median ratio: width 11123 (97.82%), height 10394 (91.41%), both 10256 (90.19%)
   formulas with the constructs not comparable with Chrome: 5833
-    within  5% of the median ratio: width 3766 (64.56%), height 2174 (37.27%), both 1492 (25.58%)
+    within  5% of the median ratio: width 3765 (64.55%), height 2174 (37.27%), both 1492 (25.58%)
     within 10% of the median ratio: width 5142 (88.15%), height 3343 (57.31%), both 2997 (51.38%)
     within 20% of the median ratio: width 5728 (98.20%), height 4726 (81.02%), both 4647 (79.67%)
 
 corpus "wikipedia-level5": 66637 distinct formulas, 63631 typeset by both (2879 only by gomathgo, 84 only by MathJax)
   median ratio gomathgo / MathJax: width 0.956, height 1.000
   formulas compared with Chrome too: 41380
-    within  5% of the median ratio: width 27433 (66.30%), height 18464 (44.62%), both 12629 (30.52%)
-    within 10% of the median ratio: width 36770 (88.86%), height 32623 (78.84%), both 29621 (71.58%)
-    within 20% of the median ratio: width 40578 (98.06%), height 37473 (90.56%), both 36948 (89.29%)
+    within  5% of the median ratio: width 27433 (66.30%), height 18464 (44.62%), both 12628 (30.52%)
+    within 10% of the median ratio: width 36772 (88.86%), height 32623 (78.84%), both 29622 (71.59%)
+    within 20% of the median ratio: width 40580 (98.07%), height 37473 (90.56%), both 36948 (89.29%)
   formulas with the constructs not comparable with Chrome: 22251
-    within  5% of the median ratio: width 13847 (62.23%), height 8320 (37.39%), both 5382 (24.19%)
-    within 10% of the median ratio: width 19568 (87.94%), height 13838 (62.19%), both 12325 (55.39%)
+    within  5% of the median ratio: width 13846 (62.23%), height 8320 (37.39%), both 5382 (24.19%)
+    within 10% of the median ratio: width 19569 (87.95%), height 13838 (62.19%), both 12326 (55.40%)
     within 20% of the median ratio: width 21953 (98.66%), height 19018 (85.47%), both 18804 (84.51%)

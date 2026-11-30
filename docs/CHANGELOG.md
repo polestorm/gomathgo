@@ -17,6 +17,8 @@ What it will contain:
 - Limits: `MaxInputLength` (65,536 bytes) and `MaxNestingDepth` (100).
 - The command `cmd/gomathgo`.
 - Not included: macros, `\tag` and equation numbering.
+- Fixed before the release, found by the layout comparisons: `alignat` has no space between its column pairs,
+  and a binary operator that follows only text or an empty group keeps its spacing (`form="infix"`).
 
 On the main branch, planned for v0.2.0 (`docs/adr/0010-stage-b-svg-plan.md`):
 

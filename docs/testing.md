@@ -56,6 +56,7 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 | 2026-11-30 | `4448b1d` | bez zmian | bez zmian | obcy MathML w składzie SVG (`tools/compare -foreign`, korpus poziomu 5): pandoc 99,94%, KaTeX 93,86%, Temml 88,09%, treeblood 73,13% (ADR 0011); po dopisaniu atrybutów tabel MathML 3 (commit `5e4742b`) KaTeX 98,98%; `tools/compare` powtórzone na wolnej maszynie (commit `996971c`) |
 | 2026-11-30 | `b1a01f8` | bez zmian | bez zmian | M8, drugie odniesienie (`tools/compare -mathjax`, MathJax 4.1.3, korpus poziomu 5, 63 631 wzorów): szerokość w granicach 20% mediany stosunku dla 98,04% wzorów porównywalnych z Chrome i 98,64% pozostałych, wysokość 90,56% i 85,47%; po dodaniu tolerancji ogranicznika TeX-a (`LAY-019`); `tools/svglayout` powtórzone, liczby wobec Chrome bez zmian |
 | 2026-11-30 | `312c259` | bez zmian (wzorzec `alignat` zmieniony) | bez zmian | `alignat` bez odstępu między parami kolumn; powtórzone `tools/compare -layout`, `-mathjax` i `tools/svglayout`: liczby bez istotnej zmiany (pojedyncze wzory), `alignat` nie jest już wśród odstających od MathJax |
+| 2026-11-30 | `330db0e` | 79 wymagań z testem dla MathML (doszło `MML-012`), 88 plików korpusu | bez zmian | M8, obrazy (`tools/svglayout -images`, korpus poziomu 5): 98,42% z 41 820 wzorów porównywalnych z wynikiem ≥ 0,99, 99,72% ≥ 0,90; wymiary wobec Chrome po poprawce trybu porównawczego: 90,70% w granicach 1%, 98,47% w 2%, 99,77% w 5%; poprawiona postać operatora po tekście i po pustej grupie |
 
 ## Fuzzing
 

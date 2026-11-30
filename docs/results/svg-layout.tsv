@@ -1,6 +1,4 @@
 corpus	set	file	index	sha256	svg_w	svg_h	chrome_w	chrome_h	difference
-own	gomathgo	scripts-nested.tex	1	dde3f617b7cccb20	98.21	32.45	93.50	29.33	0.096
-own	gomathgo	text-single.tex	1	dd357375c759bd71	101.24	17.58	110.14	17.56	0.081
 own	gomathgo	alignat.tex	1	2525b14fcebd2bbe	154.63	49.18	143.55	49.20	0.072
 wikipedia-level5	wikipedia-level5	Sediment transport	97	46d2c40df5dc788e	4.64	9.44	4.64	4.19	0.556
 wikipedia-level5	wikipedia-level5	Sediment transport	113	d0923545827e098d	4.64	9.44	4.64	4.19	0.556
@@ -15,344 +13,35 @@ wikipedia-level5	wikipedia-level5	Wien's displacement law	12	b7cba0a5fec84848	29
 wikipedia-level5	wikipedia-level5	Equivalence class	127	ab6832ea7be01e30	22.63	7.56	33.73	7.55	0.329
 wikipedia-level5	wikipedia-level5	Sediment transport	147	6dad31a34f8d6380	6.20	6.86	6.20	4.33	0.316
 wikipedia-level5	wikipedia-level5	Equivalence class	126	898601cef376e9bc	29.30	10.04	40.39	10.02	0.275
-wikipedia-level5	wikipedia-level5	Combinatory logic	99	b47c1f0e32aa94ea	98.60	16.76	99.22	13.55	0.192
-wikipedia-level5	wikipedia-level5	Combinatory logic	105	8cdc70f3350a0474	54.91	16.76	54.94	13.55	0.192
-wikipedia-level5	wikipedia-level5	Combinatory logic	106	7d4cd6282e6c5192	56.67	16.76	57.30	13.55	0.192
+wikipedia-level5	wikipedia-level5	Combinatory logic	99	b47c1f0e32aa94ea	97.00	16.76	99.22	13.55	0.192
+wikipedia-level5	wikipedia-level5	Combinatory logic	105	8cdc70f3350a0474	52.71	16.76	54.94	13.55	0.192
+wikipedia-level5	wikipedia-level5	Combinatory logic	106	7d4cd6282e6c5192	55.07	16.76	57.30	13.55	0.192
 wikipedia-level5	wikipedia-level5	Paramagnetism	31	41eb8beaeaaaa26a	19.42	16.02	19.42	19.73	0.188
 wikipedia-level5	wikipedia-level5	Paramagnetism	32	7b0304c22df0c5dc	19.42	16.02	19.42	19.73	0.188
 wikipedia-level5	wikipedia-level5	Chebyshev's inequality	157	6632c8d7217bea10	22.28	17.27	22.30	20.39	0.153
 wikipedia-level5	wikipedia-level5	Compton scattering	39	37993ee3d33220e9	45.18	21.16	45.19	24.77	0.146
 wikipedia-level5	wikipedia-level5	Compton scattering	40	e01f87481ff570d0	45.18	21.16	45.19	24.77	0.146
-wikipedia-level5	wikipedia-level5	Beta Pictoris	1	f503ea429cf8cd9c	143.02	33.06	123.67	28.75	0.135
-wikipedia-level5	wikipedia-level5	Thermodynamic activity	1	6306a839b8561cf8	92.15	37.38	88.02	32.83	0.122
 wikipedia-level5	wikipedia-level5	Tuple	18	2384fd4e07ee3d15	72.29	73.94	63.72	73.78	0.119
-wikipedia-level5	wikipedia-level5	Banach space	320	a24c081cae94bad6	19.24	13.30	17.05	13.28	0.114
-wikipedia-level5	wikipedia-level5	Banach space	728	b0df18759bd8af0a	19.28	18.38	17.09	18.36	0.114
-wikipedia-level5	wikipedia-level5	Electrophile	6	3edddb9a32557698	18.13	13.24	16.14	13.22	0.110
 wikipedia-level5	wikipedia-level5	Snake lemma	59	c4f0c6f2dd100f2e	316.80	80.64	282.48	80.52	0.108
 wikipedia-level5	wikipedia-level5	Extended Euclidean algorithm	32	d5688e87d89e48e5	52.70	15.24	52.75	13.61	0.107
-wikipedia-level5	wikipedia-level5	Divergent series	7	a75d1995a84d8853	74.88	14.20	83.78	14.19	0.106
-wikipedia-level5	wikipedia-level5	Calorimetry	3	1b8ab4fa08972341	19.50	13.24	17.52	13.22	0.102
-wikipedia-level5	wikipedia-level5	Divergent series	8	09e76b311c23a792	74.41	32.35	82.81	32.31	0.101
-wikipedia-level5	wikipedia-level5	Cauchy sequence	88	d816c31e610c123f	19.70	13.30	17.72	13.28	0.101
-wikipedia-level5	wikipedia-level5	Classical limit	7	f238e04705656734	19.74	18.48	17.77	18.45	0.100
 wikipedia-level5	wikipedia-level5	System of linear equations	25	1a7e9da2b9afe4c8	113.22	80.12	102.11	80.89	0.098
-wikipedia-level5	wikipedia-level5	Banach space	720	0cec9d8a7e57afcc	22.57	15.78	20.38	15.75	0.097
-wikipedia-level5	wikipedia-level5	Least squares	32	24c1626a485198eb	22.57	15.78	20.38	15.75	0.097
-wikipedia-level5	wikipedia-level5	Acid dissociation constant	2	9a0f1d957ece0e92	58.89	36.47	53.28	35.97	0.095
 wikipedia-level5	wikipedia-level5	Stirling numbers of the second kind	76	2c0438ba8cf71f09	123.77	39.88	112.17	39.97	0.094
-wikipedia-level5	wikipedia-level5	Divergent series	9	f6ed75170c452360	81.34	32.35	89.75	32.31	0.094
-wikipedia-level5	wikipedia-level5	Chebyshev's inequality	86	c92fe86e85c111c4	23.68	17.74	21.48	17.72	0.093
-wikipedia-level5	wikipedia-level5	Poynting's theorem	6	dda49d430da9b6a2	21.37	14.50	19.39	14.45	0.092
-wikipedia-level5	wikipedia-level5	Electroweak interaction	18	ffd6d94fcd5c884f	23.74	13.14	21.55	13.13	0.092
-wikipedia-level5	wikipedia-level5	Computational fluid dynamics	31	6264f0b14635e9a1	21.54	15.35	19.55	15.41	0.092
-wikipedia-level5	wikipedia-level5	Prim's algorithm	7	2a666afd60a88972	20.34	36.36	18.47	36.33	0.092
-wikipedia-level5	wikipedia-level5	Paramagnetism	37	8aa3180c24ec756b	277.55	23.91	275.77	26.25	0.089
-wikipedia-level5	wikipedia-level5	Cardinal number	42	09c37e99e6703ce6	25.02	18.52	22.83	18.50	0.088
+wikipedia-level5	wikipedia-level5	Paramagnetism	37	8aa3180c24ec756b	275.75	23.91	275.77	26.25	0.089
 wikipedia-level5	wikipedia-level5	System of linear equations	23	9d51388b61860e2b	127.62	80.30	116.52	81.08	0.087
 wikipedia-level5	wikipedia-level5	System of linear equations	5	41e03342e2916ac9	128.02	53.56	116.92	54.06	0.087
-wikipedia-level5	wikipedia-level5	Exterior algebra	2	f413900de75457c9	23.03	15.78	21.05	15.75	0.086
-wikipedia-level5	wikipedia-level5	Exterior algebra	243	1039609f23f78fc6	23.06	18.51	21.08	18.50	0.086
-wikipedia-level5	wikipedia-level5	Exterior algebra	250	8e685ce334bec5bd	23.06	18.51	21.08	18.50	0.086
-wikipedia-level5	wikipedia-level5	Einstein notation	45	4b270ddb72d4b503	23.10	15.39	21.13	15.36	0.085
-wikipedia-level5	wikipedia-level5	Cartesian closed category	9	629b0086ac516254	148.63	85.02	135.94	84.88	0.085
-wikipedia-level5	wikipedia-level5	List of interstellar and circumstellar molecules	3	8d6308571f33e418	14.10	18.62	12.92	18.59	0.084
-wikipedia-level5	wikipedia-level5	Rotational spectroscopy	44	d069570d8c358d80	14.10	18.62	12.92	18.59	0.084
-wikipedia-level5	wikipedia-level5	Adjoint functors	81	f91ca2c2a28e331a	41.58	18.64	38.09	18.63	0.084
-wikipedia-level5	wikipedia-level5	Interval (mathematics)	133	d76568d48582d246	89.18	18.00	88.48	19.64	0.084
-wikipedia-level5	wikipedia-level5	Transfinite number	27	880c31b211789abb	27.61	19.16	25.31	19.08	0.083
-wikipedia-level5	wikipedia-level5	Spherical harmonics	144	0edfdd67a264b428	26.76	19.59	24.56	19.63	0.082
-wikipedia-level5	wikipedia-level5	Spherical harmonics	172	bf5414f414468987	26.76	19.59	24.56	19.63	0.082
-wikipedia-level5	wikipedia-level5	Banach space	300	f5857cac0ddcea35	19.28	18.38	17.70	18.36	0.082
-wikipedia-level5	wikipedia-level5	Absolute convergence	88	e133b5dffc18ee9c	19.24	13.30	17.66	13.28	0.082
-wikipedia-level5	wikipedia-level5	Cauchy sequence	60	c452cc52ee75049e	19.24	13.30	17.66	13.28	0.082
-wikipedia-level5	wikipedia-level5	Bra–ket notation	22	37f704c34b605941	24.50	16.33	22.52	16.30	0.081
-wikipedia-level5	wikipedia-level5	Heat death of the universe	1	35222f614657c59c	57.24	25.87	54.11	23.78	0.081
-wikipedia-level5	wikipedia-level5	Diatomic molecule	44	67994370065f8621	11.09	13.14	10.20	13.13	0.081
-wikipedia-level5	wikipedia-level5	Shape of the universe	1	658b50ba9cdb92a3	62.69	25.84	57.98	23.77	0.080
-wikipedia-level5	wikipedia-level5	Inner product space	384	fd66425815080781	25.16	13.30	23.17	13.28	0.079
-wikipedia-level5	wikipedia-level5	Axiom of infinity	27	e9fe8ee5ada9c8bf	25.20	18.50	23.22	18.47	0.079
-wikipedia-level5	wikipedia-level5	AC power	2	31c1a9c75fa1b869	25.48	18.52	23.50	18.50	0.078
-wikipedia-level5	wikipedia-level5	Microcanonical ensemble	31	9b9f73eb9c32f746	25.60	17.84	23.61	17.81	0.078
-wikipedia-level5	wikipedia-level5	Calorimetry	153	8f75d8ccb7fed0f5	16.83	13.14	15.53	13.13	0.077
-wikipedia-level5	wikipedia-level5	Ideal gas	31	7e56b2f342aeab95	19.45	13.38	17.95	13.36	0.077
-wikipedia-level5	wikipedia-level5	Molality	50	565140405e270b37	226.61	44.04	209.11	43.27	0.077
-wikipedia-level5	wikipedia-level5	Molality	51	f21f64647d33d2ea	226.61	44.09	209.11	43.27	0.077
-wikipedia-level5	wikipedia-level5	AC power	35	37b22a86c093d68f	25.68	16.45	23.70	16.42	0.077
-wikipedia-level5	wikipedia-level5	Ising model	41	da70cab29337cfa2	25.68	13.24	23.70	13.22	0.077
-wikipedia-level5	wikipedia-level5	Exterior algebra	68	08b92a08368c8100	42.58	18.64	39.30	18.63	0.077
-wikipedia-level5	wikipedia-level5	Ramsey's theorem	55	07482a904bfb82bf	150.82	31.71	139.28	29.36	0.077
-wikipedia-level5	wikipedia-level5	Crystal structure	9	9044d5352b839c78	684.98	52.69	674.17	48.66	0.077
-wikipedia-level5	wikipedia-level5	Long division	120	9ad52802e7ee6fa3	108.08	14.52	116.98	14.50	0.076
-wikipedia-level5	wikipedia-level5	Long division	105	e12c08422d3f2e0e	108.66	14.42	117.56	14.41	0.076
-wikipedia-level5	wikipedia-level5	Banach space	634	faddf1d7062fab18	21.24	18.38	19.66	18.36	0.075
-wikipedia-level5	wikipedia-level5	Fermat number	67	f75e4d356a0e9ff6	52.13	21.85	50.34	20.22	0.075
-wikipedia-level5	wikipedia-level5	Squeeze theorem	28	3cf05571f4e8cc91	482.29	198.73	446.50	198.31	0.074
-wikipedia-level5	wikipedia-level5	Independence (probability theory)	46	8db62218fb5ec479	51.19	18.64	47.41	18.63	0.074
-wikipedia-level5	wikipedia-level5	Universal property	124	9364fb3e286471c3	51.19	18.64	47.41	18.63	0.074
-wikipedia-level5	wikipedia-level5	List of interstellar and circumstellar molecules	4	ca6240117f9c88ff	16.06	18.62	14.88	18.59	0.074
-wikipedia-level5	wikipedia-level5	Probability amplitude	24	a47452de25a7958a	26.92	19.12	24.94	19.11	0.074
-wikipedia-level5	wikipedia-level5	Long division	116	525754ebb904b63e	112.72	14.38	121.63	14.36	0.073
-wikipedia-level5	wikipedia-level5	Constant function	13	6f411c0427dccbb5	22.07	17.49	20.48	17.47	0.072
-wikipedia-level5	wikipedia-level5	Maxwell relations	29	761e312d7fb49ec6	63.77	18.64	59.20	18.63	0.072
-wikipedia-level5	wikipedia-level5	Continuous uniform distribution	76	fd0a559e715a1342	17.86	13.30	16.58	13.28	0.072
-wikipedia-level5	wikipedia-level5	Calorimetry	112	9d44dab62f943f97	20.82	13.38	19.33	13.36	0.072
-wikipedia-level5	wikipedia-level5	Mathematical formulation of the Standard Model	235	e2d540503a003825	27.99	17.68	26.00	17.66	0.071
-wikipedia-level5	wikipedia-level5	Neighbourhood (mathematics)	6	d7eb7347e2afd759	21.02	13.38	19.53	13.36	0.071
-wikipedia-level5	wikipedia-level5	Calorimetry	4	1f69ded04bf65a95	18.20	13.14	16.91	13.13	0.071
-wikipedia-level5	wikipedia-level5	Morphism	37	67487bf6f98b82ef	64.59	18.64	60.02	18.63	0.071
-wikipedia-level5	wikipedia-level5	Absolute convergence	46	fdcabaf6616dc760	22.57	15.78	20.98	15.75	0.071
-wikipedia-level5	wikipedia-level5	Gamma distribution	132	2839baaaaae0bb80	22.38	15.25	20.80	15.31	0.071
-wikipedia-level5	wikipedia-level5	Angular momentum operator	55	29097134fc17258f	16.89	17.80	15.70	17.78	0.070
-wikipedia-level5	wikipedia-level5	Angular momentum operator	84	60b00abca8b24ddd	16.89	17.80	15.70	17.78	0.070
-wikipedia-level5	wikipedia-level5	Angular momentum operator	87	ebf5d7183239dcbe	16.89	17.80	15.70	17.78	0.070
-wikipedia-level5	wikipedia-level5	Angular momentum operator	123	a25299660e81253e	16.89	21.73	15.70	21.70	0.070
-wikipedia-level5	wikipedia-level5	Angular momentum operator	124	e93d4699be40e672	16.89	21.69	15.70	21.66	0.070
-wikipedia-level5	wikipedia-level5	Cauchy sequence	109	ec61c8382b2d3710	21.06	18.62	19.58	18.59	0.070
-wikipedia-level5	wikipedia-level5	Spacetime diagram	20	622f7655cfb70564	21.06	18.62	19.58	18.59	0.070
-wikipedia-level5	wikipedia-level5	Bisection	62	d37d7136ee813fba	18.40	13.30	17.11	13.28	0.070
+wikipedia-level5	wikipedia-level5	Interval (mathematics)	133	d76568d48582d246	88.48	18.00	88.48	19.64	0.084
+wikipedia-level5	wikipedia-level5	Cartesian closed category	9	629b0086ac516254	147.03	85.02	135.94	84.88	0.075
 wikipedia-level5	wikipedia-level5	System of linear equations	28	962876ff8a303384	158.49	53.52	147.39	54.03	0.070
 wikipedia-level5	wikipedia-level5	System of linear equations	38	ee4a2531de06a625	158.49	80.32	147.39	81.09	0.070
-wikipedia-level5	wikipedia-level5	First law of thermodynamics	2	f0716e53b6d95d67	28.49	15.78	26.50	15.75	0.070
-wikipedia-level5	wikipedia-level5	Isometry	28	9507b5566cf043fb	28.49	15.78	26.50	15.75	0.070
-wikipedia-level5	wikipedia-level5	Banach space	495	71a31718ae729ffa	22.64	15.29	21.06	15.27	0.070
-wikipedia-level5	wikipedia-level5	Forcing (mathematics)	628	9dba58a7c366301f	18.44	18.38	17.16	18.36	0.070
-wikipedia-level5	wikipedia-level5	Rational function	61	e2e1a40440c5544d	41.26	18.64	38.39	18.63	0.070
-wikipedia-level5	wikipedia-level5	Biot–Savart law	18	6177fd2664d785bf	12.66	13.30	11.78	13.28	0.070
-wikipedia-level5	wikipedia-level5	Sediment transport	95	3c7056973226ba22	28.56	19.61	26.58	19.45	0.069
-wikipedia-level5	wikipedia-level5	Binary relation	27	70fb701e44b5b537	54.65	13.66	50.86	13.64	0.069
-wikipedia-level5	wikipedia-level5	Functor	11	6b96543dc00eca44	41.58	18.64	38.70	18.63	0.069
-wikipedia-level5	wikipedia-level5	Divergence	61	2b07f815019444f3	22.91	15.25	21.33	15.31	0.069
-wikipedia-level5	wikipedia-level5	Van Deemter equation	6	85e1b7805561988f	18.91	13.30	17.61	13.28	0.069
-wikipedia-level5	wikipedia-level5	Molecular dynamics	10	a29300d930852b86	44.74	18.64	41.66	18.63	0.069
-wikipedia-level5	wikipedia-level5	Projective plane	16	46cc9b01cd7f4804	12.70	18.38	11.83	18.36	0.069
-wikipedia-level5	wikipedia-level5	Banach space	342	e668358c43436719	63.65	18.64	59.28	18.63	0.069
-wikipedia-level5	wikipedia-level5	Banach space	346	265f1f9aa2b69a1c	63.65	18.64	59.28	18.63	0.069
-wikipedia-level5	wikipedia-level5	Inverse element	42	b8ccf14ce0066b6a	64.04	18.90	59.64	18.88	0.069
-wikipedia-level5	wikipedia-level5	Banach space	319	0b62d3234ae6c57f	42.12	18.64	39.23	18.63	0.069
-wikipedia-level5	wikipedia-level5	Banach space	747	b32fa01ef8a0a26e	17.39	15.78	16.20	15.75	0.069
-wikipedia-level5	wikipedia-level5	Banach space	924	d0be948e8dcb9500	65.37	18.64	60.89	18.63	0.069
-wikipedia-level5	wikipedia-level5	Cartesian product	31	e189c65b70ed9178	23.05	15.25	21.47	15.31	0.069
-wikipedia-level5	wikipedia-level5	Long division	108	77a47f3349e621f0	121.44	13.18	130.34	13.17	0.068
-wikipedia-level5	wikipedia-level5	Geodesics in general relativity	8	0d14c535f344c5f0	23.37	15.16	21.78	15.14	0.068
-wikipedia-level5	wikipedia-level5	Entropy (information theory)	27	ffbf9c2dee4dd217	36.38	18.64	33.91	18.63	0.068
-wikipedia-level5	wikipedia-level5	Dynamic programming	8	c8b37ec565a66627	17.46	15.53	16.28	15.50	0.068
-wikipedia-level5	wikipedia-level5	Stereographic projection	40	c92c0ab72f233206	66.20	15.78	61.72	15.75	0.068
-wikipedia-level5	wikipedia-level5	Detailed balance	81	ded6f1fd3ca630ef	87.59	18.64	81.72	18.63	0.067
-wikipedia-level5	wikipedia-level5	Virial theorem	183	0f4ecd6614b5f71a	29.82	17.86	27.83	17.83	0.067
-wikipedia-level5	wikipedia-level5	Banach space	362	b6eda9eb66222f33	62.71	18.64	58.53	18.63	0.067
-wikipedia-level5	wikipedia-level5	Calorimetry	113	294276d07398eb4d	71.63	18.64	66.86	18.63	0.067
-wikipedia-level5	wikipedia-level5	Noether's theorem	154	cc69abf676cae57d	170.55	71.31	159.20	71.67	0.067
-wikipedia-level5	wikipedia-level5	Differential form	333	e69990b2b13abd8d	17.73	15.49	16.55	15.55	0.067
-wikipedia-level5	wikipedia-level5	Tensor product	164	442d07b332286d1f	49.15	19.60	45.88	19.69	0.066
-wikipedia-level5	wikipedia-level5	Tensor product	179	21a9e98e5f7deb00	49.15	19.60	45.88	19.69	0.066
-wikipedia-level5	wikipedia-level5	Hypergraph	89	ac24a69efb384882	13.29	16.84	12.41	17.06	0.066
-wikipedia-level5	wikipedia-level5	Banach space	602	2144cb98b8bd215c	19.30	13.30	18.02	13.28	0.066
+wikipedia-level5	wikipedia-level5	Squeeze theorem	28	3cf05571f4e8cc91	479.79	198.73	446.50	198.31	0.069
 wikipedia-level5	wikipedia-level5	Identity element	8	5f48797449d45d69	30.07	9.22	30.05	8.61	0.066
 wikipedia-level5	wikipedia-level5	Logical conjunction	110	a9cce017dd07bab2	30.07	9.22	30.05	8.61	0.066
 wikipedia-level5	wikipedia-level5	Logical connective	23	ccfa3a9f98af4a5a	30.07	9.22	30.05	8.61	0.066
-wikipedia-level5	wikipedia-level5	Cayley graph	69	87ec6a29f5a359c4	57.27	15.78	53.48	15.75	0.066
-wikipedia-level5	wikipedia-level5	Lie algebra	251	67f519ffd7d40d87	57.27	15.78	53.48	15.75	0.066
-wikipedia-level5	wikipedia-level5	Geodesics in general relativity	14	0a2d65b276b31a8c	36.07	43.83	33.69	43.75	0.066
-wikipedia-level5	wikipedia-level5	Calorimetry	5	8af774338d6a6a60	29.88	14.48	27.91	14.48	0.066
-wikipedia-level5	wikipedia-level5	Catalytic converter	5	b044e7a6e1f0216a	122.92	17.58	131.59	17.56	0.066
-wikipedia-level5	wikipedia-level5	Noether's theorem	224	c2ddffa3dce40a57	18.19	15.40	17.00	15.38	0.066
-wikipedia-level5	wikipedia-level5	Tensor product	187	2405baeffd92a141	50.31	21.69	47.03	21.66	0.065
-wikipedia-level5	wikipedia-level5	New Foundations	148	5b1284ff1e65c2b2	41.16	18.64	38.48	18.63	0.065
-wikipedia-level5	wikipedia-level5	Banach space	311	5fb74be9dd3149d6	24.18	18.54	22.61	18.52	0.065
-wikipedia-level5	wikipedia-level5	Cauchy sequence	110	ae431c840f316a8b	23.02	18.62	21.53	18.59	0.065
-wikipedia-level5	wikipedia-level5	Fictitious force	44	a637cab476ceffaa	19.79	17.85	18.52	17.95	0.064
-wikipedia-level5	wikipedia-level5	Poisson point process	169	03bd759fbd36c74d	30.94	18.52	28.95	18.50	0.064
-wikipedia-level5	wikipedia-level5	Torus	10	fbfeb579faf1c75e	18.40	17.98	17.22	17.95	0.064
-wikipedia-level5	wikipedia-level5	Wiener process	298	1408ac3ea8b28cb5	30.96	18.03	28.97	18.00	0.064
-wikipedia-level5	wikipedia-level5	Path-integral formulation	105	21ed322894669c1f	130.80	34.33	125.44	32.13	0.064
-wikipedia-level5	wikipedia-level5	Interval (mathematics)	149	580b09c9ac245cac	59.09	15.26	55.30	15.23	0.064
-wikipedia-level5	wikipedia-level5	Graph homomorphism	4	fae828fcd024c6ea	45.12	18.64	42.23	18.63	0.064
-wikipedia-level5	wikipedia-level5	Rotational spectroscopy	43	1e44d2091107a377	18.25	18.62	17.08	18.59	0.064
-wikipedia-level5	wikipedia-level5	Hyperfine structure	55	f35ae0ca0768f060	26.32	32.35	24.64	32.31	0.064
-wikipedia-level5	wikipedia-level5	Divergence	6	61a8b1dce0fb7db5	28.25	13.05	26.45	13.03	0.064
-wikipedia-level5	wikipedia-level5	Banach space	339	a84e027dc5601fae	68.55	18.64	64.19	18.63	0.064
-wikipedia-level5	wikipedia-level5	Taylor's theorem	159	a7d6b36f027d4816	34.00	26.16	31.84	25.97	0.064
-wikipedia-level5	wikipedia-level5	Electroweak interaction	39	daad6ee8e27de6cb	31.14	16.72	29.16	16.70	0.064
-wikipedia-level5	wikipedia-level5	Exterior algebra	239	e8e47b1597aa140a	31.30	21.05	29.31	21.03	0.063
-wikipedia-level5	wikipedia-level5	Eutectic system	16	ba5d85a01caf2d19	20.40	14.53	19.11	14.52	0.063
-wikipedia-level5	wikipedia-level5	Forcing (mathematics)	635	1acf8d7bf4cea24b	20.40	18.38	19.11	18.36	0.063
-wikipedia-level5	wikipedia-level5	Helmholtz free energy	28	58eb83f21f89bb3c	62.89	18.64	58.92	18.63	0.063
-wikipedia-level5	wikipedia-level5	Cardinal number	41	72cecb3ec557baf3	25.02	18.52	23.44	18.50	0.063
-wikipedia-level5	wikipedia-level5	Cumulative distribution function	57	e88677d7d9d9a81a	25.02	18.52	23.44	18.50	0.063
-wikipedia-level5	wikipedia-level5	Josephson effect	25	f73480708f5b20fd	36.14	18.64	33.86	18.63	0.063
-wikipedia-level5	wikipedia-level5	A* search algorithm	22	3e0534ff9dda7eeb	20.52	18.54	19.23	18.52	0.063
-wikipedia-level5	wikipedia-level5	A* search algorithm	29	0b118cafcca34244	20.52	18.54	19.23	18.52	0.063
-wikipedia-level5	wikipedia-level5	Einstein solid	10	a9ef65dcf5a05833	20.52	18.54	19.23	18.52	0.063
-wikipedia-level5	wikipedia-level5	Poisson point process	367	c7435d8fbf74c35a	20.52	18.54	19.23	18.52	0.063
-wikipedia-level5	wikipedia-level5	Theory (mathematical logic)	27	8462769b206b0da9	20.52	19.24	19.23	19.22	0.063
-wikipedia-level5	wikipedia-level5	WKB approximation	113	b56f3069692d09e9	20.52	18.54	19.23	18.52	0.063
-wikipedia-level5	wikipedia-level5	Solar neutrino	3	bac03aeb7914f591	131.83	20.62	140.70	20.59	0.063
-wikipedia-level5	wikipedia-level5	Banach space	531	8b1663da576e3578	20.48	13.30	19.19	13.28	0.063
-wikipedia-level5	wikipedia-level5	Maxwell relations	27	e74d5d6874c4715e	64.71	18.64	60.64	18.63	0.063
-wikipedia-level5	wikipedia-level5	Least squares	40	ad57b606030fc799	25.22	16.35	23.64	16.33	0.063
-wikipedia-level5	wikipedia-level5	Collision theory	19	2df1ad24de65c22d	32.17	26.25	30.16	26.17	0.063
+wikipedia-level5	wikipedia-level5	Noether's theorem	154	cc69abf676cae57d	170.25	71.31	159.20	71.67	0.065
 wikipedia-level5	wikipedia-level5	Sign function	6	1b4799d877012336	177.06	157.33	165.98	157.13	0.063
-wikipedia-level5	wikipedia-level5	Microcanonical ensemble	28	3d0b055313b4ece6	94.27	18.64	88.39	18.63	0.062
-wikipedia-level5	wikipedia-level5	Calorimetry	9	033f45d341575ccb	90.79	25.25	85.13	25.22	0.062
-wikipedia-level5	wikipedia-level5	Calorimetry	49	033f45d341575ccb	90.79	25.25	85.13	25.22	0.062
-wikipedia-level5	wikipedia-level5	Mathematics of general relativity	12	0a65da22d913efa1	27.73	33.55	26.00	33.48	0.062
-wikipedia-level5	wikipedia-level5	Logistic regression	285	ad428e1050562683	75.55	18.64	70.86	18.63	0.062
-wikipedia-level5	wikipedia-level5	Product (category theory)	62	18f5c598b5ab10c3	51.19	18.64	48.02	18.63	0.062
-wikipedia-level5	wikipedia-level5	Lie algebra	260	62f1baf4056016b8	20.69	17.56	19.41	17.55	0.062
-wikipedia-level5	wikipedia-level5	Brachistochrone curve	8	06e559cf78d2e239	63.57	39.69	59.64	37.56	0.062
-wikipedia-level5	wikipedia-level5	Curved spacetime	26	ea852a6dd1aa86cf	25.35	17.85	23.78	17.95	0.062
-wikipedia-level5	wikipedia-level5	Equilibrium constant	34	87435af5d1096b05	21.00	15.25	19.70	15.31	0.062
-wikipedia-level5	wikipedia-level5	Wiener process	365	7736ecb1aed3021b	145.09	34.15	142.86	32.05	0.061
-wikipedia-level5	wikipedia-level5	Banach space	689	c5f46f27189cecba	24.35	15.78	22.86	15.75	0.061
-wikipedia-level5	wikipedia-level5	Collatz conjecture	13	282de8a3df036c8d	161.57	37.13	151.67	37.11	0.061
-wikipedia-level5	wikipedia-level5	Banach space	701	e77355581e911d1d	47.02	18.64	44.14	18.63	0.061
-wikipedia-level5	wikipedia-level5	Perturbation theory	33	fc90876f5a526a19	32.43	15.78	30.45	15.75	0.061
-wikipedia-level5	wikipedia-level5	Le Chatelier's principle	28	c0b1515809dd84dd	35.91	15.88	33.72	15.86	0.061
-wikipedia-level5	wikipedia-level5	Binary relation	68	23c6478fe786330b	62.42	15.78	58.63	15.75	0.061
-wikipedia-level5	wikipedia-level5	Concentrated solar power	16	104f4e0a72089cc5	21.23	17.53	19.94	17.52	0.061
-wikipedia-level5	wikipedia-level5	Einstein solid	52	87bd5948a28faad5	21.23	17.56	19.94	17.55	0.061
-wikipedia-level5	wikipedia-level5	Electrical resistivity and conductivity	103	c0614079049a7773	21.23	17.56	19.94	17.55	0.061
-wikipedia-level5	wikipedia-level5	Electrical resistivity and conductivity	104	aa1878106eeff5b6	21.23	17.36	19.94	17.34	0.061
-wikipedia-level5	wikipedia-level5	Stefan–Boltzmann law	47	d0c26cd9acb1681f	21.23	17.57	19.94	17.55	0.061
-wikipedia-level5	wikipedia-level5	Lie group	51	1296a5898d2e7d5f	24.42	15.53	22.94	15.50	0.061
-wikipedia-level5	wikipedia-level5	Microcanonical ensemble	38	5c8ce8e1081384af	21.24	13.54	19.95	13.53	0.061
-wikipedia-level5	wikipedia-level5	Banach space	641	f226dadd416a31d0	26.14	18.54	24.56	18.52	0.061
-wikipedia-level5	wikipedia-level5	Rank–nullity theorem	29	dd905a467e944a64	21.19	15.78	19.91	15.75	0.061
-wikipedia-level5	wikipedia-level5	Duality (optimization)	21	a3382034c436fa8d	21.26	15.29	19.98	15.27	0.060
-wikipedia-level5	wikipedia-level5	Banach space	617	e1849a5c630fedde	42.74	18.64	40.16	18.63	0.060
-wikipedia-level5	wikipedia-level5	Cumulative distribution function	19	d056d7064bc07860	62.89	15.78	59.11	15.75	0.060
-wikipedia-level5	wikipedia-level5	General recursive function	59	69f876e6767e0861	24.83	19.57	23.34	19.50	0.060
-wikipedia-level5	wikipedia-level5	Virial theorem	184	8b56f06780f5e141	33.59	17.86	31.59	17.83	0.060
-wikipedia-level5	wikipedia-level5	Compactness theorem	41	c8af5e215790d07f	21.73	15.78	20.44	15.75	0.060
-wikipedia-level5	wikipedia-level5	Mach number	10	6a3fa916fce42899	21.73	15.78	20.44	15.75	0.060
-wikipedia-level5	wikipedia-level5	Torus	17	438ffed161184c09	19.84	18.52	18.66	18.50	0.059
-wikipedia-level5	wikipedia-level5	Calorimetry	20	3fbe6363ba5d49cb	55.51	18.64	52.23	18.63	0.059
-wikipedia-level5	wikipedia-level5	Basis (linear algebra)	30	71716bfe5e84c0d2	21.67	15.25	20.39	15.31	0.059
-wikipedia-level5	wikipedia-level5	Cantor's theorem	173	454312e48c1209c6	43.74	18.64	41.16	18.63	0.059
-wikipedia-level5	wikipedia-level5	Differential operator	57	10d6fa1215b924bf	21.80	15.29	20.52	15.27	0.059
-wikipedia-level5	wikipedia-level5	Transport phenomena	18	775610d36a6a8833	21.80	15.29	20.52	15.27	0.059
-wikipedia-level5	wikipedia-level5	Tensor product	231	2faf07866868e3b0	21.95	17.90	20.66	17.88	0.059
-wikipedia-level5	wikipedia-level5	Maxwell relations	38	457cf4158c246158	33.71	15.98	31.73	16.00	0.059
-wikipedia-level5	wikipedia-level5	Entropy (information theory)	155	51b9abb3c8c1c54b	72.49	18.64	68.23	18.63	0.059
-wikipedia-level5	wikipedia-level5	Einstein notation	32	cc97dd6ddbb30e46	67.98	15.39	63.98	15.36	0.059
-wikipedia-level5	wikipedia-level5	Transfinite number	22	df80b8f4d4788913	39.59	17.71	37.27	17.67	0.058
-wikipedia-level5	wikipedia-level5	Product (category theory)	102	c005ded56f8a5582	129.90	13.66	122.31	13.64	0.058
-wikipedia-level5	wikipedia-level5	Yang–Mills theory	6	19f2496883386bd8	22.07	15.25	20.78	15.31	0.058
-wikipedia-level5	wikipedia-level5	Cumulative distribution function	137	7604cd8ae574fd46	59.39	21.41	55.92	21.38	0.058
-wikipedia-level5	wikipedia-level5	Exterior algebra	345	ed6f41f637a90405	22.13	15.25	20.84	15.31	0.058
-wikipedia-level5	wikipedia-level5	Orientability	10	4b779dcac03cb4e5	22.13	17.56	20.84	17.55	0.058
-wikipedia-level5	wikipedia-level5	Thermal fluctuations	46	73268d4e2d8d08c9	56.15	15.78	52.88	15.75	0.058
-wikipedia-level5	wikipedia-level5	Linear map	183	6386290fdcf9ee9d	71.75	18.64	67.58	18.63	0.058
-wikipedia-level5	wikipedia-level5	Binary relation	361	62724b28e5368c08	54.65	13.66	51.47	13.64	0.058
-wikipedia-level5	wikipedia-level5	Torus	41	6f0826013254b099	22.21	15.25	20.92	15.31	0.058
-wikipedia-level5	wikipedia-level5	Thales's theorem	3	92c8f6c8776ecc80	225.58	206.50	212.48	206.22	0.058
-wikipedia-level5	wikipedia-level5	Estimator	118	bb928141d974dabb	33.82	15.96	31.86	15.94	0.058
-wikipedia-level5	wikipedia-level5	Binary relation	47	8a84db215fc2091f	73.87	18.64	69.59	18.63	0.058
-wikipedia-level5	wikipedia-level5	Partial function	50	afc152a6d3ea10d6	64.20	15.78	60.50	15.75	0.058
-wikipedia-level5	wikipedia-level5	Calorimetry	12	858f184cd1c272fd	89.88	25.32	84.70	25.28	0.058
-wikipedia-level5	wikipedia-level5	Calorimetry	15	858f184cd1c272fd	89.88	25.32	84.70	25.28	0.058
-wikipedia-level5	wikipedia-level5	Acid dissociation constant	3	959a466c88a9bbe1	27.42	18.66	25.84	18.66	0.058
-wikipedia-level5	wikipedia-level5	Binary relation	306	e663e96b5cf124dc	27.42	18.66	25.84	18.66	0.058
-wikipedia-level5	wikipedia-level5	Chinese remainder theorem	116	9c2512ca01dc0e0f	32.71	35.09	30.83	35.05	0.058
-wikipedia-level5	wikipedia-level5	Banach space	561	7b8a71243b12760e	27.52	21.02	25.94	20.98	0.057
-wikipedia-level5	wikipedia-level5	Banach space	435	ad90c9efc1be8456	50.35	18.64	47.47	18.63	0.057
-wikipedia-level5	wikipedia-level5	Age of the universe	24	dc7215d3ced29f03	22.36	13.14	21.08	13.13	0.057
-wikipedia-level5	wikipedia-level5	Forcing (mathematics)	2	4e8b2b64725e5f45	43.20	18.64	40.73	18.63	0.057
-wikipedia-level5	wikipedia-level5	Forcing (mathematics)	308	e0790477f73b7487	43.20	18.64	40.73	18.63	0.057
-wikipedia-level5	wikipedia-level5	Banach space	444	81af35d8b751ce79	22.63	15.78	21.34	15.75	0.057
-wikipedia-level5	wikipedia-level5	Finite strain theory	16	7365d68c6c4d4cf7	12.08	13.14	11.39	13.13	0.057
-wikipedia-level5	wikipedia-level5	Equilibrium constant	45	d248a1f078126c9d	28.32	36.45	26.70	36.41	0.057
-wikipedia-level5	wikipedia-level5	Angular momentum operator	33	285bcd778dd0741a	27.90	18.64	26.31	18.63	0.057
-wikipedia-level5	wikipedia-level5	Helmholtz free energy	81	831096e3b328892b	27.90	18.64	26.31	18.63	0.057
-wikipedia-level5	wikipedia-level5	Forcing (mathematics)	162	18fbce63bdb351d1	34.91	18.94	32.92	18.92	0.057
-wikipedia-level5	wikipedia-level5	Graph homomorphism	3	7a81c530f1d5370e	43.52	18.64	41.05	18.63	0.057
-wikipedia-level5	wikipedia-level5	Quantum harmonic oscillator	69	e8b4b511eefe5ed3	140.96	37.63	137.63	35.50	0.057
-wikipedia-level5	wikipedia-level5	Free object	12	ff42eb76b62a531d	45.82	18.64	43.23	18.63	0.057
-wikipedia-level5	wikipedia-level5	Axiom of infinity	30	eb71d15b588992eb	70.98	20.50	66.98	20.47	0.056
-wikipedia-level5	wikipedia-level5	Axiom of infinity	32	00809a4c37e1581b	70.98	18.50	66.98	18.47	0.056
-wikipedia-level5	wikipedia-level5	Chinese remainder theorem	81	82bda20a28179ce1	40.70	18.64	38.42	18.63	0.056
-wikipedia-level5	wikipedia-level5	Chinese remainder theorem	140	7207ce0d195c5a7c	40.70	18.64	38.42	18.63	0.056
-wikipedia-level5	wikipedia-level5	Equilibrium constant	38	3fc755d676adc13d	28.30	18.64	26.72	18.63	0.056
-wikipedia-level5	wikipedia-level5	Calorimetry	54	9c6f1b9eac52665b	40.84	18.64	38.56	18.63	0.056
-wikipedia-level5	wikipedia-level5	Specific heat capacity	115	49ca81ae70b17a5a	71.13	18.64	67.16	18.63	0.056
-wikipedia-level5	wikipedia-level5	Bernoulli distribution	70	ada1c5766d80d252	44.66	18.64	42.17	18.63	0.056
-wikipedia-level5	wikipedia-level5	Projection (linear algebra)	320	edb2df7660c34de3	95.10	15.78	89.80	15.75	0.056
-wikipedia-level5	wikipedia-level5	Löwenheim–Skolem theorem	16	38fe089023715b60	23.00	15.22	21.72	15.20	0.056
-wikipedia-level5	wikipedia-level5	Gamma distribution	18	1b2ea98c63bbbff0	16.62	33.13	15.70	33.09	0.056
-wikipedia-level5	wikipedia-level5	New Foundations	287	55563737f7b6bfc4	26.80	18.52	25.31	18.50	0.056
-wikipedia-level5	wikipedia-level5	Injective function	120	59f4815db92a7a28	39.85	13.14	37.64	13.13	0.055
-wikipedia-level5	wikipedia-level5	Quantum Hall effect	15	ac1e047afca8e214	39.14	18.64	36.97	18.63	0.055
-wikipedia-level5	wikipedia-level5	Arrhenius equation	28	697cd3afec42e127	258.33	44.23	249.81	41.78	0.055
-wikipedia-level5	wikipedia-level5	Affine transformation	22	647eccb9127e0259	23.11	15.25	21.83	15.31	0.055
-wikipedia-level5	wikipedia-level5	Photonic crystal	1	20cba99e4019fcab	23.31	17.72	22.02	17.70	0.055
-wikipedia-level5	wikipedia-level5	Photonic crystal	2	4a9a922a815f732e	23.31	17.73	22.02	17.70	0.055
-wikipedia-level5	wikipedia-level5	Tensor product	141	591ab2cf67ce1070	35.58	17.57	33.61	17.55	0.055
-wikipedia-level5	wikipedia-level5	Ultraproduct	1	a2fa92b359d04729	15.99	15.78	15.11	15.75	0.055
-wikipedia-level5	wikipedia-level5	Floyd–Warshall algorithm	62	75d1cdedc023ff2d	72.03	18.52	68.06	18.50	0.055
-wikipedia-level5	wikipedia-level5	Trommel screen	14	5f29ce4515c44bf9	41.60	18.64	39.31	18.63	0.055
-wikipedia-level5	wikipedia-level5	Bose–Einstein statistics	60	667b34a18da1d619	23.46	13.42	22.17	13.39	0.055
-wikipedia-level5	wikipedia-level5	Bose–Einstein statistics	62	087985c528fdfeeb	23.46	13.42	22.17	13.39	0.055
-wikipedia-level5	wikipedia-level5	Hilbert's Nullstellensatz	107	178a66e79279ee6f	36.22	18.64	34.23	18.63	0.055
-wikipedia-level5	wikipedia-level5	Fluctuation–dissipation theorem	14	fbb3a085054887d6	36.09	21.48	34.11	21.45	0.055
-wikipedia-level5	wikipedia-level5	Electroweak interaction	10	5b92542fcb69703b	36.24	19.62	34.25	19.61	0.055
-wikipedia-level5	wikipedia-level5	Push–relabel maximum flow algorithm	4	1c542e8ddb37fad5	43.62	18.64	41.23	18.63	0.055
-wikipedia-level5	wikipedia-level5	Quintessence (physics)	2	b07629d32201f973	43.62	18.64	41.23	18.63	0.055
-wikipedia-level5	wikipedia-level5	Shortest path problem	87	bae40a48bc910a91	43.62	18.64	41.23	18.63	0.055
 wikipedia-level5	wikipedia-level5	Linear independence	161	cfa151124ddfe70f	201.73	109.40	190.69	109.11	0.055
-wikipedia-level5	wikipedia-level5	Entropy of activation	1	76b59cab079065f0	156.97	44.20	151.13	41.78	0.055
-wikipedia-level5	wikipedia-level5	Bipartite graph	15	7afa2e7fa4db864b	74.55	18.64	70.47	18.63	0.055
-wikipedia-level5	wikipedia-level5	Microcanonical ensemble	50	f6ef09c86d6f3928	71.23	18.64	67.34	18.63	0.055
-wikipedia-level5	wikipedia-level5	First law of thermodynamics	9	88b25a7a7594bae8	36.37	15.88	34.39	15.86	0.055
-wikipedia-level5	wikipedia-level5	AC power	15	9d6409e60138ea26	16.06	15.29	15.19	15.27	0.054
-wikipedia-level5	wikipedia-level5	Banach space	527	d105d625941b4e46	23.81	15.78	22.52	15.75	0.054
-wikipedia-level5	wikipedia-level5	Measure (mathematics)	78	2f551fbe146bc2fd	40.38	19.06	38.19	19.05	0.054
-wikipedia-level5	wikipedia-level5	Coproduct	88	c1d774a49c454bcc	140.03	15.58	132.44	15.56	0.054
-wikipedia-level5	wikipedia-level5	Operator theory	3	fa4edddb01fa7f6b	23.88	15.45	22.59	15.42	0.054
-wikipedia-level5	wikipedia-level5	Complexity class	127	a5bc5376462559f1	49.39	18.64	46.72	18.63	0.054
-wikipedia-level5	wikipedia-level5	Operator theory	19	7026538cf6bf240e	96.12	15.29	90.94	15.27	0.054
-wikipedia-level5	wikipedia-level5	Bound state	41	7fcb4ac8444488cc	40.46	18.64	38.28	18.63	0.054
-wikipedia-level5	wikipedia-level5	Angular momentum operator	86	d05dec825e3297b6	21.83	23.04	20.66	23.02	0.054
-wikipedia-level5	wikipedia-level5	Bessel function	25	b338cdaee112c537	16.53	23.03	15.64	22.75	0.054
-wikipedia-level5	wikipedia-level5	Maximum likelihood estimation	89	26d66cafc40d2f59	20.42	13.48	19.33	13.45	0.053
-wikipedia-level5	wikipedia-level5	Cantor's diagonal argument	7	41ffeae6832ae0d8	24.18	18.52	22.89	18.50	0.053
-wikipedia-level5	wikipedia-level5	Banach space	443	c4a3234a29fd1874	42.80	18.64	40.52	18.63	0.053
-wikipedia-level5	wikipedia-level5	Merge sort	39	cf3d29c95ba263b0	16.75	33.19	15.86	33.23	0.053
-wikipedia-level5	wikipedia-level5	Merge sort	66	15763ba2694da9f1	16.75	33.19	15.86	33.23	0.053
-wikipedia-level5	wikipedia-level5	Convolution theorem	85	194aaa5d0d981a26	63.14	18.64	59.78	18.63	0.053
-wikipedia-level5	wikipedia-level5	Independence (probability theory)	157	1597bdc7dbde9efb	471.43	18.64	446.34	18.63	0.053
-wikipedia-level5	wikipedia-level5	Le Chatelier's principle	45	ece597a767acc98f	41.01	17.44	38.83	17.42	0.053
-wikipedia-level5	wikipedia-level5	Equation of state	38	f2bdd4c9a7c70d75	85.87	19.06	81.31	19.05	0.053
-wikipedia-level5	wikipedia-level5	Mathematical formulation of the Standard Model	49	f998dc7bd5de9871	28.83	22.48	27.30	22.53	0.053
-wikipedia-level5	wikipedia-level5	Degenerate energy levels	153	35ab84d1bd7237dd	37.32	18.64	35.34	18.63	0.053
-wikipedia-level5	wikipedia-level5	Forcing (mathematics)	20	77ebe9b304f6e2ef	46.58	18.64	44.11	18.63	0.053
-wikipedia-level5	wikipedia-level5	Curved spacetime	27	f75bed0fdd6a2c2a	24.17	17.85	22.89	17.95	0.053
-wikipedia-level5	wikipedia-level5	Jensen's inequality	42	e38ab56695b690cb	41.18	18.64	39.00	18.63	0.053
-wikipedia-level5	wikipedia-level5	Banach space	478	91b4e6f5f35d86b5	41.08	18.64	38.91	18.63	0.053
-wikipedia-level5	wikipedia-level5	Shortest path problem	105	1aead3f4856f125f	42.70	18.94	40.45	18.92	0.053
-wikipedia-level5	wikipedia-level5	Chebyshev's inequality	81	08bf4c762cf87ac9	41.50	18.64	39.31	18.63	0.053
-wikipedia-level5	wikipedia-level5	Banach space	425	6d628cfdeda3fd69	107.56	18.64	101.89	18.63	0.053
-wikipedia-level5	wikipedia-level5	Thermodynamic potential	33	8843dd7282f1c4da	37.54	18.52	35.56	18.50	0.053
-wikipedia-level5	wikipedia-level5	Natural transformation	139	7c119df94a1b4277	75.48	15.39	71.50	15.36	0.053
-wikipedia-level5	wikipedia-level5	Lyapunov exponent	23	55e5b88ae1800bb0	35.68	18.64	33.80	18.63	0.053
-wikipedia-level5	wikipedia-level5	Lyapunov exponent	27	11373287c3319990	35.68	18.64	33.80	18.63	0.053
-wikipedia-level5	wikipedia-level5	Tensor product	137	0969706208066b6f	151.68	15.78	143.70	15.75	0.053
-wikipedia-level5	wikipedia-level5	Density functional theory	25	b7c5efcdbf6beef5	37.68	18.64	35.70	18.63	0.053
-wikipedia-level5	wikipedia-level5	Fermi's golden rule	132	4e0ba446dce040a3	37.68	18.64	35.70	18.63	0.053
-wikipedia-level5	wikipedia-level5	Contact mechanics	226	519d790d210fd4ab	24.36	17.74	23.08	17.72	0.052
-wikipedia-level5	wikipedia-level5	Lie algebra	322	d5ccc95baab9e238	72.14	17.76	68.36	17.73	0.052
-wikipedia-level5	wikipedia-level5	Calorimetry	82	a6db7446b7454d22	70.05	18.64	66.38	18.63	0.052
-wikipedia-level5	wikipedia-level5	Microcanonical ensemble	29	de1be4f9090968b1	74.01	18.64	70.13	18.63	0.052
-wikipedia-level5	wikipedia-level5	Solar neutrino	1	c507ba36e7b5f00a	160.68	19.41	169.56	19.38	0.052
-wikipedia-level5	wikipedia-level5	Dirac equation	74	a012d8bc7c645938	30.32	15.25	28.73	15.23	0.052
-wikipedia-level5	wikipedia-level5	Quantum fluctuation	37	4b1c9997dafa1577	35.94	18.64	34.06	18.63	0.052
-wikipedia-level5	wikipedia-level5	Schwinger's quantum action principle	75	01ecad009e6de3d0	35.94	18.64	34.06	18.63	0.052
-wikipedia-level5	wikipedia-level5	Combinatory logic	81	4ecb709a72419b16	61.03	18.64	57.84	18.63	0.052
-wikipedia-level5	wikipedia-level5	Free object	52	eb7216dd971b78fe	85.99	18.64	81.50	18.63	0.052
-wikipedia-level5	wikipedia-level5	Kronecker delta	60	e2feebe5a9408a15	76.28	15.39	72.30	15.36	0.052
+wikipedia-level5	wikipedia-level5	Thales's theorem	3	92c8f6c8776ecc80	224.58	206.50	212.48	206.22	0.054
 wikipedia-level5	wikipedia-level5	Octagon	2	de03ebc9e9f8822c	9.47	21.58	8.98	21.55	0.052
-wikipedia-level5	wikipedia-level5	Basis (linear algebra)	70	df3bae36d2b3797f	72.71	13.38	68.92	13.39	0.052
-wikipedia-level5	wikipedia-level5	Banach space	872	acbbb708385721a6	19.02	13.62	18.03	13.59	0.052
 wikipedia-level5	wikipedia-level5	Arithmetic mean	30	d103bbf440f11432	9.43	32.60	8.94	32.56	0.052
 wikipedia-level5	wikipedia-level5	Arithmetic mean	31	c45cbf80cde9a616	9.43	32.53	8.94	32.48	0.052
 wikipedia-level5	wikipedia-level5	Arithmetic mean	32	e7e9536310cdba7f	9.43	32.35	8.94	32.31	0.052
@@ -405,88 +94,16 @@ wikipedia-level5	wikipedia-level5	Virial theorem	223	5e3a7bcf7fca40b9	9.43	32.60
 wikipedia-level5	wikipedia-level5	Wiener process	148	f31f8ca85992c883	9.43	32.35	8.94	32.31	0.052
 wikipedia-level5	wikipedia-level5	Lorentz factor	11	3a131eb1d61d0eb7	9.56	30.27	9.06	30.11	0.052
 wikipedia-level5	wikipedia-level5	Non-linear least squares	57	b762e8c722527bd8	9.56	32.47	9.06	32.39	0.052
-wikipedia-level5	wikipedia-level5	Noether's theorem	43	3c719afbe12d2a88	24.88	13.14	23.59	13.13	0.052
-wikipedia-level5	wikipedia-level5	Isometry	42	8f3ad13845816c01	84.99	18.03	80.59	18.02	0.052
-wikipedia-level5	wikipedia-level5	Universal property	89	598aa9570bf780a9	70.97	18.64	67.30	18.63	0.052
-wikipedia-level5	wikipedia-level5	Gamma distribution	27	250cf04e0d1bbf76	69.78	36.45	66.17	36.41	0.052
-wikipedia-level5	wikipedia-level5	Lagrange multiplier	95	09a4ec2ed632201a	24.98	13.30	23.69	13.28	0.052
-wikipedia-level5	wikipedia-level5	Integration by parts	193	0fab8c9c7c3b2de1	19.06	18.86	18.08	18.83	0.052
-wikipedia-level5	wikipedia-level5	Calorimetry	51	92f7678e994fc7d1	174.00	59.06	165.03	58.97	0.052
-wikipedia-level5	wikipedia-level5	New Foundations	169	263db85b80287aba	51.84	19.12	49.17	19.11	0.052
-wikipedia-level5	wikipedia-level5	Universal property	90	9d2fdb387aa2eee0	139.74	18.64	132.55	18.63	0.051
-wikipedia-level5	wikipedia-level5	Catalytic converter	6	e85d55148d14a0b4	147.11	32.35	155.09	32.31	0.051
-wikipedia-level5	wikipedia-level5	Polynomial ring	97	e2a167dd6ce5501f	87.11	18.64	82.63	18.63	0.051
-wikipedia-level5	wikipedia-level5	Free object	53	ec084f0e39bc0a9e	116.39	18.64	110.41	18.63	0.051
-wikipedia-level5	wikipedia-level5	Curved spacetime	25	2e6ef0f5315dcc5e	25.07	17.85	23.78	17.95	0.051
-wikipedia-level5	wikipedia-level5	Poisson point process	189	159ad0434d79d18d	36.62	36.45	34.75	36.41	0.051
-wikipedia-level5	wikipedia-level5	Cardinal number	38	fd762b4740ee1c0c	148.50	18.52	140.94	18.50	0.051
-wikipedia-level5	wikipedia-level5	Lie algebra	231	702cb0284154e4c4	86.28	18.64	81.89	18.63	0.051
-wikipedia-level5	wikipedia-level5	Lattice (order)	227	63500e7f5b30c825	30.90	13.30	29.33	13.28	0.051
-wikipedia-level5	wikipedia-level5	Gauss's law	9	3a7d478a12ad605f	27.97	17.53	26.55	17.52	0.051
-wikipedia-level5	wikipedia-level5	Banach space	404	2b0f88b41f22ca1f	48.57	16.82	46.11	16.80	0.051
-wikipedia-level5	wikipedia-level5	Normal subgroup	33	3cb1b725103e9950	25.64	17.64	24.34	17.81	0.051
-wikipedia-level5	wikipedia-level5	Galois group	165	a674f003f0dfa797	248.77	81.91	236.16	81.67	0.051
-wikipedia-level5	wikipedia-level5	Universal property	131	bc918923670d70a4	224.88	18.64	213.50	18.63	0.051
-wikipedia-level5	wikipedia-level5	Measure (mathematics)	161	73a58966f1b57f97	43.28	18.64	41.09	18.63	0.051
-wikipedia-level5	wikipedia-level5	Ultrafilter	8	f46794c039c5fb12	43.28	18.64	41.09	18.63	0.051
-wikipedia-level5	wikipedia-level5	Polynomial ring	54	5649f45356e2e62c	113.31	19.12	107.59	19.11	0.051
-wikipedia-level5	wikipedia-level5	Maxwell relations	37	80273aa8b468a6bb	90.64	18.64	86.08	18.63	0.050
-wikipedia-level5	wikipedia-level5	Natural transformation	250	951e4245d504f90d	19.72	18.22	18.73	18.19	0.050
-wikipedia-level5	wikipedia-level5	First law of thermodynamics	7	9e22985b8259dde7	53.15	15.88	50.48	15.86	0.050
-wikipedia-level5	wikipedia-level5	CIE 1931 color space	54	3bc66ead525dbdda	39.58	18.64	37.59	18.63	0.050
 wikipedia-level5	wikipedia-level5	Tuple	36	338217181f87fcbe	439.53	337.68	417.45	337.31	0.050
-wikipedia-level5	wikipedia-level5	Virial theorem	166	b23de37d63071e2d	29.68	18.64	28.19	18.63	0.050
-wikipedia-level5	wikipedia-level5	Inverse element	66	9c8a8ab87167583a	41.68	18.64	39.59	18.63	0.050
-wikipedia-level5	wikipedia-level5	Lie algebra	321	e5ecdf4d5ddac966	151.01	18.64	143.44	18.63	0.050
 wikipedia-level5	wikipedia-level5	Mandelbrot set	92	51f46fa304db1da5	9.74	35.43	9.25	35.39	0.050
-wikipedia-level5	wikipedia-level5	Dynamic programming	15	12827c9c98ed83c2	17.46	19.63	16.59	19.45	0.050
-wikipedia-technology	wikipedia-technology	Inductor	10	f73480708f5b20fd	36.14	18.64	33.86	18.63	0.063
-wikipedia-technology	wikipedia-technology	Filter (signal processing)	2	006b198700fe5283	36.34	18.64	34.16	18.63	0.060
 wikipedia-physical	wikipedia-physical	String theory	24	26f5ad23e65942ea	10.33	9.25	10.34	4.19	0.547
 wikipedia-physical	wikipedia-physical	String theory	26	3658c0ac0db61621	9.10	9.20	9.11	4.19	0.544
 wikipedia-physical	wikipedia-physical	Fluid dynamics	7	3a75b0d5cc23f1d5	8.28	9.55	8.28	4.39	0.540
-wikipedia-physical	wikipedia-physical	Lorentz transformation	69	108d2c9c19afa2e6	22.30	18.45	22.09	14.81	0.197
-wikipedia-physical	wikipedia-physical	Lorentz transformation	58	aaf14b5922908bd4	152.30	22.21	152.09	18.66	0.160
-wikipedia-physical	wikipedia-physical	Lorentz transformation	59	5cea39f8394a5304	137.90	22.21	137.69	18.66	0.160
-wikipedia-physical	wikipedia-physical	Schrödinger equation	165	f238e04705656734	19.74	18.48	17.77	18.45	0.100
-wikipedia-physical	wikipedia-physical	Formation and evolution of the Solar System	1	a37c4f5cb498723d	22.07	17.56	19.88	17.55	0.099
-wikipedia-physical	wikipedia-physical	Inductance	61	ffd6d94fcd5c884f	23.74	13.14	21.55	13.13	0.092
-wikipedia-physical	wikipedia-physical	Atomic orbital	37	bf5414f414468987	26.76	19.59	24.56	19.63	0.082
-wikipedia-physical	wikipedia-physical	Lorentz transformation	75	f5857cac0ddcea35	19.28	18.38	17.70	18.36	0.082
-wikipedia-physical	wikipedia-physical	Cosmic inflation	8	876fc40e3f8835d6	24.20	13.24	22.22	13.22	0.082
-wikipedia-physical	wikipedia-physical	Electromagnet	52	c8744034241bb713	11.09	13.14	10.20	13.13	0.081
-wikipedia-physical	wikipedia-physical	Electromagnet	50	a3ed47381e3ed299	16.29	13.14	15.00	13.13	0.079
-wikipedia-physical	wikipedia-physical	Kepler's laws of planetary motion	46	142cd8d7ef853376	17.96	35.52	16.55	35.48	0.078
-wikipedia-physical	wikipedia-physical	Coulomb's law	44	95a52a2622285e19	31.26	18.62	28.89	18.52	0.076
+wikipedia-physical	wikipedia-physical	Lorentz transformation	69	108d2c9c19afa2e6	22.10	18.45	22.09	14.81	0.197
+wikipedia-physical	wikipedia-physical	Lorentz transformation	58	aaf14b5922908bd4	152.10	22.21	152.09	18.66	0.160
+wikipedia-physical	wikipedia-physical	Lorentz transformation	59	5cea39f8394a5304	137.70	22.21	137.69	18.66	0.160
 wikipedia-physical	wikipedia-physical	Angular momentum	215	6f535fcaeb730fde	146.52	61.31	135.44	61.44	0.076
-wikipedia-physical	wikipedia-physical	Stiffness	2	fd0a559e715a1342	17.86	13.30	16.58	13.28	0.072
-wikipedia-physical	wikipedia-physical	Quantum mechanics	72	242791f91d98f48b	80.74	31.44	77.92	29.22	0.071
-wikipedia-physical	wikipedia-physical	Angular momentum	219	29097134fc17258f	16.89	17.80	15.70	17.78	0.070
-wikipedia-physical	wikipedia-physical	Kepler's laws of planetary motion	45	c6f176ee1be6e26f	17.96	36.46	16.69	36.42	0.070
-wikipedia-physical	wikipedia-physical	Classical mechanics	14	f0716e53b6d95d67	28.49	15.78	26.50	15.75	0.070
-wikipedia-physical	wikipedia-physical	Electromagnet	62	85e1b7805561988f	18.91	13.30	17.61	13.28	0.069
-wikipedia-physical	wikipedia-physical	Deformation (engineering)	28	fb9dab5747004561	19.34	18.38	18.06	18.36	0.066
-wikipedia-physical	wikipedia-physical	Navier–Stokes equations	168	ff28f36fae990612	19.34	18.38	18.06	18.36	0.066
-wikipedia-physical	wikipedia-physical	Aerosol	26	f73480708f5b20fd	36.14	18.64	33.86	18.63	0.063
-wikipedia-physical	wikipedia-physical	Power (physics)	29	f73480708f5b20fd	36.14	18.64	33.86	18.63	0.063
-wikipedia-physical	wikipedia-physical	Ideal gas law	79	3e0534ff9dda7eeb	20.52	18.54	19.23	18.52	0.063
-wikipedia-physical	wikipedia-physical	Bose–Einstein condensate	74	b41c417aa96afa7b	103.81	35.60	103.25	33.42	0.061
-wikipedia-physical	wikipedia-physical	Capacitance	119	4181270b04262239	45.98	18.64	43.19	18.63	0.061
-wikipedia-physical	wikipedia-physical	Deformation (engineering)	34	bda9e2ac205935b5	21.30	18.38	20.02	18.36	0.060
-wikipedia-physical	wikipedia-physical	Force	113	f3396dc5cb5eba65	21.99	15.16	20.70	15.14	0.059
-wikipedia-physical	wikipedia-physical	Gauge theory	50	bc2150b0b6a31af0	22.07	15.25	20.78	15.31	0.058
-wikipedia-physical	wikipedia-physical	Reynolds number	17	2f47b2071f956424	44.20	46.34	41.73	46.31	0.056
-wikipedia-physical	wikipedia-physical	Harmonic oscillator	106	7fcb4ac8444488cc	40.46	18.64	38.28	18.63	0.054
-wikipedia-physical	wikipedia-physical	Capacitance	77	8166b6263277cd4a	104.82	44.05	99.22	43.27	0.053
-wikipedia-physical	wikipedia-physical	Standard Model	26	d509a373416f1196	28.83	22.48	27.30	22.53	0.053
-wikipedia-physical	wikipedia-physical	Capacitance	126	f3c8458878ccbbd1	41.82	18.64	39.63	18.63	0.052
-wikipedia-physical	wikipedia-physical	Continuum mechanics	20	c2bba707522101d2	11.28	13.64	10.69	13.67	0.052
-wikipedia-physical	wikipedia-physical	Electromotive force	27	0fab8c9c7c3b2de1	19.06	18.86	18.08	18.83	0.052
-wikipedia-physical	wikipedia-physical	Electrical impedance	108	b1be514225d2e277	18.95	35.43	17.98	35.39	0.051
-wikipedia-physical	wikipedia-physical	Internal energy	22	72b84b1c21cc2ea5	109.34	18.64	103.75	18.63	0.051
-wikipedia-physical	wikipedia-physical	Newton's laws of motion	114	bcc649a3fbfdb624	39.42	19.12	37.44	19.11	0.050
 wikipedia-physical	wikipedia-physical	Coulomb's law	116	79856f97b017f0cc	9.74	30.11	9.25	30.16	0.050
-wikipedia-physical	wikipedia-physical	Heat	8	42a275b2d60d60ae	111.24	18.64	105.67	18.63	0.050
 wikipedia	wikipedia	Equivalence relation	93	ab6832ea7be01e30	22.63	7.56	33.73	7.55	0.329
 wikipedia	wikipedia	Equivalence relation	34	d4b15bd58fe47933	25.97	10.04	37.06	10.02	0.299
 wikipedia	wikipedia	Gaussian elimination	6	1a46a517d145a16e	142.46	95.35	113.14	95.81	0.206
@@ -498,146 +115,14 @@ wikipedia	wikipedia	Knot theory	55	3d0747765e0a4286	25.46	18.61	25.48	21.73	0.14
 wikipedia	wikipedia	Euclidean algorithm	119	98f15393a6bc9a87	156.18	115.52	134.08	115.38	0.141
 wikipedia	wikipedia	Gaussian elimination	12	fffd41f5f59dcffb	132.56	90.86	114.33	91.03	0.138
 wikipedia	wikipedia	Gaussian elimination	3	8528e96bba47d31a	245.12	85.74	216.33	86.53	0.117
-wikipedia	wikipedia	Continuous function	392	a24c081cae94bad6	19.24	13.30	17.05	13.28	0.114
-wikipedia	wikipedia	Vector space	179	d816c31e610c123f	19.70	13.30	17.72	13.28	0.101
-wikipedia	wikipedia	Continuous function	574	0cec9d8a7e57afcc	22.57	15.78	20.38	15.75	0.097
-wikipedia	wikipedia	Equivalence relation	96	7d53c62bf9ad61d7	22.57	15.78	20.38	15.75	0.097
-wikipedia	wikipedia	Information theory	50	82b259a6baf64c65	23.05	15.25	20.86	15.31	0.095
-wikipedia	wikipedia	Correlation	96	ffd6d94fcd5c884f	23.74	13.14	21.55	13.13	0.092
 wikipedia	wikipedia	Gaussian elimination	18	1b0bb4f90986ee9a	121.05	71.52	109.98	71.52	0.091
-wikipedia	wikipedia	Exponentiation	295	7ba302fbe8d263b5	24.06	17.74	21.86	17.72	0.091
-wikipedia	wikipedia	Series (mathematics)	348	0a605d029832ef3b	24.06	17.74	21.86	17.72	0.091
-wikipedia	wikipedia	Probability theory	47	548cc298f0e59e85	17.67	13.14	16.08	13.13	0.090
-wikipedia	wikipedia	Riemannian manifold	207	a61ad71fca748123	23.03	18.78	21.05	18.75	0.086
-wikipedia	wikipedia	Vector space	46	f413900de75457c9	23.03	15.78	21.05	15.75	0.086
-wikipedia	wikipedia	Vector space	196	4b270ddb72d4b503	23.10	15.39	21.13	15.36	0.085
-wikipedia	wikipedia	Equality (mathematics)	91	ec4f368e8b779b0b	45.15	15.78	41.36	15.75	0.084
-wikipedia	wikipedia	Variance	4	7d95e0a02a7f8e71	43.42	18.64	39.84	18.63	0.082
-wikipedia	wikipedia	Continuous function	396	e133b5dffc18ee9c	19.24	13.30	17.66	13.28	0.082
-wikipedia	wikipedia	Probability theory	15	a3ed47381e3ed299	16.29	13.14	15.00	13.13	0.079
-wikipedia	wikipedia	Factorial	164	8f8d9311eaa6e821	119.33	25.92	117.77	23.88	0.079
-wikipedia	wikipedia	Vector space	253	58e31e0a42d56554	42.58	18.64	39.30	18.63	0.077
-wikipedia	wikipedia	Sheaf (mathematics)	163	57e9e693cd8fd125	41.86	21.02	38.69	20.98	0.076
-wikipedia	wikipedia	Riemannian manifold	349	5e32c5c67a4bcae8	50.87	18.64	47.09	18.63	0.074
-wikipedia	wikipedia	Covariance	15	8db62218fb5ec479	51.19	18.64	47.41	18.63	0.074
-wikipedia	wikipedia	Covariance	67	5b722efdb54d8d73	51.19	18.64	47.41	18.63	0.074
-wikipedia	wikipedia	Ellipse	518	9364fb3e286471c3	51.19	18.64	47.41	18.63	0.074
-wikipedia	wikipedia	Fundamental group	346	0c94f8f562469cbb	22.07	17.56	20.48	17.55	0.072
-wikipedia	wikipedia	Topological space	118	fd0a559e715a1342	17.86	13.30	16.58	13.28	0.072
-wikipedia	wikipedia	Tensor	57	9e7d6581e6a58449	18.14	22.18	16.84	22.14	0.071
-wikipedia	wikipedia	Variance	197	f0983851bd00393a	22.31	18.23	20.72	18.22	0.071
-wikipedia	wikipedia	Normal distribution	116	d7eb7347e2afd759	21.02	13.38	19.53	13.36	0.071
-wikipedia	wikipedia	Stochastic process	226	fa180c2fe0429011	28.12	19.57	26.13	19.45	0.071
-wikipedia	wikipedia	Continuous function	334	fdcabaf6616dc760	22.57	15.78	20.98	15.75	0.071
-wikipedia	wikipedia	Median	15	1d6e4f45e676e7f9	22.57	13.30	20.98	13.28	0.071
-wikipedia	wikipedia	Fundamental group	324	d37d7136ee813fba	18.40	13.30	17.11	13.28	0.070
-wikipedia	wikipedia	Variance	195	fd00bf3486e2e07e	22.83	17.74	21.23	17.72	0.070
-wikipedia	wikipedia	Ellipse	105	90427c4e83dfe7d5	54.53	18.64	50.73	18.63	0.070
-wikipedia	wikipedia	Hilbert space	144	6da3583735a2a7a0	18.44	18.38	17.16	18.36	0.070
-wikipedia	wikipedia	Stochastic process	225	79805c88110ddbff	28.54	22.20	26.55	22.20	0.070
-wikipedia	wikipedia	Probability density function	62	4696bac40b4a2605	83.27	18.64	77.48	18.63	0.070
-wikipedia	wikipedia	Differential calculus	25	6177fd2664d785bf	12.66	13.30	11.78	13.28	0.070
-wikipedia	wikipedia	Function (mathematics)	15	757b69fcb908e1aa	54.65	13.66	50.86	13.64	0.069
-wikipedia	wikipedia	Correlation	94	3086ba148896c10f	31.97	15.78	29.78	15.75	0.069
-wikipedia	wikipedia	Homology (mathematics)	130	e189c65b70ed9178	23.05	15.25	21.47	15.31	0.069
 wikipedia	wikipedia	Linear algebra	19	adf84c34f434e11e	162.99	80.22	151.89	81.00	0.068
-wikipedia	wikipedia	Covariance	20	8b6c22ebc2bf0b34	41.18	18.64	38.39	18.63	0.068
-wikipedia	wikipedia	Normal distribution	106	baf58144b77f8bed	23.51	15.25	21.92	15.31	0.068
-wikipedia	wikipedia	Covariance	90	f4df59d1b091a431	66.20	15.78	61.72	15.75	0.068
-wikipedia	wikipedia	Equality (mathematics)	96	c92c0ab72f233206	66.20	15.78	61.72	15.75	0.068
-wikipedia	wikipedia	Continuous function	281	f827c122f3f98940	62.88	15.78	58.69	15.75	0.067
-wikipedia	wikipedia	Correlation	93	cffce5edfe173df2	23.74	13.14	22.16	13.13	0.067
-wikipedia	wikipedia	Fundamental group	116	fb9dab5747004561	19.34	18.38	18.06	18.36	0.066
-wikipedia	wikipedia	Representation theory	131	33dfdd284e7ff68d	60.06	18.48	56.08	18.45	0.066
-wikipedia	wikipedia	Probability density function	79	dbadca1c29edd95d	114.54	18.64	106.97	18.63	0.066
-wikipedia	wikipedia	Representation theory	267	7032fea23291fe84	24.06	17.74	22.47	17.72	0.066
-wikipedia	wikipedia	Fourier transform	425	031e8caba06ff16d	106.60	34.16	102.70	31.92	0.066
-wikipedia	wikipedia	Propositional logic	264	e848d0614e48b094	77.53	18.64	72.45	18.63	0.066
-wikipedia	wikipedia	Propositional logic	262	b3bfa9baab0a721d	78.07	18.64	72.98	18.63	0.065
-wikipedia	wikipedia	Equality (mathematics)	95	e790f947d72a3c73	59.09	13.30	55.30	13.28	0.064
-wikipedia	wikipedia	Sheaf (mathematics)	147	02a10028998720cc	43.36	18.64	40.58	18.63	0.064
-wikipedia	wikipedia	Probability theory	34	246533fb58aa51e1	18.79	14.00	17.59	13.98	0.064
-wikipedia	wikipedia	Commutative algebra	53	d9e046d39a93973d	40.36	18.64	37.78	18.63	0.064
-wikipedia	wikipedia	Correlation	99	211044f6122b58a5	40.46	18.64	37.88	18.63	0.064
-wikipedia	wikipedia	Hilbert space	104	38c4e808213b2261	79.13	18.64	74.13	18.63	0.063
-wikipedia	wikipedia	Fundamental group	344	e88677d7d9d9a81a	25.02	18.52	23.44	18.50	0.063
-wikipedia	wikipedia	Average	29	485cfb57e69a5636	109.12	41.73	102.23	41.03	0.063
-wikipedia	wikipedia	Tensor	56	6c3417a4f6edb6f8	20.33	24.90	19.05	25.13	0.063
-wikipedia	wikipedia	Sheaf (mathematics)	228	2603ce76eddfd0d8	44.08	18.64	41.30	18.63	0.063
-wikipedia	wikipedia	Continuous function	416	8b1663da576e3578	20.48	13.30	19.19	13.28	0.063
 wikipedia	wikipedia	Euclidean vector	21	99894f6d90115ac3	11.10	22.28	11.11	23.77	0.063
-wikipedia	wikipedia	Expected value	140	a5fa6e67dda7083f	25.22	16.35	23.64	16.33	0.063
-wikipedia	wikipedia	Expected value	145	12745040fafc05af	25.22	13.14	23.64	13.13	0.063
 wikipedia	wikipedia	Equation	21	9b4c546b0caa22d8	177.39	95.31	166.30	95.77	0.063
-wikipedia	wikipedia	Average	64	22cecdfead664fa0	77.36	41.68	72.53	41.03	0.062
-wikipedia	wikipedia	Correlation	87	52ba9057d7f37146	60.59	18.64	56.81	18.63	0.062
-wikipedia	wikipedia	Conic section	67	f26780f0baf666ea	41.54	18.64	38.97	18.63	0.062
-wikipedia	wikipedia	Differential geometry	15	62f1baf4056016b8	20.69	17.56	19.41	17.55	0.062
-wikipedia	wikipedia	Covariance	83	18469ce144aa18d6	81.03	18.64	76.03	18.63	0.062
-wikipedia	wikipedia	Covariance	87	328c00ecf541b40a	81.03	18.64	76.03	18.63	0.062
-wikipedia	wikipedia	Intersection (set theory)	71	c5f46f27189cecba	24.35	15.78	22.86	15.75	0.061
-wikipedia	wikipedia	Eigenvalues and eigenvectors	78	2d3d4664e72eae24	86.30	13.30	81.02	13.28	0.061
-wikipedia	wikipedia	Correlation	18	c769fc7b1b4f882e	61.92	17.56	58.13	17.55	0.061
-wikipedia	wikipedia	Covariance	74	a832ffc9e19a8998	61.92	17.56	58.13	17.55	0.061
-wikipedia	wikipedia	Equality (mathematics)	92	448c855ded5246f4	62.42	15.78	58.63	15.75	0.061
-wikipedia	wikipedia	Equality (mathematics)	97	23c6478fe786330b	62.42	15.78	58.63	15.75	0.061
-wikipedia	wikipedia	Homology (mathematics)	21	c0614079049a7773	21.23	17.56	19.94	17.55	0.061
-wikipedia	wikipedia	Homology (mathematics)	53	3472ded920cf40c8	21.23	17.56	19.94	17.55	0.061
-wikipedia	wikipedia	Correlation	66	d84bd240f8f97aa8	72.39	18.64	68.00	18.63	0.061
-wikipedia	wikipedia	Variance	64	cc4b9a4e1554b992	72.39	18.64	68.00	18.63	0.061
-wikipedia	wikipedia	Sheaf (mathematics)	95	de75dae67c3e727e	62.06	18.64	58.30	18.63	0.061
-wikipedia	wikipedia	Probability theory	44	4bb1d7e15b25c6ce	21.19	13.30	19.91	13.28	0.061
-wikipedia	wikipedia	Hyperbola	284	dd905a467e944a64	21.19	15.78	19.91	15.75	0.061
-wikipedia	wikipedia	Covariance	8	185365ddbe76946b	62.59	18.64	58.81	18.63	0.060
-wikipedia	wikipedia	Riemann hypothesis	230	e260dffc79085d81	43.36	18.64	40.77	18.63	0.060
-wikipedia	wikipedia	Vector space	121	b4f0d73fd4d30fd5	67.20	15.78	63.22	15.75	0.059
 wikipedia	wikipedia	Linear algebra	14	74847504e61da1e7	187.29	80.28	176.20	81.06	0.059
-wikipedia	wikipedia	Laplace's equation	78	8596f3e13befa8ce	36.84	19.59	34.66	19.63	0.059
-wikipedia	wikipedia	Vector space	20	71716bfe5e84c0d2	21.67	15.25	20.39	15.31	0.059
 wikipedia	wikipedia	Commutative ring	42	29171adf6260b15f	8.27	30.26	7.78	30.34	0.059
-wikipedia	wikipedia	Limit of a function	244	df78e93f3c79e392	199.99	98.76	188.23	98.66	0.059
-wikipedia	wikipedia	Sheaf (mathematics)	8	3b7308049a925e1d	45.86	18.64	43.17	18.63	0.059
-wikipedia	wikipedia	Sheaf (mathematics)	352	e8de01691c5c8331	45.86	18.64	43.17	18.63	0.059
-wikipedia	wikipedia	Correlation	90	5d8699e0cdd46cc4	71.35	18.64	67.17	18.63	0.059
-wikipedia	wikipedia	Correlation	88	9fb173efd2970afa	71.35	18.64	67.17	18.63	0.059
-wikipedia	wikipedia	Open set	56	f00de891f934c772	15.20	19.43	14.31	19.42	0.058
-wikipedia	wikipedia	Homology (mathematics)	240	4b779dcac03cb4e5	22.13	17.56	20.84	17.55	0.058
-wikipedia	wikipedia	Exponentiation	300	c35b24909f16f021	98.22	13.66	92.50	13.64	0.058
-wikipedia	wikipedia	Euler characteristic	32	55531a880535f169	54.65	13.66	51.47	13.64	0.058
-wikipedia	wikipedia	Representation theory	234	910092ae6df8d19a	22.21	15.25	20.92	15.31	0.058
-wikipedia	wikipedia	Variable (mathematics)	4	151797532280f858	22.26	15.25	20.97	15.14	0.058
-wikipedia	wikipedia	Series (mathematics)	255	2a07786410101eb0	103.56	15.26	97.58	15.23	0.058
-wikipedia	wikipedia	Cross product	165	c7e56200bd63e0f5	103.77	15.78	97.78	15.75	0.058
-wikipedia	wikipedia	Prime number theorem	67	42f1ef4341b6b5db	22.36	13.14	21.08	13.13	0.057
-wikipedia	wikipedia	Random variable	14	20f335af8d4ea5a9	78.40	15.78	73.92	15.75	0.057
-wikipedia	wikipedia	Fundamental group	322	81af35d8b751ce79	22.63	15.78	21.34	15.75	0.057
-wikipedia	wikipedia	Riemannian manifold	205	2facec0956818955	61.33	16.66	57.84	16.64	0.057
-wikipedia	wikipedia	Random variable	181	eee49425c0775513	66.82	17.72	63.03	17.70	0.057
-wikipedia	wikipedia	Prime number theorem	58	c1491938e5725357	22.90	13.14	21.61	13.13	0.056
-wikipedia	wikipedia	Information theory	9	ada1c5766d80d252	44.66	18.64	42.17	18.63	0.056
-wikipedia	wikipedia	Continuous function	577	a2fa92b359d04729	15.99	15.78	15.11	15.75	0.055
-wikipedia	wikipedia	Correlation	91	37955ef92d742a37	28.64	13.30	27.06	13.28	0.055
-wikipedia	wikipedia	Variance	67	e70d419732253e74	90.31	18.64	85.33	18.63	0.055
-wikipedia	wikipedia	Vector space	195	b52e067c27fe0465	73.36	15.78	69.36	15.75	0.055
-wikipedia	wikipedia	Fourier analysis	76	d105d625941b4e46	23.81	15.78	22.52	15.75	0.054
-wikipedia	wikipedia	Equality (mathematics)	90	73b9dc8f3066bdb5	59.09	13.30	55.91	13.28	0.054
-wikipedia	wikipedia	Information theory	25	73bd5ab2e3ecf656	233.27	19.12	220.78	19.11	0.054
-wikipedia	wikipedia	Cross product	162	a8897d6b766dbfb6	112.08	17.93	106.09	17.89	0.053
-wikipedia	wikipedia	Tensor	61	8e1dd02f2252440c	24.17	17.85	22.89	17.95	0.053
-wikipedia	wikipedia	Covariance	4	e38ab56695b690cb	41.18	18.64	39.00	18.63	0.053
-wikipedia	wikipedia	Expected value	20	a388201b23d323e2	41.18	18.64	39.00	18.63	0.053
-wikipedia	wikipedia	Expected value	130	1b9751561a7fddc4	41.18	18.64	39.00	18.63	0.053
-wikipedia	wikipedia	Equivalence relation	24	939fc7d2410705f9	30.35	13.30	28.75	13.28	0.053
-wikipedia	wikipedia	Average	8	f5418721593e9547	41.50	18.64	39.31	18.63	0.053
-wikipedia	wikipedia	Information theory	27	5a78ddaafee67752	224.99	19.12	213.13	19.11	0.053
-wikipedia	wikipedia	Calculus of variations	274	11373287c3319990	35.68	18.64	33.80	18.63	0.053
-wikipedia	wikipedia	Convex set	51	a85d7ec66fcd39e8	18.76	18.33	17.77	18.42	0.053
-wikipedia	wikipedia	Ordinary differential equation	111	1ca0d272435b8527	238.45	160.99	225.94	161.56	0.052
-wikipedia	wikipedia	Ring theory	21	291551a766f14636	39.52	18.64	37.45	18.63	0.052
-wikipedia	wikipedia	Cross product	164	1e4f096886d5fc3d	76.21	17.93	72.22	17.89	0.052
+wikipedia	wikipedia	Limit of a function	244	df78e93f3c79e392	199.85	98.76	188.23	98.66	0.058
 wikipedia	wikipedia	Cauchy's integral formula	18	aec4295184506b33	9.40	32.71	8.91	32.80	0.052
-wikipedia	wikipedia	Calculus of variations	151	acbbb708385721a6	19.02	13.62	18.03	13.59	0.052
-wikipedia	wikipedia	Tensor	58	c946afd26ecf6dc4	139.53	17.73	132.27	17.70	0.052
 wikipedia	wikipedia	Arithmetic	14	c91511c0ea7b1bc4	9.43	32.35	8.94	32.31	0.052
 wikipedia	wikipedia	Arithmetic	15	d84f4d441a564f56	9.43	32.42	8.94	32.39	0.052
 wikipedia	wikipedia	Arithmetic	20	934a8fef553bf44f	9.43	32.53	8.94	32.48	0.052
@@ -667,13 +152,3 @@ wikipedia	wikipedia	Number theory	88	88e4b0887a42e385	9.43	32.35	8.94	32.31	0.05
 wikipedia	wikipedia	Prime number	4	d91d73c1ccdcb131	9.43	32.53	8.94	32.50	0.052
 wikipedia	wikipedia	Probability distribution	8	fd184eadf6f01679	9.43	32.51	8.94	32.47	0.052
 wikipedia	wikipedia	Riemann hypothesis	7	2f8fed5c84c44133	9.43	32.35	8.94	32.31	0.052
-wikipedia	wikipedia	Inequality (mathematics)	4	fde6e6817f85a70f	150.54	41.73	142.73	41.03	0.052
-wikipedia	wikipedia	Information theory	31	1be97640ad9f5e1a	380.29	18.64	360.64	18.63	0.052
-wikipedia	wikipedia	Expected value	210	1ce6a0a0ddf77a11	53.92	18.64	51.14	18.63	0.052
-wikipedia	wikipedia	Propositional logic	268	4a2ad6330b98c798	25.10	17.48	23.81	17.45	0.051
-wikipedia	wikipedia	Propositional logic	266	3a5c1417a1577c57	25.64	17.48	24.34	17.45	0.051
-wikipedia	wikipedia	Propositional logic	280	8fe9751bdd40ac6f	25.60	18.24	24.31	18.22	0.050
-wikipedia	wikipedia	Conic section	61	40477a7573894285	92.63	18.64	87.98	18.63	0.050
-wikipedia	wikipedia	Parabola	246	efcd7dccc762372f	92.63	18.64	87.98	18.63	0.050
-wikipedia	wikipedia	Exponential distribution	138	31f0435f9cdfe52c	43.63	18.00	41.44	17.98	0.050
-docx	sejm	979/V15_910-10.NK.docx	3	7bd2478f71844b49	16.24	13.38	15.36	13.31	0.054
