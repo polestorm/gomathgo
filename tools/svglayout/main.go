@@ -123,6 +123,13 @@ func main() {
 		fmt.Fprintln(os.Stderr, "svglayout:", err)
 		os.Exit(1)
 	}
+	if *imagesMode {
+		if err := svgImages(); err != nil {
+			fmt.Fprintln(os.Stderr, "svglayout:", err)
+			os.Exit(1)
+		}
+		return
+	}
 	if err := svgLayout(); err != nil {
 		fmt.Fprintln(os.Stderr, "svglayout:", err)
 		os.Exit(1)

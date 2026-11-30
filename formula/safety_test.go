@@ -20,7 +20,7 @@ var allowedOutput = map[string]map[string][]string{
 	"mn":    {},
 	"mtext": {},
 	"mo": {
-		"form":          {"prefix", "postfix"},
+		"form":          {"prefix", "postfix", "infix"},
 		"stretchy":      {"true", "false"},
 		"symmetric":     {"true"},
 		"minsize":       {"1.2em", "1.8em", "2.4em", "3em"},

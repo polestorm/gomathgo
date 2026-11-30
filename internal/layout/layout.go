@@ -184,7 +184,15 @@ func (e *engine) size(level int) float64 {
 	case level == 1:
 		return float64(e.math.Constant(opentype.ScriptPercentScaleDown)) / 100
 	}
-	return float64(e.math.Constant(opentype.ScriptScriptPercentScaleDown)) / 100
+	second := float64(e.math.Constant(opentype.ScriptScriptPercentScaleDown)) / 100
+	if e.opt.LikeChrome {
+		// CSS (math-depth, css-fonts-4) zmniejsza pismo dalej, o 0,71 na każdy poziom ponad drugi;
+		// my, jak TeX, zatrzymujemy się na rozmiarze drugiego poziomu (ADR 0010, odstępstwa).
+		for ; level > 2; level-- {
+			second *= 0.71
+		}
+	}
+	return second
 }
 
 // constant zwraca stałą składu w em pisma podstawowego dla danego poziomu.
@@ -718,7 +726,7 @@ func (e *engine) row(n *mathml.Node, kids []*mathml.Node, c context, isMath bool
 	for i := range kids {
 		kb := boxes[i]
 		slanted := kb.op == nil && kb.italic != 0
-		if !slanted {
+		if !slanted && !e.opt.LikeChrome { // Chrome nie dolicza poprawki kursywy wewnątrz wiersza
 			x += prevItalic
 		}
 		if kb.op != nil && addSpace {
@@ -770,7 +778,7 @@ func (e *engine) scripts(n, baseNode, subNode, supNode *mathml.Node, c context) 
 	sc.vstretch, sc.hstretch = nil, nil
 	largeOp := base.op != nil && base.op.largeOp
 	italic := base.italic
-	if largeOp {
+	if largeOp || e.opt.LikeChrome { // Chrome stawia indeks górny bez poprawki kursywy podstawy
 		italic = 0
 	}
 	largeItalic := 0.0

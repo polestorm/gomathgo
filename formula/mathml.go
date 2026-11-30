@@ -118,9 +118,15 @@ func nextClass(kids []*node, i int) class {
 //   - między dwiema sąsiednimi relacjami nie ma odstępu.
 func (w *writer) row(kids []*node, prev class) {
 	prevFunc := false
+	// onlyText: przed bieżącym atomem stoi w wierszu sam tekst (i odstępy). MathML Core pomija
+	// mtext i mspace, gdy ustala postać operatora (3.2.4.2), więc działanie po samym tekście
+	// (`\text{A} + \text{B}`) byłoby operatorem przedrostkowym bez odstępów; zapisujemy mu
+	// postać wrostkową wprost.
+	onlyText, any := true, false
 	for i, n := range kids {
 		if n.kind == nSpace {
 			w.node(n, false)
+			any = true
 			continue
 		}
 		cl := n.class
@@ -169,9 +175,17 @@ func (w *writer) row(kids []*node, prev class) {
 				o.rspace = "0"
 			}
 			w.oper(&o, false, "")
+		case n.kind == nOper && cl == cBin && onlyText && any && n.form == "":
+			o := *n
+			o.form = "infix"
+			w.oper(&o, false, "")
 		default:
 			w.node(n, tight)
 		}
+		if n.kind != nText {
+			onlyText = false
+		}
+		any = true
 		prev, prevFunc = cl, isFunc(n)
 	}
 }
