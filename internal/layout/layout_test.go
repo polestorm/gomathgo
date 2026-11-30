@@ -260,10 +260,10 @@ func attrNames(s string) []string {
 // Element, którego skład jeszcze nie umie, daje błąd z kodem i położeniem, nie wynik przybliżony.
 func TestUnsupported(t *testing.T) {
 	font := stix(t)
-	_, _, err := render(t, font, `\frac{a}{b}`, false)
+	_, _, err := render(t, font, `\sqrt{a}`, false)
 	e, ok := err.(*Error)
 	if !ok || e.Code != ErrUnsupportedElement || e.Line != 1 || e.Column < 2 {
-		t.Errorf("fraction: %v", err)
+		t.Errorf("root: %v", err)
 	}
 	root, _ := mathml.Parse(`<math><mi mathvariant="bold">x</mi></math>`)
 	if _, err := Layout(root, font); err == nil || err.(*Error).Code != ErrUnsupportedAttribute {
@@ -283,5 +283,66 @@ func TestUnsupported(t *testing.T) {
 	}
 	if _, err := Layout(root, nil); err == nil || err.(*Error).Code != ErrFont {
 		t.Errorf("no font: %v", err)
+	}
+}
+
+// REQ: LAY-005
+// Ułamek: kreska na osi wzoru o grubości z czcionki, licznik i mianownik wyśrodkowane i odsunięte
+// od kreski co najmniej o odstęp z czcionki; we wzorze wystawionym pismo zostaje, w wierszu maleje.
+func TestFraction(t *testing.T) {
+	font := stix(t)
+	m := font.Math
+	k := func(c opentype.Constant) float64 { return float64(m.Constant(c)) / 1000 }
+	for _, display := range []bool{false, true} {
+		_, r, err := render(t, font, `\frac{1}{23}`, display)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var bar Item
+		var glyphs []Item
+		for _, it := range r.Items {
+			if it.Rect {
+				bar = it
+			} else {
+				glyphs = append(glyphs, it)
+			}
+		}
+		scale := 1.0
+		gapNum, gapDen := k(opentype.FractionNumDisplayStyleGapMin), k(opentype.FractionDenomDisplayStyleGapMin)
+		if !display {
+			scale = k(opentype.ScriptPercentScaleDown) * 10
+			gapNum, gapDen = k(opentype.FractionNumeratorGapMin), k(opentype.FractionDenominatorGapMin)
+		}
+		if len(glyphs) != 3 || !near(glyphs[0].Scale, scale) {
+			t.Fatalf("display %v: glyphs %+v", display, glyphs)
+		}
+		if !near(bar.H, k(opentype.FractionRuleThickness)) || !near(bar.Y+bar.H/2, k(opentype.AxisHeight)) {
+			t.Errorf("display %v: bar %+v", display, bar)
+		}
+		one, _ := font.Outline(glyphs[0].Glyph)
+		two, _ := font.Outline(glyphs[1].Glyph)
+		if gap := glyphs[0].Y + one.YMin/1000*scale - (bar.Y + bar.H); gap < gapNum-1e-9 {
+			t.Errorf("display %v: gap above the bar %.4f, want at least %.4f", display, gap, gapNum)
+		}
+		if gap := bar.Y - (glyphs[1].Y + two.YMax/1000*scale); gap < gapDen-1e-9 {
+			t.Errorf("display %v: gap below the bar %.4f, want at least %.4f", display, gap, gapDen)
+		}
+		// licznik wyśrodkowany nad mianownikiem
+		w1 := float64(font.Advance(glyphs[0].Glyph)) / 1000 * scale
+		w23 := float64(font.Advance(glyphs[1].Glyph)+font.Advance(glyphs[2].Glyph)) / 1000 * scale
+		if !near(glyphs[0].X+w1/2, glyphs[1].X+w23/2) || !near(bar.W, w23) {
+			t.Errorf("display %v: numerator at %.4f, denominator at %.4f, bar %.4f wide", display, glyphs[0].X+w1/2, glyphs[1].X+w23/2, bar.W)
+		}
+	}
+	// symbol Newtona nie ma kreski
+	root, _ := mathml.Parse(`<math><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac></math>`)
+	r, err := Layout(root, font)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, it := range r.Items {
+		if it.Rect {
+			t.Error("a fraction with linethickness 0 has a bar")
+		}
 	}
 }

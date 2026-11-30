@@ -92,6 +92,12 @@ wystawionym 1527, `munderover` 1507, `msqrt` 1470, operator rozciągany 1397, op
 `style` na `mrow` (kreska, skreślenie) 409, `mroot` 84, `mphantom` 6, `mpadded` 2. Publicznego API jeszcze nie
 ma; powstanie z B3, razem z trybami polecenia.
 
+**B3 rozpoczęte:** ułamki (`mfrac`, punkt 3.3.2 specyfikacji, wymaganie `LAY-005`), obejrzane obok MathML
+w Firefoksie i Chrome (zgodne, także ułamki zagnieżdżone i w indeksach). Po bokach ułamka przyjęto odstęp
+1/16 em w miejsce piksela z arkusza przeglądarki. Stan pomiaru: **86 168 z 107 113 wzorów korpusu poziomu 5
+(80,4%)** bez przybliżeń. Zostają z B3: pierwiastki, operatory rozciągane (warianty i złożenia z części),
+duże operatory we wzorze wystawionym, operatory stałej wielkości.
+
 ## Budowa
 
 ```

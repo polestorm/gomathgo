@@ -230,6 +230,10 @@ func (e *engine) node(n *mathml.Node, c context) box {
 	case "mspace":
 		e.attrs(n, "width", "height", "depth", "style")
 		return e.space(n, c)
+	case "mfrac":
+		e.attrs(n, "linethickness")
+		e.children(n, 2)
+		return e.fraction(n, e.style(n, c))
 	case "msub":
 		e.attrs(n)
 		e.children(n, 2)
@@ -670,6 +674,80 @@ func (e *engine) scripts(n, baseNode, subNode, supNode *mathml.Node, c context) 
 func minf(a, b float64) float64 {
 	if a < b {
 		return a
+	}
+	return b
+}
+
+// fractionPadding to odstęp po bokach ułamka. Specyfikacja podaje 1 piksel (arkusz przeglądarki:
+// mfrac { padding-inline: 1px }); wynik SVG nie ma pikseli, więc przyjmujemy 1/16 em, czyli
+// piksel przy piśmie 16 px.
+const fractionPadding = 1.0 / 16
+
+// shift przesuwa rysunek pudełka.
+func shift(items []Item, dx, dy float64) []Item {
+	out := make([]Item, len(items))
+	for i, it := range items {
+		it.X += dx
+		it.Y += dy
+		out[i] = it
+	}
+	return out
+}
+
+// fraction składa <mfrac> (MathML Core 3.3.2): licznik i mianownik wyśrodkowane, kreska na osi
+// wzoru; bez kreski (linethickness="0") jako stos.
+func (e *engine) fraction(n *mathml.Node, c context) box {
+	kc := c
+	kc.hasForm = false
+	if c.display {
+		kc.display = false
+	} else {
+		kc.level++
+	}
+	num := e.node(n.Children[0], kc)
+	dc := kc
+	dc.compact = true
+	den := e.node(n.Children[1], dc)
+
+	k := func(compact, normal opentype.Constant) float64 {
+		if c.display {
+			return e.constant(normal, c)
+		}
+		return e.constant(compact, c)
+	}
+	thickness := e.constant(opentype.FractionRuleThickness, c)
+	if v, ok := n.Attr("linethickness"); ok {
+		if thickness = e.length(n, "linethickness", v, c); thickness < 0 {
+			thickness = 0
+		}
+	}
+	axis := e.constant(opentype.AxisHeight, c)
+	var numShift, denShift float64
+	b := box{}
+	if thickness > 0 {
+		numShift = max(k(opentype.FractionNumeratorShiftUp, opentype.FractionNumeratorDisplayStyleShiftUp),
+			axis+thickness/2+k(opentype.FractionNumeratorGapMin, opentype.FractionNumDisplayStyleGapMin)+num.desc)
+		denShift = max(k(opentype.FractionDenominatorShiftDown, opentype.FractionDenominatorDisplayStyleShiftDown),
+			thickness/2+k(opentype.FractionDenominatorGapMin, opentype.FractionDenomDisplayStyleGapMin)+den.asc-axis)
+		b.asc = max(numShift+num.asc, -denShift+den.asc, axis+thickness/2)
+		b.desc = max(-numShift+num.desc, denShift+den.desc, -axis+thickness/2, 0)
+	} else {
+		numShift = k(opentype.StackTopShiftUp, opentype.StackTopDisplayStyleShiftUp)
+		denShift = k(opentype.StackBottomShiftDown, opentype.StackBottomDisplayStyleShiftDown)
+		gap := (denShift - den.asc) + (numShift - num.desc)
+		if d := k(opentype.StackGapMin, opentype.StackDisplayStyleGapMin) - gap; d > 0 {
+			numShift += d / 2
+			denShift += d - d/2
+		}
+		b.asc = max(numShift+num.asc, -denShift+den.asc)
+		b.desc = max(-numShift+num.desc, denShift+den.desc, 0)
+	}
+	inner := max(num.w, den.w)
+	b.w = inner + 2*fractionPadding
+	b.items = append(b.items, shift(num.items, fractionPadding+(inner-num.w)/2, numShift)...)
+	b.items = append(b.items, shift(den.items, fractionPadding+(inner-den.w)/2, -denShift)...)
+	if thickness > 0 {
+		b.items = append(b.items, Item{Rect: true, X: fractionPadding, Y: axis - thickness/2, W: inner, H: thickness, Color: c.color})
 	}
 	return b
 }
