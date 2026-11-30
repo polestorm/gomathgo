@@ -44,6 +44,7 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela. ADR 0002–00
     `TestInputsLinked`).
 14. **GitHub Actions nie startuje** w repozytorium prywatnym (płatność albo limit wydatków). Decyzja
     właściciela z 2026-11-30: CI ruszy po upublicznieniu repozytorium (dla publicznych jest bezpłatne).
+    Repozytorium upublicznione 2026-11-30.
 15. **Skróty Wikipedii.** Rozstrzygnięte (decyzja właściciela z 2026-11-29, ADR 0005): przyjmowane domyślnie,
     `Options.Strict` je wyłącza.
 16. **`\\[długość]` przyjmowane i pomijane.** Rozstrzygnięte (właściciel, 2026-11-30, ADR 0004, punkt 3):

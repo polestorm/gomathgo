@@ -6,11 +6,11 @@ bezpieczny z konstrukcji, powtarzalny co do bajta, czas liniowy także dla danyc
 jawny błąd zamiast cichego pominięcia części wzoru. Projekt jest agnostyczny wobec odbiorców:
 **nie importuje `gomdgo`, `godocxgo` ani `gopdfgo`**.
 
-Stan (2026-11-30): **etap A (MathML) zrobiony**, repozytorium przygotowane do upublicznienia; zostają:
-upublicznienie i CI, kampania fuzzingu 24 h, tag `v0.1.0` (ADR 0009, `docs/roadmap.md`). Pokrycie: korpusy
+Stan (2026-11-30): **etap A (MathML) zrobiony**, repozytorium publiczne od 2026-11-30; zostają:
+kampania fuzzingu 24 h i tag `v0.1.0` (ADR 0009, `docs/roadmap.md`). Pokrycie: korpusy
 kontrolne poziomu 5 (107 113 z 107 241, 99,88%) i „technika” (1498 z 1498), według których niczego nie
 dopisujemy; korpusy, do których dopasowano listę poleceń: matematyka 99,96%, nauki fizyczne 99,91% (99,78%,
-gdy był kontrolny); wzory z publicznych DOCX 99,01%. Repozytorium: `github.com/polestorm/gomathgo`, prywatne;
+gdy był kontrolny); wzory z publicznych DOCX 99,01%. Repozytorium: `github.com/polestorm/gomathgo`, publiczne;
 commit i push na prośbę właściciela.
 
 Zacznij od `README.md`, potem `docs/adr/` (0001 zakres i kryteria, 0002 postać MathML, 0003 korpus
