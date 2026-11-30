@@ -17,8 +17,11 @@ const (
 	styleRight     = "text-align:right;justify-items:end"
 	stylePairRight = "text-align:right;justify-items:end;padding-right:0"
 	stylePairLeft  = "text-align:left;justify-items:start;padding-left:0"
-	styleBox       = "border:0.06em solid;padding:0.2em"
-	styleOverline  = "border-top:0.05em solid;padding-top:0.1em"
+	// alignat: amsmath nie daje odstępu także między parami kolumn (odstępy pisze autor)
+	styleTightRight = "text-align:right;justify-items:end;padding-left:0;padding-right:0"
+	styleTightLeft  = "text-align:left;justify-items:start;padding-left:0;padding-right:0"
+	styleBox        = "border:0.06em solid;padding:0.2em"
+	styleOverline   = "border-top:0.05em solid;padding-top:0.1em"
 	// \cancel: kreska od lewego dolnego do prawego górnego rogu, grubości 0,06 em
 	styleCancel = "background:linear-gradient(to top left,transparent calc(50% - 0.03em),currentColor calc(50% - 0.03em),currentColor calc(50% + 0.03em),transparent calc(50% + 0.03em))"
 	// Kreski w array. Odstęp od kreski równy domyślnemu odstępowi komórki (MathML Core, arkusz
@@ -591,6 +594,10 @@ func (w *writer) table(n *node) {
 				continue
 			}
 			switch {
+			case align == 'r' && env.count:
+				w.str(`<mtd columnalign="right" style="` + styleTightRight + `">`)
+			case align == 'l' && env.count:
+				w.str(`<mtd columnalign="left" style="` + styleTightLeft + `">`)
 			case align == 'r' && env.pairs:
 				w.str(`<mtd columnalign="right" style="` + stylePairRight + `">`)
 			case align == 'l' && env.pairs:

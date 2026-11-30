@@ -274,6 +274,7 @@ Czytanie wzorów najdalszych od mediany dało trzy ustalenia:
   wyższą niż ok. 1,03 em dostaje od razu takie kreski. Zostaje, jak jest (dane czcionki).
 - **`alignat` jest szersze niż w LaTeX-u**: składamy je jak `align`, z odstępem między parami kolumn (CMD-029),
   a amsmath odstępu w `alignat` nie daje. To własność naszego MathML, nie składu (pytanie otwarte 18).
+  Poprawione tego samego dnia: komórki `alignat` mają zerowy odstęp z obu stron.
 
 Wysokość ułamka w wierszu (u nas ok. 1,5 em, w MathJax ok. 1,1 em) wynika ze stałych czcionki STIX
 (`FractionNumeratorShiftUp` 585) i zgadza się z Chrome.

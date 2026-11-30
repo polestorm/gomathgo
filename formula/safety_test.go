@@ -54,7 +54,8 @@ var allowedOutput = map[string]map[string][]string{
 	"mtd": {
 		"columnalign": {"left", "right"},
 		"style": append([]string{"text-align:left;justify-items:start", "text-align:right;justify-items:end", "text-align:right;justify-items:end;padding-right:0",
-			"text-align:left;justify-items:start;padding-left:0"}, ruledCellStyles()...),
+			"text-align:left;justify-items:start;padding-left:0",
+			"text-align:right;justify-items:end;padding-left:0;padding-right:0", "text-align:left;justify-items:start;padding-left:0;padding-right:0"}, ruledCellStyles()...),
 	},
 }
 

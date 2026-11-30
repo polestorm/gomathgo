@@ -51,7 +51,8 @@ było zdecydować.
    - `text-align:right` na `<mtd>` **nie** wyrównuje do prawej (komórka wychodzi wyrównana do lewej);
      działa `justify-items:end`. Stąd para `text-align:right;justify-items:end`: druga właściwość dla
      Chrome, pierwsza dla silników, które układają komórkę jak tekst;
-   - `padding-right:0`/`padding-left:0` znosi odstęp wewnątrz pary kolumn `aligned`;
+   - `padding-right:0`/`padding-left:0` znosi odstęp wewnątrz pary kolumn `aligned`; w `alignat` komórka ma
+     oba (dopisane 2026-11-30: amsmath nie daje tam odstępu także między parami);
    - `<mspace style="margin-left:-0.1667em"/>` przesuwa następny element w lewo (specyfikacja nie mówi, co
      znaczy ujemny `width`);
    - ramka `<mrow style="border:0.06em solid;padding:0.2em">` jest rysowana.

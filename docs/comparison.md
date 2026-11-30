@@ -292,9 +292,9 @@ fraction), and formulas with delimiters around fractions inherit that.
 Reading the formulas furthest from the median found one defect, now fixed: a delimiter of `\left` and
 `\right` grew by one size as soon as its content had a subscript, because MathML Core has no
 counterpart of TeX's tolerance (`\delimiterfactor`, `\delimitershortfall`). The SVG layout now applies
-TeX's rule. Two differences remain and are known: `\|` grows in one large step (the font has no
-intermediate sizes for it), and `alignat` is laid out like `align`, with a gap between the column pairs
-that amsmath does not put there.
+TeX's rule. A second one was in the MathML itself: `alignat` was laid out like `align`, with a gap between the
+column pairs that amsmath does not put there; its cells now have no padding at the sides. One difference
+remains and is known: `\|` grows in one large step (the font has no intermediate sizes for it).
 
 ## MathML from other converters, typeset as SVG
 

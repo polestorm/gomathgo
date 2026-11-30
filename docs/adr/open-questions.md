@@ -56,12 +56,8 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela. ADR 0002–00
 18. **Odstęp między parami kolumn w `align`.** W WebKit wynosi ok. 0,8 em, w amsmath jest wyraźnie szerszy.
     Poprawka wymaga kolejnej stałej wartości `style` (odstęp przed trzecią, piątą… kolumną).
     Porównanie z MathJax (2026-11-30) pokazało sprawę odwrotną dla `alignat`: amsmath nie daje tam odstępu
-    między parami, a my składamy `alignat` jak `align`, więc wychodzi o ok. 0,8 em na parę za szeroko.
-    Rekomendacja: w `alignat` zerować odstęp między parami (zmiana w `formula/mathml.go`, wzorce i ponowne
-    porównanie składu).
-19. **Braki wskazane przez korpus kontrolny.** Zrobione 2026-11-30 (ADR 0008): dopisane `\textbf x` bez
-    klamer, `\cancel`, `\cancelto`, `\lessapprox`; `\definecolor` zostaje błędem. Nowy korpus kontrolny:
-    technika.
+    między parami, a składaliśmy `alignat` jak `align`. Poprawione 2026-11-30 (decyzja właściciela): komórki
+    `alignat` mają zerowy odstęp z obu stron.
 20. **Strzałki rozciągane w Chrome, akcenty z inną czcionką.** Rozstrzygnięte (właściciel, 2026-11-30,
     ADR 0009, punkt 4): zostaje, jak jest, z opisem w README. Chrome 158 z czcionką STIX Two Math nie
     rozciąga → ani ↔: `\xrightarrow`, `\underrightarrow` i `\overleftrightarrow` mają tam strzałkę stałej
