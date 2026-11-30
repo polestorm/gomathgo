@@ -49,7 +49,8 @@ w repozytorium, opisanej metody i zapisanego surowego wyniku.
    artykułu, a w dokumentacji po angielsku link do manifestu, do strony źródłowej i polecenia, które wsad
    pobierają. Odbiorca ma móc sam powtórzyć porównywalny pomiar bez pytania nas o dane. Pilnuje tego
    `TestInputsLinked` w `tools/coverage`: każdy manifest i każdy plik wyniku z `docs/results/` jest
-   podlinkowany z `docs/coverage.md` albo `docs/comparison.md`, a README odsyła do obu stron.
+   podlinkowany z `docs/coverage.md`, `docs/comparison.md` albo `docs/methodology.md`, a README odsyła do
+   wszystkich trzech (metodologię wydzielono z `docs/comparison.md` 2026-11-30, ADR 0009).
 
 ## Skutki
 

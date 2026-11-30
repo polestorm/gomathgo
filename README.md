@@ -1,27 +1,98 @@
 # gomathgo
 
-Mathematical formulas in pure Go: a subset of LaTeX in, MathML Core out (SVG later).
+Turns mathematical formulas written in a subset of LaTeX into MathML Core, in pure Go, written from the
+specifications. No cgo, no dependencies outside the Go standard library, no JavaScript runtime. The output is
+safe to place in an HTML page as it is, the same input always gives the same bytes, and a formula the library
+does not understand is an error with a code and a position, never a silently damaged formula.
 
-Status: **early, not released**. The parser and the MathML output are implemented and tested
-(stages 1–5 of `docs/roadmap.md`, with coverage measurements and a comparison with other
-converters); the SVG output is not done yet. The API may still change.
+Compared with four other ways of turning LaTeX math into MathML: [treeblood](https://github.com/wyatt915/treeblood)
+(a Go library), [KaTeX](https://katex.org) and [Temml](https://temml.org) (JavaScript libraries) and
+[pandoc](https://pandoc.org) (a program)[^ref]; corpus and method are linked under the table:
 
-## Goals
+| | gomathgo | treeblood 0.1.16 | KaTeX 0.19.1 | Temml 0.14.0 | pandoc 3.14 |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Held-out formulas from Wikipedia converted, of 107,241[^held] | 107,113 (99.88%) 🥇 | 107,086 (99.86%) | 106,165 (99.00%) | 106,291 (99.11%) | 104,316 (97.27%) |
+| The same with LaTeX and amsmath only[^strict] | 105,173 (98.07%) | — | — | — | — |
+| Formulas from Word documents converted, of 1,014[^docx] | 1,004 | 1,011 | 1,014 🥇 | 1,014 🥇 | 1,014 🥇 |
+| Invalid formulas reported as an error, of 8[^probe] | 8 🥇 | 3 | 8 🥇 | 8 🥇 | 6 |
+| Time, one pass over the 107,241 formulas[^time] | 196 ms 🥇 | 582 ms | 925 ms | 1,142 ms | — |
+| Time of a whole process for the same | 322 ms 🥇 | 715 ms | 1,214 ms | 1,459 ms | 8,523 ms |
+| Peak memory of that process | 62.3 MB | 60.5 MB 🥇 | 208.3 MB | 235.7 MB | 530.9 MB |
+| Size of the output, 103,716 formulas all convert[^bytes] | 29.9 MB 🥇 | 73.0 MB | 45.9 MB | 34.5 MB | 44.6 MB |
+| Runs inside a Go program | yes | yes | no, needs a JavaScript runtime | no, needs a JavaScript runtime | no, a separate program |
+| Size[^size] | 1.9 MB, the whole command | not measured | 273 kB and a runtime | 168 kB and a runtime | 291 MB |
+| Output | MathML Core | MathML | MathML here; HTML is its main output | MathML | MathML here; many formats |
+| License | Apache 2.0 | MIT | MIT | MIT | GPL 2.0 or later |
+| GitHub popularity[^pop] | new | 17 stars | 20,559 stars | 364 stars | 47,139 stars |
 
-- **No dependencies** outside the Go standard library.
-- **Safe by construction**: the output contains only elements and attributes from a fixed list, no
-  attribute value comes from the input, and every piece of text from the input is escaped. No
-  scripts, no links, no external references.
-- **No macros**: `\def`, `\newcommand` and friends are not supported, so a formula cannot expand
-  without bound. One pass over the input, linear time, also for hostile input; the output is at
-  most 150 times longer than the input.
-- **Honest about what it cannot do**: an unsupported command is an error with a code, a line and a
-  column, never a silently dropped piece of a formula. The caller decides what to show instead.
+Where the formulas come from: [The test corpus](#the-test-corpus). How each number was measured and how to
+repeat it: [How the comparison was measured](#how-the-comparison-was-measured), in full in
+[docs/methodology.md](docs/methodology.md); all tables: [docs/comparison.md](docs/comparison.md); raw results:
+[docs/results](docs/results/).
+
+[^ref]: All four are only run, through their documented entry points; gomathgo is written from the
+    specifications, not from the source code of other formula engines ([docs/provenance.md](docs/provenance.md)).
+[^held]: Formulas of the `<math>` tags of 2,098 articles of the English Wikipedia (the Level 5 lists of vital
+    articles on mathematics, physical sciences and technology), as their authors wrote them. Held out: the corpus
+    was pinned and measured once, and nothing was added to gomathgo because of what fails on it. "Converted" means
+    the candidate returned a result without an error; the quality of the result is not judged. The number of
+    treeblood includes formulas it accepts without understanding them (see the row on invalid formulas).
+[^strict]: Wikipedia's formula syntax defines shortcuts that are not LaTeX (`\R`, `\N`, `\C`, `\and`, `\sgn` and
+    others). gomathgo accepts them by default and rejects them with `Options.Strict`; then it converts fewer
+    formulas than KaTeX and Temml, which accept some of the shortcuts. The other candidates have no such switch.
+[^docx]: Formulas of 79 public Word documents, converted to LaTeX by pandoc, so pandoc reads all of them by
+    construction. gomathgo rejects ten that contain characters outside its list (`½`, `²`, `〖` and others), where
+    the others pass the character through.
+[^probe]: Eight formulas that are not valid: an unknown command, a missing argument, a double superscript,
+    unbalanced delimiters, braces and environments. treeblood accepts five of them, pandoc two.
+[^time]: Median of 30 passes in one running process, on one Apple M4 laptop, Go 1.26.6, Node.js 26.11.1; KaTeX
+    with `output: "mathml"`. The process row is the median of 7 runs of a process that starts, converts the list
+    once and exits, so the JavaScript candidates pay for starting Node.js (about 0.1 s) and pandoc for reading
+    and writing a document. Not available as a pass for pandoc, which is only a program. 🥇 marks the best value
+    in a row.
+[^bytes]: The outputs are not the same thing: KaTeX and pandoc add an annotation with the LaTeX source, Temml
+    adds `class` and `style` attributes, gomathgo writes the `xmlns` attribute on every formula.
+[^size]: The `gomathgo` command built with `-trimpath -ldflags="-s -w"` on macOS arm64; `katex.min.js` and
+    `temml.min.js`; the pandoc executable. What treeblood adds to a Go program was not measured.
+[^pop]: Stars on 2026-11-30.
+
+## Why gomathgo
+
+- **Safe by construction**: the output contains only elements and attributes from a fixed list, no attribute
+  value comes from the input, and every piece of text from the input is escaped. No scripts, no links, no
+  external references; a test checks every output of the corpus against the list, and the library is fuzzed.
+- **Honest about what it cannot do**: an unsupported command is an error with a stable code, a line and
+  a column. All eight invalid formulas of the probe are reported; nothing is dropped or passed through as text.
+- **No macros**: `\def`, `\newcommand` and friends are not supported, so a formula cannot expand without bound.
+  One pass over the input, linear time also for hostile input, bounded nesting and input length; the output is
+  at most 150 times longer than the input.
 - **Deterministic**: the same input gives the same output, byte for byte.
+- **Fast and small**: about three to six times faster than the other candidates on the held-out corpus, with the
+  smallest output; no runtime to start.
+- **A closed, documented command list**: 658 commands and 16 environments
+  ([docs/commands.md](docs/commands.md)), generated from the tables in the code and checked by a test; each has
+  a numbered requirement and a file in the test corpus.
 - **Independent of any Markdown parser.** The library does not import
   [gomdgo](https://github.com/polestorm/gomdgo); a caller connects the two in a few lines.
 
-## Use
+Where it is weaker: with LaTeX and amsmath only (strict mode) it converts fewer Wikipedia formulas than KaTeX
+and Temml, 98.07% against 99.00% and 99.11%, and on formulas taken from Word documents it converts the fewest
+of the five. There are no macros, no `\tag` or equation numbering, no `\substack`, no colour models and no
+`equation` or `gather` environment. The output is MathML only: there is no HTML or SVG output yet, so it needs
+a MathML layout engine (current browsers have one; a PDF pipeline does not). treeblood uses 3% less memory on
+the large corpus. The layout was checked in three browsers with one font, and some constructs render worse in
+Chrome (see [Known limitations](#known-limitations)). gomathgo is new, not released, and has no users yet.
+
+## Contents
+
+- [Why gomathgo](#why-gomathgo) · [Usage](#usage) · [What is supported](#what-is-supported) ·
+  [Known limitations](#known-limitations) · [Status](#status) · [The test corpus](#the-test-corpus) ·
+  [How the comparison was measured](#how-the-comparison-was-measured) · [Documentation](#documentation) ·
+  [License](#license)
+- [All tables](docs/comparison.md): every corpus, time, memory, sizes, layout
+- [Supported commands](docs/commands.md)
+
+## Usage
 
 ```go
 import "github.com/polestorm/gomathgo/formula"
@@ -36,107 +107,129 @@ if errors.As(err, &e) {
 }
 ```
 
+`Options.Display` selects a displayed formula instead of an inline one. `Options.Strict` accepts LaTeX and
+amsmath only; by default the shortcuts of Wikipedia's formula syntax (`\R`, `\N`, `\Z`, `\C`, `\Q`, `\and`,
+`\isin`, `\rarr`, `\bold`, `\sgn` and others) are accepted as well, because many people write them. A formula
+without shortcuts gives the same output in both modes. No partial output is returned with an error; the caller
+decides what to show instead, for example the source of the formula.
+
 From the command line:
 
 ```sh
 go run github.com/polestorm/gomathgo/cmd/gomathgo -display '\int_0^\infty e^{-x^2}\,dx'
 ```
 
+**With gomdgo (planned).** `gomdgo` hands formulas (`$…$`, `$$…$$`, a fenced `math` block) to a function
+supplied by the caller, the same way it hands a `mermaid` block to `gomermaidgo`. The adapter lives in the
+caller's module.
+
 ## What is supported
 
-Superscripts, subscripts and primes; fractions and binomials; roots; sums, products and integrals
-with limits; `\left … \middle … \right` and `\big` delimiters; matrices, `cases`, `aligned`,
-`split`, `gathered`, `align`, `alignat` and `array` with rules; `\over`, `\choose`, `\cfrac`, `\not`,
-`\xrightarrow`; accents, braces and arrows over and under; function names and
-`\operatorname`; Greek letters and several hundred symbols; math alphabets (`\mathbf`, `\mathbb`,
-`\mathcal`, …); `\text`; spacing commands; `\phantom`, `\boxed`, `\overset`, `\underset`,
-`\prescript`.
+Superscripts, subscripts and primes; fractions and binomials; roots; sums, products and integrals with limits;
+`\left … \middle … \right` and `\big` delimiters; matrices, `cases`, `aligned`, `split`, `gathered`, `align`,
+`alignat` and `array` with rules (`|` and `\hline`); `\over`, `\choose`, `\cfrac`, `\not`, `\xrightarrow`;
+accents, braces and arrows over and under; function names and `\operatorname`; Greek letters and several
+hundred symbols; math alphabets (`\mathbf`, `\mathbb`, `\mathcal`, …); `\text`; spacing commands; `\phantom`,
+`\boxed`, `\overset`, `\underset`, `\prescript`; colour by name (`\color{red}`, `\textcolor{blue}{…}`, 35 xcolor
+names); `\cancel`.
 
-The complete, closed list of commands and environments is in
-[`docs/commands.md`](docs/commands.md); it is generated from the tables in the
-code and checked by a test. Every command on the list appears in the test corpus
-(`testdata/corpus/`).
+The complete, closed list is in [docs/commands.md](docs/commands.md).
 
-Colour by name (`\color{red}`, `\textcolor{blue}{…}`, 35 xcolor names) and rules in `array` (`|`
-and `\hline`) are supported.
-
-`\cancel` draws a diagonal stroke; `\cancelto{value}{formula}` writes the value as a superscript of
-the struck formula, without the arrow.
-
-Not supported, and reported as an error: macros, `\tag` and equation numbering, `\substack`,
-colour models and hexadecimal colours, the `equation` and `gather` environments.
-
-**Wikipedia shortcuts.** Commands that Wikipedia's formula syntax defines and LaTeX does not
-(`\R`, `\N`, `\Z`, `\C`, `\Q`, `\and`, `\isin`, `\rarr`, `\bold`, `\sgn` and others) are accepted
-by default, because many people write them. Set `formula.Options{Strict: true}` (or `-strict` on
-the command line) to accept LaTeX and amsmath only; a formula without shortcuts gives the same
-output in both modes.
-
-## How much it covers, and how it compares
-
-Measured on public corpora ([`docs/coverage.md`](docs/coverage.md) has the corpora, the method
-and the commands). A held-out corpus is one that had no influence on the library: it is pinned,
-measured once, and nothing is added because of what fails on it.
-
-- **Held out**, 107 241 hand-written formulas from 2098 Wikipedia articles (the Level 5 lists
-  of mathematics, physical sciences and technology): 99.88% converted without an error (98.07% in
-  strict mode, which rejects Wikipedia-only shortcuts such as `\R`). This is the largest corpus
-  and the number to quote.
-- **Held out**, 12 990 hand-written formulas from 434 Wikipedia articles on physical sciences:
-  99.78% (99.34% strict). The gaps this measurement showed were closed afterwards (99.91% today),
-  so further held-out corpora followed.
-- **Held out**, 1498 hand-written formulas from 102 Wikipedia articles on technology: 100%
-  (99.93% strict). This corpus is small and simpler than the others.
-- 28 736 hand-written formulas from 276 Wikipedia articles on mathematics: 99.96% (97.78% strict).
-  The command list was extended according to what failed here, so this number describes a corpus
-  the library was tuned on.
-- 1014 formulas taken from Word documents and converted to LaTeX by pandoc: 99.01%.
-
-On the same corpora `gomathgo` was compared with treeblood, KaTeX, Temml and pandoc. On the large
-held-out corpus they convert 99.86%, 99.00%, 99.11% and 97.27%, and one pass over its 107 241
-formulas takes `gomathgo` 196 ms against 582 ms (treeblood), 925 ms (KaTeX) and 1142 ms (Temml). The size of the laid-out formulas was compared with Temml and KaTeX in
-headless Chrome as well. The full tables, the method, the caveats and the raw result are in
-[`docs/comparison.md`](docs/comparison.md).
-
-## Output
-
-MathML Core: browsers lay it out themselves, so no fonts and no layout engine are needed. The
-decisions behind the exact form of the output (operator spacing, the fixed list of `style` values
-used for column alignment) are recorded in `docs/adr/0002-mathml-mapping.md`.
-
-SVG output, for places without a MathML layout engine (PDF first of all), needs a typesetting
-engine and the metrics of a mathematical font and is planned as a separate stage.
+The output is MathML Core: browsers lay it out themselves, so no fonts and no layout engine are needed. SVG
+output, for places without a MathML layout engine (PDF first of all), needs a typesetting engine and the
+metrics of a mathematical font and is planned as a separate stage.
 
 ## Known limitations
 
-- **Arrows that should stretch in Chrome.** Chrome (158, with the STIX Two Math font) does not
-  stretch a right or a two-headed arrow, so `\xrightarrow{…}`, `\underrightarrow` and
-  `\overleftrightarrow` have an arrow of fixed length there, and the label of `\xrightarrow` sits
-  far from it. Firefox and Safari stretch them. `\overrightarrow` stretches in all three.
+- **Arrows that should stretch in Chrome.** Chrome (158, with the STIX Two Math font) does not stretch a right
+  or a two-headed arrow, so `\xrightarrow{…}`, `\underrightarrow` and `\overleftrightarrow` have an arrow of
+  fixed length there, and the label of `\xrightarrow` sits far from it. Firefox and Safari stretch them.
+  `\overrightarrow` stretches in all three.
 - **`\widetilde` does not stretch in Chrome**; it does in Firefox and Safari.
-- **Accents were chosen for one font.** The characters behind `\hat`, `\tilde`, `\bar` and the
-  others were checked with STIX Two Math in Chrome, Firefox and Safari; with another mathematical
-  font their height may differ. `\acute` and `\grave` sit slightly high in Safari.
+- **Accents were chosen for one font.** The characters behind `\hat`, `\tilde`, `\bar` and the others were
+  checked with STIX Two Math in Chrome, Firefox and Safari; with another mathematical font their height may
+  differ. `\acute` and `\grave` sit slightly high in Safari.
 - **Rows of a ruled `array` are taller in Firefox** than in Chrome and Safari.
 - **`\cancelto` has no arrow**: the value is a superscript of the struck formula.
-- **A row break with a length, `\\[2pt]`, is accepted and the length is ignored.** This is the only
-  place where something from the input does not reach the output.
+- **A row break with a length, `\\[2pt]`, is accepted and the length is ignored.** This is the only place where
+  something from the input does not reach the output.
 
-## Use with gomdgo (planned)
+## Status
 
-`gomdgo` will hand formulas (`$…$`, `$$…$$`, a fenced `math` block) to a function supplied by the
-caller, the same way it hands a `mermaid` block to `gomermaidgo`. The adapter lives in the
-caller's module.
+Not released yet: the parser and the MathML output are complete and tested, the first tagged version will
+follow a 24-hour fuzzing campaign. The API may still change before 1.0. Requires Go 1.22 or newer.
 
-## Tests
+- Requirements: 78 of 78 have a test; every command and environment of the closed list appears in the test
+  corpus (87 formulas with expected output).
+- Held-out corpora: 99.88% of 107,241 formulas and 100% of 1,498; while it was held out, a third corpus of
+  12,990 formulas gave 99.78%. On the corpus the command list was tuned on: 99.96% of 28,736.
+- Layout: the size of every formula was compared with Temml and KaTeX in headless Chrome; on the held-out
+  corpus gomathgo is within 5% of them for 98.38% of the formulas they agree on, and the flagged formulas of the
+  smaller corpora were read ([docs/comparison.md](docs/comparison.md#layout-are-the-formulas-the-same-size)).
+- Fuzzing so far: short runs only (the longest 15 minutes, 106 million executions), without a failure.
+- Not yet done: the 24-hour fuzzing campaign, SVG output.
+
+## The test corpus
+
+Every formula used in a table can be obtained by anyone ([docs/coverage.md](docs/coverage.md) describes each
+corpus, its result and its failures):
+
+- **The library's own corpus** (87 files): [`testdata/corpus`](testdata/corpus/), one formula per file with the
+  expected MathML next to it and the requirements it covers. Written for the command list of gomathgo, so its
+  100% means nothing in a comparison.
+- **Hand-written formulas from Wikipedia** (four corpora, 150,465 formulas): not stored, because the text of
+  Wikipedia is under CC BY-SA. The repository keeps a manifest for each corpus with the list page, the revision
+  and the SHA-256 of every article ([`testdata/public`](testdata/public/)); `tools/coverage` fetches the pinned
+  revisions, checks them and cuts out the formulas. Two corpora are held out (Level 5 lists, 107,241 formulas;
+  technology, 1,498); the command list was extended according to the other two (mathematics, 28,736; physical
+  sciences, 12,990, held out until its gaps were closed).
+- **Formulas from Word documents** (1,014): 79 public DOCX files from six collections, listed with address and
+  SHA-256 in [`testdata/public/sources.json`](testdata/public/sources.json), fetched by the same tool and
+  converted to LaTeX by pandoc.
+- **Invalid formulas** (8): written in `tools/compare`.
+
+## How the comparison was measured
+
+Two tools of the repository; the comparison is a separate module, so that the library itself has no
+dependencies:
 
 ```sh
-go test ./...
+go run ./tools/coverage -corpus wikipedia-level5 fetch     # the pinned articles, checked against the manifest
+go run ./tools/coverage -corpus wikipedia-level5 extract   # the formulas
+go run ./tools/coverage -corpus wikipedia-level5 measure   # coverage of gomathgo
+cd tools/compare && npm ci --ignore-scripts
+go run . -root ../..                                       # all candidates on all corpora
+go run . -root ../.. -layout                               # sizes of the laid-out formulas, needs Chrome
 ```
 
-What each test checks is described in `docs/testing.md` (in Polish, like the rest of the design
-documents).
+They write the raw results in [docs/results](docs/results/), from which the tables of
+[docs/comparison.md](docs/comparison.md) and of this file are taken. Versions, settings, commands, statistics
+and known sources of noise are in [docs/methodology.md](docs/methodology.md). In short:
+
+- A formula counts as converted when the candidate returns a result without an error (KaTeX and Temml with
+  `throwOnError`, pandoc when its output contains a `<math>` element). The quality of the result is not judged.
+- Time of a pass: one process converts the whole list 30 times, median. Time of a process and peak memory: a
+  process starts, converts the list once and exits, median of 7 runs. One machine, quiet during the run.
+- Output size is counted on the formulas every candidate converts.
+- A held-out corpus is pinned and measured once; nothing is added to the library because of it.
+- The measurements are dated and name the commit (2026-11-30, `29620aa`); they are repeated with the same
+  tools when the code, a corpus or a candidate changes, never edited by hand.
+
+What the numbers do not show: whether the MathML is laid out well (only its size was compared, in one browser
+with one font), formulas from other sources than Wikipedia and Word, and the cost of the JavaScript candidates
+inside a browser, where their runtime is already there.
+
+## Documentation
+
+- [docs/commands.md](docs/commands.md): the closed list of commands and environments.
+- [docs/comparison.md](docs/comparison.md), [docs/coverage.md](docs/coverage.md) and
+  [docs/methodology.md](docs/methodology.md): all tables, the corpora and how the numbers were made.
+- [docs/provenance.md](docs/provenance.md) (in Polish): the specifications the code is written from and the
+  clean-room rules.
+- [docs/CHANGELOG.md](docs/CHANGELOG.md): releases; tags are signed.
+- In Polish: [docs/testing.md](docs/testing.md) (tests and dated measurements), [requirements/](requirements/)
+  (numbered requirements), [docs/adr/](docs/adr/) (decisions), [docs/roadmap.md](docs/roadmap.md).
 
 ## License
 
-Apache 2.0, see `LICENSE`.
+Apache 2.0.

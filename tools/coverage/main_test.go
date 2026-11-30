@@ -99,7 +99,7 @@ func TestInputsLinked(t *testing.T) {
 		}
 		return string(b)
 	}
-	pages := read("docs/coverage.md") + read("docs/comparison.md")
+	pages := read("docs/coverage.md") + read("docs/comparison.md") + read("docs/methodology.md")
 	for _, dir := range []struct{ path, link string }{
 		{"testdata/public", "](../testdata/public/"},
 		{"docs/results", "](results/"},
@@ -113,12 +113,12 @@ func TestInputsLinked(t *testing.T) {
 		}
 		for _, e := range entries {
 			if !strings.Contains(pages, dir.link+e.Name()+")") {
-				t.Errorf("%s/%s is not linked from docs/coverage.md or docs/comparison.md", dir.path, e.Name())
+				t.Errorf("%s/%s is not linked from docs/coverage.md, docs/comparison.md or docs/methodology.md", dir.path, e.Name())
 			}
 		}
 	}
 	readme := read("README.md")
-	for _, page := range []string{"](docs/coverage.md)", "](docs/comparison.md)"} {
+	for _, page := range []string{"](docs/coverage.md)", "](docs/comparison.md)", "](docs/methodology.md)"} {
 		if !strings.Contains(readme, page) {
 			t.Errorf("README.md has no link %s", page)
 		}

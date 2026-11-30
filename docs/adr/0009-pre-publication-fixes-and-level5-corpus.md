@@ -35,7 +35,12 @@ kampania fuzzingu, tag.
 6. **Dokumentacja dla użytkownika po angielsku** (reguła globalna): lista poleceń jako `docs/commands.md`,
    wypisywana z tabel w kodzie i pilnowana testem `TestCommandPage`; przykłady `ExampleMathML…` dla
    pkg.go.dev; sekcja „Known limitations” w README.
-7. **Kolejność wydania:** repozytorium staje się publiczne bez tagu (wtedy rusza CI); kampania fuzzingu 24 h
+7. **Układ repozytorium według reguł wspólnych rodziny go\*go** (globalny `CLAUDE.md`, sekcja z 2026-11-30):
+   README w stałym układzie z tabelą porównania i medalami zaraz pod opisem oraz z akapitem „Where it is
+   weaker”; metodologia wydzielona do `docs/methodology.md` (tabele zostają w `docs/comparison.md`, korpusy
+   w `docs/coverage.md`); `docs/CHANGELOG.md`; kolumna ROADIE w tabelach kryteriów. Odstępstwa zapisuje
+   `CLAUDE.md` projektu: `tools/coverage` i `tools/mathtable` w module głównym.
+8. **Kolejność wydania:** repozytorium staje się publiczne bez tagu (wtedy rusza CI); kampania fuzzingu 24 h
    biegnie na nowych komputerach właściciela (Mac Mini M6 i M5 Pro) na ostatecznym kodzie; tag `v0.1.0`,
    podpisany, powstaje po niej.
 

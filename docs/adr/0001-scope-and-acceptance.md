@@ -55,16 +55,16 @@ Właściciel wskazał kierunek 2026-11-29: osobna biblioteka, podpinana do `gomd
 
 ## Kryteria przyjęcia
 
-| # | Kryterium | Miara |
-|---|---|---|
-| M1 | każda obsługiwana konstrukcja ma wymaganie i plik korpusu | `TestCorpus`, `TestRequirementsCovered` |
-| M2 | wynik tylko z elementów i atrybutów ze stałej listy; tekst z wejścia zapisany bezpiecznie | `TestSafeOutput`, `FuzzMathML` |
-| M3 | czas liniowy dla danych złośliwych; fuzzing ≥ 24 h bez paniki na kandydacie do wydania | `TestPathological`, `FuzzMathML` |
-| M4 | wynik powtarzalny co do bajta | `TestDeterministic` |
-| M5 | konstrukcja nieobsługiwana daje błąd z kodem i pozycją | `TestErrors` |
-| M6 | pokrycie korpusu publicznego (odsetek wzorów bez błędu) zmierzone; próg ustalamy po pierwszym pomiarze | `tools/coverage` |
-| M7 | porównanie z odniesieniami powtarzalne z zewnątrz | `tools/compare`, `docs/comparison.md` |
-| M8 | (etap B) skład SVG zgodny z odniesieniem w granicach progu | `tools/compare` |
+| # | Kryterium | Miara | ROADIE |
+|---|---|---| --- |
+| M1 | każda obsługiwana konstrukcja ma wymaganie i plik korpusu | `TestCorpus`, `TestRequirementsCovered` | R |
+| M2 | wynik tylko z elementów i atrybutów ze stałej listy; tekst z wejścia zapisany bezpiecznie | `TestSafeOutput`, `FuzzMathML` | I |
+| M3 | czas liniowy dla danych złośliwych; fuzzing ≥ 24 h bez paniki na kandydacie do wydania | `TestPathological`, `FuzzMathML` | I |
+| M4 | wynik powtarzalny co do bajta | `TestDeterministic` | D |
+| M5 | konstrukcja nieobsługiwana daje błąd z kodem i pozycją | `TestErrors` | I |
+| M6 | pokrycie korpusu publicznego (odsetek wzorów bez błędu) zmierzone; próg ustalamy po pierwszym pomiarze | `tools/coverage` | R |
+| M7 | porównanie z odniesieniami powtarzalne z zewnątrz | `tools/compare`, `docs/comparison.md` | R, E |
+| M8 | (etap B) skład SVG zgodny z odniesieniem w granicach progu | `tools/compare` | R |
 
 ## Odniesienia do porównań
 

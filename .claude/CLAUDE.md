@@ -6,17 +6,18 @@ bezpieczny z konstrukcji, powtarzalny co do bajta, czas liniowy także dla danyc
 jawny błąd zamiast cichego pominięcia części wzoru. Projekt jest agnostyczny wobec odbiorców:
 **nie importuje `gomdgo`, `godocxgo` ani `gopdfgo`**.
 
-Stan (2026-11-29): **etapy 1–3 i 5 zrobione** (parser, błędy, limity, wyjście MathML Core, korpus, wymagania,
-porównanie z odniesieniami), z etapu 4 jest polecenie `cmd/gomathgo` i pomiar M6 na dwóch wsadach: wzory
-z publicznych DOCX (99,01%) i wzory pisane ręcznie z Wikipedii (99,95%; 97,77% w trybie ścisłym; wynik
-osiągnięty przez dopasowanie do tego korpusu) korpus nauk fizycznych (99,78% jako kontrolny, 99,91% po dopisaniu jego braków, ADR 0008) oraz
-korpusy kontrolne „technika” (1498 z 1498) i poziomu 5 (107 113 z 107 241, 99,88%; ADR 0009; według nich niczego nie dopisujemy); zakres rozszerzony według pomiaru (ADR 0004), skróty
-Wikipedii przyjmowane domyślnie i wyłączane przez `Options.Strict` (ADR 0005), kolor z listy nazw i kreski
-w `array` (ADR 0006), akcenty dobrane doświadczalnie w Chrome i WebKit (ADR 0007). Repozytorium: `github.com/polestorm/gomathgo`, prywatne; commit i push na prośbę właściciela.
-Zacznij od `README.md`, potem `docs/adr/0001-scope-and-acceptance.md`, `docs/adr/0002-mathml-mapping.md`,
-`docs/adr/0003-public-corpus-and-comparison.md`, `docs/adr/0004-scope-from-measurement.md`, `docs/adr/0005-wikipedia-shortcuts-and-strict-mode.md`, `docs/adr/0006-colour-and-array-rules.md`, `docs/adr/0007-accents.md`, `docs/adr/0008-held-out-gaps-and-new-control-corpus.md`, `docs/adr/0009-pre-publication-fixes-and-level5-corpus.md`,
-`docs/roadmap.md`, `docs/testing.md`, `docs/coverage.md`,
-`docs/comparison.md`, `docs/provenance.md`, `docs/notes-from-gomdgo.md` i `docs/adr/open-questions.md`.
+Stan (2026-11-30): **etap A (MathML) zrobiony**, repozytorium przygotowane do upublicznienia; zostają:
+upublicznienie i CI, kampania fuzzingu 24 h, tag `v0.1.0` (ADR 0009, `docs/roadmap.md`). Pokrycie: korpusy
+kontrolne poziomu 5 (107 113 z 107 241, 99,88%) i „technika” (1498 z 1498), według których niczego nie
+dopisujemy; korpusy, do których dopasowano listę poleceń: matematyka 99,96%, nauki fizyczne 99,91% (99,78%,
+gdy był kontrolny); wzory z publicznych DOCX 99,01%. Repozytorium: `github.com/polestorm/gomathgo`, prywatne;
+commit i push na prośbę właściciela.
+
+Zacznij od `README.md`, potem `docs/adr/` (0001 zakres i kryteria, 0002 postać MathML, 0003 korpus
+i porównania, 0004 zakres według pomiaru, 0005 skróty Wikipedii i tryb ścisły, 0006 kolor i kreski, 0007
+akcenty, 0008 i 0009 korpusy kontrolne i poprawki przed publikacją), `docs/roadmap.md`, `docs/testing.md`,
+`docs/coverage.md`, `docs/comparison.md`, `docs/methodology.md`, `docs/provenance.md`,
+`docs/notes-from-gomdgo.md` i `docs/adr/open-questions.md`.
 
 Pomiary: `go run ./tools/coverage [-corpus wikipedia|wikipedia-physical|wikipedia-technology|wikipedia-level5] fetch|extract|measure` (M6; wsad domyślny wymaga pandoc) i `go run . -root ../..`
 w `tools/compare` (M7; osobny moduł, wymaga Node.js, `npm ci --ignore-scripts` i pandoc); `go run ./tools/mathtable czcionka.otf`
@@ -51,16 +52,16 @@ i `go test ./formula -update` (przepisuje wzorce, listę w `requirements/command
 
 ## Kryteria (skrót ADR 0001)
 
-| # | Kryterium | Gdzie mierzone |
-|---|---|---|
-| M1 | każda obsługiwana konstrukcja ma wymaganie i plik korpusu; testy przechodzą | `TestCorpus`, `TestRequirementsCovered` |
-| M2 | wynik zawiera tylko elementy i atrybuty ze stałej listy; tekst z wejścia jest zapisany bezpiecznie | `TestSafeOutput`, `FuzzMathML` |
-| M3 | czas liniowy dla danych złośliwych, ograniczona głębokość zagnieżdżenia; fuzzing bez paniki | `TestPathological`, `FuzzMathML` |
-| M4 | wynik powtarzalny co do bajta | `TestDeterministic` |
-| M5 | konstrukcja nieobsługiwana daje błąd z kodem, wierszem i kolumną; nic nie znika po cichu | `TestErrors` |
-| M6 | pokrycie korpusu publicznego: odsetek wzorów bez błędu, zmierzony i zapisany | `tools/coverage`, `docs/testing.md` |
-| M7 | porównanie z odniesieniami: pokrycie, czas, pamięć, rozmiar wyniku i binarki; powtarzalne z zewnątrz | `tools/compare` (osobny moduł), `docs/comparison.md` |
-| M8 | (etap B) skład SVG zgodny z odniesieniem w granicach progu | `tools/compare`, `docs/testing.md` |
+| # | Kryterium | Gdzie mierzone | ROADIE |
+|---|---|---|---|
+| M1 | każda obsługiwana konstrukcja ma wymaganie i plik korpusu; testy przechodzą | `TestCorpus`, `TestRequirementsCovered` | R |
+| M2 | wynik zawiera tylko elementy i atrybuty ze stałej listy; tekst z wejścia jest zapisany bezpiecznie | `TestSafeOutput`, `FuzzMathML` | I |
+| M3 | czas liniowy dla danych złośliwych, ograniczona głębokość zagnieżdżenia; fuzzing bez paniki | `TestPathological`, `FuzzMathML` | I |
+| M4 | wynik powtarzalny co do bajta | `TestDeterministic` | D |
+| M5 | konstrukcja nieobsługiwana daje błąd z kodem, wierszem i kolumną; nic nie znika po cichu | `TestErrors` | I |
+| M6 | pokrycie korpusu publicznego: odsetek wzorów bez błędu, zmierzony i zapisany | `tools/coverage`, `docs/coverage.md` | R |
+| M7 | porównanie z odniesieniami: pokrycie, czas, pamięć, rozmiar wyniku i binarki; powtarzalne z zewnątrz | `tools/compare` (osobny moduł), `docs/comparison.md`, `docs/methodology.md` | R, E |
+| M8 | (etap B) skład SVG zgodny z odniesieniem w granicach progu | `tools/compare`, `docs/testing.md` | R |
 
 Po każdym etapie dopisz wiersz do tabeli pomiarów w `docs/testing.md` (data, commit, liczby) i zaktualizuj
 kolumnę „Stan” w `docs/roadmap.md`.
@@ -70,16 +71,17 @@ kolumnę „Stan” w `docs/roadmap.md`.
 - etapy w kolejności z `docs/roadmap.md`; SVG (etap B) dopiero po zamknięciu MathML (etap A);
 - najpierw test (plik korpusu z oczekiwanym wynikiem), potem kod;
 - wymagania piszemy razem z etapem, w plikach według prefiksów z `requirements/README.md`;
-- układ repozytorium jak w `gomdgo` (jego ADR 0016): w katalogu głównym tylko `README.md`, `LICENSE`, `NOTICE`,
-  `go.mod`; biblioteka to pakiet `formula` w `formula/` (import `github.com/polestorm/gomathgo/formula`;
-  nazwa robocza, pytanie otwarte 1: `math` odpada, bo zderza się z biblioteką standardową); ten plik leży
-  w `.claude/`;
-- `go.mod` wymaga Go 1.22 i nie ma sekcji `require`; narzędzia z zależnościami żyją w osobnych modułach
-  w `tools/`;
-- repozytorium docelowe: `github.com/polestorm/gomathgo`, najpierw prywatne, po realizacji publiczne na
-  Apache 2.0; założenie repozytorium, commit i push tylko na prośbę właściciela;
-- fuzzing według reguły globalnej: Synology przez `~/fuzz/queue.sh`, na Macu tylko krótkie przebiegi
-  (≤ 2 min, `-parallel 2`).
+- biblioteka to pakiet `formula` w `formula/` (import `github.com/polestorm/gomathgo/formula`; nazwa
+  potwierdzona przez właściciela 2026-11-30);
+- `go.mod` wymaga Go 1.22 i nie ma sekcji `require`.
+
+Odstępstwa od reguł wspólnych:
+- **`tools/coverage` i `tools/mathtable` leżą w module głównym**, nie w osobnych: korzystają tylko z biblioteki
+  standardowej, więc moduł nadal nie ma zależności (ADR 0003, punkt 3). Osobnym modułem jest `tools/compare`;
+- **kampania fuzzingu 24 h przed `v0.1.0` biegnie na nowych komputerach właściciela** (Mac Mini M6 i M5 Pro),
+  nie na Synology (ADR 0009, punkt 8); zleca ją właściciel, nie sesja;
+- **metodologia jest w trzech stronach**: `docs/methodology.md` (jak mierzono), `docs/coverage.md` (korpusy
+  i pokrycie), `docs/comparison.md` (wszystkie tabele).
 
 Zasady:
 - **reguły wspólne rodziny go*go** są w globalnym `~/.claude/CLAUDE.md` (sekcja „Układ repozytoriów go*go”
@@ -92,7 +94,5 @@ Zasady:
   (pytanie otwarte 3) i wpisu w `NOTICE`;
 - **agnostyczność**: żadnego importu `gomdgo`, `godocxgo`, `gopdfgo`;
 - **brak makr**: żadnego `\def`, `\newcommand`, `\let`, `\csname`; lista poleceń jest stała i zamknięta;
-- **porównania**: metodologia w `docs/comparison.md`; wyników na danych prywatnych (np. dokumenty QMS) nie
-  używamy w porównaniach;
 - porównania podajemy jako przewagę `gomathgo` w procentach,
   `(odniesienie − gomathgo) / odniesienie × 100%`; wartość ujemną też zapisujemy.

@@ -1,121 +1,10 @@
 # Comparison with other converters
 
-`gomathgo` next to four other ways of turning LaTeX math into MathML. Everything here can be
-repeated from this repository: the inputs are public, the tool is `tools/compare`, and the raw
+All tables of the comparison of `gomathgo` with four other ways of turning LaTeX math into MathML:
+treeblood, KaTeX, Temml and pandoc. How the numbers were made, and how to repeat them, is in
+[methodology.md](methodology.md); the corpora are described in [coverage.md](coverage.md). The raw
 result of the published run is [`results/compare.json`](results/compare.json) with a readable
 summary in [`results/compare.txt`](results/compare.txt).
-
-## Candidates
-
-| Candidate | Version | What it is | How it is called |
-|---|---|---|---|
-| gomathgo | this repository | Go library, no dependencies | `formula.MathML(tex, formula.Options{Display: …})`, default options (Wikipedia shortcuts accepted) |
-| [treeblood](https://github.com/wyatt915/treeblood) | 0.1.16 | Go library, no dependencies | `treeblood.DisplayStyle(tex, nil)` or `treeblood.InlineStyle(tex, nil)` |
-| [KaTeX](https://katex.org) | 0.19.1 | JavaScript library | `katex.renderToString(tex, {displayMode, output: "mathml", throwOnError: true, strict: "ignore"})` |
-| [Temml](https://temml.org) | 0.14.0 | JavaScript library | `temml.renderToString(tex, {displayMode, throwOnError: true})` |
-| [pandoc](https://pandoc.org) | 3.14 | program (texmath inside) | `pandoc -f json -t html --mathml --wrap=none`, one paragraph per formula |
-
-The versions of KaTeX and Temml are pinned in `tools/compare/package-lock.json`, the version of
-treeblood in `tools/compare/go.mod`. Pandoc and Node.js come from the system; the result file
-records their versions. All four are used as black boxes through their documented entry points.
-
-## Inputs
-
-1. **`wikipedia`**: hand-written LaTeX, the second corpus described in
-   [`coverage.md`](coverage.md): 28 736 formulas from the `<math>` tags of 276 Wikipedia articles
-   at pinned revisions. Wikipedia formulas are written for its own converter, which defines a few
-   shortcuts that are not LaTeX (`\R`, `\N`, `\Z` and others); candidates differ in whether they
-   accept them.
-2. **`wikipedia-physical`**: built the same way from 434 articles on physical sciences. It was
-   held out until 2026-11-30; its first, held-out result is quoted next to today's.
-3. **`wikipedia-technology`**: a held-out corpus, built the same way from 102 articles on
-   technology (1498 formulas). Nothing in `gomathgo` was changed because of it; it is the smallest
-   of the Wikipedia inputs.
-4. **`wikipedia-level5`**: the large held-out corpus, built the same way from 2098 articles of
-   seven Level 5 lists (107 241 formulas). Nothing in `gomathgo` was changed because of it, so it
-   is the fairest of the inputs and the one to quote.
-5. **`docx`**: the public formula corpus described in [`coverage.md`](coverage.md): formulas of 79
-   public DOCX documents, converted to LaTeX by pandoc. Because pandoc wrote these formulas, pandoc
-   reads all of them by construction, and the vocabulary is small. The corpus favours no one among
-   the other candidates, but it is an easy corpus.
-6. **`own`**: `testdata/corpus/*.tex`, the test corpus of `gomathgo`, one file per formula with the
-   leading `%` lines removed. It was written for the command list of `gomathgo`, so **the 100% of
-   `gomathgo` on it means nothing**. It is here for two reasons: to show which of these constructs
-   the others reject, and to measure time and output size on richer formulas than the DOCX corpus
-   has.
-7. **`probe`**: eight invalid formulas (an unknown command, a missing argument, a double
-   superscript, unbalanced delimiters and environments). It shows whether a candidate reports an
-   error at all; see "Reading the coverage numbers" below.
-
-## What is measured
-
-- **Converted**: the number of formulas the candidate accepts. KaTeX and Temml: no exception with
-  `throwOnError: true`. treeblood: no error returned and no panic. Pandoc: the paragraph of the
-  formula contains a `<math>` element (a formula pandoc cannot convert is left in the output as TeX
-  source). gomathgo: no error returned. The quality of the MathML is **not** judged.
-- **Warm pass**: one process converts the whole list 30 times; the number is the median time of
-  one pass. This is the cost of a formula inside a long-running program. Not available for pandoc,
-  which is only a program.
-- **Process**: wall time of a process that starts, converts the list once and exits; median of 7
-  runs. **Startup** is the same with an empty list.
-- **Peak memory**: maximum resident set size of that process (from `getrusage`), median of 7 runs.
-- **Bytes (common)**: total size of the output for the formulas every candidate converted, as each
-  candidate emits it with the options above.
-- **Sizes**: the `gomathgo` command built with `-trimpath -ldflags="-s -w"`, the pandoc executable,
-  and the KaTeX and Temml packages (which also need a JavaScript runtime, not counted).
-
-Advantage is `(reference − gomathgo) / reference × 100%`; a negative number means `gomathgo` is
-worse.
-
-## Fairness notes
-
-- **The outputs are not the same thing.** KaTeX wraps the MathML in a `<span>` and adds an
-  `<annotation>` with the LaTeX source; Temml adds `class` and `style` attributes; pandoc adds an
-  annotation as well. `gomathgo` writes the `xmlns` attribute on every formula. Size differences
-  partly reflect these choices, not only the encoding of the formula.
-- **The JavaScript candidates pay for their runtime** in process time and memory (Node.js starts in
-  about 0.1 s and uses tens of megabytes before any formula is read). In a browser, or in a
-  program that already runs JavaScript, that cost is not theirs. The warm pass is the fairer
-  number for them.
-- **Pandoc does more work than the others**: it reads a JSON document and writes HTML. Its startup
-  time is listed so that it can be subtracted.
-- **One machine, one run of the tool.** Times on other hardware will differ; ratios between Go and
-  JavaScript depend on the versions of both runtimes.
-- The measurement ran on a machine that was otherwise idle; the tool does not pin processes to
-  cores.
-
-## Reading the coverage numbers
-
-A converter that accepts anything converts everything. The `probe` input shows the difference:
-`gomathgo`, KaTeX and Temml report an error for all eight invalid formulas; pandoc accepts two of
-them; treeblood accepts five, including an unknown command. A "converted" share is comparable
-only between candidates that reject what they do not understand.
-
-## Commands
-
-Requirements: Go 1.23 or newer for the tool (the library itself needs 1.22), Node.js with npm,
-pandoc.
-
-```sh
-go run ./tools/coverage fetch
-go run ./tools/coverage extract
-go run ./tools/coverage -corpus wikipedia fetch
-go run ./tools/coverage -corpus wikipedia extract
-go run ./tools/coverage -corpus wikipedia-physical fetch
-go run ./tools/coverage -corpus wikipedia-physical extract
-go run ./tools/coverage -corpus wikipedia-technology fetch
-go run ./tools/coverage -corpus wikipedia-technology extract
-go run ./tools/coverage -corpus wikipedia-level5 fetch
-go run ./tools/coverage -corpus wikipedia-level5 extract
-cd tools/compare
-npm ci --ignore-scripts
-go run . -root ../..          # options: -passes 30 -runs 7
-```
-
-The tool writes `docs/results/compare.json` and `docs/results/compare.txt`. The JSON holds every
-timing sample and, for every formula that at least one candidate rejected, the verdict of each
-candidate (the other formulas were converted by all); formulas are identified by document,
-position and a hash, as in `coverage.md`.
 
 ## Result
 
@@ -305,24 +194,7 @@ not measured.
 Accepting a formula is not the same as laying it out well. `tools/compare -layout` checks one
 measurable part of that: the size of the laid-out formula.
 
-**Method.** Every distinct formula of a corpus that `gomathgo`, Temml and KaTeX all convert is
-laid out by headless Chrome three times, once from each converter's MathML, on pages with the
-same font (`STIX Two Math`, 20 px). The tool records the width and height of each formula. Two
-sizes "agree" when both dimensions differ by at most 5% (dimensions below 8 px are compared as
-8 px). Only formulas on which Temml and KaTeX agree with each other are judged; among those, a
-formula is a *suspect* when the `gomathgo` size is more than 10% away from both.
-
-```sh
-cd tools/compare
-go run . -root ../.. -layout            # needs Chrome; -chrome sets the path
-go run . -root ../.. -layout -show 40   # also print the LaTeX of 40 suspects per corpus
-```
-
-**Limits of the method.** It compares sizes, not appearance: a misplaced accent of the right size
-passes, and a correct formula of a different size is flagged. KaTeX's MathML is meant to accompany
-its HTML output and is not tuned for display on its own, so the pair of references agrees on only
-about 80% of the formulas. Pages are rendered without the references' own style sheets. One
-engine, one font.
+The method and its limits are described in [methodology.md](methodology.md#layout-comparison).
 
 **Result of 2026-11-30**, commit `29620aa`, Chrome 158 ([`results/layout.txt`](results/layout.txt),
 flagged formulas in [`results/layout.tsv`](results/layout.tsv)):
