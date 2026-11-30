@@ -1,7 +1,7 @@
 # ADR 0008: braki z korpusu kontrolnego, nowy korpus kontrolny, sprawdzenie w Firefoksie
 
-Data: 2026-11-30. Stan: **przyjęte** w części 1–3, 5 i 6 (decyzje właściciela z 2026-11-30); część 4
-(`\definecolor`) **robocza**.
+Data: 2026-11-30. Stan: **przyjęte** w całości (decyzje właściciela z 2026-11-30; punkt 4,
+`\definecolor`, potwierdzony tego samego dnia: zostaje błędem, bez opcji włączającej).
 
 ## Kontekst
 

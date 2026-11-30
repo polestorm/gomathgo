@@ -47,4 +47,6 @@ kampania fuzzingu, tag.
 - Braki widoczne w korpusie poziomu 5 (m.in. `\Dagger`, `\diagdown`, `\shortparallel`, `\sideset`, `\eqsim`,
   `\not` przed znakiem, który nie jest relacją) zostają do czasu, aż korpus przestanie być kontrolny albo
   wskaże je inne źródło.
-- Otwarte pozostają: `\tag` (pytanie 5), opcja dla `\definecolor` (ADR 0008, punkt 4), stan ADR 0001.
+- Rozstrzygnięte tego samego dnia: `\tag`, `\label` i `\ref` poza pierwszym wydaniem (ADR 0001, uwagi);
+  `\definecolor` zostaje błędem bez opcji włączającej (ADR 0008, punkt 4). Gdyby kolory spoza listy okazały
+  się potrzebne, pierwszym kandydatem na opcję jest `\color[rgb]{…}` i zapis szesnastkowy.

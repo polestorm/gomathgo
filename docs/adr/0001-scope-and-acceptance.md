@@ -1,6 +1,12 @@
 # ADR 0001: zakres i kryteria przyjęcia
 
-Data: 2026-11-29. Stan: **robocze**, do potwierdzenia przez właściciela (pytania w `open-questions.md`).
+Data: 2026-11-29. Stan: **robocze** w części dotyczącej etapu B (pytania otwarte 3 i 4); zakres i postać
+etapu A potwierdzają przyjęte ADR 0002–0009.
+
+Uwagi (2026-11-30): kolory z punktu 3 („poza zakresem”) dodał ADR 0006 (nazwy ze stałej listy). `\tag`,
+`\label` i `\ref` zostają poza zakresem pierwszego wydania (decyzja właściciela): `\label` i `\ref`
+wymagają wiedzy o całym dokumencie, a `\tag` wróci, gdy `godocxgo` pokaże, że numery równań przychodzą jako
+część wzoru.
 
 ## Kontekst
 

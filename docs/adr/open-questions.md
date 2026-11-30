@@ -17,7 +17,8 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela. ADR 0002–00
    Wariant b: `gopdfgo` uczy się układu MathML. Wariant b to praca w dużym silniku i dwa miejsca z regułami
    składu.
 5. **`\tag`, numeracja równań i wyrównanie wielu wierszy.** Office Math ma tablice równań (`m:eqArr`);
-   numer równania w dokumentach Worda bywa zwykłym tekstem obok wzoru. Czy pierwszy zakres obejmuje `\tag`?
+   numer równania w dokumentach Worda bywa zwykłym tekstem obok wzoru. Rozstrzygnięte (właściciel, 2026-11-30):
+   pierwsze wydanie ich nie obejmuje; `\tag` wróci po pomiarze na wzorach z `godocxgo`.
 6. **Próg M6.** Rozstrzygnięte (właściciel, 2026-11-30): 99% na korpusie kontrolnym. Spełnione (99,78% na
    naukach fizycznych jako kontrolnych, 100% na technice).
 7. **Zachowanie zastępcze u odbiorcy.** Co adapter pokazuje, gdy wzór daje błąd: źródło w `<code>` z klasą
