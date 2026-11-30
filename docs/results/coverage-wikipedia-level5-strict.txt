@@ -1,0 +1,67 @@
+formulas converted without error: 105173 of 107241 (98.07%)
+distinct formulas:                64909 of 66420 (97.73%)
+mode:                             strict (LaTeX and amsmath only)
+source of the LaTeX text:         none: the content of <math> tags as written (list revisions 1387285609, 1386503971, 1388462947, 1388508489, 1388508502, 1388463068, 1388663457, 2098 articles)
+
+by set:
+  wikipedia-level5       105173 of 107241 (98.07%)
+
+errors (formulas, all occurrences):
+    675  unknown-command \R
+    164  unknown-command \Z
+    162  unknown-command \Q
+    144  unknown-command \Complex
+    136  unknown-command \N
+    104  unknown-command \sgn
+     67  unknown-command \Beta
+     54  unknown-command \rang
+     52  unknown-command \Reals
+     48  unknown-command \C
+     47  unknown-command \Eta
+     38  invalid-argument \\
+     31  unknown-command \bold
+     25  unknown-command \bull
+     24  invalid-delimiter \right
+     22  unknown-command \lang
+     20  unknown-command \arcsec
+     16  unknown-command \Tau
+     16  unknown-command \arccsc
+     16  unknown-command \infin
+     15  unknown-command \and
+     15  unknown-command \arccot
+     14  unknown-command \plusmn
+     13  invalid-argument \not
+     12  misplaced-alignment &
+     12  missing-argument ^
+     10  invalid-argument \begin{array}
+     10  unknown-command \empty
+     10  unknown-command \isin
+     10  unknown-command \sube
+      9  unknown-command \rarr
+      7  unknown-command \Chi
+      7  unknown-command \Dagger
+      7  unknown-command \diagdown
+      6  invalid-argument \color
+      6  unknown-command \alef
+      5  unknown-command \sdot
+      4  invalid-delimiter \left
+      4  unknown-command \exist
+      4  unknown-command \or
+      4  unknown-command \shortparallel
+      3  unknown-command \sub
+      2  unbalanced-braces }
+      2  unknown-command \definecolor
+      2  unknown-command \reals
+      2  unknown-command \sideset
+      1  invalid-argument \begin
+      1  unknown-command \AA
+      1  unknown-command \And
+      1  unknown-command \Epsilon
+      1  unknown-command \Rarr
+      1  unknown-command \backsimeq
+      1  unknown-command \doublebarwedge
+      1  unknown-command \eqsim
+      1  unknown-command \mathopen
+      1  unknown-command \rArr
+      1  unknown-command \varprojlim
+      1  unsupported-character $

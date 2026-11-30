@@ -1,0 +1,31 @@
+formulas converted without error: 107113 of 107241 (99.88%)
+distinct formulas:                66293 of 66420 (99.81%)
+mode:                             default (Wikipedia shortcuts accepted)
+source of the LaTeX text:         none: the content of <math> tags as written (list revisions 1387285609, 1386503971, 1388462947, 1388508489, 1388508502, 1388463068, 1388663457, 2098 articles)
+
+by set:
+  wikipedia-level5       107113 of 107241 (99.88%)
+
+errors (formulas, all occurrences):
+     40  invalid-argument \\
+     13  invalid-argument \not
+     12  misplaced-alignment &
+     12  missing-argument ^
+     10  invalid-argument \begin{array}
+      7  unknown-command \Dagger
+      7  unknown-command \diagdown
+      6  invalid-argument \color
+      4  unknown-command \shortparallel
+      2  unbalanced-braces {
+      2  unbalanced-braces }
+      2  unknown-command \definecolor
+      2  unknown-command \sideset
+      1  invalid-argument \begin
+      1  unknown-command \AA
+      1  unknown-command \And
+      1  unknown-command \backsimeq
+      1  unknown-command \doublebarwedge
+      1  unknown-command \eqsim
+      1  unknown-command \mathopen
+      1  unknown-command \varprojlim
+      1  unsupported-character $

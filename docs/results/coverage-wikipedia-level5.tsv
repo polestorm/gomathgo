@@ -1,0 +1,129 @@
+set	file	index	kind	sha256	result	command
+wikipedia-level5	Approximation	13	inline	31ccbe5062283913	unknown-command	\eqsim
+wikipedia-level5	Beat (acoustics)	1	display	6c85135b9065ac44	unbalanced-braces	}
+wikipedia-level5	Bell number	36	inline	eaa5fa36cc51d98f	misplaced-alignment	&
+wikipedia-level5	Bessel function	141	display	f15c1af9009d6f6c	invalid-argument	\\
+wikipedia-level5	Catalan number	20	display	208ca01903a53ac2	invalid-argument	\\
+wikipedia-level5	Catalan number	22	display	feb3ff2662405784	invalid-argument	\\
+wikipedia-level5	Catalan number	38	display	6dc9fe541323a983	invalid-argument	\\
+wikipedia-level5	Chirality (physics)	7	display	f805a8b9cb761584	invalid-argument	\not
+wikipedia-level5	Chirality (physics)	8	display	291da6c37d9f835c	invalid-argument	\not
+wikipedia-level5	Chirality (physics)	9	inline	81883111a38448ca	invalid-argument	\not
+wikipedia-level5	Chirality (physics)	11	display	7f810620b8d69cfc	invalid-argument	\not
+wikipedia-level5	Conformal field theory	24	display	6ccf6779f1cf827a	invalid-argument	\\
+wikipedia-level5	Contact mechanics	125	display	50965838b23311f9	invalid-argument	\\
+wikipedia-level5	Contact mechanics	128	display	a3905a9e566ce361	invalid-argument	\\
+wikipedia-level5	Contact mechanics	161	display	67e513f7a6581581	invalid-argument	\\
+wikipedia-level5	Contact mechanics	164	display	e756e5bbae6b1421	invalid-argument	\\
+wikipedia-level5	Continued fraction	49	display	0d2ef3a9c6157707	invalid-argument	\\
+wikipedia-level5	Continued fraction	51	display	6e94cbebfb526a5b	invalid-argument	\\
+wikipedia-level5	Continued fraction	55	display	22875d5712005df8	invalid-argument	\\
+wikipedia-level5	Cube root	21	display	95ea38e29f336484	invalid-argument	\\
+wikipedia-level5	Cylindrical coordinate system	14	display	005793f729c1919e	invalid-argument	\\
+wikipedia-level5	Dirichlet character	51	display	227b62c509623b77	misplaced-alignment	&
+wikipedia-level5	Dirichlet character	79	display	49eec07f806b2eda	misplaced-alignment	&
+wikipedia-level5	Dirichlet character	191	display	fac04c20681625ec	invalid-argument	\begin{array}
+wikipedia-level5	Dirichlet character	194	display	7ee85cefc8d692df	invalid-argument	\begin{array}
+wikipedia-level5	Dirichlet character	197	display	449e736264ecf5db	invalid-argument	\begin{array}
+wikipedia-level5	Dirichlet character	198	display	fffab5d2dbc5a810	invalid-argument	\begin{array}
+wikipedia-level5	Dirichlet character	262	display	0bc57e5f071794fa	invalid-argument	\begin{array}
+wikipedia-level5	Dirichlet character	265	display	65895706026a8c45	invalid-argument	\begin{array}
+wikipedia-level5	Dirichlet character	268	display	74fd3c5223e553ee	invalid-argument	\begin{array}
+wikipedia-level5	Dirichlet character	317	display	d1aa4d229c668876	invalid-argument	\begin{array}
+wikipedia-level5	Dirichlet character	350	display	a62dc6124910f588	invalid-argument	\begin{array}
+wikipedia-level5	Dirichlet character	354	display	e65d9868221b1ba1	invalid-argument	\begin{array}
+wikipedia-level5	Estimator	85	display	81fd7585d804e221	invalid-argument	\color
+wikipedia-level5	Estimator	94	inline	ef1ca7bd57cfe214	invalid-argument	\color
+wikipedia-level5	Estimator	96	inline	555cc48612e2e4b2	invalid-argument	\color
+wikipedia-level5	Euler's totient function	117	display	a102fec402001b4a	invalid-argument	\\
+wikipedia-level5	Eutectic system	22	display	08ed8714152ca2b2	invalid-argument	\begin
+wikipedia-level5	Fermi–Dirac statistics	82	display	ef9630d27ddb84b3	unknown-command	\sideset
+wikipedia-level5	Fermi–Dirac statistics	98	display	bc9d9b359f5c7b4e	unknown-command	\sideset
+wikipedia-level5	Floor and ceiling functions	45	display	703fbb348be6ad09	invalid-argument	\\
+wikipedia-level5	Fraunhofer diffraction	30	inline	3d5d7c2f55aef33f	missing-argument	^
+wikipedia-level5	Fraunhofer diffraction	32	display	a6ebe3e4f55753c5	missing-argument	^
+wikipedia-level5	Galilean invariance	9	display	83428052b06ab4ef	missing-argument	^
+wikipedia-level5	Galilean invariance	13	display	efffa6284a8f3dc3	missing-argument	^
+wikipedia-level5	Galois group	173	display	b6b11c3abc4c9607	unknown-command	\varprojlim
+wikipedia-level5	Generating function	34	display	711ea3a62db9c3e2	invalid-argument	\\
+wikipedia-level5	Generating function	47	display	cced3b9943a72d1e	invalid-argument	\\
+wikipedia-level5	Generating function	48	display	7888f53ac9b41dc7	invalid-argument	\\
+wikipedia-level5	Generating function	52	display	048be86385635890	invalid-argument	\\
+wikipedia-level5	Generating function	75	display	1c10f0a17f4d9815	invalid-argument	\\
+wikipedia-level5	Generating function	78	display	4f8ced3282c24695	invalid-argument	\\
+wikipedia-level5	Generating function	113	inline	fc0357ca67ae9913	invalid-argument	\\
+wikipedia-level5	Generating function	117	inline	fc0357ca67ae9913	invalid-argument	\\
+wikipedia-level5	Generating function	129	display	11a2c90f2e80f1b8	invalid-argument	\\
+wikipedia-level5	Generating function	134	display	416bb398332b6e37	invalid-argument	\\
+wikipedia-level5	Generating function	178	display	f7ba2ffb4dd1d3bb	invalid-argument	\\
+wikipedia-level5	Generating function	182	display	e9dd9cf932e255a5	invalid-argument	\\
+wikipedia-level5	Generating function	198	display	070ba7611c76c781	invalid-argument	\\
+wikipedia-level5	Generating function	202	display	887330f54a7afcde	invalid-argument	\\
+wikipedia-level5	Interval (mathematics)	25	display	17ab31c0938a1c30	unknown-command	\mathopen
+wikipedia-level5	Lambert W function	140	display	36925525ca4afeca	invalid-argument	\color
+wikipedia-level5	Lambert W function	164	inline	a09a85b7952ca2fb	invalid-argument	\color
+wikipedia-level5	Law of cosines	22	display	8265a33bc99f32b6	invalid-argument	\color
+wikipedia-level5	Line–line intersection	3	display	5d5767911ef3eaf8	invalid-argument	\\
+wikipedia-level5	Lyman-alpha emitter	1	display	5dc1e23bccf65184	unknown-command	\AA
+wikipedia-level5	Margin of error	91	display	ca1d488c5fc07732	unbalanced-braces	{
+wikipedia-level5	Margin of error	92	display	816cba7af72b0609	unbalanced-braces	{
+wikipedia-level5	Minkowski spacetime	31	display	7bf1cbef310d77a1	misplaced-alignment	&
+wikipedia-level5	Möbius inversion formula	15	display	e3a5bcc768fb8056	invalid-argument	\\
+wikipedia-level5	Near and far field	3	display	c60cbd6d9a6c4390	unknown-command	\definecolor
+wikipedia-level5	Near and far field	4	display	2352e456b2b4e58f	unknown-command	\definecolor
+wikipedia-level5	Nernst equation	73	display	a8414ed051142664	invalid-argument	\\
+wikipedia-level5	Nuclear chain reaction	65	inline	84bf1063601ab8a7	unsupported-character	$
+wikipedia-level5	Platonic solid	70	display	12b0c005c26558dd	invalid-argument	\\
+wikipedia-level5	Poincaré group	20	display	ae9a1db19d7fb98f	invalid-argument	\\
+wikipedia-level5	Poisson's equation	41	display	c92889920dc30c2d	misplaced-alignment	&
+wikipedia-level5	Poisson's equation	51	display	2770c7348c5c1cb7	misplaced-alignment	&
+wikipedia-level5	Poisson's ratio	13	display	49a63d6a3d0b2eff	invalid-argument	\\
+wikipedia-level5	Poisson's ratio	18	display	85585e9cb0a1d6f3	invalid-argument	\\
+wikipedia-level5	Precipitation hardening	96	inline	fb990473cc9e2037	missing-argument	^
+wikipedia-level5	Precipitation hardening	100	inline	76d583b1eab97c16	missing-argument	^
+wikipedia-level5	Projective geometry	1	display	97204738a8d1968c	unknown-command	\doublebarwedge
+wikipedia-level5	Propagator	46	display	e7664a2928776ea1	invalid-argument	\not
+wikipedia-level5	Propagator	48	display	28753ac4c37255bc	invalid-argument	\not
+wikipedia-level5	Propagator	49	display	d4f0290b10f3bf6c	invalid-argument	\not
+wikipedia-level5	Propagator	50	display	f3545b3ef28782ab	invalid-argument	\not
+wikipedia-level5	Propagator	51	display	791ddbf490070075	invalid-argument	\not
+wikipedia-level5	Propagator	52	display	58d56d032545a868	invalid-argument	\not
+wikipedia-level5	Propagator	53	display	692ac6d5a648fdc3	invalid-argument	\not
+wikipedia-level5	Propagator	55	display	e917394a952a6bcb	invalid-argument	\not
+wikipedia-level5	Propagator	56	inline	322bfdead6dc8ef2	invalid-argument	\not
+wikipedia-level5	Rank–nullity theorem	115	display	4bf45c8cdbe90d79	misplaced-alignment	&
+wikipedia-level5	Repeating decimal	65	display	86f09e6c1768065d	misplaced-alignment	&
+wikipedia-level5	Repeating decimal	71	display	eb563215e79e965d	invalid-argument	\\
+wikipedia-level5	Sediment transport	131	inline	554c5e1795917c67	missing-argument	^
+wikipedia-level5	Sediment transport	133	inline	d4ae23313d4f2a03	missing-argument	^
+wikipedia-level5	Sediment transport	137	inline	0e30157e1a1155a8	missing-argument	^
+wikipedia-level5	Sediment transport	138	display	a479e8b4b11f73b8	missing-argument	^
+wikipedia-level5	Sediment transport	139	display	c144f12c5148a80b	missing-argument	^
+wikipedia-level5	Specific heat capacity	111	display	0eb9c7b38ac9dbbb	misplaced-alignment	&
+wikipedia-level5	Spinel group	1	display	ecde952736e45d3d	misplaced-alignment	&
+wikipedia-level5	Spin–orbit interaction	4	inline	8f7b70c471a523c2	unknown-command	\backsimeq
+wikipedia-level5	Stirling numbers of the second kind	43	display	c622d90ef21319fb	unknown-command	\And
+wikipedia-level5	System of differential equations	25	inline	18aa0478ad774b4d	misplaced-alignment	&
+wikipedia-level5	Thermodynamic activity	11	display	32f816c65730e882	invalid-argument	\\
+wikipedia-level5	Time dilation	50	display	e2b8f72123f1934f	unknown-command	\shortparallel
+wikipedia-level5	Time dilation	51	inline	9db146727e4f7c0d	unknown-command	\shortparallel
+wikipedia-level5	Time dilation	55	inline	8d703db9ba8ed110	unknown-command	\shortparallel
+wikipedia-level5	Time dilation	59	inline	60e715c244dbe736	unknown-command	\shortparallel
+wikipedia-level5	Transition state theory	17	display	5199a0170c50d7cd	unknown-command	\Dagger
+wikipedia-level5	Transition state theory	20	display	8b9c3704dd415f84	unknown-command	\Dagger
+wikipedia-level5	Transition state theory	21	display	74f0da15d6792aae	unknown-command	\Dagger
+wikipedia-level5	Transition state theory	22	display	7b1e5ac2156a3998	unknown-command	\Dagger
+wikipedia-level5	Transition state theory	23	display	a1bc01589204a8bf	unknown-command	\Dagger
+wikipedia-level5	Transition state theory	24	display	84cf05b19fc26131	unknown-command	\Dagger
+wikipedia-level5	Transition state theory	25	inline	b007044caade1a32	unknown-command	\Dagger
+wikipedia-level5	Van der Waals equation	331	inline	59d02f961458d698	unbalanced-braces	}
+wikipedia-level5	Vibration	54	display	dca9a9fd9dab6da4	unknown-command	\diagdown
+wikipedia-level5	Vibration	58	display	fb2f05ed6e39297b	unknown-command	\diagdown
+wikipedia-level5	Vibration	63	display	5758f1593f6ab520	unknown-command	\diagdown
+wikipedia-level5	Vibration	64	display	fafef8c3cfc50ef4	unknown-command	\diagdown
+wikipedia-level5	Vibration	65	inline	a5f0b7fec305726f	unknown-command	\diagdown
+wikipedia-level5	Vibration	66	inline	6d41ec803d8603fa	unknown-command	\diagdown
+wikipedia-level5	Vibration	71	display	66fdd0e286d13fa0	unknown-command	\diagdown
+wikipedia-level5	Wiener process	248	display	7b474789eabdbac1	misplaced-alignment	&
+wikipedia-level5	Zeeman effect	44	display	5470751a5ab9f176	missing-argument	^
+wikipedia-level5	Zero-point energy	27	display	f8f0252af0f04afc	invalid-argument	\\
