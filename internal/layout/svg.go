@@ -10,7 +10,8 @@ import (
 // SVG zapisuje złożony wzór jako samodzielny element <svg>: glify jako ścieżki, kreski jako
 // prostokąty. Układ współrzędnych rysunku to jednostki czcionki, a wymiary elementu są w em, więc
 // rozmiar ustala pismo otoczenia. Atrybut style przesuwa wzór w wierszu tak, żeby jego linia
-// bazowa leżała na linii bazowej tekstu. Zapis jest powtarzalny co do bajta.
+// bazowa leżała na linii bazowej tekstu, a fill="currentColor" daje wzorowi kolor tego tekstu (kolor
+// nadany we wzorze stoi na ścieżkach). Zapis jest powtarzalny co do bajta.
 func SVG(r *Result, font *opentype.Font) ([]byte, error) {
 	upm := float64(font.UnitsPerEm)
 	var b strings.Builder
@@ -24,7 +25,7 @@ func SVG(r *Result, font *opentype.Font) ([]byte, error) {
 	b.WriteString(num(r.Width*upm, 1))
 	b.WriteString(" ")
 	b.WriteString(num((r.Height+r.Depth)*upm, 1))
-	b.WriteString(`" overflow="visible" style="vertical-align:`)
+	b.WriteString(`" fill="currentColor" overflow="visible" style="vertical-align:`)
 	b.WriteString(num(-r.Depth, 4))
 	b.WriteString(`em">`)
 	for _, it := range r.Items {

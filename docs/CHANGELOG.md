@@ -23,7 +23,7 @@ What it will contain:
 On the main branch, planned for v0.2.0 (`docs/adr/0010-stage-b-svg-plan.md`):
 
 - Package `mathsvg`: `FromMathML` typesets any MathML Core as a self-contained SVG (glyphs as paths, size in
-  em, the baseline aligned with the surrounding text), `FromLaTeX` does the same for a LaTeX formula. The
+  em, the colour and the baseline of the surrounding text), `FromLaTeX` does the same for a LaTeX formula. The
   layout follows the algorithms of the MathML Core specification with the constants of the OpenType MATH
   table of the font. What cannot be laid out is an error with a code and a position.
 - `FromMathML` reads MathML written by other converters: `semantics` with annotations, `class` and other

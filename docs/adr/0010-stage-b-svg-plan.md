@@ -188,6 +188,10 @@ i wydanie.
 4. **Po naszej stronie API się nie zmienia.** Obie drogi istnieją (`formula.MathML`, `mathsvg.FromLaTeX`,
    `mathsvg.FromMathML`); wybór zapada w module odbiorcy. Przekaz dla sąsiadów: `docs/notes-from-gomdgo.md`.
 
+Kolor (2026-11-30): element `<svg>` ma `fill="currentColor"`, więc wzór bierze kolor otaczającego tekstu;
+kolor nadany we wzorze stoi na ścieżkach i ma pierwszeństwo. Wcześniej wzór w kolorowym akapicie był czarny.
+Sprawdzone na stronie z akapitem czarnym, niebieskim i z zagnieżdżonym zielonym, w `gopdfgo` 0.1.1 i w Chrome 158.
+
 Do sprawdzenia przed pierwszym użyciem: wzory z korpusu `godocxgo` przechodzą dziś przez `formula.MathML`
 w trybie ścisłym (jego `tools/check`), a nie przez `mathsvg`; skład może zwrócić błąd tam, gdzie zapis MathML
 się udaje.

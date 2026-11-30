@@ -7,8 +7,8 @@
 //	img, err = mathsvg.FromLaTeX(`\frac{a}{b}`, font, formula.Options{Display: true})
 //
 // The result is a self-contained <svg> element: glyphs are paths, rules are rectangles, and there
-// is no text, no font reference, no script and no link in it. Its size is in em, so it follows
-// the font size of the surrounding text, and it carries the offset that puts the baseline of the
+// is no text, no font reference, no script and no link in it. Its size is in em and its fill
+// is currentColor, so it follows the font size and the colour of the surrounding text, and it carries the offset that puts the baseline of the
 // formula on the baseline of the text.
 //
 // What the engine cannot lay out is an error with a code and a position, never an approximation.

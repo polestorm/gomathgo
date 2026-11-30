@@ -225,7 +225,7 @@ func mathmlParseSVG(svg string) ([]svgElement, error) {
 	}
 	head := body[:i]
 	for _, a := range attrNames(head[len("<svg"):]) {
-		if !strings.Contains(" xmlns width height viewBox overflow style ", " "+a+" ") {
+		if !strings.Contains(" xmlns width height viewBox fill overflow style ", " "+a+" ") {
 			return nil, fmt.Errorf("attribute %s on <svg>", a)
 		}
 	}

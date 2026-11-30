@@ -66,7 +66,8 @@ Pełny zapis: ADR 0010, sekcja „Postać wzoru w HTML i w PDF”. Stan sąsiad�
 - **`gopdfgo`:** dziś nie składa `<math>`. Propozycja: punkt rozszerzenia w układzie `Config.Math`, funkcja
   „`<math>` → SVG” podana przez wywołującego, bez importu `gomathgo`. Wstawiony `<svg>` rysuje już teraz:
   próba z 2026-11-30 (wersja 0.1.1, bez zmian u niego) pokazała wzory w wierszu na linii bazowej, rozmiar za
-  rozmiarem pisma i zachowany kolor (ADR 0010).
+  rozmiarem pisma i zachowany kolor (ADR 0010). Kolor otaczającego tekstu wzór bierze sam
+  (`fill="currentColor"` na `<svg>`, sprawdzone w `gopdfgo` 0.1.1); po stronie `gopdfgo` nic nie trzeba ustawiać.
 - **`gopressgo` i `gopeekgo`:** adapter jeszcze nie istnieje (ADR 0019 w `gomdgo`, punkt 7: domyślnie
   wkompilowany, znacznik `nomath` go usuwa). Domyślnie MathML w HTML, opcja SVG; `gopressgo` podłącza też
   funkcję do `gopdfgo`. Adapter przypina wersję, więc czeka na tagi `v0.1.0` i `v0.2.0`.
