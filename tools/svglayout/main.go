@@ -220,7 +220,7 @@ func svgLayout() error {
 	var report, tsv strings.Builder
 	tsv.WriteString("corpus\tset\tfile\tindex\tsha256\tsvg_w\tsvg_h\tchrome_w\tchrome_h\tdifference\n") // tylko wzory bez konstrukcji z listy chromeQuirks
 	fmt.Fprintf(&report, "date %s, commit %s, %s, font STIX Two Math, %.0fpx\n", output("date", "-u", "+%Y-%m-%d"), output("git", "rev-parse", "--short", "HEAD"), chromeVersion, svgPixels)
-	report.WriteString("the size of a formula laid out by gomathgo (without the two things Chrome does not do: script forms of glyphs and the italic correction at the end of the formula) against the size Chrome gives the <math> element of the same MathML;\n")
+	report.WriteString("the size of a formula laid out by gomathgo in its comparison mode (as Chrome does: no script forms of glyphs, no italic correction, script sizes shrinking below the second level) against the size Chrome gives the <math> element of the same MathML;\n")
 	report.WriteString("difference: the larger relative difference of width and height (extents below 8px count as 8px)\n")
 
 	own, err := ownCorpus()

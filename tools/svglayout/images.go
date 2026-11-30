@@ -178,7 +178,7 @@ func svgImages() error {
 	tsv.WriteString("corpus\tset\tfile\tindex\tsha256\tgroup\tscore\n")
 	fmt.Fprintf(&report, "date %s, commit %s, %s, font STIX Two Math from fonts/stixtwo, %dpx at %d device pixels per pixel\n", output("date", "-u", "+%Y-%m-%d"), output("git", "rev-parse", "--short", "HEAD"), chromeVersion, int(svgPixels), imgScale)
 	fmt.Fprintf(&report, "score of a formula: the share of the inked pixels of one picture that have an inked pixel of the other within %d device pixels, the smaller of the two directions;\n", inkTolerance)
-	report.WriteString("gomathgo lays the formula out without the two things Chrome does not do (script forms of glyphs, the italic correction at the end of the formula)\n")
+	report.WriteString("gomathgo lays the formula out in its comparison mode (as Chrome does: no script forms of glyphs, no italic correction, script sizes shrinking below the second level)\n")
 
 	own, err := ownCorpus()
 	if err != nil {
