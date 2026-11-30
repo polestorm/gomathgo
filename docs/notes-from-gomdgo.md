@@ -52,4 +52,24 @@ projektów; tutaj są zapisane, żeby było widać całość.
 - **QMS.Studio:** pierwszy odbiorca łańcucha; przenosi procedury i instrukcje z DOCX do Markdown.
   Jego dokumenty są prywatne i nie trafiają do korpusu ani do porównań.
 - **`gopeekgo`:** podgląd Quick Look działa w WebKit, który składa MathML Core, więc wystarczy etap A.
-- **`gopressgo`:** potok do PDF potrzebuje etapu B albo innej decyzji (pytanie otwarte 4).
+- **`gopressgo`:** potok do PDF korzysta z etapu B według decyzji niżej.
+
+## Postać wzoru: MathML w HTML, SVG przy druku (decyzja właściciela, 2026-11-30)
+
+Pełny zapis: ADR 0010, sekcja „Postać wzoru w HTML i w PDF”. Stan sąsiadów sprawdzony 2026-11-30.
+
+- **Zasada:** HTML niesie domyślnie MathML (`formula.MathML`); SVG powstaje dopiero tam, gdzie HTML jest
+  składany bez silnika MathML, czyli przy druku do PDF (`mathsvg.FromMathML` na elemencie `<math>`). SVG już
+  w HTML (`mathsvg.FromLaTeX`) jest opcją odbiorcy.
+- **`gomdgo`:** nic do zmiany; `Config.Math` (ADR 0019, commit `bc9ca36`, jeszcze bez wydania) wystarcza.
+  Przykład w `docs/usage.md` z `formula.MathML` zgadza się z ustawieniem domyślnym.
+- **`gopdfgo`:** dziś nie składa `<math>`. Propozycja: punkt rozszerzenia w układzie `Config.Math`, funkcja
+  „`<math>` → SVG” podana przez wywołującego, bez importu `gomathgo`. Wstawiony `<svg>` rysuje już teraz:
+  próba z 2026-11-30 (wersja 0.1.1, bez zmian u niego) pokazała wzory w wierszu na linii bazowej, rozmiar za
+  rozmiarem pisma i zachowany kolor (ADR 0010).
+- **`gopressgo` i `gopeekgo`:** adapter jeszcze nie istnieje (ADR 0019 w `gomdgo`, punkt 7: domyślnie
+  wkompilowany, znacznik `nomath` go usuwa). Domyślnie MathML w HTML, opcja SVG; `gopressgo` podłącza też
+  funkcję do `gopdfgo`. Adapter przypina wersję, więc czeka na tagi `v0.1.0` i `v0.2.0`.
+- **`godocxgo`:** zapisuje wzory jako LaTeX w `$…$`, `$$…$$` i bloku `math`; `tools/check` sprawdza je przez
+  `formula.MathML` w trybie ścisłym, przypięte do commita `35ed19a`. Warto dodać tam przejście przez
+  `mathsvg.FromLaTeX`, bo skład może zwrócić błąd tam, gdzie zapis MathML się udaje.

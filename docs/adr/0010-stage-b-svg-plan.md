@@ -172,6 +172,26 @@ LaTeX → SVG → HTML → PDF działa więc bez przeglądarki i bez środowiska
 zostaje decyzja, czy sam zamienia `<math>` z HTML przez `mathsvg.FromMathML`; po naszej: kampania fuzzingu
 i wydanie.
 
+## Postać wzoru w HTML i w PDF (decyzja właściciela, 2026-11-30)
+
+1. **W HTML domyślnie MathML.** Adapter odbiorcy (`Config.Math` w `gomdgo`, jego ADR 0019) woła
+   `formula.MathML`. Powody: wzór zostaje treścią (zaznaczanie, kopiowanie, czytnik ekranu), rozmiar i kolor
+   bierze z otaczającego tekstu, zapis jest wielokrotnie mniejszy niż SVG, a ten sam HTML służy do oglądania
+   i do druku. Cena: wygląd w przeglądarce zależy od przeglądarki i od czcionki matematycznej w systemie.
+2. **SVG powstaje przy druku do PDF.** Odbiorca składający HTML bez silnika MathML zamienia napotkany `<math>`
+   przez `mathsvg.FromMathML`; po to wejściem silnika składu jest MathML Core (punkt 2 wyżej). Zalecany układ
+   po stronie `gopdfgo`: punkt rozszerzenia jak `Config.Math`, czyli funkcja „`<math>` → SVG” podana przez
+   wywołującego, bez importu `gomathgo` w `gopdfgo` (wiersz 5 tabeli decyzji: `gopdfgo` nie uczy się MathML).
+   Funkcję podłącza odbiorca, który spina potok (`gopressgo`). Decyzja i ADR należą do sesji `gopdfgo`.
+3. **SVG już w HTML jest opcją odbiorcy**, nie ustawieniem domyślnym: adapter woła wtedy `mathsvg.FromLaTeX`.
+   Do poczty, przeglądarek osadzonych bez MathML i archiwum, gdzie wygląd ma być wszędzie ten sam.
+4. **Po naszej stronie API się nie zmienia.** Obie drogi istnieją (`formula.MathML`, `mathsvg.FromLaTeX`,
+   `mathsvg.FromMathML`); wybór zapada w module odbiorcy. Przekaz dla sąsiadów: `docs/notes-from-gomdgo.md`.
+
+Do sprawdzenia przed pierwszym użyciem: wzory z korpusu `godocxgo` przechodzą dziś przez `formula.MathML`
+w trybie ścisłym (jego `tools/check`), a nie przez `mathsvg`; skład może zwrócić błąd tam, gdzie zapis MathML
+się udaje.
+
 ## Budowa
 
 ```
