@@ -15,12 +15,13 @@ Compared with four other ways of turning LaTeX math into MathML: [treeblood](htt
 | The same with LaTeX and amsmath only[^strict] | 105,173 (98.07%) | — | — | — | — |
 | Formulas from Word documents converted, of 1,014[^docx] | 1,004 | 1,011 | 1,014 🥇 | 1,014 🥇 | 1,014 🥇 |
 | Invalid formulas reported as an error, of 8[^probe] | 8 🥇 | 3 | 8 🥇 | 8 🥇 | 6 |
-| Time, one pass over the 107,241 formulas[^time] | 196 ms 🥇 | 582 ms | 925 ms | 1,142 ms | — |
-| Time of a whole process for the same | 322 ms 🥇 | 715 ms | 1,214 ms | 1,459 ms | 8,523 ms |
-| Peak memory of that process | 62.3 MB | 60.5 MB 🥇 | 208.3 MB | 235.7 MB | 530.9 MB |
+| Time, one pass over the 107,241 formulas[^time] | 196 ms 🥇 | 572 ms | 920 ms | 1,112 ms | — |
+| Time of a whole process for the same | 319 ms 🥇 | 697 ms | 1,190 ms | 1,430 ms | 6,562 ms |
+| Peak memory of that process[^mem] | 60.8 MB 🥇 | 62.7 MB | 208.2 MB | 235.7 MB | 530.9 MB |
 | Size of the output, 103,716 formulas all convert[^bytes] | 29.9 MB 🥇 | 73.0 MB | 45.9 MB | 34.5 MB | 44.6 MB |
 | Runs inside a Go program | yes | yes | no, needs a JavaScript runtime | no, needs a JavaScript runtime | no, a separate program |
-| Size[^size] | 1.9 MB, the whole command | not measured | 273 kB and a runtime | 168 kB and a runtime | 291 MB |
+| Added to a Go program[^size] | 169 kB 🥇 | 612 kB | — | — | — |
+| Needed on disk outside a Go program[^disk] | 1.9 MB, the whole command 🥇 | — | 273 kB and Node.js, 114.7 MB | 168 kB and Node.js, 114.7 MB | 291 MB |
 | Output | MathML Core | MathML | MathML here; HTML is its main output | MathML | MathML here; many formats |
 | License | Apache 2.0 | MIT | MIT | MIT | GPL 2.0 or later |
 | GitHub popularity[^pop] | new | 17 stars | 20,559 stars | 364 stars | 47,139 stars |
@@ -52,8 +53,14 @@ repeat it: [How the comparison was measured](#how-the-comparison-was-measured), 
     in a row.
 [^bytes]: The outputs are not the same thing: KaTeX and pandoc add an annotation with the LaTeX source, Temml
     adds `class` and `style` attributes, gomathgo writes the `xmlns` attribute on every formula.
-[^size]: The `gomathgo` command built with `-trimpath -ldflags="-s -w"` on macOS arm64; `katex.min.js` and
-    `temml.min.js`; the pandoc executable. What treeblood adds to a Go program was not measured.
+[^mem]: The two Go libraries are within 3% of each other, and an earlier run of the same tool had them in the
+    opposite order (62.3 MB and 60.5 MB); read this row as a tie between them.
+[^size]: Size of a program that turns standard input into MathML with the library, minus the same program
+    without a formula library; `go build -trimpath -ldflags="-s -w"`, macOS arm64.
+[^disk]: The `gomathgo` command built the same way; `katex.min.js` and `temml.min.js` (the whole packages have
+    4.0 MB and 2.2 MB) together with the runtime they were measured with, the `node` executable and the 96
+    shared libraries it loads, as installed by Homebrew; the pandoc executable. In a browser, or in a program
+    that already runs JavaScript, the runtime is already there and only the script counts.
 [^pop]: Stars on 2026-11-30.
 
 ## Why gomathgo
@@ -68,7 +75,7 @@ repeat it: [How the comparison was measured](#how-the-comparison-was-measured), 
   at most 150 times longer than the input.
 - **Deterministic**: the same input gives the same output, byte for byte.
 - **Fast and small**: about three to six times faster than the other candidates on the held-out corpus, with the
-  smallest output; no runtime to start.
+  smallest output; 169 kB added to a program, no runtime to start.
 - **A closed, documented command list**: 658 commands and 16 environments
   ([docs/commands.md](docs/commands.md)), generated from the tables in the code and checked by a test; each has
   a numbered requirement and a file in the test corpus.
@@ -79,8 +86,7 @@ Where it is weaker: with LaTeX and amsmath only (strict mode) it converts fewer 
 and Temml, 98.07% against 99.00% and 99.11%, and on formulas taken from Word documents it converts the fewest
 of the five. There are no macros, no `\tag` or equation numbering, no `\substack`, no colour models and no
 `equation` or `gather` environment. The output is MathML only: there is no HTML or SVG output yet, so it needs
-a MathML layout engine (current browsers have one; a PDF pipeline does not). treeblood uses 3% less memory on
-the large corpus. The layout was checked in three browsers with one font, and some constructs render worse in
+a MathML layout engine (current browsers have one; a PDF pipeline does not). The layout was checked in three browsers with one font, and some constructs render worse in
 Chrome (see [Known limitations](#known-limitations)). gomathgo is new, not released, and has no users yet.
 
 ## Contents
@@ -212,7 +218,7 @@ and known sources of noise are in [docs/methodology.md](docs/methodology.md). In
   process starts, converts the list once and exits, median of 7 runs. One machine, quiet during the run.
 - Output size is counted on the formulas every candidate converts.
 - A held-out corpus is pinned and measured once; nothing is added to the library because of it.
-- The measurements are dated and name the commit (2026-11-30, `29620aa`); they are repeated with the same
+- The measurements are dated and name the commit (2026-11-30, `b8c5bbc`); they are repeated with the same
   tools when the code, a corpus or a candidate changes, never edited by hand.
 
 What the numbers do not show: whether the MathML is laid out well (only its size was compared, in one browser

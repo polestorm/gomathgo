@@ -62,8 +62,13 @@ records their versions. All four are used as black boxes through their documente
 - **Peak memory**: maximum resident set size of that process (from `getrusage`), median of 7 runs.
 - **Bytes (common)**: total size of the output for the formulas every candidate converted, as each
   candidate emits it with the options above.
-- **Sizes**: the `gomathgo` command built with `-trimpath -ldflags="-s -w"`, the pandoc executable,
-  and the KaTeX and Temml packages (which also need a JavaScript runtime, not counted).
+- **Sizes**: what each candidate needs on disk. For the two Go libraries, the size they add to a Go
+  program: a program that turns standard input into MathML with the library, minus the same program
+  without one (`tools/compare/sizeprobe`, built with `-trimpath -ldflags="-s -w"`). For KaTeX and
+  Temml, the minified script and the whole package, and separately the JavaScript runtime they were
+  run with: the `node` executable plus every shared library it loads outside the system (read with
+  `otool -L` on macOS, `ldd` on Linux). For pandoc, the executable counted the same way. Also the
+  whole `gomathgo` command.
 
 Advantage is `(reference − gomathgo) / reference × 100%`; a negative number means `gomathgo` is
 worse.
