@@ -1,0 +1,39 @@
+date 2026-11-30, commit a86548d, Google Chrome 158.0.8127.88, font STIX Two Math from fonts/stixtwo, 20px at 2 device pixels per pixel
+score of a formula: the share of the inked pixels of one picture that have an inked pixel of the other within 2 device pixels, the smaller of the two directions;
+gomathgo lays the formula out without the two things Chrome does not do (script forms of glyphs, the italic correction at the end of the formula)
+
+corpus "own": 88 distinct formulas typeset, 10 too large for the cell of 640 by 120 pixels, 78 drawn
+  formulas without the constructs Chrome lays out differently from the specification: 34 compared (0 more touch the edge of the cell in one of the pictures)
+    score at least 0.99: 32 (94.12%)
+    score at least 0.95: 32 (94.12%)
+    score at least 0.90: 33 (97.06%)
+    score at least 0.75: 33 (97.06%)
+  formulas with those constructs: 44 compared (0 more touch the edge of the cell in one of the pictures)
+    score at least 0.99: 18 (40.91%)
+    score at least 0.95: 23 (52.27%)
+    score at least 0.90: 25 (56.82%)
+    score at least 0.75: 29 (65.91%)
+
+corpus "wikipedia-technology": 1174 distinct formulas typeset, 31 too large for the cell of 640 by 120 pixels, 1143 drawn
+  formulas without the constructs Chrome lays out differently from the specification: 874 compared (0 more touch the edge of the cell in one of the pictures)
+    score at least 0.99: 853 (97.60%)
+    score at least 0.95: 869 (99.43%)
+    score at least 0.90: 872 (99.77%)
+    score at least 0.75: 873 (99.89%)
+  formulas with those constructs: 269 compared (0 more touch the edge of the cell in one of the pictures)
+    score at least 0.99: 125 (46.47%)
+    score at least 0.95: 144 (53.53%)
+    score at least 0.90: 164 (60.97%)
+    score at least 0.75: 203 (75.46%)
+
+corpus "wikipedia-level5": 66510 distinct formulas typeset, 3431 too large for the cell of 640 by 120 pixels, 63079 drawn
+  formulas without the constructs Chrome lays out differently from the specification: 41820 compared (0 more touch the edge of the cell in one of the pictures)
+    score at least 0.99: 41159 (98.42%)
+    score at least 0.95: 41558 (99.37%)
+    score at least 0.90: 41699 (99.71%)
+    score at least 0.75: 41796 (99.94%)
+  formulas with those constructs: 21250 compared (9 more touch the edge of the cell in one of the pictures)
+    score at least 0.99: 10135 (47.69%)
+    score at least 0.95: 11278 (53.07%)
+    score at least 0.90: 12035 (56.64%)
+    score at least 0.75: 14426 (67.89%)

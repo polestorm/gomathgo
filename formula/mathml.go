@@ -121,7 +121,8 @@ func (w *writer) row(kids []*node, prev class) {
 	// onlyText: przed bieżącym atomem stoi w wierszu sam tekst (i odstępy). MathML Core pomija
 	// mtext i mspace, gdy ustala postać operatora (3.2.4.2), więc działanie po samym tekście
 	// (`\text{A} + \text{B}`) byłoby operatorem przedrostkowym bez odstępów; zapisujemy mu
-	// postać wrostkową wprost.
+	// postać wrostkową wprost. To samo dotyczy pustej grupy (`{} + x`), która w TeX-u jest atomem,
+	// a w MathML pustym, pomijanym wierszem.
 	onlyText, any := true, false
 	for i, n := range kids {
 		if n.kind == nSpace {
@@ -182,7 +183,7 @@ func (w *writer) row(kids []*node, prev class) {
 		default:
 			w.node(n, tight)
 		}
-		if n.kind != nText {
+		if n.kind != nText && !(n.kind == nRow && !n.fenced && len(n.kids) == 0) { // tekst albo pusta grupa {}
 			onlyText = false
 		}
 		any = true
