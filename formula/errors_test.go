@@ -63,7 +63,7 @@ func TestErrors(t *testing.T) {
 		{`\frac{a}`, ErrMissingArgument, 1, 9, `\frac`},
 		{`{x_}`, ErrMissingArgument, 1, 4, "_"},
 		{`\sqrt[3`, ErrMissingArgument, 1, 6, `\sqrt`},
-		{`\text x`, ErrMissingArgument, 1, 7, `\text`},
+		{`\text +`, ErrMissingArgument, 1, 7, `\text`},
 		{`\begin x`, ErrMissingArgument, 1, 8, `\begin`},
 		{`\begin{array}{l||r} a \end{array}`, ErrInvalidArgument, 1, 17, `\begin{array}`},
 		{`\begin{array}{lp} a \end{array}`, ErrInvalidArgument, 1, 16, `\begin{array}`},

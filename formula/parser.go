@@ -505,6 +505,10 @@ func (p *parser) rawGroup(cmd token, commands bool) (string, int) {
 // rawText czyta argument \text: tekst, nie wzór. Odstępy zwijają się do jednego, jak w LaTeX-u.
 func (p *parser) rawText(cmd token, v variant) *node {
 	open := p.next()
+	if open.kind == tChar && open.r < 0x80 && (isLetter(byte(open.r)) || isDigit(byte(open.r))) {
+		// argument bez klamer to jeden znak, jak w TeX-u: \textbf x
+		return &node{kind: nText, class: cOrd, text: string(mapRune(v, open.r))}
+	}
 	if open.kind != tOpen {
 		fail(ErrMissingArgument, open.pos, `\`+cmd.name, "the text must be in braces")
 	}
@@ -951,6 +955,14 @@ func (p *parser) command(t token) *node {
 		return &node{kind: nPhantom, class: cOrd, text: name[:1], kids: []*node{p.parseArg(t)}}
 	case "boxed":
 		return &node{kind: nBoxed, class: cOrd, kids: []*node{p.parseArg(t)}}
+	case "cancel":
+		return &node{kind: nCancel, class: cOrd, kids: []*node{p.parseArg(t)}}
+	case "cancelto":
+		// \cancelto{wartość}{wzór}: skreślony wzór z wartością w indeksie górnym; strzałki
+		// pakietu cancel nie rysujemy (ADR 0008)
+		value, base := p.parseArg(t), p.parseArg(t)
+		struck := &node{kind: nCancel, class: cOrd, kids: []*node{base}}
+		return &node{kind: nScript, class: cOrd, kids: []*node{struck}, sup: value}
 	case "bmod":
 		return &node{kind: nOper, class: cBin, text: "mod", lspace: "0.2222em", rspace: "0.2222em"}
 	case "pmod":

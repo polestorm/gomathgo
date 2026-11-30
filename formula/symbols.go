@@ -162,7 +162,7 @@ func init() {
 		supseteqq ⫆ sqsubset ⊏ sqsupset ⊐ sqsubseteq ⊑ sqsupseteq ⊒ in ∈ ni ∋ owns ∋ notin ∉
 		mid ∣ nmid ∤ parallel ∥ nparallel ∦ perp ⊥ vdash ⊢ dashv ⊣ models ⊨ vDash ⊨ Vdash ⊩
 		Vvdash ⊪ nvdash ⊬ nvDash ⊭ asymp ≍ doteq ≐ bowtie ⋈ smile ⌣ frown ⌢ leqslant ⩽
-		geqslant ⩾ lesssim ≲ gtrsim ≳ lessgtr ≶ gtrless ≷ lesseqgtr ⋚ gtreqless ⋛ approxeq ≊
+		geqslant ⩾ lesssim ≲ gtrsim ≳ lessapprox ⪅ gtrapprox ⪆ lessgtr ≶ gtrless ≷ lesseqgtr ⋚ gtreqless ⋛ approxeq ≊
 		triangleq ≜ coloneqq ≔ eqqcolon ≕ nless ≮ ngtr ≯ nleq ≰ ngeq ≱ nsim ≁ ncong ≇
 		nprec ⊀ nsucc ⊁ therefore ∴ because ∵ between ≬ vartriangleleft ⊲ vartriangleright ⊳
 		trianglelefteq ⊴ trianglerighteq ⊵ multimap ⊸ pitchfork ⋔ backsim ∽ eqcirc ≖
@@ -284,8 +284,9 @@ var accents = map[string]accent{
 	"underline": {mark: "_", under: true, stretchy: true},
 	"vec":       {mark: "→", plain: true}, "dot": {mark: "."}, "ddot": {mark: ".."}, "dddot": {mark: "..."},
 	"check": {mark: "ˇ", stretchy: true}, "breve": {mark: "˘", stretchy: true}, "acute": {mark: "´"}, "grave": {mark: "`"},
-	"mathring":           {mark: "∘", plain: true},
-	"overrightarrow":     {mark: "→", stretchy: true},
+	"mathring": {mark: "∘", plain: true},
+	// U+20D7: jedyna strzałka w prawo, którą Chrome rozciąga czcionką STIX Two Math (ADR 0007)
+	"overrightarrow":     {mark: "\u20d7", stretchy: true},
 	"overleftarrow":      {mark: "←", stretchy: true},
 	"overleftrightarrow": {mark: "↔", stretchy: true},
 	"underrightarrow":    {mark: "→", under: true, stretchy: true},

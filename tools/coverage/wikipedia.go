@@ -23,21 +23,38 @@ import (
 const (
 	wikiSite  = "https://en.wikipedia.org"
 	wikiAgent = "gomathgo-coverage/0.1 (formula corpus measurement)"
-	// wikiTunedManifest to wsad, według którego rozszerzano listę poleceń (ADR 0004–0006).
-	wikiTunedManifest = "testdata/public/wikipedia.json"
 )
 
-// Dwa wsady z Wikipedii. „wikipedia” (matematyka) posłużył do rozszerzania listy poleceń;
-// „wikipedia-physical” (nauki fizyczne) jest wsadem kontrolnym: mierzymy na nim i niczego według
-// niego nie dopisujemy przed zapisaniem wyniku. Artykuły z pierwszego wsadu do drugiego nie wchodzą.
+// Trzy wsady z Wikipedii, w kolejności powstania. Według „wikipedia” (matematyka) rozszerzano listę
+// poleceń (ADR 0004–0006). „wikipedia-physical” (nauki fizyczne) był wsadem kontrolnym do chwili,
+// gdy dopisano wskazane przez niego braki (ADR 0008). „wikipedia-technology” (technika) jest
+// wsadem kontrolnym teraz: mierzymy na nim i niczego według niego nie dopisujemy. Wsad nie
+// powtarza artykułów wsadów wcześniejszych.
+var wikiCorpora = []struct{ name, list string }{
+	{"wikipedia", "Wikipedia:Vital articles/Level 4/Mathematics"},
+	{"wikipedia-physical", "Wikipedia:Vital articles/Level 4/Physical sciences"},
+	{"wikipedia-technology", "Wikipedia:Vital articles/Level 4/Technology"},
+}
+
 var (
-	wikiManifestPath = wikiTunedManifest
-	wikiListTitle    = "Wikipedia:Vital articles/Level 4/Mathematics"
+	wikiManifestPath string
+	wikiListTitle    string
+	wikiEarlier      []string // manifesty wsadów wcześniejszych
 )
 
-func useHeldOut() {
-	wikiManifestPath = "testdata/public/wikipedia-physical.json"
-	wikiListTitle = "Wikipedia:Vital articles/Level 4/Physical sciences"
+func wikiManifestOf(name string) string { return "testdata/public/" + name + ".json" }
+
+// useWiki wybiera wsad; false, gdy takiego nie ma.
+func useWiki(name string) bool {
+	wikiEarlier = nil
+	for _, c := range wikiCorpora {
+		if c.name == name {
+			wikiManifestPath, wikiListTitle = wikiManifestOf(c.name), c.list
+			return true
+		}
+		wikiEarlier = append(wikiEarlier, wikiManifestOf(c.name))
+	}
+	return false
 }
 
 type wikiManifest struct {
@@ -213,16 +230,19 @@ func pinWikipedia() error {
 		Site: wikiSite,
 		List: wikiPage{Title: wikiListTitle, RevID: listRev, SHA256: sum(list)},
 	}
-	// wsad kontrolny nie powtarza artykułów wsadu, według którego rozszerzano listę poleceń
+	// wsad nie powtarza artykułów wsadów wcześniejszych
 	skip := map[string]bool{}
-	if wikiManifestPath != wikiTunedManifest {
-		if data, err := os.ReadFile(wikiTunedManifest); err == nil {
-			var tuned wikiManifest
-			if json.Unmarshal(data, &tuned) == nil {
-				for _, p := range tuned.Pages {
-					skip[p.Title] = true
-				}
-			}
+	for _, path := range wikiEarlier {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		var earlier wikiManifest
+		if err := json.Unmarshal(data, &earlier); err != nil {
+			return err
+		}
+		for _, p := range earlier.Pages {
+			skip[p.Title] = true
 		}
 	}
 	names := make([]string, 0, len(current))

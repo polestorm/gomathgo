@@ -1,0 +1,521 @@
+{
+  "note": "Articles of the English Wikipedia named by the list (first link of every list item), at the pinned revisions, kept when their source contains a \u003cmath\u003e tag. Text: CC BY-SA 4.0, not stored in this repository. See docs/coverage.md.",
+  "site": "https://en.wikipedia.org",
+  "list": {
+    "title": "Wikipedia:Vital articles/Level 4/Technology",
+    "oldid": 1388462328,
+    "sha256": "a13b66beb7564d1d6ad6ad13005fdf85ea4fc414828500301e95d951d79e0294"
+  },
+  "pages": [
+    {
+      "title": "Amplifier",
+      "oldid": 1381035130,
+      "sha256": "c7ca86fb9f9be9a94ae1161d18854df0c060b81a5b4de6fee20684bc73a9c273"
+    },
+    {
+      "title": "Antenna (radio)",
+      "oldid": 1383448072,
+      "sha256": "d98d7e626c2e6a969467c01e26b2685d38fab013d712262973be41e013d742f9"
+    },
+    {
+      "title": "Anti-reflective coating",
+      "oldid": 1375955476,
+      "sha256": "9262c9cab0293be41fc1c7c97d7cd7f93a648162f7c47c423cb504a22cc00997"
+    },
+    {
+      "title": "Archimedes' screw",
+      "oldid": 1382280165,
+      "sha256": "22ba1cbd8f85b9b35105b9a0f88396909ad474d26a1b7796d6b7e7b1391cc8e5"
+    },
+    {
+      "title": "Atomic clock",
+      "oldid": 1386411903,
+      "sha256": "2d3c39092ab56f881d7904fee31eeea62070de6678e996f65727c6d78b3e2519"
+    },
+    {
+      "title": "Automation",
+      "oldid": 1388784265,
+      "sha256": "c9178ae80b2d1eee9e5d68816a77f6b4bbf110289ed5db800f2b3b3ae9e9b139"
+    },
+    {
+      "title": "Binoculars",
+      "oldid": 1388127355,
+      "sha256": "120ae67b3af9ad257e7c45e79d37e9e6b3d32c396855ef59b798ba36ac005637"
+    },
+    {
+      "title": "Capacitor",
+      "oldid": 1384207244,
+      "sha256": "e42ef2d3dddcccc78d843effe993ae7da4c0c79ac409a04a3efb1191deb9cb79"
+    },
+    {
+      "title": "Centrifuge",
+      "oldid": 1387804398,
+      "sha256": "59d2b4c9ba27cd797365bf8bbfdf4b8955ea40bf5217959fb745535152aa4548"
+    },
+    {
+      "title": "Charge-coupled device",
+      "oldid": 1388728670,
+      "sha256": "8a66b868e1e72df97a59360a2c08cd5a9973c0089ec0294b96a9c4ea2e82ab6d"
+    },
+    {
+      "title": "Chimney",
+      "oldid": 1380101025,
+      "sha256": "7bd3288d643bf791826cb578b82798215b00c45c7bed873d2b2875f5b9be6239"
+    },
+    {
+      "title": "Chinese calendar",
+      "oldid": 1387994854,
+      "sha256": "a8c8eefdfe00c726fcaad1bac0e0a6d361337825da609d3d8ef41b5e4c43400e"
+    },
+    {
+      "title": "Column",
+      "oldid": 1388665400,
+      "sha256": "1f8e41b8a4d2fdbbe6f831fe5d64b8fd2395b20b10fe957e671b7104a414b35b"
+    },
+    {
+      "title": "Compass",
+      "oldid": 1376670463,
+      "sha256": "104481f364b86dc800f0124a167f759c3ad2682136d6a42e94f883a4407a3ed4"
+    },
+    {
+      "title": "Composite material",
+      "oldid": 1362339092,
+      "sha256": "523ec195b5de825b8504752da6c88cdef8aea13137db8154e8f038877c7c57fb"
+    },
+    {
+      "title": "Computer",
+      "oldid": 1388456382,
+      "sha256": "4d8ecdb9f1293dfe9f1019e67f415a8d06f31a4a192fcf1c27291a1ddbe7413e"
+    },
+    {
+      "title": "Computer science",
+      "oldid": 1388332971,
+      "sha256": "71c839061f12ea79067af9ee749b34a3976d8ac620fc5019205257b516f983ef"
+    },
+    {
+      "title": "Concrete",
+      "oldid": 1387907954,
+      "sha256": "2d0d45fc1205e0900ee003132887b87874bf4f1810f803dae22964529959a9d9"
+    },
+    {
+      "title": "Cooling tower",
+      "oldid": 1388742007,
+      "sha256": "5aa07db30daffe90b3f364bf4d99e98a880531938ff50ffe51e91a26dfb00338"
+    },
+    {
+      "title": "Crane (machine)",
+      "oldid": 1387819240,
+      "sha256": "a5ddf101dae9fc92e722c9ccf4e1f2ae6e7518b93b507bc0856f252b88459412"
+    },
+    {
+      "title": "Dam",
+      "oldid": 1386555778,
+      "sha256": "9279bc911076c663a4772c401c88ca93da9a394718331e52cd09aae3523e3a01"
+    },
+    {
+      "title": "Desalination",
+      "oldid": 1387140494,
+      "sha256": "748263c46072752bc6c45d24db256e29b57ae66bbdb9f34108944abd0ae5e756"
+    },
+    {
+      "title": "Diffraction grating",
+      "oldid": 1375182649,
+      "sha256": "aa9d7f033be5012da142af26713647e6b7a550b1509dee3e1e568645a5bbe270"
+    },
+    {
+      "title": "Diode",
+      "oldid": 1382941519,
+      "sha256": "ae5f8ed4d489e363091a0a0fd0d7398d16ccdf925a5990e63d4fe6774a31ba88"
+    },
+    {
+      "title": "Electric battery",
+      "oldid": 1385470798,
+      "sha256": "f512f5c11554ff4a938d23e6ed0fa925f87354ee57eb09d158000c0ab13f936c"
+    },
+    {
+      "title": "Electric generator",
+      "oldid": 1388251266,
+      "sha256": "0833b0f1be18379f5639f8ccaf1b3223966fa6264c4e2a38d0b5491de8c8d1f7"
+    },
+    {
+      "title": "Electric motor",
+      "oldid": 1387721310,
+      "sha256": "6105facfc5d11e274a52ca4e4b4f04f845738b40b46c434b328e428531186d23"
+    },
+    {
+      "title": "Electric power transmission",
+      "oldid": 1385049520,
+      "sha256": "103c3d42a05de64fd1633ddc6c6e5f861f85b35ff526f59405ad41b02e05dca5"
+    },
+    {
+      "title": "Electrocardiography",
+      "oldid": 1388250908,
+      "sha256": "9e218ff5cec49434883d9d68c08093051d435e67e17b24224bc7001b5fb29e2f"
+    },
+    {
+      "title": "Elevator",
+      "oldid": 1388630865,
+      "sha256": "1f18bbe86bd69cdf97bb36ba2854ead066dfebd8ed4199ef14622c2d7e2685b8"
+    },
+    {
+      "title": "Encryption",
+      "oldid": 1384696024,
+      "sha256": "cf8b5e14c858b568cf545a342aa5b4d63e978064e5bc3bc9587cb89b92eb5c54"
+    },
+    {
+      "title": "Filter (signal processing)",
+      "oldid": 1383749672,
+      "sha256": "1906f17be9218954c16397a33056113592aa2b2d279aa5c6e61b9cc4c6f3e232"
+    },
+    {
+      "title": "Functional programming",
+      "oldid": 1388355968,
+      "sha256": "afe7734efcde27465f9d4827af3b48b4c39d1017795070fefcda81d5b8631c25"
+    },
+    {
+      "title": "Gear",
+      "oldid": 1380681664,
+      "sha256": "350ee3b98eafc9b7017e08193d4a5315e81335bd65a4daac23b6858ec212f5a4"
+    },
+    {
+      "title": "Global Positioning System",
+      "oldid": 1387309951,
+      "sha256": "8905b2245d660b6c7500a65e129c6079e1202ca481660331d76fa96efbab1905"
+    },
+    {
+      "title": "Gregorian calendar",
+      "oldid": 1388094737,
+      "sha256": "1f92b439dc7a53e8a408875c48ce08ebe6f11e1fdc58cb4cedf11e871a5e7650"
+    },
+    {
+      "title": "Gyroscope",
+      "oldid": 1386668416,
+      "sha256": "e9e8dbe431b8b210cf1d08914729bdaa06d228bfb95d2710e4a6f98cf32c98c3"
+    },
+    {
+      "title": "Hammer",
+      "oldid": 1388818828,
+      "sha256": "e990d7abc81bd8dd89803e85ec26aa14b7a746ac1566b13e08320784219124a8"
+    },
+    {
+      "title": "High-speed rail",
+      "oldid": 1388681199,
+      "sha256": "6c81236d62d00c289e613bcc824ad1a6e483f75e8b0f1c9fe12c2301c6c9f2be"
+    },
+    {
+      "title": "Highway",
+      "oldid": 1388740863,
+      "sha256": "b691e1a3ea727f5e785903dc8e917725f58287006cec013c060ae7b3e7cdb2fa"
+    },
+    {
+      "title": "Hovercraft",
+      "oldid": 1387300499,
+      "sha256": "2c1c5ad511bff0173b4d04ad39e71f029b08cd032ba220f0f6b85f262d7d9ba2"
+    },
+    {
+      "title": "Hydroelectricity",
+      "oldid": 1384092597,
+      "sha256": "6530643f57a60caeda04687128b05affda9a4cd093e5590c4490a21879d1dec7"
+    },
+    {
+      "title": "Hydropower",
+      "oldid": 1380761643,
+      "sha256": "e7544dddbdcad4daf311a2cc5cc71cfcbf25faf428ca93dbf7e0a2e5787f6cfe"
+    },
+    {
+      "title": "Inclined plane",
+      "oldid": 1386273499,
+      "sha256": "6721d72a981cc132c30e9487a8276200a64b10473f7940a5920ee9d7f69deb9c"
+    },
+    {
+      "title": "Inductor",
+      "oldid": 1384309284,
+      "sha256": "863f640117add57e57348c5e5e8f39191c041178db7b80ce005caff4dec58c1b"
+    },
+    {
+      "title": "Internal combustion engine",
+      "oldid": 1386728852,
+      "sha256": "3c09ef9ced27d98b657606a22108c3d6ca31f92653b582a01103dd60dc6f9354"
+    },
+    {
+      "title": "Jet aircraft",
+      "oldid": 1380800080,
+      "sha256": "06a24208e0e837d8b5112d1e9249b8773569811ce8866061bf39ff2afd0fd46d"
+    },
+    {
+      "title": "Jet engine",
+      "oldid": 1387444420,
+      "sha256": "b1b98dcc3ec235448ad7df58900de471c904e6f06453f1de7fe174c98b836f85"
+    },
+    {
+      "title": "Large language model",
+      "oldid": 1388790660,
+      "sha256": "b1f2f494412e6df7004091bb98a0edfe89ea7d93cc057fd022d4fdc7efe744b8"
+    },
+    {
+      "title": "Laser",
+      "oldid": 1387299139,
+      "sha256": "faaa6574b34d38a0548f17bc2466655b86c246962f9af1a11d8d46185c61b4de"
+    },
+    {
+      "title": "Laser cutting",
+      "oldid": 1387379313,
+      "sha256": "fafbbb70307ddd990eba632bd7c81815d3cf8b1abf941904cb7c1336a8a95215"
+    },
+    {
+      "title": "Lens",
+      "oldid": 1384860947,
+      "sha256": "ee43e541f46f3c2db0220ed960418ce6f3dda0e3c5774e155d783f8bac88c5ce"
+    },
+    {
+      "title": "Lever",
+      "oldid": 1383412856,
+      "sha256": "2c25ec5ed5a404b3b088a25c621f1d50e4783e9aea7b54209bb0579b522536a6"
+    },
+    {
+      "title": "Lighthouse",
+      "oldid": 1384577287,
+      "sha256": "88c2ec293df7b60f6aedeb9de27b19f7ab18eb00257f96a7634ab80befbe9fa6"
+    },
+    {
+      "title": "Loudspeaker",
+      "oldid": 1385126169,
+      "sha256": "c4d5d075f827fdf71ffe6639c3b188bddabdc1d9275e696ec564a28b02c6c2e3"
+    },
+    {
+      "title": "Machine learning",
+      "oldid": 1388774336,
+      "sha256": "cfc561ab2bbc79f3b99ec5bfc4d66d828ebd0d73a77cbc75686de91ca375c14a"
+    },
+    {
+      "title": "Magnetic resonance imaging",
+      "oldid": 1386029098,
+      "sha256": "3d83e15d606ca5334a5a9dbd4a16e7209caf53d3d68158712fa9e8b43090f714"
+    },
+    {
+      "title": "Medical ultrasound",
+      "oldid": 1387670536,
+      "sha256": "d91d29a6e664bd27a482dd47f63cb9c1f20efd8305b01da6b6ad8317e6523c46"
+    },
+    {
+      "title": "Mir",
+      "oldid": 1383148255,
+      "sha256": "67fb26194b2d108186c6002a84332c4c37329bad9b40e88c2a5a4a4861fccd9b"
+    },
+    {
+      "title": "Mirror",
+      "oldid": 1387568310,
+      "sha256": "6a5bf525a6fd0c6e0f180927c6150f69eeefa9eaa40221f68e15880145ef3221"
+    },
+    {
+      "title": "Optical fiber",
+      "oldid": 1387338390,
+      "sha256": "377cd594c225e745f8d2b7cd3fa601f9197d8dea18af3d0d77b7b19c03cb086d"
+    },
+    {
+      "title": "Optical microscope",
+      "oldid": 1387953774,
+      "sha256": "4732725c841c08cf118c320dd7993760e023db819b7bcf2329e6b97b2377c5e0"
+    },
+    {
+      "title": "Optical telescope",
+      "oldid": 1385839452,
+      "sha256": "27af7f3383cd1682765b48f17920f7c87328d46da7a58ca5181dfc86e0df58b7"
+    },
+    {
+      "title": "Parallel computing",
+      "oldid": 1378851310,
+      "sha256": "710168a5967291056752298ee232204066e072630a51419d1552dae6101c3683"
+    },
+    {
+      "title": "Pendulum",
+      "oldid": 1382159769,
+      "sha256": "821e5be0d323159d4b4c0f7c5ce42c691b853a7d48cf161172ce0bb7352fb7d4"
+    },
+    {
+      "title": "Polarizer",
+      "oldid": 1338353981,
+      "sha256": "1fec304f0d1cb14185e05a7c93efa888983a2817a82af7cf46117cbb1d543d51"
+    },
+    {
+      "title": "Prism (optics)",
+      "oldid": 1333875343,
+      "sha256": "cd696a81c0b0d04786627dea92471215342d663bb2901fb42f5230e698d5ff32"
+    },
+    {
+      "title": "Pulley",
+      "oldid": 1382050747,
+      "sha256": "e86dcef13c5830bcfe33d513553bd5976b8c8e03476c563111e3a94213153f8e"
+    },
+    {
+      "title": "Radar",
+      "oldid": 1386640838,
+      "sha256": "bd08ad74ee0585a99b7302f0d0941aaac189bcaf7737fc23ff2e683bb51a5d54"
+    },
+    {
+      "title": "Radio",
+      "oldid": 1388709490,
+      "sha256": "fa95780ece94170f47cfbf888cc5af6d32090966142672629370c85f958ad884"
+    },
+    {
+      "title": "Random-access memory",
+      "oldid": 1375603935,
+      "sha256": "d906ed6c0491fb661ea4dd9394e6149a0e8051bd8967acf79a57eafcbff842ff"
+    },
+    {
+      "title": "Resistor",
+      "oldid": 1388221615,
+      "sha256": "8a28f78e3aaf55d11f0ad80e0ab0ba9fb5782359a7de8813e3d98dddf1b0c196"
+    },
+    {
+      "title": "Rocket",
+      "oldid": 1387747669,
+      "sha256": "efea7ccc3ab4fc6c4d361605de81f843d9ceb07749f2fb9a0fae7726b5c006d9"
+    },
+    {
+      "title": "Rocket engine",
+      "oldid": 1388747081,
+      "sha256": "61f56c1cd488c8846dbb48a448483a0986fef8a57b5f0898a74c094bcaa46bf3"
+    },
+    {
+      "title": "Rolling (metalworking)",
+      "oldid": 1381019834,
+      "sha256": "989f6169d7b3588fece114b500814d45899bbfeaa45bc27f5dfef7ad64d7871e"
+    },
+    {
+      "title": "Screw",
+      "oldid": 1387115113,
+      "sha256": "7479f809252a3a9d54d2c629f83b800db2900bc6d2e05ed18d791797e0e75d3c"
+    },
+    {
+      "title": "Screw mechanism",
+      "oldid": 1386086496,
+      "sha256": "2f7918b3d476915c7578affa9d36b03c818effb97501ee1cf17d5c7f54b54770"
+    },
+    {
+      "title": "Ship",
+      "oldid": 1383364379,
+      "sha256": "d6923fdfc63436b04d1559e50460934dbf55d51ddcb4f2342ebf3ab832119625"
+    },
+    {
+      "title": "Signal modulation",
+      "oldid": 1386437408,
+      "sha256": "0689be982acf292b3293825ce24122857f5fae37c449ee4569f3c9608e63c252"
+    },
+    {
+      "title": "Signal processing",
+      "oldid": 1383273903,
+      "sha256": "da9b098feedf400f889ccc700dab83d96b50ef138614e25de38441f4b90991cf"
+    },
+    {
+      "title": "Signal-to-noise ratio",
+      "oldid": 1383589748,
+      "sha256": "86986f26a1c79379f4ee7c601dcaf50ce9cf0ca1ed65e095feebdf955529b3c7"
+    },
+    {
+      "title": "Simple machine",
+      "oldid": 1384560900,
+      "sha256": "9cfaad2a3a7198bc022390a94272a267dcc421627f1af7236cfd22d2d53b93ff"
+    },
+    {
+      "title": "Siphon",
+      "oldid": 1388603094,
+      "sha256": "51528d0a97efc6e4aabb324561abe38216b9aa7d606902ba332cc4bcaf750faf"
+    },
+    {
+      "title": "Solar cell",
+      "oldid": 1386841912,
+      "sha256": "38a05fc974258de67f19337b54dfb4873a3743ce5c286cbbef887f4473e18a4e"
+    },
+    {
+      "title": "Spaceflight",
+      "oldid": 1385943401,
+      "sha256": "23bc355ff01e3309faf4369817cc4407ab9fbcc5b26afd2c881f3bebb0375621"
+    },
+    {
+      "title": "Spectrometer",
+      "oldid": 1328290485,
+      "sha256": "7a884a5c4e071af03eed1ce26f9a2355a5993381ea112715d7587cba42406a71"
+    },
+    {
+      "title": "Spring (device)",
+      "oldid": 1382154076,
+      "sha256": "1cbf47b9daab0f4610c877f94699d62f8a9dcef67130363c0a3106a06e910813"
+    },
+    {
+      "title": "Steam locomotive",
+      "oldid": 1388762960,
+      "sha256": "2ca778e2c653cf85721a3b88407bd82bc0dc2ceed2eab0c9540c5c42b3278235"
+    },
+    {
+      "title": "Steam turbine",
+      "oldid": 1388810475,
+      "sha256": "50b170eeeb96dbac8113b65b5b18ac88318438fea8f1230faf7ed85dff749e89"
+    },
+    {
+      "title": "Sundial",
+      "oldid": 1386994960,
+      "sha256": "f91ec522eb4142343c67400f3d21ae341e3aab39f1829dd557b6100264379b4c"
+    },
+    {
+      "title": "Thermometer",
+      "oldid": 1388645114,
+      "sha256": "84f1aecf8bb865a6b18b9c0d0285c706692e0bcd98cd95c69b2f16698136a466"
+    },
+    {
+      "title": "Tire",
+      "oldid": 1387774026,
+      "sha256": "f9bb02f8ffed084161d073df0ff41038d6fdc0e097449c1e441e02fa02223c9d"
+    },
+    {
+      "title": "Transformer",
+      "oldid": 1384501652,
+      "sha256": "7f5f08cfa70905dca95ba0ade8013a7f998e36c2d59f4accb79167b72918260e"
+    },
+    {
+      "title": "Turbine",
+      "oldid": 1388525986,
+      "sha256": "d4d0f3b1604f4d2a73343ec52e0014495745fe6e289d487eb03fe7798b8f5f57"
+    },
+    {
+      "title": "Vacuum tube",
+      "oldid": 1388784361,
+      "sha256": "05626bb0cf670dde898d84e426ec234443c8061dd8dd062ca538a312715db184"
+    },
+    {
+      "title": "Waveguide",
+      "oldid": 1388659784,
+      "sha256": "dac558eafd67dc3ba51d78ae764bdf2ac0ea3f5ebd697b1eefb85c1043228d2c"
+    },
+    {
+      "title": "Wedge",
+      "oldid": 1382179580,
+      "sha256": "4e44e955d8799a8128049c3bdca88edfa0c0126f722d03eaaf62c9785cedbc6d"
+    },
+    {
+      "title": "Welding",
+      "oldid": 1385137491,
+      "sha256": "1e7db2b02d4bd0d064428a020cc05037ee6912edcf1fc5e15bd5cf8a34931384"
+    },
+    {
+      "title": "Well",
+      "oldid": 1387687081,
+      "sha256": "756727f576b5f68ca7145be4f9b53eea8544bdd856577d4e16947ff1b01d785c"
+    },
+    {
+      "title": "Wheel and axle",
+      "oldid": 1369006354,
+      "sha256": "0dc174827575dfd156cb0d54e0499ea0b3487d0ac255061e758a0864f9dc385c"
+    },
+    {
+      "title": "Wind power",
+      "oldid": 1387556401,
+      "sha256": "00552d98734ff5a126b4afc2457fc4f7142b687d640504db8900c77f754b021f"
+    },
+    {
+      "title": "Wind turbine",
+      "oldid": 1388661128,
+      "sha256": "e676064ff54e942994a4787f2a4ffbb21aeecccb11460cff6c3e95edfc9dead1"
+    }
+  ]
+}

@@ -73,6 +73,9 @@ var pathological = []struct{ name, head, unit, tail string }{
 	{"extensible arrows", "", `\xrightarrow[a]{b}`, ""},
 	{"row gaps", `\begin{matrix}`, `\\[2pt]`, `\end{matrix}`},
 	{"Wikipedia shortcuts", "", `\R\and`, ""},
+	{"cancels", "", `\cancel`, ""},
+	{"cancelled groups", "", `\cancel{x}`, ""},
+	{"single-character texts", "", `\textbf x`, ""},
 }
 
 func measure(src string) (time.Duration, int) {

@@ -629,6 +629,10 @@ func run(dir string) error {
 	if err != nil {
 		return fmt.Errorf("%w; run tools/coverage -corpus wikipedia-physical extract first", err)
 	}
+	tech, err := readList("out/formulas-wikipedia-technology.jsonl")
+	if err != nil {
+		return fmt.Errorf("%w; run tools/coverage -corpus wikipedia-technology extract first", err)
+	}
 	own, err := ownCorpus()
 	if err != nil {
 		return err
@@ -641,7 +645,8 @@ func run(dir string) error {
 	}{
 		{"docx", "formulas of the public DOCX documents in testdata/public/sources.json, converted to LaTeX by " + first, docx},
 		{"wikipedia", "hand-written formulas: <math> tags of the Wikipedia articles pinned in testdata/public/wikipedia.json", wiki},
-		{"wikipedia-physical", "held-out hand-written formulas: <math> tags of the Wikipedia articles pinned in testdata/public/wikipedia-physical.json", held},
+		{"wikipedia-physical", "hand-written formulas: <math> tags of the Wikipedia articles pinned in testdata/public/wikipedia-physical.json (held out until 2026-11-30)", held},
+		{"wikipedia-technology", "held-out hand-written formulas: <math> tags of the Wikipedia articles pinned in testdata/public/wikipedia-technology.json", tech},
 		{"own", "testdata/corpus/*.tex, the test corpus of gomathgo (written for its own command list)", own},
 		{"probe", "invalid formulas: does the candidate report an error?", probes()},
 	} {

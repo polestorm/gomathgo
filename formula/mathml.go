@@ -13,12 +13,14 @@ const (
 // odstępu ujemnego; zostawia je CSS (docs/adr/0002-mathml-mapping.md). Wartości nie zależą od
 // wejścia.
 const (
-	styleLeft       = "text-align:left;justify-items:start"
-	styleRight      = "text-align:right;justify-items:end"
-	stylePairRight  = "text-align:right;justify-items:end;padding-right:0"
-	stylePairLeft   = "text-align:left;justify-items:start;padding-left:0"
-	styleBox        = "border:0.06em solid;padding:0.2em"
-	styleOverline   = "border-top:0.05em solid;padding-top:0.1em"
+	styleLeft      = "text-align:left;justify-items:start"
+	styleRight     = "text-align:right;justify-items:end"
+	stylePairRight = "text-align:right;justify-items:end;padding-right:0"
+	stylePairLeft  = "text-align:left;justify-items:start;padding-left:0"
+	styleBox       = "border:0.06em solid;padding:0.2em"
+	styleOverline  = "border-top:0.05em solid;padding-top:0.1em"
+	// \cancel: kreska od lewego dolnego do prawego górnego rogu, grubości 0,06 em
+	styleCancel     = "background:linear-gradient(to top left,transparent calc(50% - 0.03em),currentColor calc(50% - 0.03em),currentColor calc(50% + 0.03em),transparent calc(50% + 0.03em))"
 	styleRuleLeft   = "border-left:0.04em solid"
 	styleRuleRight  = "border-right:0.04em solid"
 	styleRuleTop    = "border-top:0.04em solid"
@@ -424,6 +426,10 @@ func (w *writer) node(n *node, tight bool) {
 		}
 	case nBoxed:
 		w.str(`<mrow style="` + styleBox + `">`)
+		w.solo(n.kids[0])
+		w.str("</mrow>")
+	case nCancel:
+		w.str(`<mrow style="` + styleCancel + `">`)
 		w.solo(n.kids[0])
 		w.str("</mrow>")
 	case nTable:
