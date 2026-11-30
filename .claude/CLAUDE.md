@@ -28,6 +28,9 @@ wolnym komputerze (bez fuzzingu w tle). Po zmianie w `formula/mathml.go` powtór
 (`go run . -root ../.. -layout -show 40` w `tools/compare`, wymaga Chrome) i przeczytaj oznaczone wzory; sam
 zrzut ekranu w małej skali nie wystarcza (tak przeoczono błędne akcenty).
 
+Etap B (SVG, ADR 0010) w toku: `fonts/stixtwo` (czcionka STIX Two Math, OFL, tylko dla SVG),
+`internal/opentype` (czytnik czcionki z tabelą MATH); wejściem silnika składu będzie MathML Core.
+
 Kod: `formula/lexer.go` (skaner), `parser.go` (drzewo, limity, błędy), `symbols.go` i `variant.go` (zamknięte
 tabele), `mathml.go` (zapis). Nowe polecenie to wpis w tabeli, plik korpusu z `% REQ:`, wymaganie
 i `go test ./formula -update` (przepisuje wzorce, listę w `requirements/commands.md` i stronę dla użytkownika

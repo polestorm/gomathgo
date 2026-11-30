@@ -9,6 +9,7 @@ Każde wymaganie ma identyfikator `PREFIKS-nnn`. Testy i pliki korpusu odwołuj�
 | `SYN` | `syntax.md` | składnia wejścia: grupy, polecenia, argumenty, środowiska, limity |
 | `CMD` | `commands.md` | zamknięta lista poleceń i środowisk, ze znaczeniem i znakiem Unicode; z niej korzysta `godocxgo` |
 | `MML` | `mathml.md` | postać wyniku MathML: dozwolone elementy i atrybuty, odwzorowanie konstrukcji |
+| `FONT` | `font.md` | czytnik czcionki: metryki, mapa znaków, tabela MATH, odporność na błędny plik (etap B) |
 | `SVG` | `svg.md` | postać wyniku SVG i reguły składu (etap B; plik powstanie z etapem 7) |
 | `SAFE` | `safety.md` | bezpieczeństwo wyniku (M2) |
 | `DET` | `determinism.md` | powtarzalność, czas liniowy, odporność (M3, M4) |

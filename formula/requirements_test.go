@@ -37,6 +37,10 @@ func TestRequirementsCovered(t *testing.T) {
 	}
 	corpus, _ := filepath.Glob("../testdata/corpus/*.tex")
 	tests, _ := filepath.Glob("*_test.go")
+	for _, pattern := range []string{"../internal/*/*_test.go", "../fonts/*/*_test.go"} {
+		more, _ := filepath.Glob(pattern)
+		tests = append(tests, more...)
+	}
 	used := map[string]bool{}
 	for _, f := range append(append([]string{}, corpus...), tests...) {
 		for _, line := range strings.Split(read(f), "\n") {

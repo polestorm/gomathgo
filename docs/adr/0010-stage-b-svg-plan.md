@@ -1,7 +1,8 @@
 # ADR 0010: plan etapu B (wyjście SVG własnym silnikiem składu)
 
-Data: 2026-11-30. Stan: **robocze**; plan do potwierdzenia przez właściciela, punkty „Do decyzji” czekają na
-odpowiedź. Rozwija punkt 5 ADR 0001 oraz etapy 7 i 8 planu.
+Data: 2026-11-30. Stan: **przyjęte w części** (decyzje właściciela z 2026-11-30: punkty 1, 2 i 4 listy,
+punkt 3 bez udziału `gomermaidgo`, punkt 5 w wersji zmienionej, opisanej w sekcji „Zmiana po rozmowie”);
+punkty 6–9 robocze. Rozwija punkt 5 ADR 0001 oraz etapy 7 i 8 planu.
 
 ## Kontekst
 
@@ -20,6 +21,43 @@ Stan wyjściowy, sprawdzony 2026-11-30:
   w tabeli CFF (728 kB z 839 kB pliku) i tabelę MATH (27 kB);
 - `gomermaidgo` ma własny czytnik sfnt i zarysów TrueType (`internal/font`, `internal/glyf`, ok. 870 wierszy),
   który wolno przenieść; zarysów CFF nie czyta.
+
+## Zmiana po rozmowie z właścicielem (2026-11-30)
+
+Właściciel zapytał, czy rysowanie nie powinno leżeć w `gopdfgo`, a jeśli zostaje tutaj, to czy `gomathgo` nie
+powinien wydawać też funkcji MathML → SVG, którą `gopdfgo` dołącza przy kompilacji: wtedy PDF z wzorami
+powstaje także z HTML, który nie przeszedł przez `gomdgo` ani przez nasz LaTeX. Ustalenia:
+
+1. **Silnik składu zostaje w `gomathgo`.** Sprawdzenie `gopdfgo` (2026-11-30): ma pełny interpreter SVG
+   (ok. 10 700 wierszy: `path`, `rect`, `use`, `defs`, `transform`, tekst, gradienty), więc narysuje nasz
+   wynik bez zmian, i nie zna MathML. Jego zależność do czcionek (`go-text/typesetting`) czyta zarysy, także
+   CFF, ale tabeli MATH nie czyta; przeniesienie silnika do `gopdfgo` oszczędziłoby więc tylko interpreter
+   zarysów (2–3 dni), a związałoby skład wzorów z modułem, który ma zależności.
+2. **Wejściem silnika składu jest MathML Core, nie drzewo LaTeX.** Skład idzie według algorytmów ze
+   specyfikacji MathML Core (rozdział 3 i tabela OpenType MATH), a nie wprost według dodatku G The TeXbook.
+   Droga LaTeX → SVG to LaTeX → MathML (jest, przetestowane) → skład → SVG. Skutki:
+   - jedna funkcja publiczna zamienia MathML na SVG i z niej korzysta też zamiana z LaTeX-a; `gopdfgo` może
+     ją podpiąć (import albo funkcja podana przez wywołującego: decyzja po stronie `gopdfgo`) i składać każdy
+     `<math>` w HTML;
+   - odniesienie do pomiaru M8 jest ścisłe: ten sam MathML i ta sama czcionka w Firefoksie i u nas;
+   - reguły TeX-a, które już zapisujemy w MathML (odstępy klas atomów, działanie bez argumentu), nie są
+     pisane drugi raz;
+   - dochodzą: czytnik MathML (własny, dla podzbioru XML, bez zależności), słownik operatorów z dodatku B
+     specyfikacji i obsługa stałej listy wartości `style`, które sami wydajemy. Obcy MathML spoza MathML Core
+     (np. `menclose`, dowolny CSS) daje błąd z kodem, nie wynik przybliżony;
+   - znaki dobrane pod usterki przeglądarek (ADR 0007: `~` dla `\widetilde`, obramowanie dla `\overline`)
+     dostają dla własnego składu właściwe odpowiedniki (U+0303 ma warianty w czcionce); czytnik stosuje też
+     pary znak odstępowy ↔ łączący z dodatku B.3.
+3. **`gomermaidgo` nie bierze w tym udziału** (punkt 3 listy): czytnik czcionki jest w całości nasz
+   (`internal/opentype`), z własnym interpreterem zarysów CFF.
+
+Etapy zmieniają się tak: po B1 dochodzi **B1b** (czytnik MathML i słownik operatorów, 2–3 dni), a etapy
+B2–B5 realizują kolejne rozdziały specyfikacji MathML Core (tokeny i `mrow`; ułamki, pierwiastki, operatory
+rozciągane; indeksy i dopiski; tabele). Łączny nakład bez zmian w granicach szacunku.
+
+**Stan 2026-11-30:** B0 zrobione (czcionka w `fonts/stixtwo`, zgodna co do bajta z plikiem wydawcy, wpis
+w `NOTICE`); z B1 jest odczyt tabel, mapy znaków, metryk i całej tabeli MATH (`internal/opentype`, wymagania
+`FONT-001`…`FONT-007`, fuzzing 40 s bez awarii). Zostaje z B1: zarysy CFF i podstawienie `ssty`.
 
 ## Budowa
 
