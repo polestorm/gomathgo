@@ -312,7 +312,7 @@ func (e *engine) node(n *mathml.Node, c context) box {
 		}
 		return b
 	case "mtable":
-		e.attrs(n)
+		e.attrs(n, "rowspacing", "columnspacing", "columnalign", "rowalign", "rowlines", "columnlines", "frame")
 		return e.table(n, c)
 	case "munder":
 		e.attrs(n, "accentunder")
@@ -1456,19 +1456,120 @@ func (e *engine) cssLength(n *mathml.Node, decl, value string, c context) float6
 	return e.length(n, "style", value, c)
 }
 
+// tableStyle to atrybuty tabeli z MathML 3 (3.5.1), których MathML Core nie ma, a które piszą inne
+// narzędzia (KaTeX): odstępy między wierszami i kolumnami, wyrównanie kolumn, kreski i ramka.
+// Ostatnia wartość listy obowiązuje dla dalszych wierszy i kolumn.
+type tableStyle struct {
+	rowGaps, colGaps   []float64
+	hasRows, hasCols   bool
+	aligns             []int
+	rowLines, colLines []bool
+	frame              bool
+}
+
+// tableRule: grubość kresek tabeli z atrybutów MathML 3; specyfikacja jej nie podaje, bierzemy
+// tę, którą sami piszemy dla \hline i kresek array.
+const tableRule = 0.04
+
+func pick[T any](list []T, i int, def T) T {
+	switch {
+	case len(list) == 0:
+		return def
+	case i < len(list):
+		return list[i]
+	}
+	return list[len(list)-1]
+}
+
+// alignments czyta listę columnalign elementu (pusta, gdy atrybutu nie ma).
+func (e *engine) alignments(n *mathml.Node) []int {
+	v, ok := n.Attr("columnalign")
+	if !ok {
+		return nil
+	}
+	var out []int
+	for _, f := range strings.Fields(v) {
+		switch f {
+		case "left":
+			out = append(out, -1)
+		case "center":
+			out = append(out, 0)
+		case "right":
+			out = append(out, 1)
+		default:
+			e.fail(n, ErrUnsupportedAttribute, `columnalign="`+v+`"`)
+		}
+	}
+	if len(out) == 0 {
+		e.fail(n, ErrUnsupportedAttribute, `columnalign="`+v+`"`)
+	}
+	return out
+}
+
+// baselineOnly: wiersze tabeli stoją na wspólnej linii bazowej; inne wartości rowalign są błędem.
+func (e *engine) baselineOnly(n *mathml.Node) {
+	if v, ok := n.Attr("rowalign"); ok {
+		for _, f := range strings.Fields(v) {
+			if f != "baseline" {
+				e.fail(n, ErrUnsupportedAttribute, `rowalign="`+v+`"`)
+			}
+		}
+	}
+}
+
+func (e *engine) tableStyle(n *mathml.Node, c context) tableStyle {
+	var t tableStyle
+	gaps := func(name string) ([]float64, bool) {
+		v, ok := n.Attr(name)
+		if !ok {
+			return nil, false
+		}
+		var out []float64
+		for _, f := range strings.Fields(v) {
+			out = append(out, max(e.length(n, name, f, c), 0))
+		}
+		if len(out) == 0 {
+			e.fail(n, ErrUnsupportedAttribute, name+`="`+v+`"`)
+		}
+		return out, true
+	}
+	lines := func(name string) []bool {
+		v, _ := n.Attr(name)
+		var out []bool
+		for _, f := range strings.Fields(v) {
+			switch f {
+			case "none":
+				out = append(out, false)
+			case "solid":
+				out = append(out, true)
+			default: // dashed: kreski przerywanej nie rysujemy
+				e.fail(n, ErrUnsupportedAttribute, name+`="`+v+`"`)
+			}
+		}
+		return out
+	}
+	t.rowGaps, t.hasRows = gaps("rowspacing")
+	t.colGaps, t.hasCols = gaps("columnspacing")
+	t.aligns = e.alignments(n)
+	t.rowLines, t.colLines = lines("rowlines"), lines("columnlines")
+	t.frame = pick(lines("frame"), 0, false)
+	e.baselineOnly(n)
+	return t
+}
+
 // cell czyta styl komórki. Wartości domyślne pochodzą z arkusza MathML Core: treść na środku,
 // odstęp wewnętrzny 0,5 ex w pionie i 0,4 em w poziomie.
-func (e *engine) cell(n *mathml.Node, c context) cellStyle {
-	e.attrs(n, "style", "columnalign", "columnspan", "rowspan")
+func (e *engine) cell(n *mathml.Node, s cellStyle, c context) cellStyle {
+	e.attrs(n, "style", "columnalign", "rowalign", "columnspan", "rowspan")
 	for _, name := range []string{"columnspan", "rowspan"} {
 		if v, ok := n.Attr(name); ok && v != "1" {
 			e.fail(n, ErrUnsupportedAttribute, name+`="`+v+`"`)
 		}
 	}
-	s := cellStyle{}
-	s.padL = e.cssLength(n, "", "0.4em", c)
-	s.padR, s.padT = s.padL, e.cssLength(n, "", "0.5ex", c)
-	s.padB = s.padT
+	if a := e.alignments(n); len(a) > 0 {
+		s.align = a[0]
+	}
+	e.baselineOnly(n)
 	style, _ := n.Attr("style")
 	for _, decl := range strings.Split(style, ";") {
 		if decl == "" {
@@ -1540,6 +1641,13 @@ func (e *engine) table(n *mathml.Node, c context) box {
 	c.hasForm = false
 	c.display = false
 	c = e.style(n, c)
+	ts := e.tableStyle(n, c)
+	columns := 0
+	for _, row := range n.Children {
+		columns = max(columns, len(row.Children))
+	}
+	padX, padY := e.cssLength(n, "", "0.4em", c), e.cssLength(n, "", "0.5ex", c)
+	rule := tableRule * e.size(c.level)
 	type placed struct {
 		b     box
 		s     cellStyle
@@ -1554,9 +1662,19 @@ func (e *engine) table(n *mathml.Node, c context) box {
 		if row.Name != "mtr" {
 			e.fail(row, ErrInvalidStructure, "<"+row.Name+"> directly inside <mtable>")
 		}
-		e.attrs(row)
+		e.attrs(row, "columnalign", "rowalign")
+		e.baselineOnly(row)
+		rowAligns := e.alignments(row)
 		rc := e.style(row, c)
-		for i, cellNode := range row.Children {
+		cellNodes := row.Children
+		if ts.frame || len(ts.colLines) > 0 || len(ts.rowLines) > 0 {
+			// kreski rysujemy przy komórkach, więc krótszy wiersz dopełniamy pustymi
+			cellNodes = append(cellNodes[:len(cellNodes):len(cellNodes)], make([]*mathml.Node, columns-len(cellNodes))...)
+		}
+		for i, cellNode := range cellNodes {
+			if cellNode == nil {
+				cellNode = &mathml.Node{Name: "mtd", Line: row.Line, Column: row.Column}
+			}
 			if cellNode.Name != "mtd" {
 				e.fail(cellNode, ErrInvalidStructure, "<"+cellNode.Name+"> directly inside <mtr>")
 			}
@@ -1564,7 +1682,40 @@ func (e *engine) table(n *mathml.Node, c context) box {
 				e.fail(n, ErrUnsupportedElement, "a table with more than "+strconv.Itoa(maxCells)+" cells")
 			}
 			cc := e.style(cellNode, rc)
-			s := e.cell(cellNode, cc)
+			// domyślne odstępy z arkusza MathML Core; odstęp z atrybutu tabeli dzielimy po połowie
+			// między sąsiednie komórki, a kreska stoi w jego środku
+			base := cellStyle{padL: padX, padR: padX, padT: padY, padB: padY}
+			base.align = pick(rowAligns, i, pick(ts.aligns, i, 0))
+			last, bottom := i == columns-1, r == len(n.Children)-1
+			if ts.hasCols {
+				if i > 0 {
+					base.padL = pick(ts.colGaps, i-1, 0) / 2
+				}
+				if !last {
+					base.padR = pick(ts.colGaps, i, 0) / 2
+				}
+			}
+			if ts.hasRows {
+				if r > 0 {
+					base.padT = pick(ts.rowGaps, r-1, 0) / 2
+				}
+				if !bottom {
+					base.padB = pick(ts.rowGaps, r, 0) / 2
+				}
+			}
+			if !last && pick(ts.colLines, i, false) || last && ts.frame {
+				base.lineR = rule
+			}
+			if !bottom && pick(ts.rowLines, r, false) || bottom && ts.frame {
+				base.lineB = rule
+			}
+			if ts.frame && i == 0 {
+				base.lineL = rule
+			}
+			if ts.frame && r == 0 {
+				base.lineT = rule
+			}
+			s := e.cell(cellNode, base, cc)
 			b := e.row(cellNode, cellNode.Children, cc, true)
 			rows[r] = append(rows[r], placed{b, s, cc.color})
 			if i == len(widths) {

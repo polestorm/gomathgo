@@ -961,3 +961,62 @@ func TestPaddedOffsetsAndOperatorAccent(t *testing.T) {
 		t.Errorf("accent on <mover> does not override the operator")
 	}
 }
+
+// REQ: LAY-018
+// Atrybuty tabeli z MathML 3: odstępy, wyrównanie kolumn, kreski i ramka.
+func TestTableAttributes(t *testing.T) {
+	font := stix(t)
+	cells := `<mtr><mtd><mi>a</mi></mtd><mtd><mn>100</mn></mtd></mtr><mtr><mtd><mn>100</mn></mtd><mtd><mi>b</mi></mtd></mtr>`
+	plain := layoutSource(t, font, `<math><mtable>`+cells+`</mtable></math>`)
+	// wartości domyślne MathML 3 dają to samo, co arkusz MathML Core
+	same := layoutSource(t, font, `<math><mtable rowspacing="1ex" columnspacing="0.8em" columnalign="center" rowalign="baseline">`+cells+`</mtable></math>`)
+	if !sameLayout(plain, same) {
+		t.Errorf("the default values of MathML 3 change the table")
+	}
+	wide := layoutSource(t, font, `<math><mtable columnspacing="2em" rowspacing="0em">`+cells+`</mtable></math>`)
+	if !near(wide.Width, plain.Width+1.2) {
+		t.Errorf("columnspacing=2em: width %.3f, want %.3f", wide.Width, plain.Width+1.2)
+	}
+	ex := float64(font.XHeight) / float64(font.UnitsPerEm)
+	if !near(wide.Height+wide.Depth, plain.Height+plain.Depth-ex) {
+		t.Errorf("rowspacing=0: height %.3f, want %.3f", wide.Height+wide.Depth, plain.Height+plain.Depth-ex)
+	}
+	// wyrównanie: tabela, wiersz i komórka, w tej kolejności pierwszeństwa
+	left := layoutSource(t, font, `<math><mtable columnalign="left right">`+cells+`</mtable></math>`)
+	if !(left.Items[0].X < plain.Items[0].X) || !(left.Items[len(left.Items)-1].X > plain.Items[len(plain.Items)-1].X) {
+		t.Errorf("columnalign on the table has no effect")
+	}
+	row := layoutSource(t, font, `<math><mtable columnalign="left"><mtr columnalign="right"><mtd><mi>a</mi></mtd></mtr><mtr><mtd><mn>100</mn></mtd></mtr></mtable></math>`)
+	cell := layoutSource(t, font, `<math><mtable columnalign="left"><mtr columnalign="left"><mtd columnalign="right"><mi>a</mi></mtd></mtr><mtr><mtd><mn>100</mn></mtd></mtr></mtable></math>`)
+	if !near(row.Items[0].X, cell.Items[0].X) || !(row.Items[0].X > row.Items[1].X) {
+		t.Errorf("columnalign on the row or the cell: a at %.3f and %.3f", row.Items[0].X, cell.Items[0].X)
+	}
+	rects := func(r *Result) (n int) {
+		for _, it := range r.Items {
+			if it.Rect {
+				n++
+			}
+		}
+		return n
+	}
+	if n := rects(layoutSource(t, font, `<math><mtable columnlines="solid" rowlines="solid">`+cells+`</mtable></math>`)); n != 4 {
+		t.Errorf("lines between two rows and two columns: %d rectangles, want 4", n)
+	}
+	framed := layoutSource(t, font, `<math><mtable frame="solid"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd></mtr></mtable></math>`)
+	if n := rects(framed); n != 8 {
+		t.Errorf("frame around a table with a short row: %d rectangles, want 8", n)
+	}
+	for _, src := range []string{
+		`<math><mtable columnlines="dashed">` + cells + `</mtable></math>`,
+		`<math><mtable rowalign="top">` + cells + `</mtable></math>`,
+		`<math><mtable columnalign="middle">` + cells + `</mtable></math>`,
+		`<math><mtable rowspacing="3px">` + cells + `</mtable></math>`,
+		`<math><mtable width="100%">` + cells + `</mtable></math>`,
+		`<math><mtable equalrows="true">` + cells + `</mtable></math>`,
+	} {
+		root, _ := mathml.Parse(src)
+		if _, err := Layout(root, font); err == nil || err.(*Error).Code != ErrUnsupportedAttribute {
+			t.Errorf("%s: %v", src, err)
+		}
+	}
+}
