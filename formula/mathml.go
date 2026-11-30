@@ -50,6 +50,8 @@ var negativeSpaces = map[string]string{
 
 type writer struct {
 	buf []byte
+	// layout: wynik dla własnego silnika składu, nie dla przeglądarki (internal/hook)
+	layout bool
 }
 
 func (w *writer) str(s string) { w.buf = append(w.buf, s...) }
@@ -523,7 +525,13 @@ func (w *writer) accentMark(n *node) {
 	} else {
 		w.str("<mo" + noStretchAttr + zeroSpaceAttrs + ">")
 	}
-	w.text(n.text)
+	if w.layout && n.text == "~" && n.stretchy > 0 {
+		// \widetilde: przeglądarki rozciągają tyldę ASCII własnymi środkami, a czcionka ma warianty
+		// tylko dla znaku łączącego (ADR 0007)
+		w.text("\u0303")
+	} else {
+		w.text(n.text)
+	}
 	w.str("</mo>")
 }
 
@@ -646,8 +654,8 @@ func (w *writer) ruledCell(n *node, r, i int, align byte) {
 	w.str(">")
 }
 
-func render(root *node, display bool) []byte {
-	w := &writer{buf: make([]byte, 0, 256)}
+func render(root *node, display, layout bool) []byte {
+	w := &writer{buf: make([]byte, 0, 256), layout: layout}
 	w.str(`<math xmlns="` + xmlns + `" display="`)
 	if display {
 		w.str("block")

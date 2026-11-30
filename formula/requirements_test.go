@@ -37,7 +37,7 @@ func TestRequirementsCovered(t *testing.T) {
 	}
 	corpus, _ := filepath.Glob("../testdata/corpus/*.tex")
 	tests, _ := filepath.Glob("*_test.go")
-	for _, pattern := range []string{"../internal/*/*_test.go", "../fonts/*/*_test.go"} {
+	for _, pattern := range []string{"../internal/*/*_test.go", "../fonts/*/*_test.go", "../mathsvg/*_test.go"} {
 		more, _ := filepath.Glob(pattern)
 		tests = append(tests, more...)
 	}

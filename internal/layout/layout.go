@@ -131,7 +131,8 @@ func Layout(root *mathml.Node, font *opentype.Font) (res *Result, err error) {
 	display := c.display
 	c = e.style(root, c)
 	b := e.row(root, root.Children, c, true)
-	return &Result{Width: b.w, Height: b.asc, Depth: b.desc, Items: b.items, Display: display}, nil
+	// sam odstęp ujemny (np. \!) nie może dać rysunku o ujemnych wymiarach
+	return &Result{Width: max(b.w, 0), Height: max(b.asc, 0), Depth: max(b.desc, -max(b.asc, 0)), Items: b.items, Display: display}, nil
 }
 
 func (e *engine) fail(n *mathml.Node, code ErrorCode, detail string) {
@@ -293,6 +294,9 @@ func (e *engine) node(n *mathml.Node, c context) box {
 		e.attrs(n)
 		e.children(n, 2)
 		return e.root(n, n.Children[1], e.style(n, c))
+	case "mmultiscripts":
+		e.attrs(n)
+		return e.multiscripts(n, e.style(n, c))
 	case "msub":
 		e.attrs(n)
 		e.children(n, 2)
@@ -489,11 +493,20 @@ func (e *engine) operator(n *mathml.Node, c context) box {
 			e.fail(n, ErrUnsupportedAttribute, `stretchy="`+v+`"`)
 		}
 	}
-	op.stretchy, op.node = stretchy && !mathml.InlineAxis(n.Text), n
+	// Oś rozciągania podaje specyfikacja (dodatek B.1). Znak, dla którego czcionka ma tylko
+	// konstrukcję poziomą (np. tylda łącząca U+0303, której lista specyfikacji nie obejmuje,
+	// choć obejmuje daszek U+0302), też rozciągamy w poziomie.
+	inlineAxis := mathml.InlineAxis(n.Text)
+	if r := []rune(n.Text); !inlineAxis && len(r) == 1 {
+		if g := e.font.GlyphID(r[0]); g != 0 && e.math.Horizontal(g) != nil && e.math.Vertical(g) == nil {
+			inlineAxis = true
+		}
+	}
+	op.stretchy, op.node = stretchy && !inlineAxis, n
 	symmetric := e.flag(n, "symmetric", dict.Symmetric)
 	op.largeOp = e.flag(n, "largeop", dict.LargeOp)
 	op.movableLimits = e.flag(n, "movablelimits", dict.MovableLimits)
-	op.stretchyInline = stretchy && mathml.InlineAxis(n.Text)
+	op.stretchyInline = stretchy && inlineAxis
 	if r := []rune(text); len(r) == 1 {
 		g := e.font.GlyphID(r[0])
 		axis := e.constant(opentype.AxisHeight, c)
@@ -1526,6 +1539,113 @@ func (e *engine) table(n *mathml.Node, c context) box {
 			x += w
 		}
 		top = bottom
+	}
+	return out
+}
+
+// pairShifts liczy przesunięcia pary indeksów dolnego i górnego przy podstawie tak, jak dla
+// <msubsup> (MathML Core 3.4.1.4).
+func (e *engine) pairShifts(base, sub, sup box, c context) (subShift, supShift float64) {
+	subShift = max(e.constant(opentype.SubscriptShiftDown, c),
+		sub.asc-e.constant(opentype.SubscriptTopMax, c),
+		e.constant(opentype.SubscriptBaselineDropMin, c)+base.desc)
+	up := opentype.SuperscriptShiftUp
+	if c.compact {
+		up = opentype.SuperscriptShiftUpCramped
+	}
+	supShift = max(e.constant(up, c),
+		e.constant(opentype.SuperscriptBottomMin, c)+sup.desc,
+		base.asc-e.constant(opentype.SuperscriptBaselineDropMax, c))
+	gap := (subShift - sub.asc) + (supShift - sup.desc)
+	if least := e.constant(opentype.SubSuperscriptGapMin, c); gap < least {
+		if d := e.constant(opentype.SuperscriptBottomMaxWithSubscript, c) - (supShift - sup.desc); d > 0 {
+			d = minf(d, least-gap)
+			supShift += d
+			gap += d
+		}
+		if d := least - gap; d > 0 {
+			subShift += d
+		}
+	}
+	return subShift, supShift
+}
+
+// maxScriptPairs ogranicza liczbę par indeksów jednego elementu.
+const maxScriptPairs = 1000
+
+// multiscripts składa <mmultiscripts> (MathML Core 3.4.3): pary indeksów za podstawą i, po
+// elemencie <mprescripts/>, przed nią. Wszystkie pary mają wspólne przesunięcia.
+func (e *engine) multiscripts(n *mathml.Node, c context) box {
+	if len(n.Children) == 0 {
+		e.fail(n, ErrInvalidStructure, "<mmultiscripts> has no base")
+	}
+	var post, pre []*mathml.Node
+	seenPre := false
+	for _, k := range n.Children[1:] {
+		switch {
+		case k.Name == "mprescripts" && !seenPre && len(k.Children) == 0:
+			seenPre = true
+		case k.Name == "mprescripts":
+			e.fail(k, ErrInvalidStructure, "a second or non-empty <mprescripts>")
+		case seenPre:
+			pre = append(pre, k)
+		default:
+			post = append(post, k)
+		}
+	}
+	if len(post)%2 != 0 || len(pre)%2 != 0 || len(post)+len(pre) > 2*maxScriptPairs {
+		e.fail(n, ErrInvalidStructure, "the scripts of <mmultiscripts> do not come in pairs")
+	}
+	base := e.node(n.Children[0], c)
+	sc := c
+	sc.level++
+	sc.display = false
+	sc.hasForm = false
+	sc.vstretch, sc.hstretch = nil, nil
+	subContext := sc
+	subContext.compact = true
+	type pair struct{ sub, sup box }
+	layoutPairs := func(nodes []*mathml.Node) []pair {
+		var out []pair
+		for i := 0; i < len(nodes); i += 2 {
+			out = append(out, pair{e.node(nodes[i], subContext), e.node(nodes[i+1], sc)})
+		}
+		return out
+	}
+	prePairs, postPairs := layoutPairs(pre), layoutPairs(post)
+	subShift, supShift := 0.0, 0.0
+	for _, p := range append(append([]pair{}, prePairs...), postPairs...) {
+		a, b := e.pairShifts(base, p.sub, p.sup, c)
+		subShift, supShift = max(subShift, a), max(supShift, b)
+	}
+	largeOp := base.op != nil && base.op.largeOp
+	italic, largeItalic := base.italic, 0.0
+	if largeOp {
+		italic, largeItalic = 0, base.italic
+	}
+	after := e.constant(opentype.SpaceAfterScript, c)
+	out := box{asc: base.asc, desc: base.desc, op: base.op}
+	place := func(p pair, subX, supX float64) {
+		out.items = append(out.items, shift(p.sub.items, subX, -subShift)...)
+		out.items = append(out.items, shift(p.sup.items, supX, supShift)...)
+		out.asc = max(out.asc, p.sub.asc-subShift, p.sup.asc+supShift)
+		out.desc = max(out.desc, p.sub.desc+subShift, p.sup.desc-supShift)
+	}
+	x := 0.0
+	for _, p := range prePairs {
+		x += after
+		w := max(p.sub.w, p.sup.w)
+		place(p, x+w-p.sub.w, x+w-p.sup.w)
+		x += w
+	}
+	out.items = append(out.items, shift(base.items, x, 0)...)
+	x += base.w
+	out.w = x
+	for _, p := range postPairs {
+		place(p, x-largeItalic, x+italic)
+		out.w = max(out.w, x+p.sub.w-largeItalic, x+p.sup.w+italic)
+		x += max(p.sub.w, p.sup.w) + after
+		out.w = max(out.w, x)
 	}
 	return out
 }

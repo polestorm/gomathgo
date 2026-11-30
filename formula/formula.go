@@ -1,5 +1,7 @@
 package formula
 
+import "github.com/polestorm/gomathgo/internal/hook"
+
 // Limits that keep the cost of one formula bounded. A formula over a limit is rejected with
 // [ErrInputTooLong] or [ErrNestingTooDeep].
 const (
@@ -35,5 +37,15 @@ func MathML(src string, opt Options) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	return render(root, opt.Display), nil
+	return render(root, opt.Display, false), nil
+}
+
+func init() {
+	hook.LayoutMathML = func(src string, display, strict bool) ([]byte, error) {
+		root, err := parse(src, MaxInputLength, strict)
+		if err != nil {
+			return nil, err
+		}
+		return render(root, display, true), nil
+	}
 }

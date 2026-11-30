@@ -767,3 +767,37 @@ func TestTables(t *testing.T) {
 		t.Errorf("unknown style on mtd: %v", err)
 	}
 }
+
+// REQ: LAY-013
+// Indeksy przed podstawą: dosunięte do niej prawą krawędzią, na tych samych wysokościach co indeksy
+// za podstawą; sam odstęp ujemny nie daje ujemnej szerokości.
+func TestPrescripts(t *testing.T) {
+	font := stix(t)
+	_, r, err := render(t, font, `\prescript{14}{6}{C}`, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(r.Items) != 4 {
+		t.Fatalf("items: %+v", r.Items)
+	}
+	six, one, four, c := r.Items[0], r.Items[1], r.Items[2], r.Items[3]
+	w := func(it Item) float64 { return float64(font.Advance(it.Glyph)) / 1000 * it.Scale }
+	if !(six.Y < 0 && one.Y > 0 && near(one.Y, four.Y)) {
+		t.Errorf("heights: sub %.3f, sup %.3f %.3f", six.Y, one.Y, four.Y)
+	}
+	if !near(six.X+w(six), four.X+w(four)) || !(c.X >= four.X+w(four)-1e-9) {
+		t.Errorf("prescripts are not right-aligned before the base: %.3f, %.3f, base at %.3f", six.X+w(six), four.X+w(four), c.X)
+	}
+	_, post, _ := render(t, font, `C_6^{14}`, false)
+	if !near(post.Items[1].Y, six.Y) || !near(post.Items[2].Y, one.Y) {
+		t.Errorf("prescripts at %.3f and %.3f, postscripts at %.3f and %.3f", six.Y, one.Y, post.Items[1].Y, post.Items[2].Y)
+	}
+	_, neg, err := render(t, font, `\!`, false)
+	if err != nil || neg.Width != 0 {
+		t.Errorf(`\!: width %v, %v`, neg.Width, err)
+	}
+	root, _ := mathml.Parse(`<math><mmultiscripts><mi>x</mi><mi>a</mi></mmultiscripts></math>`)
+	if _, err := Layout(root, font); err == nil || err.(*Error).Code != ErrInvalidStructure {
+		t.Errorf("odd number of scripts: %v", err)
+	}
+}

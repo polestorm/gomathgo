@@ -85,7 +85,7 @@ func measure(src string) (time.Duration, int) {
 		start := time.Now()
 		root, err := parse(src, len(src), false)
 		if err == nil {
-			size = len(render(root, false))
+			size = len(render(root, false, false))
 		}
 		if d := time.Since(start); d < best {
 			best = d
