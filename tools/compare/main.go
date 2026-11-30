@@ -509,6 +509,74 @@ func fileSize(path string) int64 {
 	return st.Size()
 }
 
+// runtimeSize liczy rozmiar programu razem z bibliotekami współdzielonymi, które ładuje (także
+// pośrednio), bez bibliotek systemu: to, co trzeba mieć na dysku, żeby program działał. Zwraca też
+// liczbę plików. Na macOS czyta `otool -L`, na Linuksie `ldd`.
+func runtimeSize(exe string) (int64, int) {
+	exe, err := filepath.EvalSymlinks(exe)
+	if err != nil {
+		return 0, 0
+	}
+	seen := map[string]bool{}
+	var total int64
+	var visit func(path string)
+	visit = func(path string) {
+		if p, err := filepath.EvalSymlinks(path); err == nil {
+			path = p
+		}
+		if seen[path] {
+			return
+		}
+		st, err := os.Stat(path)
+		if err != nil || !st.Mode().IsRegular() {
+			return
+		}
+		seen[path] = true
+		total += st.Size()
+		for _, dep := range sharedLibraries(path, exe) {
+			visit(dep)
+		}
+	}
+	visit(exe)
+	return total, len(seen)
+}
+
+// sharedLibraries zwraca biblioteki, od których zależy plik, poza bibliotekami systemu.
+func sharedLibraries(path, exe string) []string {
+	var libs []string
+	switch runtime.GOOS {
+	case "darwin":
+		for i, line := range strings.Split(output("otool", "-L", path), "\n") {
+			name, _, ok := strings.Cut(strings.TrimSpace(line), " (")
+			if i == 0 || !ok || strings.HasPrefix(name, "/usr/lib/") || strings.HasPrefix(name, "/System/") {
+				continue
+			}
+			for _, prefix := range []string{"@rpath/", "@loader_path/", "@executable_path/"} {
+				if rest, found := strings.CutPrefix(name, prefix); found {
+					// biblioteka obok pliku albo w katalogu lib instalacji programu
+					for _, base := range []string{filepath.Dir(path), filepath.Join(filepath.Dir(exe), "..", "lib"), filepath.Dir(exe)} {
+						if _, err := os.Stat(filepath.Join(base, rest)); err == nil {
+							name = filepath.Join(base, rest)
+							break
+						}
+					}
+				}
+			}
+			libs = append(libs, name)
+		}
+	case "linux":
+		for _, line := range strings.Split(output("ldd", path), "\n") {
+			if _, target, ok := strings.Cut(line, " => "); ok {
+				name, _, _ := strings.Cut(target, " (")
+				if name = strings.TrimSpace(name); strings.HasPrefix(name, "/") {
+					libs = append(libs, name)
+				}
+			}
+		}
+	}
+	return libs
+}
+
 func dirSize(dir string) int64 {
 	var n int64
 	filepath.Walk(dir, func(_ string, info os.FileInfo, err error) error {
@@ -572,6 +640,18 @@ func run(dir string) error {
 		return err
 	}
 
+	// Ile biblioteka dodaje do programu Go: program z biblioteką minus ten sam program bez niej.
+	added := map[string]int64{}
+	for _, name := range []string{"base", "gomathgo", "treeblood"} {
+		bin := filepath.Join(tmp, "sizeprobe-"+name)
+		if err := build(bin, filepath.Join(dir, "sizeprobe", name)); err != nil {
+			return err
+		}
+		added[name] = fileSize(bin)
+	}
+	nodeSize, nodeFiles := runtimeSize(output("which", "node"))
+	pandocSize, pandocFiles := runtimeSize(output("which", "pandoc"))
+
 	var probe struct {
 		API json.RawMessage `json:"pandoc-api-version"`
 	}
@@ -598,11 +678,16 @@ func run(dir string) error {
 		},
 		Sizes: map[string]int64{
 			"gomathgo command (go build -trimpath -ldflags=\"-s -w\")": fileSize(cli),
-			"pandoc executable":                    fileSize(output("which", "pandoc")),
-			"node_modules/katex (whole package)":   dirSize(filepath.Join(dir, "node_modules", "katex")),
-			"node_modules/katex/dist/katex.min.js": fileSize(filepath.Join(dir, "node_modules", "katex", "dist", "katex.min.js")),
-			"node_modules/temml (whole package)":   dirSize(filepath.Join(dir, "node_modules", "temml")),
-			"node_modules/temml/dist/temml.min.js": fileSize(filepath.Join(dir, "node_modules", "temml", "dist", "temml.min.js")),
+			"pandoc executable": fileSize(output("which", "pandoc")),
+			fmt.Sprintf("pandoc with the %d shared libraries it loads (outside the system)", pandocFiles-1):                     pandocSize,
+			fmt.Sprintf("Node.js: the node executable with the %d shared libraries it loads (outside the system)", nodeFiles-1): nodeSize,
+			"added to a Go program by gomathgo (sizeprobe/gomathgo minus sizeprobe/base)":                                       added["gomathgo"] - added["base"],
+			"added to a Go program by treeblood (sizeprobe/treeblood minus sizeprobe/base)":                                     added["treeblood"] - added["base"],
+			"sizeprobe/base, a Go program without a formula library":                                                            added["base"],
+			"node_modules/katex (whole package)":                                                                                dirSize(filepath.Join(dir, "node_modules", "katex")),
+			"node_modules/katex/dist/katex.min.js":                                                                              fileSize(filepath.Join(dir, "node_modules", "katex", "dist", "katex.min.js")),
+			"node_modules/temml (whole package)":                                                                                dirSize(filepath.Join(dir, "node_modules", "temml")),
+			"node_modules/temml/dist/temml.min.js":                                                                              fileSize(filepath.Join(dir, "node_modules", "temml", "dist", "temml.min.js")),
 		},
 	}
 	if output("git", "status", "--porcelain", "--", "formula", "cmd", "tools") != "" {
