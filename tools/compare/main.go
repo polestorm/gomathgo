@@ -633,6 +633,10 @@ func run(dir string) error {
 	if err != nil {
 		return fmt.Errorf("%w; run tools/coverage -corpus wikipedia-technology extract first", err)
 	}
+	level5, err := readList("out/formulas-wikipedia-level5.jsonl")
+	if err != nil {
+		return fmt.Errorf("%w; run tools/coverage -corpus wikipedia-level5 extract first", err)
+	}
 	own, err := ownCorpus()
 	if err != nil {
 		return err
@@ -647,6 +651,7 @@ func run(dir string) error {
 		{"wikipedia", "hand-written formulas: <math> tags of the Wikipedia articles pinned in testdata/public/wikipedia.json", wiki},
 		{"wikipedia-physical", "hand-written formulas: <math> tags of the Wikipedia articles pinned in testdata/public/wikipedia-physical.json (held out until 2026-11-30)", held},
 		{"wikipedia-technology", "held-out hand-written formulas: <math> tags of the Wikipedia articles pinned in testdata/public/wikipedia-technology.json", tech},
+		{"wikipedia-level5", "held-out hand-written formulas: <math> tags of the Wikipedia articles pinned in testdata/public/wikipedia-level5.json", level5},
 		{"own", "testdata/corpus/*.tex, the test corpus of gomathgo (written for its own command list)", own},
 		{"probe", "invalid formulas: does the candidate report an error?", probes()},
 	} {

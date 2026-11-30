@@ -82,9 +82,9 @@ func main() {
 	root := flag.String("root", ".", "repository root")
 	failures := flag.Bool("failures", false, "measure: print the failing formulas")
 	flag.BoolVar(&strict, "strict", false, "measure: LaTeX and amsmath only (formula.Options.Strict); the result name gets the suffix -strict")
-	flag.StringVar(&corpusName, "corpus", "docx", "corpus: docx (Office Math via pandoc), wikipedia (hand-written, mathematics), wikipedia-physical (hand-written, physical sciences) or wikipedia-technology (hand-written, held out)")
+	flag.StringVar(&corpusName, "corpus", "docx", "corpus: docx (Office Math via pandoc), wikipedia (hand-written, mathematics), wikipedia-physical (hand-written, physical sciences), wikipedia-technology or wikipedia-level5 (hand-written, held out)")
 	flag.Usage = func() {
-		fmt.Fprintln(os.Stderr, "usage: coverage [-root dir] [-corpus docx|wikipedia|wikipedia-physical|wikipedia-technology] [-failures] fetch|extract|measure|pin")
+		fmt.Fprintln(os.Stderr, "usage: coverage [-root dir] [-corpus docx|wikipedia|wikipedia-physical|wikipedia-technology|wikipedia-level5] [-failures] fetch|extract|measure|pin")
 		flag.PrintDefaults()
 	}
 	flag.Parse()

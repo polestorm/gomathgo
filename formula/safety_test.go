@@ -62,15 +62,16 @@ var allowedOutput = map[string]map[string][]string{
 var colorValues = []string{
 	"#000000", "#ffffff", "#ff0000", "#00ff00", "#0000ff", "#00ffff", "#ff00ff", "#ffff00",
 	"#404040", "#808080", "#bfbfbf", "#bf8040", "#bfff00", "#808000", "#ff8000", "#ffbfbf",
-	"#bf0040", "#008080", "#800080", "#ff6321", "#8c24ff", "#661300", "#361fff", "#0080ff",
-	"#ff3b21", "#379908",
+	"#bf0040", "#008080", "#800080", "#ff6321", "#8c24ff", "#660000", "#361fff", "#0080ff",
+	"#ff3b21", "#009900",
 }
 
 // ruledCellStyles: wartości style komórki array z kreskami: wyrównanie (brak, lewe, prawe), po nim
 // dowolny podzbiór kresek w kolejności lewa, prawa, górna, dolna. 3 × 16 − 3 wartości.
 func ruledCellStyles() []string {
 	aligns := []string{"", "text-align:left;justify-items:start", "text-align:right;justify-items:end"}
-	rules := []string{"border-left:0.04em solid", "border-right:0.04em solid", "border-top:0.04em solid", "border-bottom:0.04em solid"}
+	rules := []string{"border-left:0.04em solid;padding-left:0.4em", "border-right:0.04em solid;padding-right:0.4em",
+		"border-top:0.04em solid;padding-top:0.5ex", "border-bottom:0.04em solid;padding-bottom:0.5ex"}
 	var out []string
 	for _, a := range aligns {
 		for mask := 1; mask < 16; mask++ {

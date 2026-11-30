@@ -20,11 +20,14 @@ const (
 	styleBox       = "border:0.06em solid;padding:0.2em"
 	styleOverline  = "border-top:0.05em solid;padding-top:0.1em"
 	// \cancel: kreska od lewego dolnego do prawego górnego rogu, grubości 0,06 em
-	styleCancel     = "background:linear-gradient(to top left,transparent calc(50% - 0.03em),currentColor calc(50% - 0.03em),currentColor calc(50% + 0.03em),transparent calc(50% + 0.03em))"
-	styleRuleLeft   = "border-left:0.04em solid"
-	styleRuleRight  = "border-right:0.04em solid"
-	styleRuleTop    = "border-top:0.04em solid"
-	styleRuleBottom = "border-bottom:0.04em solid"
+	styleCancel = "background:linear-gradient(to top left,transparent calc(50% - 0.03em),currentColor calc(50% - 0.03em),currentColor calc(50% + 0.03em),transparent calc(50% + 0.03em))"
+	// Kreski w array. Odstęp od kreski równy domyślnemu odstępowi komórki (MathML Core, arkusz
+	// przeglądarki: padding 0.5ex 0.4em) podajemy wprost, bo Firefox zeruje go na zewnętrznych
+	// krawędziach tabeli i treść dotykała tam kreski.
+	styleRuleLeft   = "border-left:0.04em solid;padding-left:0.4em"
+	styleRuleRight  = "border-right:0.04em solid;padding-right:0.4em"
+	styleRuleTop    = "border-top:0.04em solid;padding-top:0.5ex"
+	styleRuleBottom = "border-bottom:0.04em solid;padding-bottom:0.5ex"
 	styleNegPrefix  = "margin-left:"
 	xmlns           = "http://www.w3.org/1998/Math/MathML"
 	applyFunction   = "<mo>&#x2061;</mo>"
@@ -107,6 +110,7 @@ func nextClass(kids []*node, i int) class {
 // (The TeXbook, rozdział 18 i dodatek G):
 //   - działanie dwuargumentowe bez lewego albo prawego argumentu jest zwykłym znakiem,
 //   - nazwa funkcji dostaje wąski odstęp od sąsiedniego zwykłego atomu.
+//   - między dwiema sąsiednimi relacjami nie ma odstępu.
 func (w *writer) row(kids []*node, prev class) {
 	prevFunc := false
 	for i, n := range kids {
@@ -143,9 +147,24 @@ func (w *writer) row(kids []*node, prev class) {
 				w.space(thinSpace)
 			}
 		}
-		if n.kind == nStyle {
+		switch {
+		case n.kind == nStyle:
 			w.style(n, prev)
-		} else {
+		case n.kind == nOper && cl == cRel && (prev == cRel || nextClass(kids, i) == cRel):
+			// dwie sąsiednie relacje stoją bez odstępu między sobą (The TeXbook, tabela odstępów
+			// w rozdziale 18): `:=`, `\leq =`
+			o := *n
+			if o.lspace == "" {
+				o.lspace, o.rspace = thickSpace, thickSpace
+			}
+			if prev == cRel {
+				o.lspace = "0"
+			}
+			if nextClass(kids, i) == cRel {
+				o.rspace = "0"
+			}
+			w.oper(&o, false, "")
+		default:
 			w.node(n, tight)
 		}
 		prev, prevFunc = cl, isFunc(n)

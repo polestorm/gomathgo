@@ -30,15 +30,28 @@ const (
 // gdy dopisano wskazane przez niego braki (ADR 0008). „wikipedia-technology” (technika) jest
 // wsadem kontrolnym teraz: mierzymy na nim i niczego według niego nie dopisujemy. Wsad nie
 // powtarza artykułów wsadów wcześniejszych.
-var wikiCorpora = []struct{ name, list string }{
-	{"wikipedia", "Wikipedia:Vital articles/Level 4/Mathematics"},
-	{"wikipedia-physical", "Wikipedia:Vital articles/Level 4/Physical sciences"},
-	{"wikipedia-technology", "Wikipedia:Vital articles/Level 4/Technology"},
+var wikiCorpora = []struct {
+	name  string
+	lists []string
+}{
+	{"wikipedia", []string{"Wikipedia:Vital articles/Level 4/Mathematics"}},
+	{"wikipedia-physical", []string{"Wikipedia:Vital articles/Level 4/Physical sciences"}},
+	{"wikipedia-technology", []string{"Wikipedia:Vital articles/Level 4/Technology"}},
+	// poziom 5 tych samych trzech działów; wsad kontrolny większy od „techniki” (pytanie otwarte 22)
+	{"wikipedia-level5", []string{
+		"Wikipedia:Vital articles/Level 5/Mathematics",
+		"Wikipedia:Vital articles/Level 5/Physical sciences/Basics and measurement",
+		"Wikipedia:Vital articles/Level 5/Physical sciences/Astronomy",
+		"Wikipedia:Vital articles/Level 5/Physical sciences/Chemistry",
+		"Wikipedia:Vital articles/Level 5/Physical sciences/Earth science",
+		"Wikipedia:Vital articles/Level 5/Physical sciences/Physics",
+		"Wikipedia:Vital articles/Level 5/Technology",
+	}},
 }
 
 var (
 	wikiManifestPath string
-	wikiListTitle    string
+	wikiListTitles   []string
 	wikiEarlier      []string // manifesty wsadów wcześniejszych
 )
 
@@ -49,7 +62,7 @@ func useWiki(name string) bool {
 	wikiEarlier = nil
 	for _, c := range wikiCorpora {
 		if c.name == name {
-			wikiManifestPath, wikiListTitle = wikiManifestOf(c.name), c.list
+			wikiManifestPath, wikiListTitles = wikiManifestOf(c.name), c.lists
 			return true
 		}
 		wikiEarlier = append(wikiEarlier, wikiManifestOf(c.name))
@@ -60,7 +73,8 @@ func useWiki(name string) bool {
 type wikiManifest struct {
 	Note  string     `json:"note"`
 	Site  string     `json:"site"`
-	List  wikiPage   `json:"list"`
+	List  *wikiPage  `json:"list,omitempty"`  // wsad z jednej listy
+	Lists []wikiPage `json:"lists,omitempty"` // wsad z kilku list
 	Pages []wikiPage `json:"pages"`
 }
 
@@ -212,23 +226,38 @@ func saveWiki(p wikiPage, data []byte) error {
 // które zawierają znacznik <math>. To zmienia korpus, więc po nim pomiar trzeba powtórzyć.
 func pinWikipedia() error {
 	client := &http.Client{Timeout: 2 * time.Minute}
-	listRev, err := wikiRevisionOf(client, wikiListTitle)
-	if err != nil {
-		return err
+	var lists []wikiPage
+	var titles []string
+	seen := map[string]bool{}
+	for _, title := range wikiListTitles {
+		rev, err := wikiRevisionOf(client, title)
+		if err != nil {
+			return err
+		}
+		list, err := wikiRaw(client, rev)
+		if err != nil {
+			return err
+		}
+		lists = append(lists, wikiPage{Title: title, RevID: rev, SHA256: sum(list)})
+		for _, t := range listTitles(list) {
+			if !seen[t] {
+				seen[t] = true
+				titles = append(titles, t)
+			}
+		}
 	}
-	list, err := wikiRaw(client, listRev)
-	if err != nil {
-		return err
-	}
-	titles := listTitles(list)
 	current, err := wikiCurrent(client, titles)
 	if err != nil {
 		return err
 	}
 	m := wikiManifest{
-		Note: "Articles of the English Wikipedia named by the list (first link of every list item), at the pinned revisions, kept when their source contains a <math> tag. Text: CC BY-SA 4.0, not stored in this repository. See docs/coverage.md.",
+		Note: "Articles of the English Wikipedia named by the list or lists (first link of every list item), at the pinned revisions, kept when their source contains a <math> tag. Text: CC BY-SA 4.0, not stored in this repository. See docs/coverage.md.",
 		Site: wikiSite,
-		List: wikiPage{Title: wikiListTitle, RevID: listRev, SHA256: sum(list)},
+	}
+	if len(lists) == 1 {
+		m.List = &lists[0]
+	} else {
+		m.Lists = lists
 	}
 	// wsad nie powtarza artykułów wsadów wcześniejszych
 	skip := map[string]bool{}
@@ -267,8 +296,20 @@ func pinWikipedia() error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("%s: list revision %d, %d titles, %d articles, %d with formulas\n", wikiManifestPath, listRev, len(titles), len(names), len(m.Pages))
+	fmt.Printf("%s: %s, %d titles, %d articles, %d with formulas\n", wikiManifestPath, m.revisions(), len(titles), len(names), len(m.Pages))
 	return os.WriteFile(wikiManifestPath, append(out, '\n'), 0o644)
+}
+
+// revisions opisuje przypięte wersje list do nagłówka wyniku.
+func (m wikiManifest) revisions() string {
+	if m.List != nil {
+		return fmt.Sprintf("list revision %d", m.List.RevID)
+	}
+	revs := make([]string, len(m.Lists))
+	for i, l := range m.Lists {
+		revs[i] = strconv.FormatInt(l.RevID, 10)
+	}
+	return "list revisions " + strings.Join(revs, ", ")
 }
 
 func wikiRevisionOf(client *http.Client, title string) (int64, error) {
@@ -381,6 +422,6 @@ func extractWikipedia() error {
 		return err
 	}
 	fmt.Printf("%s: %d formulas (%d empty skipped) from %d articles\n", formulasPath, total, empty, len(m.Pages))
-	info := fmt.Sprintf("none: the content of <math> tags as written (list revision %d, %d articles)\n", m.List.RevID, len(m.Pages))
+	info := fmt.Sprintf("none: the content of <math> tags as written (%s, %d articles)\n", m.revisions(), len(m.Pages))
 	return os.WriteFile(converterPath(), []byte(info), 0o644)
 }

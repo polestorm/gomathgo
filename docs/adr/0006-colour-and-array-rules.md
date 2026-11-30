@@ -15,6 +15,11 @@ Zamyka punkt 4 ADR 0004 w tej części i rozszerza stałą listę wartości z AD
    z pamięci dokumentacji, przeliczone wzorem r = (1 − c)(1 − k); `Orange`, `Purple`, `Brown`, `Violet`,
    `RoyalBlue`, `RedOrange` i `OliveGreen` warto przy okazji porównać z tabelą xcolor (różnica dałaby inny
    odcień, nie błąd).
+   Sprawdzone 2026-11-30: wszystkie definicje cmyk zgadzają się z `dvipsnam.def` (część `dvipsnames` pliku
+   `drivers.dtx` pakietu graphics, CTAN). Wzór przeliczenia był inny niż w xcolor: xcolor liczy
+   r = 1 − min(1, c + k) (`xcolor.dtx` 3.02, „Conversion cmyk to cmy” i „Conversion cmy to rgb”). Różnica
+   dotyczy tylko kolorów z czernią: `Brown` zmieniony z `#661300` na `#660000`, `OliveGreen` z `#379908`
+   na `#009900`. Pozostałe wartości wychodzą tak samo.
 3. **`\color{red}{x}` barwi wszystko do końca grupy**, nie tylko `{x}`. Tak działa LaTeX; program Wikipedii
    i MathJax w starszych wersjach barwiły tylko następną grupę. W korpusie Wikipedii 99 ze 193 użyć ma tę
    postać, zwykle wewnątrz własnej grupy (`\mathbf{\color{red}{i}}`), gdzie oba odczytania dają to samo.

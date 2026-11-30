@@ -47,9 +47,8 @@ Wybory robocze z ADR 0001 czekają na potwierdzenie właściciela. ADR 0002–00
     `Options.Strict` je wyłącza.
 16. **`\\[długość]` przyjmowane i pomijane.** Rozstrzygnięte (właściciel, 2026-11-30, ADR 0004, punkt 3):
     zostaje; jedyny wyjątek od zasady, że nic z wejścia nie znika.
-17. **Wartości kolorów dvipsnames.** Siedem wartości (`Orange`, `Purple`, `Brown`, `Violet`, `RoyalBlue`,
-    `RedOrange`, `OliveGreen`) wpisano z pamięci definicji cmyk (ADR 0006, punkt 2). Do sprawdzenia z tabelą
-    w dokumentacji xcolor przed wydaniem.
+17. **Wartości kolorów dvipsnames.** Zrobione 2026-11-30 (ADR 0006, punkt 2): definicje cmyk zgodne ze
+    źródłem pakietu graphics; wzór przeliczenia poprawiony na ten z xcolor, co zmieniło `Brown` i `OliveGreen`.
 18. **Odstęp między parami kolumn w `align`.** W WebKit wynosi ok. 0,8 em, w amsmath jest wyraźnie szerszy.
     Poprawka wymaga kolejnej stałej wartości `style` (odstęp przed trzecią, piątą… kolumną).
 19. **Braki wskazane przez korpus kontrolny.** Zrobione 2026-11-30 (ADR 0008): dopisane `\textbf x` bez

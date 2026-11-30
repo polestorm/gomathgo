@@ -69,3 +69,7 @@ strony MDN `<mover>` i `<mo>`, zgłoszenia W3C `mathml` 247 oraz `mathml-core` 5
 tytuły kilku zgłoszeń WebKit i Mozilli oraz nagłówki testów web-platform-tests dla `mover`. Tabelę MATH
 czcionki STIX Two Math (plik systemowy macOS) odczytano własnym narzędziem `tools/mathtable`, napisanym ze
 specyfikacji OpenType. Kodu ani tabel żadnego silnika wzorów nie otwierano.
+
+Kolory (2026-11-30): definicje cmyk nazw dvipsnames porównano z plikiem `drivers.dtx` pakietu LaTeX graphics
+(CTAN i repozytorium `latex3/latex2e`), a wzór przeliczenia cmyk na rgb z plikiem `xcolor.dtx` 3.02 (CTAN).
+To źródła pakietów LaTeX, nie silników wzorów.

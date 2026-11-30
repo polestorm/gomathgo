@@ -346,7 +346,8 @@ var environments = map[string]environment{
 // dvipsnames (wielką literą), które mają odpowiednik w zestawie podstawowym albo wystąpiły w korpusie
 // publicznym. Wartość trafia do atrybutu mathcolor; lista jest zamknięta, więc żadna wartość atrybutu
 // nie pochodzi z wejścia. Zestaw podstawowy: definicje rgb z dokumentacji xcolor; dvipsnames:
-// definicje cmyk przeliczone wzorem r = (1 − c)(1 − k).
+// definicje cmyk z pliku dvipsnam.def (pakiet graphics) przeliczone tak, jak robi to xcolor:
+// r = 1 − min(1, c + k), tak samo g i b (sprawdzone ze źródłami 2026-11-30, ADR 0006).
 var colors = map[string]string{
 	"black": "#000000", "white": "#ffffff", "red": "#ff0000", "green": "#00ff00", "blue": "#0000ff",
 	"cyan": "#00ffff", "magenta": "#ff00ff", "yellow": "#ffff00", "darkgray": "#404040",
@@ -355,8 +356,8 @@ var colors = map[string]string{
 	"teal": "#008080", "violet": "#800080",
 	"Black": "#000000", "White": "#ffffff", "Red": "#ff0000", "Green": "#00ff00", "Blue": "#0000ff",
 	"Cyan": "#00ffff", "Magenta": "#ff00ff", "Yellow": "#ffff00", "Gray": "#808080",
-	"Orange": "#ff6321", "Purple": "#8c24ff", "Brown": "#661300", "Violet": "#361fff",
-	"RoyalBlue": "#0080ff", "RedOrange": "#ff3b21", "OliveGreen": "#379908",
+	"Orange": "#ff6321", "Purple": "#8c24ff", "Brown": "#660000", "Violet": "#361fff",
+	"RoyalBlue": "#0080ff", "RedOrange": "#ff3b21", "OliveGreen": "#009900",
 }
 
 // negated: relacje, których zaprzeczenie ma własny znak Unicode; pozostałym \not dopisuje

@@ -140,7 +140,7 @@ func layout(dir string) error {
 		name string
 		list []entry
 	}{{"own", own}}
-	for _, name := range []string{"wikipedia", "wikipedia-physical", "wikipedia-technology"} {
+	for _, name := range []string{"wikipedia", "wikipedia-physical", "wikipedia-technology", "wikipedia-level5"} {
 		list, err := readList("out/formulas-" + name + ".jsonl")
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "skipping %s: %v\n", name, err)
