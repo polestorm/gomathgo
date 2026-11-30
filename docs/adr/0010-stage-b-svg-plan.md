@@ -95,8 +95,17 @@ ma; powstanie z B3, razem z trybami polecenia.
 **B3 rozpoczęte:** ułamki (`mfrac`, punkt 3.3.2 specyfikacji, wymaganie `LAY-005`), obejrzane obok MathML
 w Firefoksie i Chrome (zgodne, także ułamki zagnieżdżone i w indeksach). Po bokach ułamka przyjęto odstęp
 1/16 em w miejsce piksela z arkusza przeglądarki. Stan pomiaru: **86 168 z 107 113 wzorów korpusu poziomu 5
-(80,4%)** bez przybliżeń. Zostają z B3: pierwiastki, operatory rozciągane (warianty i złożenia z części),
-duże operatory we wzorze wystawionym, operatory stałej wielkości.
+(80,4%)** bez przybliżeń. 
+**B3 zrobione** (wymagania `LAY-006`…`LAY-008`): operatory rozciągane w pionie (warianty z czcionki
+i złożenia z części), stałej wielkości (`minsize`, `maxsize`), duże operatory we wzorze wystawionym,
+pierwiastki ze stopniem. Obejrzane obok Chrome i Firefoksa: wynik jak w Chrome, także dla nawiasów
+i pierwiastka składanych z części; Firefox dobiera nieco mniejsze nawiasy (własna tolerancja), a Chrome
+zostawia przy nawiasach rozciąganych szerszy odstęp niż szerokość glifu, którą podaje specyfikacja.
+Jedno odstępstwo od litery specyfikacji: w punkcie 5.3.1 wyjątki od sprawdzania łączników są opisane
+odwrotnie do geometrii złożenia (dla prawdziwej czcionki dawałyby zakładkę zerową); przyjęto, że
+w złączeniu liczy się koniec każdej części poza ostatnią i początek każdej poza pierwszą.
+Stan pomiaru: **94 750 z 107 113 wzorów korpusu poziomu 5 (88,5%)** bez przybliżeń. Zostaje: `mover` 3959,
+`mtable` 3794, `munder` 2129, `munderover` 1962, `style` na `mrow` 478, `mpadded` 33, `mphantom` 8.
 
 ## Budowa
 

@@ -81,6 +81,9 @@ type context struct {
 	color   string // mathcolor
 	form    mathml.Form
 	hasForm bool // postać operatora wynika z położenia w wierszu
+	// vstretch to wysokość i głębokość, do których ma urosnąć operator rozciągany w pionie
+	// (MathML Core: block stretch size constraint); nil poza drugim przejściem wiersza.
+	vstretch *[2]float64
 }
 
 type engine struct {
@@ -221,6 +224,7 @@ func (e *engine) node(n *mathml.Node, c context) box {
 		return e.row(n, n.Children, e.style(n, c), false)
 	case "mi":
 		e.attrs(n, "mathvariant")
+		c.vstretch = nil
 		return e.identifier(n, e.style(n, c))
 	case "mn", "mtext":
 		e.attrs(n)
@@ -234,6 +238,13 @@ func (e *engine) node(n *mathml.Node, c context) box {
 		e.attrs(n, "linethickness")
 		e.children(n, 2)
 		return e.fraction(n, e.style(n, c))
+	case "msqrt":
+		e.attrs(n)
+		return e.root(n, nil, e.style(n, c))
+	case "mroot":
+		e.attrs(n)
+		e.children(n, 2)
+		return e.root(n, n.Children[1], e.style(n, c))
 	case "msub":
 		e.attrs(n)
 		e.children(n, 2)
@@ -404,6 +415,9 @@ func (e *engine) operator(n *mathml.Node, c context) box {
 	}
 	c = e.style(n, c)
 	c.hasForm = false
+	if n.Text == "" {
+		c.vstretch = nil
+	}
 	text := n.Text
 	if text == "-" { // MathML Core 3.2.4.3: łącznik w operatorze to znak minus
 		text = "−"
@@ -427,12 +441,24 @@ func (e *engine) operator(n *mathml.Node, c context) box {
 		}
 	}
 	op.stretchy, op.node = stretchy && !mathml.InlineAxis(n.Text), n
-	// Do etapu B3 skład nie powiększa operatorów: zamiast wyniku przybliżonego jest błąd.
-	if _, ok := n.Attr("minsize"); ok {
-		e.fail(n, ErrUnsupportedElement, "an operator of fixed size (minsize) is not laid out yet")
-	}
-	if op.largeOp && c.display {
-		e.fail(n, ErrUnsupportedElement, "a large operator in display style is not laid out yet")
+	symmetric := e.flag(n, "symmetric", dict.Symmetric)
+	op.largeOp = e.flag(n, "largeop", dict.LargeOp)
+	e.flag(n, "movablelimits", dict.MovableLimits)
+	if r := []rune(text); len(r) == 1 {
+		g := e.font.GlyphID(r[0])
+		axis := e.constant(opentype.AxisHeight, c)
+		switch {
+		case g == 0 || e.math.Vertical(g) == nil:
+			// brak konstrukcji w czcionce: zwykły tekst (MathML Core 3.2.4.3)
+		case op.stretchy && c.vstretch != nil:
+			b = e.stretchOperator(n, g, c, symmetric, axis)
+		case op.largeOp && c.display:
+			b = e.shapeVertical(n, g, e.constant(opentype.DisplayOperatorMinHeight, c), c)
+			if symmetric {
+				d := (b.asc-b.desc)/2 - axis
+				b.items, b.asc, b.desc = shift(b.items, 0, -d), b.asc-d, b.desc+d
+			}
+		}
 	}
 	if v, ok := n.Attr("lspace"); ok {
 		op.lspace = e.length(n, "lspace", v, c)
@@ -521,11 +547,16 @@ func (e *engine) row(n *mathml.Node, kids []*mathml.Node, c context, isMath bool
 	}
 	inheritForm := c.hasForm && counted == 1 // wiersz z jednym dzieckiem przekazuje postać dalej
 	addSpace := isMath || !embellished(n)
-	var b, others box
-	var stretch []box
-	prevItalic := 0.0
-	x := 0.0
-	firstBox := true
+	// Operatory rozciągane w pionie rosną do wysokości pozostałych elementów wiersza (MathML Core
+	// 3.3.1.1): najpierw składamy wszystko bez rozciągania, potem operatory rozciągane jeszcze raz,
+	// z wysokością i głębokością reszty. Wiersz, który sam jest operatorem ozdobionym, przekazuje
+	// otrzymane wymiary swojemu operatorowi.
+	incoming := c.vstretch
+	c.vstretch = nil
+	boxes := make([]box, len(kids))
+	contexts := make([]context, len(kids))
+	var target [2]float64
+	anyStretch, anyOther := false, false
 	for i, k := range kids {
 		kc := c
 		if !inheritForm {
@@ -539,12 +570,36 @@ func (e *engine) row(n *mathml.Node, kids []*mathml.Node, c context, isMath bool
 				kc.form = mathml.Infix
 			}
 		}
-		kb := e.node(k, kc)
-		if kb.op != nil && kb.op.stretchy && k.Name == "mo" {
-			stretch = append(stretch, kb)
-		} else {
-			others.asc, others.desc = max(others.asc, kb.asc), max(others.desc, kb.desc)
+		if incoming != nil && embellished(k) {
+			kc.vstretch = incoming
 		}
+		contexts[i] = kc
+		boxes[i] = e.node(k, kc)
+		if boxes[i].op != nil && boxes[i].op.stretchy && incoming == nil {
+			anyStretch = true
+		} else {
+			anyOther = true
+			target[0], target[1] = max(target[0], boxes[i].asc), max(target[1], boxes[i].desc)
+		}
+	}
+	if anyStretch {
+		if !anyOther {
+			target = [2]float64{}
+		}
+		for i, k := range kids {
+			if boxes[i].op != nil && boxes[i].op.stretchy {
+				kc := contexts[i]
+				kc.vstretch = &target
+				boxes[i] = e.node(k, kc)
+			}
+		}
+	}
+	var b box
+	prevItalic := 0.0
+	x := 0.0
+	firstBox := true
+	for i := range kids {
+		kb := boxes[i]
 		slanted := kb.op == nil && kb.italic != 0
 		if !slanted {
 			x += prevItalic
@@ -575,15 +630,6 @@ func (e *engine) row(n *mathml.Node, kids []*mathml.Node, c context, isMath bool
 			b.op = kb.op
 		}
 	}
-	// Operator rozciągany rośnie do wysokości pozostałych elementów wiersza (MathML Core 3.3.1.2).
-	// Do etapu B3 zgłaszamy błąd, gdy musiałby urosnąć.
-	if len(stretch) > 0 {
-		for _, s := range stretch {
-			if others.asc > s.asc+1e-9 || others.desc > s.desc+1e-9 {
-				e.fail(s.op.node, ErrUnsupportedElement, "a stretched operator is not laid out yet")
-			}
-		}
-	}
 	b.w = x + prevItalic
 	b.italic = prevItalic
 	if !addSpace && b.op == nil {
@@ -600,6 +646,7 @@ func (e *engine) scripts(n, baseNode, subNode, supNode *mathml.Node, c context) 
 	sc.level++
 	sc.display = false
 	sc.hasForm = false
+	sc.vstretch = nil
 	largeOp := base.op != nil && base.op.largeOp
 	italic := base.italic
 	if largeOp {
@@ -699,6 +746,7 @@ func shift(items []Item, dx, dy float64) []Item {
 func (e *engine) fraction(n *mathml.Node, c context) box {
 	kc := c
 	kc.hasForm = false
+	kc.vstretch = nil
 	if c.display {
 		kc.display = false
 	} else {
@@ -750,4 +798,256 @@ func (e *engine) fraction(n *mathml.Node, c context) box {
 		b.items = append(b.items, Item{Rect: true, X: fractionPadding, Y: axis - thickness/2, W: inner, H: thickness, Color: c.color})
 	}
 	return b
+}
+
+// flag czyta atrybut logiczny operatora; bez atrybutu obowiązuje wartość ze słownika.
+func (e *engine) flag(n *mathml.Node, name string, def bool) bool {
+	v, ok := n.Attr(name)
+	switch {
+	case !ok:
+		return def
+	case v == "true":
+		return true
+	case v == "false":
+		return false
+	}
+	e.fail(n, ErrUnsupportedAttribute, name+`="`+v+`"`)
+	return def
+}
+
+// glyphBox to pudełko jednego glifu bez zmiany kształtu: szerokość z czcionki, wysokość
+// i głębokość rysunku.
+func (e *engine) glyphBox(n *mathml.Node, g int, c context) box {
+	asc, desc := e.extent(n, g)
+	k := e.size(c.level) / float64(e.font.UnitsPerEm)
+	return box{
+		w: float64(e.font.Advance(g)) * k, asc: asc * k, desc: desc * k,
+		italic: float64(e.math.ItalicsCorrection(g)) * k,
+		items:  []Item{{Glyph: g, Scale: e.size(c.level), Color: c.color}},
+	}
+}
+
+// shapeVertical powiększa glif w pionie do rozmiaru target (MathML Core 5.3.2): glif w zwykłym
+// rozmiarze, pierwszy wystarczająco duży wariant, złożenie z części, a gdy nic nie wystarcza,
+// ostatnia z prób. Glif musi mieć konstrukcję pionową w czcionce.
+func (e *engine) shapeVertical(n *mathml.Node, g int, target float64, c context) box {
+	con := e.math.Vertical(g)
+	k := e.size(c.level) / float64(e.font.UnitsPerEm)
+	b := e.glyphBox(n, g, c)
+	if b.asc+b.desc >= target {
+		return b
+	}
+	for _, v := range con.Variants {
+		if v.Glyph <= 0 || v.Glyph >= e.font.NumGlyphs {
+			e.fail(n, ErrFont, "a glyph variant outside the font")
+		}
+		b = e.glyphBox(n, v.Glyph, c)
+		if float64(v.Advance)*k >= target {
+			return b
+		}
+	}
+	if a, ok := e.assemble(n, con.Assembly, target/k); ok {
+		out := box{asc: a.size * k, italic: float64(con.Assembly.ItalicsCorrection) * k}
+		for _, p := range a.parts {
+			_, desc := e.extent(n, p.glyph)
+			// część stoi dolną krawędzią rysunku na wysokości p.at
+			out.items = append(out.items, Item{Glyph: p.glyph, Y: (p.at + desc) * k, Scale: e.size(c.level), Color: c.color})
+			out.w = max(out.w, float64(e.font.Advance(p.glyph))*k)
+		}
+		return out
+	}
+	return b
+}
+
+type placedPart struct {
+	glyph int
+	at    float64 // położenie początku części wzdłuż kierunku wzrostu, w jednostkach czcionki
+}
+
+type assembly struct {
+	size  float64
+	parts []placedPart
+}
+
+// maxAssemblyGlyphs ogranicza złożenie: wzór nie może zażądać operatora z milionów części.
+const maxAssemblyGlyphs = 2000
+
+// assemble buduje złożenie glifu z części dla rozmiaru target w jednostkach czcionki (MathML Core
+// 5.3.1): części powtarzalne powtórzone najmniejszą wystarczającą liczbę razy, wszystkie złączenia
+// z tą samą zakładką. Zwraca fałsz dla złożenia, którego specyfikacja każe nie używać.
+func (e *engine) assemble(n *mathml.Node, a *opentype.Assembly, target float64) (assembly, bool) {
+	if a == nil || len(a.Parts) == 0 {
+		return assembly{}, false
+	}
+	omin := float64(e.math.MinConnectorOverlap)
+	var nExt, nNon int
+	var sExt, sNon float64
+	// W złączeniu biorą udział: koniec każdej części poza ostatnią i początek każdej poza pierwszą
+	// (część powtarzalna łączy się też sama ze sobą). Zewnętrzne łączniki skrajnych części mają
+	// w czcionkach długość 0 i nie są sprawdzane. Specyfikacja opisuje te wyjątki odwrotnie
+	// (początek poza ostatnią, koniec poza pierwszą), co dla prawdziwych czcionek dawałoby zakładkę
+	// zerową; przyjmujemy odczytanie zgodne z geometrią złożenia (ADR 0010).
+	joins := func(i int, p opentype.Part) (start, end bool) {
+		return i > 0 || p.Extender, i < len(a.Parts)-1 || p.Extender
+	}
+	for i, p := range a.Parts {
+		start, end := joins(i, p)
+		if start && float64(p.StartConnector) < omin || end && float64(p.EndConnector) < omin {
+			return assembly{}, false
+		}
+		if p.Glyph <= 0 || p.Glyph >= e.font.NumGlyphs {
+			e.fail(n, ErrFont, "an assembly part outside the font")
+		}
+		if p.Extender {
+			nExt++
+			sExt += float64(p.FullAdvance)
+		} else {
+			nNon++
+			sNon += float64(p.FullAdvance)
+		}
+	}
+	nonOverlapping := sExt - omin*float64(nExt)
+	if nExt == 0 || nonOverlapping <= 0 {
+		return assembly{}, false
+	}
+	r := 0
+	if need := (target - sNon + omin*float64(nNon-1)) / nonOverlapping; need > 0 {
+		if need > maxAssemblyGlyphs {
+			e.fail(n, ErrUnsupportedElement, "an operator stretched beyond the limit of "+strconv.Itoa(maxAssemblyGlyphs)+" parts")
+		}
+		r = int(need)
+		if float64(r) < need {
+			r++
+		}
+	}
+	count := nNon + r*nExt
+	if count > maxAssemblyGlyphs {
+		e.fail(n, ErrUnsupportedElement, "an operator stretched beyond the limit of "+strconv.Itoa(maxAssemblyGlyphs)+" parts")
+	}
+	overlap := 0.0
+	if count > 1 {
+		overlap = (sNon + float64(r)*sExt - target) / float64(count-1)
+		for i, p := range a.Parts {
+			start, end := joins(i, p)
+			if start {
+				overlap = minf(overlap, float64(p.StartConnector))
+			}
+			if end {
+				overlap = minf(overlap, float64(p.EndConnector))
+			}
+		}
+	}
+	out := assembly{}
+	at := 0.0
+	for _, p := range a.Parts {
+		times := 1
+		if p.Extender {
+			times = r
+		}
+		for i := 0; i < times; i++ {
+			out.parts = append(out.parts, placedPart{glyph: p.Glyph, at: at})
+			at += float64(p.FullAdvance) - overlap
+		}
+	}
+	out.size = sNon + float64(r)*sExt - overlap*float64(count-1)
+	return out, true
+}
+
+// stretchOperator rozciąga operator w pionie do wymiarów podanych przez wiersz (MathML Core
+// 3.2.4.3): operator symetryczny rośnie jednakowo nad i pod osią wzoru, minsize i maxsize
+// ograniczają rozmiar, a gotowy glif jest przesuwany tak, żeby jego środek leżał w środku celu.
+func (e *engine) stretchOperator(n *mathml.Node, g int, c context, symmetric bool, axis float64) box {
+	asc, desc := c.vstretch[0], c.vstretch[1]
+	if symmetric {
+		half := max(asc-axis, desc+axis)
+		asc, desc = half+axis, half-axis
+	}
+	base := e.glyphBox(n, g, c)
+	size := func(name string, def float64) float64 {
+		v, ok := n.Attr(name)
+		if !ok {
+			return def
+		}
+		if num, isPercent := strings.CutSuffix(strings.TrimSpace(v), "%"); isPercent {
+			f, err := strconv.ParseFloat(num, 64)
+			if err != nil || f != f || f < 0 || f > 100000 {
+				e.fail(n, ErrUnsupportedAttribute, name+`="`+v+`"`)
+			}
+			return f / 100 * (base.asc + base.desc)
+		}
+		return e.length(n, name, v, c)
+	}
+	const unlimited = 1e9
+	minsize := max(size("minsize", base.asc+base.desc), 0)
+	maxsize := max(size("maxsize", unlimited), minsize)
+	switch t := asc + desc; {
+	case t <= 0:
+		asc = minsize/2 + axis
+		desc = minsize - asc
+	case t < minsize:
+		asc = max(0, (asc-axis)*minsize/t+axis)
+		desc = minsize - asc
+	case maxsize < t:
+		asc = max(0, (asc-axis)*maxsize/t+axis)
+		desc = maxsize - asc
+	}
+	b := e.shapeVertical(n, g, asc+desc, c)
+	d := ((b.asc - b.desc) - (asc - desc)) / 2
+	b.items, b.asc, b.desc = shift(b.items, 0, -d), b.asc-d, b.desc+d
+	return b
+}
+
+// root składa pierwiastek (MathML Core 3.3.3): znak pierwiastka powiększony do wysokości treści,
+// kreska nad treścią, a dla <mroot> stopień przy znaku.
+func (e *engine) root(n, index *mathml.Node, c context) box {
+	c.vstretch = nil
+	c.hasForm = false
+	bc := c
+	bc.compact = true
+	var base box
+	if index == nil {
+		base = e.row(n, n.Children, bc, true)
+		base.op = nil
+	} else {
+		base = e.node(n.Children[0], bc)
+	}
+	g := e.font.GlyphID(0x221a)
+	if g == 0 {
+		e.fail(n, ErrMissingGlyph, "the font has no radical sign")
+	}
+	gap := e.constant(opentype.RadicalVerticalGap, c)
+	if c.display {
+		gap = e.constant(opentype.RadicalDisplayStyleVerticalGap, c)
+	}
+	thickness := e.constant(opentype.RadicalRuleThickness, c)
+	extra := e.constant(opentype.RadicalExtraAscender, c)
+	surd := e.glyphBox(n, g, c)
+	if e.math.Vertical(g) != nil {
+		surd = e.shapeVertical(n, g, thickness+gap+base.asc+base.desc, c)
+	}
+	b := box{}
+	b.asc = max(base.asc, base.asc+gap+thickness+extra)
+	b.desc = max(base.desc, surd.asc+surd.desc+extra-b.asc)
+	top := b.asc - extra // górna krawędź kreski
+	b.items = append(b.items, shift(surd.items, 0, top-surd.asc)...)
+	b.items = append(b.items, shift(base.items, surd.w, 0)...)
+	b.items = append(b.items, Item{Rect: true, X: surd.w, Y: top - thickness, W: base.w, H: thickness, Color: c.color})
+	b.w = surd.w + base.w
+	if index == nil {
+		return b
+	}
+	ic := c
+	ic.level += 2
+	ic.display = false
+	ib := e.node(index, ic)
+	before := max(0, e.constant(opentype.RadicalKernBeforeDegree, c))
+	after := max(-ib.w, e.constant(opentype.RadicalKernAfterDegree, c))
+	raise := float64(e.math.Constant(opentype.RadicalDegreeBottomRaisePercent)) / 100 * (b.asc + b.desc)
+	y := -b.desc + raise + ib.desc // linia bazowa stopnia
+	out := box{w: before + ib.w + after + b.w}
+	out.asc = max(b.asc, y+ib.asc)
+	out.desc = max(b.desc, ib.desc-y)
+	out.items = append(out.items, shift(ib.items, before, y)...)
+	out.items = append(out.items, shift(b.items, before+ib.w+after, 0)...)
+	return out
 }

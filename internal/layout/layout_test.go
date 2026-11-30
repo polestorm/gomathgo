@@ -260,10 +260,10 @@ func attrNames(s string) []string {
 // Element, którego skład jeszcze nie umie, daje błąd z kodem i położeniem, nie wynik przybliżony.
 func TestUnsupported(t *testing.T) {
 	font := stix(t)
-	_, _, err := render(t, font, `\sqrt{a}`, false)
+	_, _, err := render(t, font, `\hat{a}`, false)
 	e, ok := err.(*Error)
 	if !ok || e.Code != ErrUnsupportedElement || e.Line != 1 || e.Column < 2 {
-		t.Errorf("root: %v", err)
+		t.Errorf("accent: %v", err)
 	}
 	root, _ := mathml.Parse(`<math><mi mathvariant="bold">x</mi></math>`)
 	if _, err := Layout(root, font); err == nil || err.(*Error).Code != ErrUnsupportedAttribute {
@@ -344,5 +344,188 @@ func TestFraction(t *testing.T) {
 		if it.Rect {
 			t.Error("a fraction with linethickness 0 has a bar")
 		}
+	}
+}
+
+// extents zwraca górną i dolną krawędź rysunku całego wzoru (z zarysów glifów i prostokątów).
+func extents(t testing.TB, font *opentype.Font, r *Result) (top, bottom float64) {
+	t.Helper()
+	first := true
+	for _, it := range r.Items {
+		hi, lo := it.Y+it.H, it.Y
+		if !it.Rect {
+			o, err := font.Outline(it.Glyph)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if o.Empty {
+				continue
+			}
+			hi, lo = it.Y+o.YMax/1000*it.Scale, it.Y+o.YMin/1000*it.Scale
+		}
+		if first || hi > top {
+			top = hi
+		}
+		if first || lo < bottom {
+			bottom = lo
+		}
+		first = false
+	}
+	return top, bottom
+}
+
+// REQ: LAY-006
+// Nawias rozciągany obejmuje treść i jest symetryczny względem osi wzoru; rośnie przez warianty,
+// a potem przez złożenie z części, które pokrywa dowolną wysokość.
+func TestStretchyDelimiters(t *testing.T) {
+	font := stix(t)
+	axis := float64(font.Math.Constant(opentype.AxisHeight)) / 1000
+	for _, tex := range []string{
+		`\left( x \right)`,
+		`\left( \frac{a}{b} \right)`,
+		`\left( \dfrac{\dfrac{a}{b}}{\dfrac{c}{d}} \right)`,
+		`\left[ \dfrac{\dfrac{\dfrac{a}{b}}{c}}{\dfrac{\dfrac{d}{e}}{\dfrac{f}{g}}} \right]`,
+	} {
+		_, whole, err := render(t, font, tex, true)
+		if err != nil {
+			t.Fatalf("%s: %v", tex, err)
+		}
+		_, inner, err := render(t, font, tex[strings.Index(tex, " ")+1:strings.LastIndex(tex, ` \right`)], true)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if whole.Height < inner.Height-1e-9 || whole.Depth < inner.Depth-1e-9 {
+			t.Errorf("%s: delimiters %.3f+%.3f do not cover the content %.3f+%.3f", tex, whole.Height, whole.Depth, inner.Height, inner.Depth)
+		}
+		if d := (whole.Height - axis) - (whole.Depth + axis); d > 0.02 || d < -0.02 {
+			t.Errorf("%s: not symmetric about the axis: %.3f above, %.3f below", tex, whole.Height-axis, whole.Depth+axis)
+		}
+		// box zgodny z rysunkiem
+		top, bottom := extents(t, font, whole)
+		if top > whole.Height+0.01 || -bottom > whole.Depth+0.01 {
+			t.Errorf("%s: ink %.3f/%.3f outside the box %.3f/%.3f", tex, top, -bottom, whole.Height, whole.Depth)
+		}
+	}
+	// stała wielkość: \Big jest wyższe od \big i nie zależy od treści
+	_, small, _ := render(t, font, `\big( x`, false)
+	_, large, _ := render(t, font, `\Bigg( x`, false)
+	if !(large.Height+large.Depth > small.Height+small.Depth+0.5) {
+		t.Errorf(`\Bigg( is %.3f tall, \big( is %.3f`, large.Height+large.Depth, small.Height+small.Depth)
+	}
+	// zwykły nawias nie rośnie
+	_, plain, _ := render(t, font, `(\frac{a}{b})`, true)
+	_, frac, _ := render(t, font, `\frac{a}{b}`, true)
+	if !near(plain.Height, frac.Height) || !near(plain.Depth, frac.Depth) {
+		t.Errorf("a plain parenthesis changed the height: %.3f+%.3f and %.3f+%.3f", plain.Height, plain.Depth, frac.Height, frac.Depth)
+	}
+}
+
+// REQ: LAY-006
+// Złożenie z części (MathML Core 5.3.1): rozmiar nie mniejszy od żądanego, zakładki części
+// w granicach łączników i nie mniejsze niż najmniejsza zakładka czcionki.
+func TestAssembly(t *testing.T) {
+	font := stix(t)
+	e := &engine{font: font, math: font.Math, ink: map[int][2]float64{}}
+	n := &mathml.Node{Name: "mo", Line: 1, Column: 1}
+	for _, r := range []rune{'(', '{', '[', '|', 0x221a, 0x222b} {
+		con := font.Math.Vertical(font.GlyphID(r))
+		if con == nil || con.Assembly == nil {
+			continue
+		}
+		for _, target := range []float64{1000, 2500, 4000, 7777, 20000} {
+			a, ok := e.assemble(n, con.Assembly, target)
+			if !ok {
+				t.Errorf("U+%04X: the assembly is not usable", r)
+				break
+			}
+			if a.size < target-0.5 {
+				t.Errorf("U+%04X: size %.1f for target %.0f", r, a.size, target)
+			}
+			smallest, _ := e.assemble(n, con.Assembly, 0) // złożenie bez części powtarzalnych
+			if a.size > max(target, smallest.size)+float64(maxPartAdvance(con.Assembly)) {
+				t.Errorf("U+%04X: size %.1f far above the target %.0f", r, a.size, target)
+			}
+			for i := 1; i < len(a.parts); i++ {
+				if a.parts[i].at <= a.parts[i-1].at {
+					t.Errorf("U+%04X: parts are not in increasing order", r)
+				}
+			}
+		}
+	}
+}
+
+func maxPartAdvance(a *opentype.Assembly) int {
+	m := 0
+	for _, p := range a.Parts {
+		if p.FullAdvance > m {
+			m = p.FullAdvance
+		}
+	}
+	return m
+}
+
+// REQ: LAY-007
+// Operator n-arny we wzorze wystawionym jest powiększony co najmniej do DisplayOperatorMinHeight
+// i stoi symetrycznie względem osi; w wierszu ma zwykły rozmiar.
+func TestLargeOperators(t *testing.T) {
+	font := stix(t)
+	m := font.Math
+	min := float64(m.Constant(opentype.DisplayOperatorMinHeight)) / 1000
+	axis := float64(m.Constant(opentype.AxisHeight)) / 1000
+	_, inline, _ := render(t, font, `\int x`, false)
+	_, display, err := render(t, font, `\int x`, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if display.Height+display.Depth < min-1e-9 {
+		t.Errorf("display integral is %.3f tall, want at least %.3f", display.Height+display.Depth, min)
+	}
+	if !(inline.Height+inline.Depth < display.Height+display.Depth-0.3) {
+		t.Errorf("inline integral %.3f, display %.3f", inline.Height+inline.Depth, display.Height+display.Depth)
+	}
+	if d := (display.Height - axis) - (display.Depth + axis); d > 0.02 || d < -0.02 {
+		t.Errorf("display integral is not centred on the axis: %.3f above, %.3f below", display.Height-axis, display.Depth+axis)
+	}
+}
+
+// REQ: LAY-008
+// Pierwiastek: kreska grubości z czcionki nad treścią, w odstępie co najmniej RadicalVerticalGap,
+// znak sięga od kreski do dołu treści; stopień jest pismem mniejszym o dwa stopnie.
+func TestRoots(t *testing.T) {
+	font := stix(t)
+	m := font.Math
+	k := func(c opentype.Constant) float64 { return float64(m.Constant(c)) / 1000 }
+	for _, tex := range []string{`\sqrt{x}`, `\sqrt{\frac{a}{b}}`, `\sqrt{\dfrac{\dfrac{a}{b}}{\dfrac{c}{d}}}`} {
+		_, r, err := render(t, font, tex, false)
+		if err != nil {
+			t.Fatalf("%s: %v", tex, err)
+		}
+		_, inner, _ := render(t, font, tex[len(`\sqrt{`):len(tex)-1], false)
+		var bar Item
+		for _, it := range r.Items {
+			if it.Rect && it.Y > bar.Y {
+				bar = it
+			}
+		}
+		if !near(bar.H, k(opentype.RadicalRuleThickness)) {
+			t.Errorf("%s: bar %.4f thick, want %.4f", tex, bar.H, k(opentype.RadicalRuleThickness))
+		}
+		if gap := bar.Y - inner.Height; gap < k(opentype.RadicalVerticalGap)-1e-9 {
+			t.Errorf("%s: gap under the bar %.4f, want at least %.4f", tex, gap, k(opentype.RadicalVerticalGap))
+		}
+		if !near(r.Height, bar.Y+bar.H+k(opentype.RadicalExtraAscender)) {
+			t.Errorf("%s: height %.4f, bar top %.4f", tex, r.Height, bar.Y+bar.H)
+		}
+		top, bottom := extents(t, font, r)
+		if top > r.Height+0.01 || -bottom > r.Depth+0.01 || -bottom < inner.Depth-0.01 {
+			t.Errorf("%s: ink %.3f/%.3f, box %.3f/%.3f, content depth %.3f", tex, top, -bottom, r.Height, r.Depth, inner.Depth)
+		}
+	}
+	_, r, err := render(t, font, `\sqrt[3]{x}`, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if three := r.Items[0]; !near(three.Scale, k(opentype.ScriptScriptPercentScaleDown)*10) || three.Y <= 0 {
+		t.Errorf("index of the root: %+v", three)
 	}
 }
