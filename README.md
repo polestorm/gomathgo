@@ -97,7 +97,8 @@ of the five. There are no macros, no `\tag` or equation numbering, no `\substack
 was checked in three browsers with one font, and some constructs render worse in Chrome (see
 [Known limitations](#known-limitations)). The SVG output is new: its size agrees with Chrome's layout within
 5% for 99% of the formulas that can be compared, but its appearance was checked by eye on a few dozen
-formulas only, with one font, and it was not compared with MathJax. Of the MathML written by other converters it
+formulas only, with one font; against MathJax, which uses another font, widths agree within 20% of the
+typical ratio for 98% of the formulas and heights for 86% to 91%. Of the MathML written by other converters it
 typesets 99.9% (pandoc), 99.0% (KaTeX), 88.1% (Temml) and 73.1% (treeblood) of the held-out formulas
 ([docs/comparison.md](docs/comparison.md#mathml-from-other-converters-typeset-as-svg)); the rest is an error:
 `menclose`, arbitrary CSS, lengths in `px` or `pt`, elements inside token elements. gomathgo is new, not released, and

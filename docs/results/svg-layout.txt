@@ -1,4 +1,4 @@
-date 2026-11-30, commit fd327b2, Google Chrome 158.0.8127.88, font STIX Two Math, 20px
+date 2026-11-30, commit b1a01f8, Google Chrome 158.0.8127.88, font STIX Two Math, 20px
 the size of a formula laid out by gomathgo (without the two things Chrome does not do: script forms of glyphs and the italic correction at the end of the formula) against the size Chrome gives the <math> element of the same MathML;
 difference: the larger relative difference of width and height (extents below 8px count as 8px)
 

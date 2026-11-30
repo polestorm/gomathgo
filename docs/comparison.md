@@ -247,7 +247,7 @@ the same MathML with the same font; method, commands and caveats are in
 [methodology.md](methodology.md#svg-layout). None of the other four candidates produces SVG, so
 this is not a comparison with them.
 
-**Result of 2026-11-30**, commit `fd327b2`, Chrome 158 ([`results/svg-layout.txt`](results/svg-layout.txt),
+**Result of 2026-11-30**, commit `b1a01f8`, Chrome 158 ([`results/svg-layout.txt`](results/svg-layout.txt),
 [`results/svg-layout.tsv`](results/svg-layout.tsv)). Every formula that converts to MathML is also
 typeset as SVG, in all six inputs. "Comparable" are the distinct formulas without a construct that
 Chrome lays out differently from the specification:
@@ -266,7 +266,35 @@ included, 91.25% are within 5% and 96.60% within 10%.
 
 What this does not say: that the formulas look right. Size is one measurable part of layout. The
 remaining third of the formulas (stretched delimiters, radicals, large operators, the letter f) was
-compared with Chrome and Firefox by eye on a few dozen examples only.
+compared with Chrome and Firefox by eye on a few dozen examples only; its size is checked against
+MathJax below.
+
+## SVG layout against MathJax
+
+A second, coarser reference: the size of the SVG of `gomathgo` against the SVG of MathJax 4.1.3 for
+the same LaTeX formulas. Method and caveats: [methodology.md](methodology.md#svg-layout-against-mathjax).
+The fonts differ, so the table gives the share of formulas whose ratio of sizes is close to the median
+ratio of the corpus. Result of 2026-11-30, commit `b1a01f8`
+([`results/svg-mathjax.txt`](results/svg-mathjax.txt), formulas further than 20% away in
+[`results/svg-mathjax.tsv`](results/svg-mathjax.tsv)), held-out Level 5 corpus, 63 631 distinct formulas
+typeset by both; median ratio gomathgo / MathJax: width 0.956, height 1.000:
+
+| Formulas | Count | Width within 10% of the median | within 20% | Height within 10% | within 20% |
+|---|---|---|---|---|---|
+| compared with Chrome too | 41 380 | 88.84% | 98.04% | 78.84% | 90.56% |
+| with the constructs not comparable with Chrome | 22 251 | 87.91% | 98.64% | 62.19% | 85.47% |
+
+Widths agree as well for the formulas that could not be compared with Chrome as for the others.
+Heights agree less, in both groups: STIX Two Math places the numerator and denominator of an inline
+fraction further from the axis than the font of MathJax does (1.5 em against 1.1 em for a simple
+fraction), and formulas with delimiters around fractions inherit that.
+
+Reading the formulas furthest from the median found one defect, now fixed: a delimiter of `\left` and
+`\right` grew by one size as soon as its content had a subscript, because MathML Core has no
+counterpart of TeX's tolerance (`\delimiterfactor`, `\delimitershortfall`). The SVG layout now applies
+TeX's rule. Two differences remain and are known: `\|` grows in one large step (the font has no
+intermediate sizes for it), and `alignat` is laid out like `align`, with a gap between the column pairs
+that amsmath does not put there.
 
 ## MathML from other converters, typeset as SVG
 
