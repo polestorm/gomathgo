@@ -63,6 +63,7 @@ Dokumenty prywatne (np. QMS) nie wchodzą do korpusu ani do porównań.
 | 2026-11-29 | `104f8c9` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 15m -parallel 2` (za zgodą właściciela, po rozszerzeniu parsera) | 72 519 039 wykonań, 68 nowych wejść (razem 858), bez awarii |
 | 2026-11-29 | `a41d9c5` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 15m -parallel 2` (za zgodą właściciela, po dodaniu skrótów Wikipedii, koloru i kresek w `array`; w tle biegły krótkie testy) | 43 787 676 wykonań, 64 nowe wejścia (razem 956), bez awarii |
 | 2026-11-30 | `eaed3ab` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 15m -parallel 4` (za zgodą właściciela, po zmianie akcentów i `\overset`, ADR 0007) | 106 496 434 wykonania, 65 nowych wejść (razem 1021), bez awarii |
+| 2026-11-30 | `f1976e3` | Mac, Apple M4, darwin/arm64, zasilanie sieciowe | `go test ./formula -run '^$' -fuzz FuzzMathML -fuzztime 110s -parallel 2` (krótki przebieg kontrolny po dodaniu `\cancel` i argumentu tekstowego bez klamer) | 7 328 732 wykonania, 15 nowych wejść (razem 1041), bez awarii |
 
 Kampania 24 h na Synology (kryterium M3) należy do etapu 6.
 
