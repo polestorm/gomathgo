@@ -132,7 +132,9 @@ func Layout(root *mathml.Node, font *opentype.Font) (res *Result, err error) {
 	c = e.style(root, c)
 	b := e.row(root, root.Children, c, true)
 	// sam odstęp ujemny (np. \!) nie może dać rysunku o ujemnych wymiarach
-	return &Result{Width: max(b.w, 0), Height: max(b.asc, 0), Depth: max(b.desc, -max(b.asc, 0)), Items: b.items, Display: display}, nil
+	// Pudełko całego wzoru zawsze obejmuje linię bazową (znak wiszący nad nią, np. kropka mnożenia,
+	// nie daje ujemnej głębokości).
+	return &Result{Width: max(b.w, 0), Height: max(b.asc, 0), Depth: max(b.desc, 0), Items: b.items, Display: display}, nil
 }
 
 func (e *engine) fail(n *mathml.Node, code ErrorCode, detail string) {

@@ -16,4 +16,14 @@ What it will contain:
 - Errors of type `*formula.Error` with a fixed code, line, column and the command concerned; no partial output.
 - Limits: `MaxInputLength` (65,536 bytes) and `MaxNestingDepth` (100).
 - The command `cmd/gomathgo`.
-- Not included: SVG output, macros, `\tag` and equation numbering.
+- Not included: macros, `\tag` and equation numbering.
+
+On the main branch, planned for v0.2.0 (`docs/adr/0010-stage-b-svg-plan.md`):
+
+- Package `mathsvg`: `FromMathML` typesets any MathML Core as a self-contained SVG (glyphs as paths, size in
+  em, the baseline aligned with the surrounding text), `FromLaTeX` does the same for a LaTeX formula. The
+  layout follows the algorithms of the MathML Core specification with the constants of the OpenType MATH
+  table of the font. What cannot be laid out is an error with a code and a position.
+- Package `fonts/stixtwo`: the STIX Two Math typeface (OFL 1.1) for the SVG output. A program that produces
+  only MathML does not contain it.
+- The command `gomathgo` converts LaTeX to MathML, LaTeX to SVG and MathML to SVG (`-from`, `-to`, `-font`).

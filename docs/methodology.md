@@ -147,6 +147,45 @@ its HTML output and is not tuned for display on its own, so the pair of referenc
 about 80% of the formulas. Pages are rendered without the references' own style sheets. One
 engine, one font.
 
+## SVG layout
+
+The SVG output (package `mathsvg`) is laid out by `gomathgo` itself, so its quality has to be
+measured, not assumed. `tools/compare -svg` compares the size of every distinct formula of every
+corpus in two forms:
+
+- the SVG of `mathsvg.FromLaTeX` with the bundled STIX Two Math font: width and height in em,
+  multiplied by 20;
+- the same formula as the MathML of `formula.MathML`, laid out by headless Chrome at 20 px with the
+  same font; the tool reads the bounding box of the `<math>` element.
+
+The font and the MathML are the same on both sides, so a difference comes from the layout rules.
+The difference of a formula is the larger relative difference of width and height (extents below
+8 px count as 8 px). Results: [`results/svg-layout.txt`](results/svg-layout.txt); the formulas more
+than 5% away are listed in [`results/svg-layout.tsv`](results/svg-layout.tsv) by document, position
+and hash.
+
+```sh
+cd tools/compare
+go run . -root ../.. -svg            # needs Chrome; -chrome sets the path
+go run . -root ../.. -svg -show 40   # also print the LaTeX of the 40 formulas furthest away per corpus
+```
+
+**Chrome is a reference, not the truth.** Reading the formulas furthest away showed constructs
+that Chrome 158 lays out differently from the MathML Core specification or from the data of the
+font. The report counts formulas that contain one of them separately:
+
+| Construct | What Chrome does |
+|---|---|
+| a stretched delimiter, a radical sign, a large operator | the box is wider than the glyph that is drawn (the specification gives the width of the glyph) |
+| the italic letter f | its height is taken from the upright f, which has no descender |
+| primes | no script form of the glyph (`ssty`), so the prime is smaller; Firefox uses the script form, as `mathsvg` does |
+| `\widetilde`, `\xrightarrow` and other stretched right arrows | not stretched (the font has no horizontal variants for the ASCII tilde, and the assembly of the right arrow has a zero connector) |
+
+**Limits of the method.** It compares sizes, not appearance, in one browser with one font. A
+formula of the right size can still be laid out badly inside; the pictures compared by eye during
+development (Chrome and Firefox next to the SVG) cover a few dozen formulas, not the corpus. Firefox
+is not measured, because it cannot print the page geometry in headless mode.
+
 ## Statistics, noise and dates
 
 - Times are medians: of 30 warm passes in one process, and of 7 process runs. Counts and output

@@ -110,7 +110,17 @@ func main() {
 	root := flag.String("root", "../..", "repository root")
 	self := flag.String("self", "", "internal: convert the list with the named Go library and print the result")
 	layoutMode := flag.Bool("layout", false, "compare the size of the laid-out formulas in headless Chrome instead of time and coverage")
+	svgMode := flag.Bool("svg", false, "compare the size of the SVG output of package mathsvg with the size Chrome gives the same MathML")
 	flag.Parse()
+	if *svgMode {
+		if err := os.Chdir(*root); err != nil {
+			fatal(err)
+		}
+		if err := svgLayout(); err != nil {
+			fatal(err)
+		}
+		return
+	}
 	if *layoutMode {
 		dir, err := os.Getwd()
 		if err != nil {
