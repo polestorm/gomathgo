@@ -1,5 +1,6 @@
 // Runs one reference converter over a formula list and prints one JSON object.
-// Usage: node run.mjs katex|temml formulas.jsonl passes [emit]
+// Usage: node run.mjs katex|temml|mathjax formulas.jsonl passes [emit]
+// mathjax typesets the formula as SVG and returns its size, "width height depth" in em (from the viewBox).
 // With "emit" the result also carries the converted output (used by the layout comparison).
 // The converters are used as black boxes through their documented entry points.
 import { readFileSync } from "node:fs";
@@ -18,6 +19,25 @@ if (name === "katex") {
   const temml = (await import("temml")).default;
   version = temml.version;
   convert = (f) => temml.renderToString(f.tex, { displayMode: f.display, throwOnError: true });
+} else if (name === "mathjax") {
+  const MathJax = (await import("mathjax")).default;
+  // one SVG per formula: without this MathJax 4 splits an inline formula into several at its break points
+  // and without "noundefined" an unknown command is an error, not red text of some size
+  await MathJax.init({
+    loader: { load: ["input/tex", "output/svg"] },
+    tex: { packages: { "[-]": ["noundefined"] } },
+    svg: { linebreaks: { inline: false } },
+  });
+  version = MathJax.version;
+  convert = async (f) => {
+    const svg = MathJax.startup.adaptor.outerHTML(await MathJax.tex2svgPromise(f.tex, { display: f.display }));
+    const error = svg.match(/data-mjx-error="([^"]*)"/);
+    if (error) throw new Error(error[1]);
+    const box = svg.match(/viewBox="(\S+) (\S+) (\S+) (\S+)"/);
+    if (!box || svg.split("<svg").length !== 2) throw new Error("not one SVG with a viewBox");
+    const [, , top, width, height] = box.map(Number);
+    return [width / 1000, -top / 1000, (top + height) / 1000].join(" ");
+  };
 } else {
   throw new Error("unknown converter " + name);
 }
@@ -29,7 +49,7 @@ for (let pass = 0; pass < passes; pass++) {
   for (let i = 0; i < formulas.length; i++) {
     let out = null, error = "";
     try {
-      out = convert(formulas[i]);
+      out = await convert(formulas[i]);
     } catch (e) {
       error = String(e && e.message ? e.message : e).split("\n")[0];
     }

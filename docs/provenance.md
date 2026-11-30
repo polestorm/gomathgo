@@ -89,3 +89,7 @@ Obcy MathML (2026-11-30, ADR 0011): KaTeX, Temml, treeblood i pandoc uruchomiono
 i przeczytano ich wynik (zapis MathML kilku wzorów oraz klasy błędów naszego czytnika), nie kod. Tabelę
 `mathvariant` napisano z układu bloku Mathematical Alphanumeric Symbols standardu Unicode i z opisu atrybutu
 w MathML 3 (3.2.2); nazwy kolorów z CSS Color Module Level 4 (6.1); domyślny akcent `mover` z MathML 3 (3.4.4).
+
+MathJax (2026-11-30): pakiet `mathjax` 4.1.3 uruchomiono pod Node.js jako czarną skrzynkę (wejście TeX, wyjście
+SVG) i odczytano wymiary z atrybutu `viewBox`; kodu nie czytano. Tolerancję ogranicznika napisano z The TeXbook
+(dodatek G, reguła 19; `\delimiterfactor`, `\delimitershortfall`).

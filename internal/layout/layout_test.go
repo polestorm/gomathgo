@@ -376,6 +376,7 @@ func extents(t testing.TB, font *opentype.Font, r *Result) (top, bottom float64)
 }
 
 // REQ: LAY-006
+// REQ: LAY-019
 // Nawias rozciągany obejmuje treść i jest symetryczny względem osi wzoru; rośnie przez warianty,
 // a potem przez złożenie z części, które pokrywa dowolną wysokość.
 func TestStretchyDelimiters(t *testing.T) {
@@ -395,17 +396,28 @@ func TestStretchyDelimiters(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if whole.Height < inner.Height-1e-9 || whole.Depth < inner.Depth-1e-9 {
-			t.Errorf("%s: delimiters %.3f+%.3f do not cover the content %.3f+%.3f", tex, whole.Height, whole.Depth, inner.Height, inner.Depth)
+		// lewy ogranicznik to pierwsze glify wzoru; obejmuje treść z tolerancją TeX-a (reguła 19
+		// dodatku G: co najmniej 0,901 potrzebnej wysokości i najwyżej 0,5 em mniej)
+		k := (len(whole.Items) - len(inner.Items)) / 2
+		top, bottom := extents(t, font, &Result{Items: whole.Items[:k]})
+		need := 2 * max(inner.Height-axis, inner.Depth+axis)
+		if got := top - bottom; got < max(need*0.901, need-0.5)-0.01 {
+			t.Errorf("%s: delimiter %.3f tall for content that needs %.3f", tex, got, need)
 		}
-		if d := (whole.Height - axis) - (whole.Depth + axis); d > 0.02 || d < -0.02 {
-			t.Errorf("%s: not symmetric about the axis: %.3f above, %.3f below", tex, whole.Height-axis, whole.Depth+axis)
+		if d := (top - axis) - (-bottom + axis); d > 0.02 || d < -0.02 {
+			t.Errorf("%s: not symmetric about the axis: %.3f above, %.3f below", tex, top-axis, -bottom+axis)
 		}
 		// box zgodny z rysunkiem
-		top, bottom := extents(t, font, whole)
+		top, bottom = extents(t, font, whole)
 		if top > whole.Height+0.01 || -bottom > whole.Depth+0.01 {
 			t.Errorf("%s: ink %.3f/%.3f outside the box %.3f/%.3f", tex, top, -bottom, whole.Height, whole.Depth)
 		}
+	}
+	// treść niewiele wyższa od nawiasu (indeks dolny) nie powiększa go: tolerancja TeX-a
+	_, sub, _ := render(t, font, `\left( x_i \right)`, false)
+	_, par, _ := render(t, font, `\left( x \right)`, false)
+	if sub.Items[0].Glyph != par.Items[0].Glyph {
+		t.Errorf(`\left( x_i \right) uses a larger parenthesis than \left( x \right)`)
 	}
 	// stała wielkość: \Big jest wyższe od \big i nie zależy od treści
 	_, small, _ := render(t, font, `\big( x`, false)

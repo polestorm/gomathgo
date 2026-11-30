@@ -196,6 +196,31 @@ formula of the right size can still be laid out badly inside; the pictures compa
 development (Chrome and Firefox next to the SVG) cover a few dozen formulas, not the corpus. Firefox
 is not measured, because it cannot print the page geometry in headless mode.
 
+## SVG layout against MathJax
+
+A second reference for the SVG output, for the formulas that cannot be compared with Chrome:
+
+    cd tools/compare
+    npm ci --ignore-scripts
+    go run . -root ../.. -mathjax
+
+For the test corpus of gomathgo, the mathematics corpus and the held-out Level 5 corpus, every
+distinct formula is typeset by `mathsvg.FromLaTeX` (STIX Two Math) and by MathJax 4.1.3 (`input/tex`,
+`output/svg`, its default font; inline line breaking off, so that a formula is one SVG; the
+`noundefined` package off, so that an unknown command is an error and not red text). The size of the
+MathJax SVG is read from its `viewBox`. For formulas both typeset, the report
+([`results/svg-mathjax.txt`](results/svg-mathjax.txt)) gives the ratio gomathgo / MathJax of the width
+and of the total height. The two use different fonts, so the ratio is not expected to be 1: the report
+gives its median and the share of formulas whose ratio is within 5%, 10% and 20% of the median,
+separately for the formulas that were compared with Chrome too and for those with the constructs Chrome
+lays out differently. Formulas further than 20% away are listed, by hash, in
+[`results/svg-mathjax.tsv`](results/svg-mathjax.tsv).
+
+This is a coarse check: two engines with different fonts, different font constants (STIX Two Math
+places inline fractions higher than the font of MathJax) and different rules where TeX and MathML Core
+differ (MathML Core puts operator spacing around a relation that stands alone) agree on size only
+roughly. Its use is to find formulas that are far off and read them.
+
 ## Foreign MathML
 
 `mathsvg.FromMathML` is meant to typeset MathML from any source, so `tools/compare -foreign` measures

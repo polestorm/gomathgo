@@ -258,3 +258,23 @@ reguły TeX-a i dane czcionki OpenType rozchodzą się najbardziej.
 **Pomiar czasu powtórzony i obcy MathML** (2026-11-30): `tools/compare` na wolnej maszynie (polecenie z czcionką
 3 073 298 B, pytanie otwarte 24 zamknięte). Czytnik i skład przyjmują MathML innych narzędzi (`semantics`,
 `class`, `mathvariant`, kolory nazwane; wymagania `LAY-014`…`LAY-017`, decyzje i wynik w ADR 0011).
+
+**MathJax jako drugie odniesienie** (2026-11-30, `tools/compare -mathjax`, `docs/results/svg-mathjax.txt`):
+wymiary naszego SVG wobec SVG z MathJax 4.1.3 dla tych samych wzorów LaTeX. Czcionki są różne, więc miarą jest
+odległość stosunku wymiarów od jego mediany; osobno liczone są wzory, których nie dało się porównać z Chrome.
+Czytanie wzorów najdalszych od mediany dało trzy ustalenia:
+
+- **Odstępstwo od litery specyfikacji: tolerancja ogranicznika** (wymaganie `LAY-019`). MathML Core każe
+  rozciągnąć ogranicznik co najmniej do wysokości treści, więc `\left( x_i \right)` dostawał nawias o stopień
+  większy, a `\left\| e_i \right\|` kreski wysokości 1,76 em. TeX (reguła 19 dodatku G) zadowala się 0,901
+  potrzebnej wysokości i najwyżej 5 pt mniej. Skład SVG stosuje regułę TeX-a; przeglądarka składająca nasz
+  MathML nadal rośnie według MathML Core.
+- **Czcionka: `‖` rośnie skokiem.** STIX Two Math ma dla `|` i `‖` jeden wariant i złożenie z dwóch części;
+  łącznik końcowej części `‖` ma 100 jednostek (u `|` 800), więc pierwsze złożenie ma 1,75 em. Norma z treścią
+  wyższą niż ok. 1,03 em dostaje od razu takie kreski. Zostaje, jak jest (dane czcionki).
+- **`alignat` jest szersze niż w LaTeX-u**: składamy je jak `align`, z odstępem między parami kolumn (CMD-029),
+  a amsmath odstępu w `alignat` nie daje. To własność naszego MathML, nie składu (pytanie otwarte 18).
+
+Wysokość ułamka w wierszu (u nas ok. 1,5 em, w MathJax ok. 1,1 em) wynika ze stałych czcionki STIX
+(`FractionNumeratorShiftUp` 585) i zgadza się z Chrome.
+

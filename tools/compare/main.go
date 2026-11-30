@@ -111,7 +111,21 @@ func main() {
 	self := flag.String("self", "", "internal: convert the list with the named Go library and print the result")
 	layoutMode := flag.Bool("layout", false, "compare the size of the laid-out formulas in headless Chrome instead of time and coverage")
 	foreignMode := flag.Bool("foreign", false, "measure how much of the MathML written by the other converters mathsvg.FromMathML accepts")
+	mathjaxMode := flag.Bool("mathjax", false, "compare the size of the SVG of gomathgo with the SVG of MathJax")
 	flag.Parse()
+	if *mathjaxMode {
+		dir, err := os.Getwd()
+		if err != nil {
+			fatal(err)
+		}
+		if err := os.Chdir(*root); err != nil {
+			fatal(err)
+		}
+		if err := mathjaxLayout(dir); err != nil {
+			fatal(err)
+		}
+		return
+	}
 	if *foreignMode {
 		dir, err := os.Getwd()
 		if err != nil {

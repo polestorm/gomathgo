@@ -1077,11 +1077,25 @@ func (e *engine) assemble(n *mathml.Node, a *opentype.Assembly, target float64) 
 // stretchOperator rozciąga operator w pionie do wymiarów podanych przez wiersz (MathML Core
 // 3.2.4.3): operator symetryczny rośnie jednakowo nad i pod osią wzoru, minsize i maxsize
 // ograniczają rozmiar, a gotowy glif jest przesuwany tak, żeby jego środek leżał w środku celu.
+const (
+	delimiterFactor    = 0.901
+	delimiterShortfall = 0.5
+)
+
 func (e *engine) stretchOperator(n *mathml.Node, g int, c context, symmetric bool, axis float64) box {
 	asc, desc := c.vstretch[0], c.vstretch[1]
 	if symmetric {
 		half := max(asc-axis, desc+axis)
 		asc, desc = half+axis, half-axis
+	}
+	// Tolerancja TeX-a (The TeXbook, dodatek G, reguła 19): ogranicznik nie musi pokryć całej
+	// wysokości treści, wystarczy \delimiterfactor (901/1000) i najwyżej \delimitershortfall (5 pt
+	// przy piśmie 10 pt, czyli 0,5 em) mniej. MathML Core tej tolerancji nie ma (5.3: znak co
+	// najmniej wysokości treści), przez co nawias przy x_i rośnie o stopień; tu trzymamy się TeX-a
+	// (ADR 0010, odstępstwa).
+	if t := asc + desc; t > 0 && !e.opt.LikeChrome {
+		need := max(t*delimiterFactor, t-delimiterShortfall*e.size(c.level))
+		asc, desc = (asc-axis)*need/t+axis, (desc+axis)*need/t-axis
 	}
 	base := e.glyphBox(n, g, c)
 	size := func(name string, def float64) float64 {

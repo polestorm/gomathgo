@@ -35,7 +35,7 @@ MathML Core. Publiczny pakiet: `mathsvg` (`FromMathML`, `FromLaTeX`); polecenie 
 Po zmianie składu: `go test ./mathsvg -update` (wzorzec skrótów SVG; zmienione wzory obejrzeć obok MathML
 w Chrome i Firefoksie przez `LAYOUT_DUMP`/`LAYOUT_FORMULAS` w `internal/layout`) i `go run ./tools/svglayout`
 (M8: wymiary wobec Chrome). Obcy MathML (ADR 0011): po zmianie czytnika albo składu powtórz `go run . -root ../.. -foreign`
-w `tools/compare`; braki zamykamy według korpusu matematyki, korpus poziomu 5 jest kontrolny. Zostaje: MathJax jako drugie odniesienie, kampania fuzzingu. Każdy nowy element składu oglądamy obok MathML w Firefoksie i Chrome (`LAYOUT_DUMP` i
+w `tools/compare`; braki zamykamy według korpusu matematyki, korpus poziomu 5 jest kontrolny. Drugie odniesienie wymiarów: `go run . -root ../.. -mathjax -show 40` w `tools/compare` (MathJax, inna czcionka; czytać wzory najdalsze od mediany). Zostaje: porównanie obrazów, kampania fuzzingu. Każdy nowy element składu oglądamy obok MathML w Firefoksie i Chrome (`LAYOUT_DUMP` i
 `LAYOUT_FORMULAS` w `TestDumpPage`) i mierzymy na korpusie poziomu 5.
 
 Kod: `formula/lexer.go` (skaner), `parser.go` (drzewo, limity, błędy), `symbols.go` i `variant.go` (zamknięte
