@@ -37,6 +37,11 @@ Advantage of `gomathgo`:
 | Temml | +0.77 points | +82.4% | +77.7% | +74.2% | +13.4% |
 | pandoc | +2.61 points | — | +95.1% | +88.5% | +33.1% |
 
+Peak memory of the two Go libraries differs by less than the spread between runs: the run of commit
+`29620aa` (the previous version of [`results/compare.txt`](results/compare.txt) in the history of the
+repository) gave 62.3 MB for `gomathgo` and 60.5 MB for treeblood. The README quotes the best value
+of each over the two runs, 60.8 MB and 60.5 MB.
+
 With `Options.Strict` `gomathgo` converts 105 173 formulas (98.07%), which is below KaTeX and
 Temml: the difference is the Wikipedia shortcuts described below. treeblood's number includes
 formulas it accepts without understanding (see "Invalid formulas").
