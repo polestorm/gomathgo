@@ -215,8 +215,10 @@ or newer.
   ([docs/comparison.md](docs/comparison.md#svg-layout-against-chrome)).
 - Fuzzing so far: short runs only (the longest 15 minutes, 106 million executions, for MathML; one minute
   each for the font reader, the MathML reader and the SVG output), without a failure left open.
-- Not yet done: the 24-hour fuzzing campaign, a comparison of the SVG with MathJax, a trial of the SVG in a
-  PDF renderer.
+- A page with the SVG of inline and displayed formulas was turned into PDF by
+  [gopdfgo](https://github.com/polestorm/gopdfgo) without a change to it: the formulas sit on the baseline of
+  the text and follow its font size.
+- Not yet done: the 24-hour fuzzing campaign, a comparison of the SVG with MathJax.
 
 ## The test corpus
 

@@ -160,7 +160,17 @@ porównywalnych to, w przeczytanej części, zachowania Chrome (brak poprawki ku
 a następnym znakiem, postać operatora po odstępie, pudełko wzoru zaczynającego się od indeksu).
 
 Zostaje z B6: porównanie z MathJax, porównanie obrazów (nie tylko wymiarów), przeczytanie większej próbki
-wzorów z konstrukcjami wyłączonymi z porównania. Potem B7 (próba w `gopdfgo`, kampania fuzzingu, wydanie).
+wzorów z konstrukcjami wyłączonymi z porównania.
+
+**B7, próba w `gopdfgo` (2026-11-30).** Strona HTML z pięcioma wzorami w wierszu tekstu, pięcioma wzorami
+wystawionymi (suma z granicami, całka, macierz, `cases`, pochodna w nawiasach ze strzałką, klamrą i kolorową
+ramką) oraz tymi samymi wzorami przy piśmie 8 pt i 20 pt, z SVG wstawionym wprost w HTML, zamieniona na PDF
+poleceniem `gopdfgo` (wersja 0.1.1, bez żadnej zmiany w tamtym repozytorium). Wynik: wszystkie wzory
+narysowane, wzory w wierszu stoją na linii bazowej tekstu, rozmiar idzie za rozmiarem pisma, kolor
+zachowany; układ strony taki sam jak tego samego HTML w Chrome 158 (porównanie obrazów na oko). Łańcuch
+LaTeX → SVG → HTML → PDF działa więc bez przeglądarki i bez środowiska JavaScript. Po stronie `gopdfgo`
+zostaje decyzja, czy sam zamienia `<math>` z HTML przez `mathsvg.FromMathML`; po naszej: kampania fuzzingu
+i wydanie.
 
 ## Budowa
 

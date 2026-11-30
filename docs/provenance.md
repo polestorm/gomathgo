@@ -72,6 +72,8 @@ kodu), co wydają inne narzędzia: MathJax, KaTeX, Temml, pandoc, treeblood, `d2
 `go-tex/math`, `go-latex/latex`. W `gopdfgo` (nasz moduł) obejrzano listę elementów SVG, które rysuje,
 i interfejs jego zależności do czcionek (`go-text/typesetting`: czy czyta tabelę MATH; nie czyta).
 
+Próba w `gopdfgo` (2026-11-30): uruchomiono jego polecenie na stronie HTML z naszym SVG; kodu nie zmieniano.
+
 Podstawy akcentów (ADR 0007, 2026-11-30): czytano MathML Core (Editor's Draft 2026-10-01), MathML 3 (rozdziały
 3 i 7, dodatek C), MathML 4 (Working Draft 2026-11-29), Unicode UTR #25, specyfikację tabeli OpenType MATH,
 strony MDN `<mover>` i `<mo>`, zgłoszenia W3C `mathml` 247 oraz `mathml-core` 52, 137, 254, 301, 309, 311,
