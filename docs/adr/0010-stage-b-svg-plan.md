@@ -81,7 +81,16 @@ zagnieżdżenie 18); fuzzing 45 s, 8,7 mln wykonań, bez awarii. Częstość ele
 kolejność składu: `mi` 483 646, `mo` 436 891, `mn` 142 390, `mrow` 82 880, `msub` 80 748, `msup` 47 059,
 `mspace` 35 496, `mfrac` 34 981, `mtd` 30 072, `mtext` 19 827, `msubsup` 8929, `mover` 7783, `mtable` 4887,
 `msqrt` 4593, `munder` 3858, `munderover` 3448, `mstyle` 1328, `mroot` 224, `mphantom` 154, `mpadded` 117.
-Następny jest B2: pudełka, zapis SVG i skład tokenów, `mrow`, `mspace` oraz indeksów.
+
+**B2 zrobione w pierwszej wersji** (`internal/layout`, wymagania `LAY-001`…`LAY-004`, `SVG-001`, `SVG-002`):
+pudełka, skład tokenów, wiersza, odstępów i indeksów według punktów 3.2.1.1, 3.3.1.2 i 3.4.1 specyfikacji,
+zapis SVG. Dwanaście wzorów obejrzanych obok MathML w Firefoksie 161 i Chrome 158 (ta sama czcionka): układ
+zgodny; primy jak w Firefoksie (kształt `ssty`), w Chrome są mniejsze. Bez przybliżeń (operator, który
+powinien urosnąć, daje błąd) składa się **78 947 z 107 113 wzorów korpusu poziomu 5 (73,7%)**. Czego brakuje,
+według liczby wzorów: `mfrac` 12 568, `mtable` 3672, `mover` 3293, `munder` 1817, duży operator we wzorze
+wystawionym 1527, `munderover` 1507, `msqrt` 1470, operator rozciągany 1397, operator stałej wielkości 414,
+`style` na `mrow` (kreska, skreślenie) 409, `mroot` 84, `mphantom` 6, `mpadded` 2. Publicznego API jeszcze nie
+ma; powstanie z B3, razem z trybami polecenia.
 
 ## Budowa
 
