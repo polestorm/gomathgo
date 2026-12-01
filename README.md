@@ -217,13 +217,14 @@ or newer.
   distinct formulas of the held-out corpus that can be compared with Chrome's layout of the same MathML,
   99.77% are within 5% of its size and 98.47% within 2%, and the picture coincides with Chrome's within
   0.05 em for 98.42% ([docs/comparison.md](docs/comparison.md#svg-layout-against-chrome)).
-- Fuzzing so far: short runs only (the longest 15 minutes, 106 million executions, for MathML; five minutes
-  each for LaTeX to SVG and MathML to SVG; one minute each for the font reader and the MathML reader),
-  without a failure left open.
+- Fuzzing so far: short runs only (4.1 core-hours in all; the longest 15 minutes, 106 million executions, for
+  MathML), without a failure left open. A 24-hour wall-clock campaign of all six fuzzers on ten cores started
+  on 2026-12-01; every run is listed in [docs/test-log.md](docs/test-log.md).
 - A page with the SVG of inline and displayed formulas was turned into PDF by
   [gopdfgo](https://github.com/polestorm/gopdfgo) without a change to it: the formulas sit on the baseline of
-  the text and follow its font size.
-- Not yet done: the 24-hour fuzzing campaign, a comparison of the SVG with MathJax.
+  the text and follow its font size. gopdfgo now typesets the `<math>` elements of an HTML page through
+  `mathsvg.FromMathML` (on its main branch).
+- Not yet done: the end of the 24-hour fuzzing campaign.
 
 ## The test corpus
 
@@ -284,6 +285,7 @@ inside a browser, where their runtime is already there.
 - [docs/provenance.md](docs/provenance.md) (in Polish): the specifications the code is written from and the
   clean-room rules.
 - [docs/CHANGELOG.md](docs/CHANGELOG.md): releases; tags are signed.
+- [docs/test-log.md](docs/test-log.md): every fuzzing run and every corpus run, by release.
 - In Polish: [docs/testing.md](docs/testing.md) (tests and dated measurements), [requirements/](requirements/)
   (numbered requirements), [docs/adr/](docs/adr/) (decisions), [docs/roadmap.md](docs/roadmap.md).
 

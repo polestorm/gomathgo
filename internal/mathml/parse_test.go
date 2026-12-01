@@ -229,3 +229,26 @@ func FuzzParse(f *testing.F) {
 		}
 	})
 }
+
+// REQ: MIN-003
+// Zawartość adnotacji nie jest częścią wzoru: tekst, obce elementy i nieznane nazwy znaków są w niej
+// pomijane, ale znaczniki muszą być poprawnie zbudowane i domknięte.
+func TestAnnotationContent(t *testing.T) {
+	root, err := Parse(`<math><semantics><mi>x</mi><annotation-xml encoding="text/html"><p title="&copy;">a <b>b</b>&hellip;<br/></p><mi><i>x</i></mi></annotation-xml></semantics></math>`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if a := root.Children[0].Children[1]; a.Name != "annotation-xml" || len(a.Children) != 2 || a.Children[0].Name != "p" {
+		t.Errorf("annotation: %+v", a)
+	}
+	for src, code := range map[string]ErrorCode{
+		`<math><semantics><mi>x</mi><annotation-xml><p>a</annotation-xml></semantics></math>`:       ErrUnbalanced,
+		`<math><semantics><mi>x</mi><annotation>a</annotation><b>t</b></semantics></math>`:          ErrMisplacedText,
+		`<math><semantics><mi>x</mi><annotation>a</annotation></semantics><mi>&hellip;</mi></math>`: ErrUnknownEntity,
+	} {
+		var e *Error
+		if _, err := Parse(src); !errors.As(err, &e) || e.Code != code {
+			t.Errorf("%s: %v, want %s", src, err, code)
+		}
+	}
+}

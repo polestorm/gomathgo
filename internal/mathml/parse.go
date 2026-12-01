@@ -67,7 +67,9 @@ const (
 // tokenElements: elementy, których treścią jest tekst.
 var tokenElements = map[string]bool{"mi": true, "mn": true, "mo": true, "mtext": true, "ms": true}
 
-// textElements: elementy, w których tekst jest dozwolony, ale nie jest częścią wzoru.
+// textElements: adnotacje. Ich zawartość nie jest częścią wzoru: wolno w niej zapisać tekst i dowolne
+// elementy (także HTML w annotation-xml), a czytnik sprawdza tylko, czy znaczniki są poprawnie
+// zbudowane i domknięte. Odwołań znakowych w adnotacji nie rozwija, więc nieznana nazwa nie jest tam błędem.
 var textElements = map[string]bool{"annotation": true, "annotation-xml": true}
 
 // entities: odwołania nazwane, które wolno zapisać bez deklaracji w XML, oraz kilka nazw HTML
@@ -88,6 +90,8 @@ type parser struct {
 	pos  int
 	line int
 	col  int
+	// annotation: liczba otwartych adnotacji, w których stoi czytnik
+	annotation int
 }
 
 func (p *parser) fail(code ErrorCode, detail string) {
@@ -210,6 +214,10 @@ func (p *parser) element(depth int) *Node {
 	n := &Node{Line: p.line, Column: p.col}
 	p.advance(1) // <
 	n.Name = p.name()
+	if textElements[n.Name] {
+		p.annotation++
+		defer func() { p.annotation-- }()
+	}
 	for {
 		before := p.pos
 		p.skipSpace()
@@ -241,7 +249,12 @@ func (p *parser) element(depth int) *Node {
 		if end < 0 {
 			p.fail(ErrSyntax, "the value of attribute "+a.Name+" is not closed")
 		}
-		a.Value = p.text(end, true)
+		if p.annotation > 0 {
+			a.Value = p.src[p.pos : p.pos+end]
+			p.advance(end)
+		} else {
+			a.Value = p.text(end, true)
+		}
 		p.advance(1)
 		if _, dup := n.Attr(a.Name); dup {
 			p.failAt(line, col, ErrDuplicateAttr, "attribute "+a.Name+" appears twice")
@@ -275,7 +288,7 @@ func (p *parser) element(depth int) *Node {
 			if p.hasPrefix("<!") || p.hasPrefix("<?") {
 				p.fail(ErrSyntax, "declarations, CDATA sections and processing instructions are not accepted")
 			}
-			if tokenElements[n.Name] {
+			if tokenElements[n.Name] && p.annotation == 0 {
 				p.fail(ErrSyntax, "an element inside <"+n.Name+">")
 			}
 			n.Children = append(n.Children, p.element(depth+1))
@@ -285,10 +298,14 @@ func (p *parser) element(depth int) *Node {
 		if end < 0 {
 			end = len(p.src) - p.pos
 		}
+		if p.annotation > 0 {
+			p.advance(end)
+			continue
+		}
 		line, col := p.line, p.col
 		s := p.text(end, false)
 		switch {
-		case tokenElements[n.Name] || textElements[n.Name]:
+		case tokenElements[n.Name]:
 			text.WriteString(s)
 		case strings.TrimLeft(s, " \t\r\n") != "":
 			p.failAt(line, col, ErrMisplacedText, "text directly inside <"+n.Name+">")

@@ -849,6 +849,8 @@ func TestSemanticsAndInertAttributes(t *testing.T) {
 	for _, src := range []string{
 		`<math><semantics><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x+1 &amp; y</annotation></semantics></math>`,
 		`<math><semantics><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation-xml encoding="MathML-Content"><apply><plus/></apply></annotation-xml></semantics></math>`,
+		// adnotacja z HTML: tekst w dowolnych elementach, element w tokenie i nieznana nazwa znaku
+		`<math><semantics><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation-xml encoding="text/html"><p title="&copy;">x <b>plus</b> one<br/></p><mi><i>x</i></mi>&hellip;</annotation-xml></semantics></math>`,
 		`<math class="a b" id="f1"><mrow data-x="1"><mi class="v">x</mi><mo tabindex="0">+</mo><mn nonce="n">1</mn></mrow></math>`,
 	} {
 		if got := layoutSource(t, font, src); !sameLayout(plain, got) {

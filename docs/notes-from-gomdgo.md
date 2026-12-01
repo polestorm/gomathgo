@@ -63,7 +63,10 @@ Pełny zapis: ADR 0010, sekcja „Postać wzoru w HTML i w PDF”. Stan sąsiad�
   w HTML (`mathsvg.FromLaTeX`) jest opcją odbiorcy.
 - **`gomdgo`:** nic do zmiany; `Config.Math` (ADR 0019, commit `bc9ca36`, jeszcze bez wydania) wystarcza.
   Przykład w `docs/usage.md` z `formula.MathML` zgadza się z ustawieniem domyślnym.
-- **`gopdfgo`:** dziś nie składa `<math>`. Propozycja: punkt rozszerzenia w układzie `Config.Math`, funkcja
+- **`gopdfgo` (uzupełnienie 2026-12-01):** zrobione po jego stronie (ADR 0057: `htmlpdf.Options.Math`, adapter
+  w poleceniu ze znacznikiem `nomath`, błąd wzoru daje ostrzeżenie i tekst). Odpowiedzi na jego zgłoszenia są
+  w naszym ADR 0011, sekcja „Zgłoszenia pierwszego odbiorcy”. Stan sprzed tej daty:
+- **`gopdfgo`:** nie składał `<math>`. Propozycja: punkt rozszerzenia w układzie `Config.Math`, funkcja
   „`<math>` → SVG” podana przez wywołującego, bez importu `gomathgo`. Wstawiony `<svg>` rysuje już teraz:
   próba z 2026-11-30 (wersja 0.1.1, bez zmian u niego) pokazała wzory w wierszu na linii bazowej, rozmiar za
   rozmiarem pisma i zachowany kolor (ADR 0010). Kolor otaczającego tekstu wzór bierze sam

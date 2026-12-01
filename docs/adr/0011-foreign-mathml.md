@@ -64,3 +64,24 @@ naszego składu tych samych wzorów z LaTeX-u.
 - `menclose` czeka na pomiar u odbiorcy.
 - Niezerowe długości bezwzględne (`px`, `pt`) dopiero, gdy poprosi o to `gopdfgo` (wymagają opcji z rozmiarem
   pisma).
+
+## Zgłoszenia pierwszego odbiorcy (`gopdfgo`, jego ADR 0057, 2026-12-01)
+
+`gopdfgo` zamienia `<math>` z HTML przez `mathsvg.FromMathML` (funkcja w `htmlpdf.Options.Math`, adapter
+w poleceniu). Zgłosił cztery rzeczy:
+
+1. **`annotation-xml` z treścią HTML dawał `misplaced-text`.** Poprawione: zawartość adnotacji nie jest częścią
+   wzoru, więc czytnik pomija w niej tekst, obce elementy, element w tokenie i nieznane nazwy znaków;
+   sprawdza tylko budowę i domknięcie znaczników (MIN-003, `TestAnnotationContent`). Nie jest to przybliżenie:
+   adnotacji nie rysujemy (punkt 2).
+2. **Odstęp za `∛x` w Chrome.** Bez zmiany. Pomiar z tą samą czcionką przy 100 px: pudełko `msqrt` z `x` ma
+   w Chrome 1,771 em, a znak pierwiastka i podstawa kończą się na 1,353 em, czyli na naszej szerokości; dla
+   `mroot` 1,836 em wobec naszych 1,418 em. Chrome dodaje więc za pierwiastkiem 0,418 em, tak samo ze stopniem
+   i bez. Specyfikacja (MathML Core 3.3.3) daje szerokość znaku i podstawy. To znane odstępstwo Chrome
+   („pudełko szersze niż rysowany glif”, `docs/methodology.md`), odtwarzane tylko w trybie porównawczym.
+3. **`xlink:href` na tokenie** zostaje błędem `unsupported-attribute`: wynik nie niesie odsyłaczy (SVG-001),
+   a pominięcie odsyłacza po cichu byłoby utratą treści. Do ponownej oceny, gdy pojawi się w dokumentach.
+4. **`menclose` i długości w `px`/`pt`:** korpus `gopdfgo` nie ma ani jednego `<math>`, więc pomiaru nie ma;
+   obie decyzje czekają na dokumenty odbiorcy (`gopressgo`).
+
+Pola `Image` (`SVG`, `Width`, `Height`, `Depth`, `Display`) odbiorcy wystarczają.

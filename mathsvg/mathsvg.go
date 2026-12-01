@@ -129,7 +129,8 @@ func itoa(v int) string {
 // and a colour of the form #rrggbb.
 //
 // Beyond what gomathgo writes itself, it accepts what other converters commonly write: a
-// semantics element (the annotations are not drawn), the attributes class, id, nonce, tabindex
+// semantics element (the annotations are not drawn and their content, HTML included, is only
+// checked for well-formed tags), the attributes class, id, nonce, tabindex
 // and data-* (ignored, as in a browser without the author's stylesheet), mathvariant with the
 // values of MathML 3 (characters are replaced by their mathematical alphanumeric forms), CSS
 // colour names, an accent attribute on the operator of an mover, and the table attributes of

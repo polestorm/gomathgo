@@ -26,7 +26,7 @@ On the main branch, planned for v0.2.0 (`docs/adr/0010-stage-b-svg-plan.md`):
   em, the colour and the baseline of the surrounding text), `FromLaTeX` does the same for a LaTeX formula. The
   layout follows the algorithms of the MathML Core specification with the constants of the OpenType MATH
   table of the font. What cannot be laid out is an error with a code and a position.
-- `FromMathML` reads MathML written by other converters: `semantics` with annotations, `class` and other
+- `FromMathML` reads MathML written by other converters: `semantics` with annotations (of any content, HTML included), `class` and other
   attributes without an effect on layout, `mathvariant` with the values of MathML 3, CSS colour names, relative
   `scriptlevel`, `lspace` and `voffset` on `mpadded`, the table attributes of MathML 3 (`rowspacing`,
   `columnspacing`, `columnalign`, `rowlines`, `columnlines`, `frame`). Measured on the held-out corpus, it typesets

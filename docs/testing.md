@@ -22,8 +22,9 @@ i `../gomdgo/docs/testing.md`. Wszystkie testy uruchamia `go test ./...`.
 | `TestRun` (`cmd/gomathgo`) | — | polecenie: argumenty, wejście standardowe, kody wyjścia |
 
 Fuzzing według reguły globalnej: kampanie na stacji M5 Pro przez `~/fuzz/queue.sh` (skrypt zadania:
-`tools/fuzz/run.sh`), lokalnie tylko krótkie przebiegi (≤ 2 min, `-parallel 2`). Wyniki zapisujemy tutaj
-z hostem i sprzętem.
+`tools/fuzz/run.sh`), lokalnie tylko krótkie przebiegi (≤ 2 min, `-parallel 2`). Od 2026-12-01 każdy przebieg
+fuzzingu i każdy przebieg korpusów dopisujemy do `docs/test-log.md` (po angielsku, reguła wspólna rodziny);
+tabela niżej zostaje jako zapis sprzed tej daty.
 
 ## Korpus
 
