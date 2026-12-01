@@ -333,7 +333,7 @@ remains and is known: `\|` grows in one large step (the font has no intermediate
 ## MathML from other converters, typeset as SVG
 
 Does `mathsvg.FromMathML` accept MathML it did not write? Method:
-[methodology.md](methodology.md#foreign-mathml). Result of 2026-11-30
+[methodology.md](methodology.md#foreign-mathml). Result of 2026-12-01, commit `8d29ba9`
 ([`results/foreign-mathml.txt`](results/foreign-mathml.txt), reasons in
 [`results/foreign-mathml.tsv`](results/foreign-mathml.tsv)); distinct formulas the producer converted:
 
@@ -343,7 +343,7 @@ Does `mathsvg.FromMathML` accept MathML it did not write? Method:
 | pandoc 3.14 | 17 579 of 17 588 (99.95%) | 64 320 of 64 360 (99.94%) |
 | KaTeX 0.19.1 | 17 716 of 17 925 (98.83%) | 65 048 of 65 719 (98.98%) |
 | Temml 0.14.0 | 15 947 of 17 952 (88.83%) | 57 993 of 65 833 (88.09%) |
-| treeblood 0.1.16 | 13 203 of 18 120 (72.86%) | 48 633 of 66 504 (73.13%) |
+| treeblood 0.1.16 | 13 238 of 18 120 (73.06%) | 48 672 of 66 504 (73.19%) |
 
 The rest is an error with a code, not an approximation. The main reasons: for KaTeX elements inside `mo` and `mi` and `mathbackground`; for Temml arbitrary
 `style` declarations, elements inside `mtext` and `menclose`; for treeblood `lspace` and `style` on `mi`,

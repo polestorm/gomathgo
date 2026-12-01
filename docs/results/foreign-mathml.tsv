@@ -36,27 +36,36 @@ wikipedia	katex	invalid-structure <msup> has a wrong number of children	7
 wikipedia	katex	unsupported-element <menclose>	4
 wikipedia	katex	invalid-structure <msub> has a wrong number of children	3
 wikipedia	katex	unsupported-attribute mathcolor="OliveGreen"	1
-wikipedia	treeblood	unsupported-attribute lspace on <mi>	1491
+wikipedia	treeblood	unsupported-attribute lspace on <mi>	1509
 wikipedia	treeblood	misplaced-text text directly inside <merror>	1298
-wikipedia	treeblood	malformed-markup a & that does not start a character reference	777
-wikipedia	treeblood	unsupported-attribute style on <mi>	635
-wikipedia	treeblood	missing-glyph U+FE00	336
-wikipedia	treeblood	unsupported-attribute strechy on <mo>	105
-wikipedia	treeblood	unsupported-attribute movablelimits on <mi>	57
-wikipedia	treeblood	unsupported-element <none>	48
+wikipedia	treeblood	unsupported-attribute style on <mi>	638
+wikipedia	treeblood	unsupported-attribute rowalign="center"	452
+wikipedia	treeblood	missing-glyph U+FE00	339
+wikipedia	treeblood	unsupported-attribute strechy on <mo>	314
+wikipedia	treeblood	unsupported-attribute movablelimits on <mi>	63
+wikipedia	treeblood	unsupported-element <none>	49
 wikipedia	treeblood	unsupported-attribute stretchy on <mi>	37
 wikipedia	treeblood	unknown-entity &UnderBrace;	33
-wikipedia	treeblood	unknown-entity (not a name)	31
-wikipedia	treeblood	missing-glyph U+1F785	27
-wikipedia	treeblood	unsupported-attribute rowalign="center"	14
+wikipedia	treeblood	missing-glyph U+1F785	28
+wikipedia	treeblood	unsupported-attribute rowspacing="5mu"	21
+wikipedia	treeblood	unsupported-attribute rowspacing="6pt"	18
+wikipedia	treeblood	unsupported-attribute rowspacing="5pt"	14
+wikipedia	treeblood	unsupported-attribute rowspacing="2pt"	11
+wikipedia	treeblood	unsupported-attribute rowspacing="4pt"	11
 wikipedia	treeblood	unsupported-attribute accent on <munder>	9
+wikipedia	treeblood	unsupported-attribute rowspacing="3mu"	7
 wikipedia	treeblood	unsupported-attribute mathvariant on <mstyle>	6
+wikipedia	treeblood	unsupported-attribute rowspacing="8pt"	5
 wikipedia	treeblood	misplaced-text text directly inside <mtable>	4
 wikipedia	treeblood	unknown-entity &OverBrace;	3
+wikipedia	treeblood	unsupported-attribute rowspacing="8mu"	3
 wikipedia	treeblood	invalid-structure <mover> has a wrong number of children	2
+wikipedia	treeblood	malformed-markup a & that does not start a character reference	2
 wikipedia	treeblood	invalid-structure <mfrac> has a wrong number of children	1
 wikipedia	treeblood	unsupported-attribute mathcolor="OliveGreen"	1
-wikipedia	treeblood	unsupported-attribute rowspacing="5mu"	1
+wikipedia	treeblood	unsupported-attribute rowspacing="10pt"	1
+wikipedia	treeblood	unsupported-attribute rowspacing="3pt"	1
+wikipedia	treeblood	unsupported-attribute rowspacing="5px"	1
 wikipedia	treeblood	unsupported-element <menclose>	1
 wikipedia	pandoc	unsupported-attribute minsize on <mi>	8
 wikipedia	pandoc	unsupported-element <menclose>	1
@@ -99,33 +108,62 @@ wikipedia-level5	katex	invalid-structure <msup> has a wrong number of children	1
 wikipedia-level5	katex	invalid-structure <mover> has a wrong number of children	5
 wikipedia-level5	katex	invalid-structure <msubsup> has a wrong number of children	1
 wikipedia-level5	katex	unsupported-attribute mathcolor="BlueGreen"	1
-wikipedia-level5	treeblood	unsupported-attribute lspace on <mi>	5033
+wikipedia-level5	treeblood	unsupported-attribute lspace on <mi>	5055
 wikipedia-level5	treeblood	misplaced-text text directly inside <merror>	3615
-wikipedia-level5	treeblood	unsupported-attribute style on <mi>	2967
-wikipedia-level5	treeblood	malformed-markup a & that does not start a character reference	2895
-wikipedia-level5	treeblood	missing-glyph U+FE00	1200
-wikipedia-level5	treeblood	unsupported-attribute strechy on <mo>	630
-wikipedia-level5	treeblood	unsupported-attribute mathvariant on <mstyle>	489
+wikipedia-level5	treeblood	unsupported-attribute style on <mi>	2998
+wikipedia-level5	treeblood	unsupported-attribute rowalign="center"	1848
+wikipedia-level5	treeblood	unsupported-attribute strechy on <mo>	1406
+wikipedia-level5	treeblood	missing-glyph U+FE00	1202
+wikipedia-level5	treeblood	unsupported-attribute mathvariant on <mstyle>	491
 wikipedia-level5	treeblood	unsupported-element <none>	359
-wikipedia-level5	treeblood	unsupported-attribute movablelimits on <mi>	134
-wikipedia-level5	treeblood	unknown-entity (not a name)	129
-wikipedia-level5	treeblood	unsupported-attribute rowalign="center"	102
-wikipedia-level5	treeblood	unsupported-attribute stretchy on <mi>	70
+wikipedia-level5	treeblood	unsupported-attribute movablelimits on <mi>	148
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="5pt"	73
+wikipedia-level5	treeblood	unsupported-attribute stretchy on <mi>	73
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="6pt"	71
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="4pt"	64
 wikipedia-level5	treeblood	unknown-entity &UnderBrace;	61
 wikipedia-level5	treeblood	unsupported-attribute accent on <munder>	52
 wikipedia-level5	treeblood	missing-glyph U+1F785	42
 wikipedia-level5	treeblood	misplaced-text text directly inside <mtable>	35
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="2pt"	28
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="8pt"	24
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="3pt"	23
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="5mu"	22
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="4px"	17
 wikipedia-level5	treeblood	unsupported-attribute mathvariant on <mfrac>	14
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="3mu"	14
 wikipedia-level5	treeblood	unsupported-element <menclose>	12
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="10pt"	10
 wikipedia-level5	treeblood	invalid-structure <mfrac> has a wrong number of children	7
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="10mu"	7
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="6px"	7
 wikipedia-level5	treeblood	malformed-markup an element inside <mo>	6
 wikipedia-level5	treeblood	unsupported-attribute mathvariant on <mover>	6
 wikipedia-level5	treeblood	unknown-entity &OverBrace;	5
-wikipedia-level5	treeblood	unsupported-attribute rowspacing="6pt"	2
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="2mu"	5
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="6mu"	4
+wikipedia-level5	treeblood	malformed-markup a & that does not start a character reference	2
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="5px"	2
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="Q_k"	2
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="matrix"	2
 wikipedia-level5	treeblood	unsupported-element <annotation>	2
 wikipedia-level5	treeblood	invalid-structure <mover> has a wrong number of children	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="10px"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="1pt"	1
 wikipedia-level5	treeblood	unsupported-attribute rowspacing="28mu"	1
-wikipedia-level5	treeblood	unsupported-attribute rowspacing="3pt"	1
-wikipedia-level5	treeblood	unsupported-attribute rowspacing="5pt"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="7pt"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="8mu"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="8px"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="J^2,"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="a(vec{k}_1),"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="a,b"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="mathcal"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="phi(vec{x}),"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="sigma_1,"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="tau_mathrm{n}^2+(sigma_1n_1^2+sigma_2n_2^2+sigma_3n_3^2)^2"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="z,ax+by"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="{0atop"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="{n+1"	1
+wikipedia-level5	treeblood	unsupported-attribute rowspacing="{natop"	1
 wikipedia-level5	pandoc	unsupported-attribute minsize on <mi>	26
 wikipedia-level5	pandoc	unsupported-element <menclose>	14

@@ -55,3 +55,4 @@ the campaign on the fuzzing station covers all six fuzzers.
 | 2026-11-30 | `4a21a81` | SVG size against MathJax 4.1.3, level 5, 63 631 formulas | width within 20% of the median ratio for 98.07% (formulas comparable with Chrome) and 98.66% (the others); height 90.56% and 85.47% | [`svg-mathjax.txt`](results/svg-mathjax.txt) |
 | 2026-11-30 | `330db0e` | SVG size against Chrome 158, level 5, 66 510 formulas typeset | of the comparable formulas 98.47% within 2%, 99.77% within 5% | [`svg-layout.txt`](results/svg-layout.txt) |
 | 2026-11-30 | `330db0e` | SVG picture against Chrome 158, level 5 | of the comparable formulas 98.42% coincide within 0.05 em | [`svg-images.txt`](results/svg-images.txt) |
+| 2026-12-01 | `8d29ba9` | MathML of other converters typeset as SVG, level 5, after the annotation content is skipped | pandoc 99.94%, KaTeX 98.98%, Temml 88.09%, treeblood 73.19% | [`foreign-mathml.txt`](results/foreign-mathml.txt) (replaces the file of `5e4742b`) |
