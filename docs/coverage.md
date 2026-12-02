@@ -79,7 +79,7 @@ and a document pandoc cannot read contributes no formulas; both are reported.
 
 ## Commands
 
-Requirements: Go 1.22 or newer, pandoc on the `PATH` (the result records the version; the published
+Requirements: Go 1.26 or newer, pandoc on the `PATH` (the result records the version; the published
 numbers used pandoc 3.14).
 
 ```sh

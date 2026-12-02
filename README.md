@@ -203,7 +203,7 @@ with a MATH table and CFF outlines can be passed).
 
 Not released yet: the parser and the MathML output are complete and tested, and the first tagged version
 (MathML) will follow a 24-hour fuzzing campaign. The SVG output is on the main branch, typesets the whole
-supported subset and is planned for the version after. The API may still change before 1.0. Requires Go 1.22
+supported subset and is planned for the version after. The API may still change before 1.0. Requires Go 1.26
 or newer.
 
 - Requirements: 78 of 78 have a test; every command and environment of the closed list appears in the test

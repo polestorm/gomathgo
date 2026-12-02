@@ -7,8 +7,8 @@ on:
 permissions:
   contents: read
 
-# The project uses no cgo. Without this, a test binary that imports net is linked against the system
-# resolver, and the linker of Go 1.22 writes a binary that current macOS refuses to load (no LC_UUID).
+# The project uses no cgo. Kept from the Go 1.22 days, when a test binary importing net was linked against
+# the system resolver and current macOS refused to load it (no LC_UUID).
 env:
   CGO_ENABLED: "0"
 
@@ -16,12 +16,12 @@ jobs:
   test:
     strategy:
       matrix:
-        go: ["1.22", "stable"]
+        go: ["1.26", "stable"]
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go }}
       - name: gofmt

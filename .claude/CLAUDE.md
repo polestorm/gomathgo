@@ -15,7 +15,7 @@ commit i push na prośbę właściciela.
 
 Zacznij od `README.md`, potem `docs/adr/` (0001 zakres i kryteria, 0002 postać MathML, 0003 korpus
 i porównania, 0004 zakres według pomiaru, 0005 skróty Wikipedii i tryb ścisły, 0006 kolor i kreski, 0007
-akcenty, 0008 i 0009 korpusy kontrolne i poprawki przed publikacją, 0010 plan etapu B: SVG, 0011 obcy MathML), `docs/roadmap.md`, `docs/testing.md`,
+akcenty, 0008 i 0009 korpusy kontrolne i poprawki przed publikacją, 0010 plan etapu B: SVG, 0011 obcy MathML, 0012 najniższa wersja Go), `docs/roadmap.md`, `docs/testing.md`,
 `docs/coverage.md`, `docs/comparison.md`, `docs/methodology.md`, `docs/test-log.md` (dziennik fuzzingu
 i przebiegów korpusów; wpisy dopisujemy, nie poprawiamy), `docs/provenance.md`,
 `docs/notes-from-gomdgo.md` i `docs/adr/open-questions.md`.
@@ -84,7 +84,7 @@ kolumnę „Stan” w `docs/roadmap.md`.
 - wymagania piszemy razem z etapem, w plikach według prefiksów z `requirements/README.md`;
 - biblioteka to pakiet `formula` w `formula/` (import `github.com/polestorm/gomathgo/formula`; nazwa
   potwierdzona przez właściciela 2026-11-30);
-- `go.mod` wymaga Go 1.22 i nie ma sekcji `require`.
+- `go.mod` wymaga Go 1.26 (ADR 0012; tak samo `tools/compare`) i nie ma sekcji `require`.
 
 Odstępstwa od reguł wspólnych:
 - **`tools/coverage` i `tools/mathtable` leżą w module głównym**, nie w osobnych: korzystają tylko z biblioteki

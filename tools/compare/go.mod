@@ -1,6 +1,6 @@
 module github.com/polestorm/gomathgo/tools/compare
 
-go 1.23.3
+go 1.26
 
 require (
 	github.com/polestorm/gomathgo v0.0.0

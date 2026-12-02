@@ -99,7 +99,7 @@ only between candidates that reject what they do not understand.
 
 ## Commands
 
-Requirements: Go 1.23 or newer for the tool (the library itself needs 1.22), Node.js with npm,
+Requirements: Go 1.26 or newer (the tool and the library), Node.js with npm,
 pandoc.
 
 ```sh
